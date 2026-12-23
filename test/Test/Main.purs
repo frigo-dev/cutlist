@@ -435,6 +435,12 @@ testFormatAndExport =
     cmFmt1 = formatDim Centimeters (mmToDim 764.0) -- 76.4 cm
     cmFmt2 = formatDimBare Centimeters (mmToDim 3.2) -- 0.32
     cmFmt3 = formatDimBare Centimeters (mmToDim 1600.0) -- 160
+    mathSub = parseDim Metric "800 - 36"
+    mathParen = parseDim Metric "(1200 - 3*18) / 2"
+    mathCm = parseDim Centimeters "76,4 + 0,32"
+    mathImp = parseDim Imperial "24 3/8 - 3/4"
+    mathDivZero = parseDim Metric "100 / 0"
+    mathBad = parseDim Metric "(100 + 20"
     csvSample =
       "Label,Length,Width,Qty\n"
         <> "Side Panel, 1600, 300, 2\n"
@@ -471,6 +477,12 @@ testFormatAndExport =
         <> (if cmFmt1 /= "76.4 cm" then [ "Expected 76.4 cm, got " <> cmFmt1 ] else [])
         <> (if cmFmt2 /= "0.32" then [ "Expected 0.32, got " <> cmFmt2 ] else [])
         <> (if cmFmt3 /= "160" then [ "Expected 160, got " <> cmFmt3 ] else [])
+        <> (if mathSub /= Just 7640 then [ "Expected 800 - 36 -> 7640, got " <> show mathSub ] else [])
+        <> (if mathParen /= Just 5730 then [ "Expected (1200 - 3*18) / 2 -> 5730, got " <> show mathParen ] else [])
+        <> (if mathCm /= Just 7672 then [ "Expected 76,4 + 0,32 cm -> 7672, got " <> show mathCm ] else [])
+        <> (if mathImp /= Just 6001 then [ "Expected 24 3/8 - 3/4 in -> 6001, got " <> show mathImp ] else [])
+        <> (if mathDivZero /= Nothing then [ "Expected division by zero -> Nothing" ] else [])
+        <> (if mathBad /= Nothing then [ "Expected unclosed paren -> Nothing" ] else [])
         <> (if formatDimBare Metric 32 /= "3.2" then [ "Expected 3.2, got " <> formatDimBare Metric 32 ] else [])
         <> (if Array.length csvParts /= 3 then [ "Expected 3 CSV parts (header skipped), got " <> show (Array.length csvParts) ] else [])
         <> presetErrs

@@ -8785,6 +8785,13 @@ const $m$Data_$$String = (() => {
 })();
 
 const $m$Cutlist_Format = (() => {
+  const TokNum = (value0) => (value1) => ({ tag: 0 /* TokNum */, _1: value0, _2: value1 });
+  const TokPlus = { tag: 1 /* TokPlus */ };
+  const TokMinus = { tag: 2 /* TokMinus */ };
+  const TokStar = { tag: 3 /* TokStar */ };
+  const TokSlash = { tag: 4 /* TokSlash */ };
+  const TokLParen = { tag: 5 /* TokLParen */ };
+  const TokRParen = { tag: 6 /* TokRParen */ };
   const gcdInt$u = (gcdInt$a0$copy, gcdInt$a1$copy) => {
     let gcdInt$a0 = gcdInt$a0$copy, gcdInt$a1 = gcdInt$a1$copy;
     while (true) {
@@ -8890,60 +8897,202 @@ const $m$Cutlist_Format = (() => {
     $runtime.fail();
   };
   const formatDim = ($a0) => ($a1) => formatDim$u($a0, $a1);
-  const parseFraction = (s) => {
-    const $0 = s.split("/");
-    if ($0.length === 2) {
-      const $1 = $m$Data_$$Number.fromStringImpl($0[0], $m$Data_$$Number.isFinite, $m$Data_Maybe.Just, $m$Data_Maybe.Nothing);
-      if ($1 !== $m$Data_Maybe.Nothing) {
-        const $2 = $m$Data_$$Number.fromStringImpl($0[1], $m$Data_$$Number.isFinite, $m$Data_Maybe.Just, $m$Data_Maybe.Nothing);
-        if ($2 !== $m$Data_Maybe.Nothing) {
-          if ($2._1 === 0.0) {
+  const mergeMixedFractions = (toks) => {
+    const len = toks.length;
+    const go$a0$copy = 0;
+    const go$a1$copy = [];
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+    while (true) {
+      const i = go$a0, acc = go$a1;
+      if (i >= len) {
+        return acc;
+      }
+      const $0 = i >= 0 && i < toks.length ? { _1: toks[i] } : $m$Data_Maybe.Nothing;
+      const $1 = i + 1 | 0;
+      if ($1 >= 0 && $1 < toks.length) {
+        const $2 = toks[$1];
+        const $3 = i + 2 | 0;
+        if ($3 >= 0 && $3 < toks.length) {
+          const $4 = toks[$3];
+          const $5 = i + 3 | 0;
+          if ($5 >= 0 && $5 < toks.length) {
+            const $6 = toks[$5];
+            if ($0 !== $m$Data_Maybe.Nothing) {
+              if ($0._1.tag === 0 /* TokNum */ && ($0._1._2 && ($2.tag === 0 /* TokNum */ && ($2._2 && ($4.tag === 4 /* TokSlash */ && ($6.tag === 0 /* TokNum */ && ($6._2 && !($6._1 === 0.0)))))))) {
+                go$a0 = i + 4 | 0;
+                go$a1 = $m$Data_$$Array.snoc$u(acc, { tag: 0 /* TokNum */, _1: $0._1._1 + $2._1 / $6._1, _2: false });
+                continue;
+              }
+              go$a0 = i + 1 | 0;
+              go$a1 = $m$Data_$$Array.snoc$u(acc, $0._1);
+              continue;
+            }
+            return acc;
+          }
+          if ($0 !== $m$Data_Maybe.Nothing) {
+            go$a0 = i + 1 | 0;
+            go$a1 = $m$Data_$$Array.snoc$u(acc, $0._1);
+            continue;
+          }
+          return acc;
+        }
+        const $4 = i + 3 | 0;
+        if ($4 >= 0 && $4 < toks.length) {
+          if ($0 !== $m$Data_Maybe.Nothing) {
+            go$a0 = i + 1 | 0;
+            go$a1 = $m$Data_$$Array.snoc$u(acc, $0._1);
+            continue;
+          }
+          return acc;
+        }
+        if ($0 !== $m$Data_Maybe.Nothing) {
+          go$a0 = i + 1 | 0;
+          go$a1 = $m$Data_$$Array.snoc$u(acc, $0._1);
+          continue;
+        }
+        return acc;
+      }
+      const $2 = i + 2 | 0;
+      if ($2 >= 0 && $2 < toks.length) {
+        const $3 = i + 3 | 0;
+        if ($3 >= 0 && $3 < toks.length) {
+          if ($0 !== $m$Data_Maybe.Nothing) {
+            go$a0 = i + 1 | 0;
+            go$a1 = $m$Data_$$Array.snoc$u(acc, $0._1);
+            continue;
+          }
+          return acc;
+        }
+        if ($0 !== $m$Data_Maybe.Nothing) {
+          go$a0 = i + 1 | 0;
+          go$a1 = $m$Data_$$Array.snoc$u(acc, $0._1);
+          continue;
+        }
+        return acc;
+      }
+      const $3 = i + 3 | 0;
+      if ($3 >= 0 && $3 < toks.length) {
+        if ($0 !== $m$Data_Maybe.Nothing) {
+          go$a0 = i + 1 | 0;
+          go$a1 = $m$Data_$$Array.snoc$u(acc, $0._1);
+          continue;
+        }
+        return acc;
+      }
+      if ($0 !== $m$Data_Maybe.Nothing) {
+        go$a0 = i + 1 | 0;
+        go$a1 = $m$Data_$$Array.snoc$u(acc, $0._1);
+        continue;
+      }
+      return acc;
+    }
+  };
+  const parseUnary = (toks) => {
+    const $0 = $m$Data_$$Array.unconsImpl((_unused0) => $m$Data_Maybe.Nothing, (x) => (xs) => ({ _1: { head: x, tail: xs } }), toks);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      if ($0._1.head.tag === 1 /* TokPlus */) {
+        return parseUnary($0._1.tail);
+      }
+      if ($0._1.head.tag === 2 /* TokMinus */) {
+        const $1 = parseUnary($0._1.tail);
+        if ($1 !== $m$Data_Maybe.Nothing) {
+          return { _1: { _1: -$1._1._1, _2: $1._1._2 } };
+        }
+        return $m$Data_Maybe.Nothing;
+      }
+      return parsePrimary(toks);
+    }
+    return parsePrimary(toks);
+  };
+  const parseMulDiv = (toks) => {
+    const loopMulDiv = (loopMulDiv$a0$copy, loopMulDiv$a1$copy) => {
+      let loopMulDiv$a0 = loopMulDiv$a0$copy, loopMulDiv$a1 = loopMulDiv$a1$copy;
+      while (true) {
+        const acc = loopMulDiv$a0, rem = loopMulDiv$a1;
+        const $0 = $m$Data_$$Array.unconsImpl((_unused0) => $m$Data_Maybe.Nothing, (x) => (xs) => ({ _1: { head: x, tail: xs } }), rem);
+        if ($0 !== $m$Data_Maybe.Nothing) {
+          if ($0._1.head.tag === 3 /* TokStar */) {
+            const $1 = parseUnary($0._1.tail);
+            if ($1 !== $m$Data_Maybe.Nothing) {
+              loopMulDiv$a0 = acc * $1._1._1;
+              loopMulDiv$a1 = $1._1._2;
+              continue;
+            }
             return $m$Data_Maybe.Nothing;
           }
-          return { _1: $1._1 / $2._1 };
-        }
-        return $m$Data_Maybe.Nothing;
-      }
-      return $m$Data_Maybe.Nothing;
-    }
-    return $m$Data_Maybe.Nothing;
-  };
-  const parseNumberOrFraction = (s) => {
-    const $0 = parseFraction(s);
-    if ($0 !== $m$Data_Maybe.Nothing) {
-      return $0;
-    }
-    return $m$Data_$$Number.fromStringImpl(s, $m$Data_$$Number.isFinite, $m$Data_Maybe.Just, $m$Data_Maybe.Nothing);
-  };
-  const parseImperial = (s) => {
-    const $arr = s.replaceAll("-", " ").split(" ");
-    const $len = $arr.length;
-    const $res = [];
-    for (let $i = 0; $i < $len; $i = $i + 1) {
-      const $fe = $arr[$i];
-      const t = $fe;
-      if (!(t === "")) {
-        $res.push($fe);
-      }
-    }
-    const tokens = $res;
-    if (tokens.length === 1) {
-      const s$1 = tokens[0];
-      const $0 = parseFraction(s$1);
-      if ($0 !== $m$Data_Maybe.Nothing) {
-        return $0;
-      }
-      return $m$Data_$$Number.fromStringImpl(s$1, $m$Data_$$Number.isFinite, $m$Data_Maybe.Just, $m$Data_Maybe.Nothing);
-    }
-    if (tokens.length === 2) {
-      const $0 = $m$Data_$$Number.fromStringImpl(tokens[0], $m$Data_$$Number.isFinite, $m$Data_Maybe.Just, $m$Data_Maybe.Nothing);
-      if ($0 !== $m$Data_Maybe.Nothing) {
-        const $1 = parseFraction(tokens[1]);
-        if ($1 !== $m$Data_Maybe.Nothing) {
-          if ($0._1 < 0.0) {
-            return { _1: $0._1 - $1._1 };
+          if ($0._1.head.tag === 4 /* TokSlash */) {
+            const $1 = parseUnary($0._1.tail);
+            if ($1 !== $m$Data_Maybe.Nothing) {
+              if ($1._1._1 === 0.0) {
+                return $m$Data_Maybe.Nothing;
+              }
+              loopMulDiv$a0 = acc / $1._1._1;
+              loopMulDiv$a1 = $1._1._2;
+              continue;
+            }
+            return $m$Data_Maybe.Nothing;
           }
-          return { _1: $0._1 + $1._1 };
+          return { _1: { _1: acc, _2: rem } };
+        }
+        return { _1: { _1: acc, _2: rem } };
+      }
+    };
+    const $0 = parseUnary(toks);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      return loopMulDiv($0._1._1, $0._1._2);
+    }
+    return $m$Data_Maybe.Nothing;
+  };
+  const parseAddSub = (toks) => {
+    const loopAddSub = (loopAddSub$a0$copy, loopAddSub$a1$copy) => {
+      let loopAddSub$a0 = loopAddSub$a0$copy, loopAddSub$a1 = loopAddSub$a1$copy;
+      while (true) {
+        const acc = loopAddSub$a0, rem = loopAddSub$a1;
+        const $0 = $m$Data_$$Array.unconsImpl((_unused0) => $m$Data_Maybe.Nothing, (x) => (xs) => ({ _1: { head: x, tail: xs } }), rem);
+        if ($0 !== $m$Data_Maybe.Nothing) {
+          if ($0._1.head.tag === 1 /* TokPlus */) {
+            const $1 = parseMulDiv($0._1.tail);
+            if ($1 !== $m$Data_Maybe.Nothing) {
+              loopAddSub$a0 = acc + $1._1._1;
+              loopAddSub$a1 = $1._1._2;
+              continue;
+            }
+            return $m$Data_Maybe.Nothing;
+          }
+          if ($0._1.head.tag === 2 /* TokMinus */) {
+            const $1 = parseMulDiv($0._1.tail);
+            if ($1 !== $m$Data_Maybe.Nothing) {
+              loopAddSub$a0 = acc - $1._1._1;
+              loopAddSub$a1 = $1._1._2;
+              continue;
+            }
+            return $m$Data_Maybe.Nothing;
+          }
+          return { _1: { _1: acc, _2: rem } };
+        }
+        return { _1: { _1: acc, _2: rem } };
+      }
+    };
+    const $0 = parseMulDiv(toks);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      return loopAddSub($0._1._1, $0._1._2);
+    }
+    return $m$Data_Maybe.Nothing;
+  };
+  const parsePrimary = (toks) => {
+    const $0 = $m$Data_$$Array.unconsImpl((_unused0) => $m$Data_Maybe.Nothing, (x) => (xs) => ({ _1: { head: x, tail: xs } }), toks);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      if ($0._1.head.tag === 0 /* TokNum */) {
+        return { _1: { _1: $0._1.head._1, _2: $0._1.tail } };
+      }
+      if ($0._1.head.tag === 5 /* TokLParen */) {
+        const $1 = parseAddSub($0._1.tail);
+        if ($1 !== $m$Data_Maybe.Nothing) {
+          const $2 = $m$Data_$$Array.unconsImpl((_unused0) => $m$Data_Maybe.Nothing, (x) => (xs) => ({ _1: { head: x, tail: xs } }), $1._1._2);
+          if ($2 !== $m$Data_Maybe.Nothing && $2._1.head.tag === 6 /* TokRParen */) {
+            return { _1: { _1: $1._1._1, _2: $2._1.tail } };
+          }
+          return $m$Data_Maybe.Nothing;
         }
         return $m$Data_Maybe.Nothing;
       }
@@ -8951,33 +9100,103 @@ const $m$Cutlist_Format = (() => {
     }
     return $m$Data_Maybe.Nothing;
   };
+  const isNumChar = (c) => c >= "0" && c <= "9" || c === ".";
+  const tokenizeExpr$u = (tokenizeExpr$a0$copy, tokenizeExpr$a1$copy) => {
+    let tokenizeExpr$a0 = tokenizeExpr$a0$copy, tokenizeExpr$a1 = tokenizeExpr$a1$copy;
+    while (true) {
+      const chars = tokenizeExpr$a0, acc = tokenizeExpr$a1;
+      const $0 = $m$Data_$$Array.unconsImpl((_unused0) => $m$Data_Maybe.Nothing, (x) => (xs) => ({ _1: { head: x, tail: xs } }), chars);
+      if ($0 === $m$Data_Maybe.Nothing) {
+        return { _1: acc };
+      }
+      if ($0._1.head === " " || $0._1.head === "\t") {
+        tokenizeExpr$a0 = $0._1.tail;
+        tokenizeExpr$a1 = acc;
+        continue;
+      }
+      if ($0._1.head === "+") {
+        tokenizeExpr$a0 = $0._1.tail;
+        tokenizeExpr$a1 = $m$Data_$$Array.snoc$u(acc, TokPlus);
+        continue;
+      }
+      if ($0._1.head === "-") {
+        tokenizeExpr$a0 = $0._1.tail;
+        tokenizeExpr$a1 = $m$Data_$$Array.snoc$u(acc, TokMinus);
+        continue;
+      }
+      if ($0._1.head === "*" || $0._1.head === "×") {
+        tokenizeExpr$a0 = $0._1.tail;
+        tokenizeExpr$a1 = $m$Data_$$Array.snoc$u(acc, TokStar);
+        continue;
+      }
+      if ($0._1.head === "/" || $0._1.head === "÷") {
+        tokenizeExpr$a0 = $0._1.tail;
+        tokenizeExpr$a1 = $m$Data_$$Array.snoc$u(acc, TokSlash);
+        continue;
+      }
+      if ($0._1.head === "(") {
+        tokenizeExpr$a0 = $0._1.tail;
+        tokenizeExpr$a1 = $m$Data_$$Array.snoc$u(acc, TokLParen);
+        continue;
+      }
+      if ($0._1.head === ")") {
+        tokenizeExpr$a0 = $0._1.tail;
+        tokenizeExpr$a1 = $m$Data_$$Array.snoc$u(acc, TokRParen);
+        continue;
+      }
+      if ($0._1.head >= "0" && $0._1.head <= "9" || $0._1.head === ".") {
+        const spanRes = $m$Data_$$Array.span$u(isNumChar, chars);
+        const numStr = spanRes.init.join("");
+        const isPlainInt = !$m$Data_$$String_CodeUnits.contains(".")(numStr);
+        const $1 = $m$Data_$$Number.fromStringImpl(numStr, $m$Data_$$Number.isFinite, $m$Data_Maybe.Just, $m$Data_Maybe.Nothing);
+        if ($1 === $m$Data_Maybe.Nothing) {
+          return $m$Data_Maybe.Nothing;
+        }
+        tokenizeExpr$a0 = spanRes.rest;
+        tokenizeExpr$a1 = $m$Data_$$Array.snoc$u(acc, { tag: 0 /* TokNum */, _1: $1._1, _2: isPlainInt });
+        continue;
+      }
+      return $m$Data_Maybe.Nothing;
+    }
+  };
+  const tokenizeExpr = ($a0) => ($a1) => tokenizeExpr$u($a0, $a1);
+  const evalMathExpr$u = (allowMixedFractions, input) => {
+    const $0 = tokenizeExpr$u(input.split(""), []);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      const $1 = parseAddSub(allowMixedFractions ? mergeMixedFractions($0._1) : $0._1);
+      if ($1 !== $m$Data_Maybe.Nothing) {
+        if ($1._1._2.length === 0) {
+          return { _1: $1._1._1 };
+        }
+        return $m$Data_Maybe.Nothing;
+      }
+      return $m$Data_Maybe.Nothing;
+    }
+    return $m$Data_Maybe.Nothing;
+  };
+  const evalMathExpr = ($a0) => ($a1) => evalMathExpr$u($a0, $a1);
   const parseDim$u = (unit, raw) => {
     const cleaned = raw.trim().replaceAll(",", ".").replaceAll("\"", "").replaceAll("mm", "").replaceAll("cm", "").replaceAll("in", "").trim();
     if (cleaned === "") {
       return $m$Data_Maybe.Nothing;
     }
-    if (unit === 0 /* Metric */) {
-      const $0 = $m$Data_$$Number.fromStringImpl(cleaned, $m$Data_$$Number.isFinite, $m$Data_Maybe.Just, $m$Data_Maybe.Nothing);
-      if ($0 !== $m$Data_Maybe.Nothing) {
-        return { _1: $m$Data_Int.unsafeClamp($m$Data_$$Number.round($0._1 * 10.0)) };
+    const $0 = evalMathExpr$u(unit === 2 /* Imperial */, cleaned);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      if ($m$Data_$$Number.isFinite($0._1)) {
+        if (unit === 0 /* Metric */) {
+          return { _1: $m$Data_Int.unsafeClamp($m$Data_$$Number.round($0._1 * 10.0)) };
+        }
+        if (unit === 1 /* Centimeters */) {
+          return { _1: $m$Data_Int.unsafeClamp($m$Data_$$Number.round($0._1 * 100.0)) };
+        }
+        if (unit === 2 /* Imperial */) {
+          return { _1: $m$Data_Int.unsafeClamp($m$Data_$$Number.round($0._1 * 254.0)) };
+        }
+        $runtime.fail();
       }
       return $m$Data_Maybe.Nothing;
     }
-    if (unit === 1 /* Centimeters */) {
-      const $0 = $m$Data_$$Number.fromStringImpl(cleaned, $m$Data_$$Number.isFinite, $m$Data_Maybe.Just, $m$Data_Maybe.Nothing);
-      if ($0 !== $m$Data_Maybe.Nothing) {
-        return { _1: $m$Data_Int.unsafeClamp($m$Data_$$Number.round($0._1 * 100.0)) };
-      }
-      return $m$Data_Maybe.Nothing;
-    }
-    if (unit === 2 /* Imperial */) {
-      const $0 = parseImperial(cleaned);
-      if ($0 !== $m$Data_Maybe.Nothing) {
-        return { _1: $m$Data_Int.unsafeClamp($m$Data_$$Number.round($0._1 * 254.0)) };
-      }
-      return $m$Data_Maybe.Nothing;
-    }
-    $runtime.fail();
+    return $m$Data_Maybe.Nothing;
   };
   const parseDim = ($a0) => ($a1) => parseDim$u($a0, $a1);
   const formatFixed2 = (n) => {
@@ -9042,7 +9261,7 @@ const $m$Cutlist_Format = (() => {
   const formatPercent = (pct) => formatFixed1(pct) + "%";
   const formatMoney = (amt) => formatFixed2(amt);
   const escapeXml = (s) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;").replaceAll("'", "&#39;");
-  return { gcdInt: gcdInt, reduceFraction: reduceFraction, formatDimBare: formatDimBare, formatDim: formatDim, parseFraction: parseFraction, parseNumberOrFraction: parseNumberOrFraction, parseImperial: parseImperial, parseDim: parseDim, formatFixed2: formatFixed2, formatArea: formatArea, formatLinear: formatLinear, formatFixed1: formatFixed1, formatPercent: formatPercent, formatMoney: formatMoney, escapeXml: escapeXml, gcdInt$u: gcdInt$u, reduceFraction$u: reduceFraction$u, formatDimBare$u: formatDimBare$u, formatDim$u: formatDim$u, parseDim$u: parseDim$u, formatArea$u: formatArea$u, formatLinear$u: formatLinear$u };
+  return { TokNum: TokNum, TokPlus: TokPlus, TokMinus: TokMinus, TokStar: TokStar, TokSlash: TokSlash, TokLParen: TokLParen, TokRParen: TokRParen, gcdInt: gcdInt, reduceFraction: reduceFraction, formatDimBare: formatDimBare, formatDim: formatDim, mergeMixedFractions: mergeMixedFractions, parseUnary: parseUnary, parseMulDiv: parseMulDiv, parseAddSub: parseAddSub, parsePrimary: parsePrimary, isNumChar: isNumChar, tokenizeExpr: tokenizeExpr, evalMathExpr: evalMathExpr, parseDim: parseDim, formatFixed2: formatFixed2, formatArea: formatArea, formatLinear: formatLinear, formatFixed1: formatFixed1, formatPercent: formatPercent, formatMoney: formatMoney, escapeXml: escapeXml, gcdInt$u: gcdInt$u, reduceFraction$u: reduceFraction$u, formatDimBare$u: formatDimBare$u, formatDim$u: formatDim$u, tokenizeExpr$u: tokenizeExpr$u, evalMathExpr$u: evalMathExpr$u, parseDim$u: parseDim$u, formatArea$u: formatArea$u, formatLinear$u: formatLinear$u };
 })();
 
 const $m$Cutlist_Export = (() => {
@@ -13184,6 +13403,7 @@ const $m$Main = (() => {
         dupTip: "Duplicate row",
         delTip: "Delete row",
         qtyTip: "0 or blank = unlimited stock",
+        mathTip: "Math expressions supported: e.g. 800 - 36 or (1200 - 3*18) / 2",
         unlimited: "∞",
         kpiSheets: "Sheets used",
         kpiEff: "Yield",
@@ -13291,6 +13511,7 @@ const $m$Main = (() => {
         dupTip: "Dupliquer",
         delTip: "Supprimer",
         qtyTip: "0 ou vide = stock illimité",
+        mathTip: "Calculs directs acceptés : ex. 800 - 36 ou (1200 - 3*18) / 2",
         unlimited: "∞",
         kpiSheets: "Panneaux",
         kpiEff: "Rendement",
@@ -13722,8 +13943,8 @@ const $m$Main = (() => {
             <td>
               <input class="in-text" type="text" data-sf="label" value="${esc(s.label)}" />
             </td>
-            <td><input class="in-dim" type="text" data-sf="length" value="${esc(fBare(s.length))}" /></td>
-            <td><input class="in-dim" type="text" data-sf="width" value="${esc(fBare(s.width))}" /></td>
+            <td><input class="in-dim" type="text" data-sf="length" value="${esc(fBare(s.length))}" title="${esc(t("mathTip"))}" /></td>
+            <td><input class="in-dim" type="text" data-sf="width" value="${esc(fBare(s.width))}" title="${esc(t("mathTip"))}" /></td>
             <td><input class="in-qty" type="number" min="0" data-sf="qty" value="${s.qty > 0 ? s.qty : ""}" placeholder="${esc(t("unlimited"))}" title="${esc(
               t("qtyTip")
             )}" /></td>
@@ -13743,8 +13964,8 @@ const $m$Main = (() => {
             (p, idx) => `
           <tr data-part-idx="${idx}">
             <td><input class="in-text" type="text" data-pf="label" value="${esc(p.label)}" /></td>
-            <td><input class="in-dim" type="text" data-pf="length" value="${esc(fBare(p.length))}" /></td>
-            <td><input class="in-dim" type="text" data-pf="width" value="${esc(fBare(p.width))}" /></td>
+            <td><input class="in-dim" type="text" data-pf="length" value="${esc(fBare(p.length))}" title="${esc(t("mathTip"))}" /></td>
+            <td><input class="in-dim" type="text" data-pf="width" value="${esc(fBare(p.width))}" title="${esc(t("mathTip"))}" /></td>
             <td><input class="in-qty" type="number" min="1" data-pf="qty" value="${p.qty}" /></td>
             <td class="cell-banding">
               <div class="band-box" title="${esc(t("colBanding"))}">
@@ -13856,6 +14077,11 @@ const $m$Main = (() => {
               inp.classList.add("invalid");
             }
           });
+          inp?.addEventListener("blur", () => {
+            if (!inp.classList.contains("invalid")) {
+              inp.value = api.formatDimBare(state.unit)(state.settings[field]);
+            }
+          });
         };
         bindDimSetting("#set-kerf", "kerf");
         bindDimSetting("#set-trim", "trim");
@@ -13945,6 +14171,14 @@ const $m$Main = (() => {
               }
               recomputeAndRenderOutput();
             });
+            if (field === "length" || field === "width") {
+              inp.addEventListener("blur", () => {
+                const stock = state.stocks[idx];
+                if (stock && !inp.classList.contains("invalid")) {
+                  inp.value = api.formatDimBare(state.unit)(stock[field]);
+                }
+              });
+            }
           });
 
           tr.querySelectorAll("[data-stoggle]").forEach((btn) => {
@@ -13988,6 +14222,14 @@ const $m$Main = (() => {
               }
               recomputeAndRenderOutput();
             });
+            if (field === "length" || field === "width") {
+              inp.addEventListener("blur", () => {
+                const part = state.parts[idx];
+                if (part && !inp.classList.contains("invalid")) {
+                  inp.value = api.formatDimBare(state.unit)(part[field]);
+                }
+              });
+            }
           });
 
           tr.querySelectorAll("[data-band]").forEach((btn) => {

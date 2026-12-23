@@ -42,6 +42,7 @@ const I18N = {
     dupTip: "Duplicate row",
     delTip: "Delete row",
     qtyTip: "0 or blank = unlimited stock",
+    mathTip: "Math expressions supported: e.g. 800 - 36 or (1200 - 3*18) / 2",
     unlimited: "∞",
     kpiSheets: "Sheets used",
     kpiEff: "Yield",
@@ -149,6 +150,7 @@ const I18N = {
     dupTip: "Dupliquer",
     delTip: "Supprimer",
     qtyTip: "0 ou vide = stock illimité",
+    mathTip: "Calculs directs acceptés : ex. 800 - 36 ou (1200 - 3*18) / 2",
     unlimited: "∞",
     kpiSheets: "Panneaux",
     kpiEff: "Rendement",
@@ -580,8 +582,8 @@ export const mountApp = (api) => () => {
         <td>
           <input class="in-text" type="text" data-sf="label" value="${esc(s.label)}" />
         </td>
-        <td><input class="in-dim" type="text" data-sf="length" value="${esc(fBare(s.length))}" /></td>
-        <td><input class="in-dim" type="text" data-sf="width" value="${esc(fBare(s.width))}" /></td>
+        <td><input class="in-dim" type="text" data-sf="length" value="${esc(fBare(s.length))}" title="${esc(t("mathTip"))}" /></td>
+        <td><input class="in-dim" type="text" data-sf="width" value="${esc(fBare(s.width))}" title="${esc(t("mathTip"))}" /></td>
         <td><input class="in-qty" type="number" min="0" data-sf="qty" value="${s.qty > 0 ? s.qty : ""}" placeholder="${esc(t("unlimited"))}" title="${esc(
           t("qtyTip")
         )}" /></td>
@@ -601,8 +603,8 @@ export const mountApp = (api) => () => {
         (p, idx) => `
       <tr data-part-idx="${idx}">
         <td><input class="in-text" type="text" data-pf="label" value="${esc(p.label)}" /></td>
-        <td><input class="in-dim" type="text" data-pf="length" value="${esc(fBare(p.length))}" /></td>
-        <td><input class="in-dim" type="text" data-pf="width" value="${esc(fBare(p.width))}" /></td>
+        <td><input class="in-dim" type="text" data-pf="length" value="${esc(fBare(p.length))}" title="${esc(t("mathTip"))}" /></td>
+        <td><input class="in-dim" type="text" data-pf="width" value="${esc(fBare(p.width))}" title="${esc(t("mathTip"))}" /></td>
         <td><input class="in-qty" type="number" min="1" data-pf="qty" value="${p.qty}" /></td>
         <td class="cell-banding">
           <div class="band-box" title="${esc(t("colBanding"))}">
@@ -714,6 +716,11 @@ export const mountApp = (api) => () => {
           inp.classList.add("invalid");
         }
       });
+      inp?.addEventListener("blur", () => {
+        if (!inp.classList.contains("invalid")) {
+          inp.value = api.formatDimBare(state.unit)(state.settings[field]);
+        }
+      });
     };
     bindDimSetting("#set-kerf", "kerf");
     bindDimSetting("#set-trim", "trim");
@@ -803,6 +810,14 @@ export const mountApp = (api) => () => {
           }
           recomputeAndRenderOutput();
         });
+        if (field === "length" || field === "width") {
+          inp.addEventListener("blur", () => {
+            const stock = state.stocks[idx];
+            if (stock && !inp.classList.contains("invalid")) {
+              inp.value = api.formatDimBare(state.unit)(stock[field]);
+            }
+          });
+        }
       });
 
       tr.querySelectorAll("[data-stoggle]").forEach((btn) => {
@@ -846,6 +861,14 @@ export const mountApp = (api) => () => {
           }
           recomputeAndRenderOutput();
         });
+        if (field === "length" || field === "width") {
+          inp.addEventListener("blur", () => {
+            const part = state.parts[idx];
+            if (part && !inp.classList.contains("invalid")) {
+              inp.value = api.formatDimBare(state.unit)(part[field]);
+            }
+          });
+        }
       });
 
       tr.querySelectorAll("[data-band]").forEach((btn) => {

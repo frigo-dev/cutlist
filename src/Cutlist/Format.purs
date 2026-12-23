@@ -19,7 +19,9 @@ import Data.Int as Int
 import Data.Maybe (Maybe(..))
 import Data.Number as Number
 import Data.String as String
+import Data.String.CodeUnits as CodeUnits
 import Data.String.Pattern (Pattern(..), Replacement(..))
+import Data.Tuple (Tuple(..))
 
 -- | Format a dimension with unit suffix (`800 mm`, `80 cm`, `3.2 mm`, `31 1/2"`).
 formatDim :: UnitSystem -> Dim -> String
@@ -85,9 +87,10 @@ gcdInt :: Int -> Int -> Int
 gcdInt a 0 = a
 gcdInt a b = gcdInt b (Int.rem a b)
 
--- | Parse user-entered dimensions in Metric (`"1220"`, `"3.2"`, `"3,2"`),
--- | Centimeters (`"122"`, `"76,4"`, `"0.32"`),
--- | or Imperial (`"24"`, `"24.5"`, `"24 3/8"`, `"3/4"`, `"24-1/2"`).
+-- | Parse user-entered dimensions and arithmetic expressions (`+`, `-`, `*`, `/`, parentheses)
+-- | in Metric (`"1220"`, `"800 - 36"`, `"(1200 - 3*18) / 2"`),
+-- | Centimeters (`"76,4 + 0,32"`),
+-- | or Imperial (`"24 3/8"`, `"24 3/8 - 3/4"`, `"48 / 2"`).
 parseDim :: UnitSystem -> String -> Maybe Dim
 parseDim unit raw =
   let
@@ -102,46 +105,133 @@ parseDim unit raw =
   in
     if cleaned == "" then
       Nothing
-    else case unit of
-      Metric ->
-        Number.fromString cleaned <#> mmToDim
-      Centimeters ->
-        Number.fromString cleaned <#> cmToDim
-      Imperial ->
-        parseImperial cleaned <#> inToDim
-
-parseImperial :: String -> Maybe Number
-parseImperial s =
-  -- Support mixed numbers like "24 3/8" or "24-3/8" as well as "3/4" or "24.375"
-  let
-    normalized = String.replaceAll (Pattern "-") (Replacement " ") s
-    tokens = Array.filter (\t -> t /= "") (String.split (Pattern " ") normalized)
-  in
-    case tokens of
-      [ single ] ->
-        parseNumberOrFraction single
-      [ wholeStr, fracStr ] -> do
-        whole <- Number.fromString wholeStr
-        frac <- parseFraction fracStr
-        pure (if whole < 0.0 then whole - frac else whole + frac)
-      _ ->
+    else do
+      val <- evalMathExpr (unit == Imperial) cleaned
+      if Number.isFinite val then
+        case unit of
+          Metric -> Just (mmToDim val)
+          Centimeters -> Just (cmToDim val)
+          Imperial -> Just (inToDim val)
+      else
         Nothing
 
-parseNumberOrFraction :: String -> Maybe Number
-parseNumberOrFraction s =
-  case parseFraction s of
-    Just v -> Just v
-    Nothing -> Number.fromString s
+data ExprTok
+  = TokNum Number Boolean -- value, isPlainInteger
+  | TokPlus
+  | TokMinus
+  | TokStar
+  | TokSlash
+  | TokLParen
+  | TokRParen
 
-parseFraction :: String -> Maybe Number
-parseFraction s =
-  case String.split (Pattern "/") s of
-    [ numStr, denStr ] -> do
-      n <- Number.fromString numStr
-      d <- Number.fromString denStr
-      if d == 0.0 then Nothing else Just (n / d)
-    _ ->
+-- | Pure recursive-descent arithmetic evaluator (no JS eval).
+evalMathExpr :: Boolean -> String -> Maybe Number
+evalMathExpr allowMixedFractions input = do
+  rawTokens <- tokenizeExpr (CodeUnits.toCharArray input) []
+  let tokens = if allowMixedFractions then mergeMixedFractions rawTokens else rawTokens
+  Tuple val rest <- parseAddSub tokens
+  if Array.null rest then Just val else Nothing
+
+tokenizeExpr :: Array Char -> Array ExprTok -> Maybe (Array ExprTok)
+tokenizeExpr chars acc = case Array.uncons chars of
+  Nothing -> Just acc
+  Just { head: c, tail: rest } ->
+    if c == ' ' || c == '\t' then
+      tokenizeExpr rest acc
+    else if c == '+' then
+      tokenizeExpr rest (Array.snoc acc TokPlus)
+    else if c == '-' then
+      tokenizeExpr rest (Array.snoc acc TokMinus)
+    else if c == '*' || c == '×' then
+      tokenizeExpr rest (Array.snoc acc TokStar)
+    else if c == '/' || c == '÷' then
+      tokenizeExpr rest (Array.snoc acc TokSlash)
+    else if c == '(' then
+      tokenizeExpr rest (Array.snoc acc TokLParen)
+    else if c == ')' then
+      tokenizeExpr rest (Array.snoc acc TokRParen)
+    else if isNumChar c then
+      let
+        spanRes = Array.span isNumChar chars
+        numStr = CodeUnits.fromCharArray spanRes.init
+        isPlainInt = not (String.contains (Pattern ".") numStr)
+      in
+        case Number.fromString numStr of
+          Nothing -> Nothing
+          Just n -> tokenizeExpr spanRes.rest (Array.snoc acc (TokNum n isPlainInt))
+    else
       Nothing
+
+isNumChar :: Char -> Boolean
+isNumChar c = (c >= '0' && c <= '9') || c == '.'
+
+-- | Merge imperial mixed numbers like `24 3/8` (`[TokNum 24 true, TokNum 3 true, TokSlash, TokNum 8 true]`)
+-- | into a single `TokNum 24.375 false` token before evaluating `+`, `-`, `*`, `/`.
+mergeMixedFractions :: Array ExprTok -> Array ExprTok
+mergeMixedFractions toks = go 0 []
+  where
+  len = Array.length toks
+  go :: Int -> Array ExprTok -> Array ExprTok
+  go i acc =
+    if i >= len then
+      acc
+    else
+      case Array.index toks i, Array.index toks (i + 1), Array.index toks (i + 2), Array.index toks (i + 3) of
+        Just (TokNum whole true), Just (TokNum num true), Just TokSlash, Just (TokNum den true) | den /= 0.0 ->
+          go (i + 4) (Array.snoc acc (TokNum (whole + num / den) false))
+        Just tok, _, _, _ ->
+          go (i + 1) (Array.snoc acc tok)
+        Nothing, _, _, _ ->
+          acc
+
+parseAddSub :: Array ExprTok -> Maybe (Tuple Number (Array ExprTok))
+parseAddSub toks = do
+  Tuple lhs rest <- parseMulDiv toks
+  loopAddSub lhs rest
+  where
+  loopAddSub :: Number -> Array ExprTok -> Maybe (Tuple Number (Array ExprTok))
+  loopAddSub acc rem = case Array.uncons rem of
+    Just { head: TokPlus, tail } -> do
+      Tuple rhs rest2 <- parseMulDiv tail
+      loopAddSub (acc + rhs) rest2
+    Just { head: TokMinus, tail } -> do
+      Tuple rhs rest2 <- parseMulDiv tail
+      loopAddSub (acc - rhs) rest2
+    _ -> Just (Tuple acc rem)
+
+parseMulDiv :: Array ExprTok -> Maybe (Tuple Number (Array ExprTok))
+parseMulDiv toks = do
+  Tuple lhs rest <- parseUnary toks
+  loopMulDiv lhs rest
+  where
+  loopMulDiv :: Number -> Array ExprTok -> Maybe (Tuple Number (Array ExprTok))
+  loopMulDiv acc rem = case Array.uncons rem of
+    Just { head: TokStar, tail } -> do
+      Tuple rhs rest2 <- parseUnary tail
+      loopMulDiv (acc * rhs) rest2
+    Just { head: TokSlash, tail } -> do
+      Tuple rhs rest2 <- parseUnary tail
+      if rhs == 0.0 then Nothing else loopMulDiv (acc / rhs) rest2
+    _ -> Just (Tuple acc rem)
+
+parseUnary :: Array ExprTok -> Maybe (Tuple Number (Array ExprTok))
+parseUnary toks = case Array.uncons toks of
+  Just { head: TokPlus, tail } -> parseUnary tail
+  Just { head: TokMinus, tail } -> do
+    Tuple v rest <- parseUnary tail
+    Just (Tuple (-v) rest)
+  _ -> parsePrimary toks
+
+parsePrimary :: Array ExprTok -> Maybe (Tuple Number (Array ExprTok))
+parsePrimary toks = case Array.uncons toks of
+  Just { head: TokNum n _, tail } ->
+    Just (Tuple n tail)
+  Just { head: TokLParen, tail } -> do
+    Tuple v rest <- parseAddSub tail
+    case Array.uncons rest of
+      Just { head: TokRParen, tail: after } -> Just (Tuple v after)
+      _ -> Nothing
+  _ -> Nothing
 
 -- | Format area from square millimeters to m² (Metric / Centimeters) or sq ft (Imperial).
 formatArea :: UnitSystem -> Number -> String
