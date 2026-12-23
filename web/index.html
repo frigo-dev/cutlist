@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CutList: 100% Local 2D Guillotine Panel Cut Optimizer</title>
+    <meta
+      name="description"
+      content="Fast, 100% local 2D guillotine cut list optimizer for plywood, MDF, glass, and metal. Real through-cuts, kerf, grain lock, edge banding, DXF export, and printable shop sheets with zero subscriptions."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header id="app-header" class="app-header no-print"></header>
+
+    <main class="workspace">
+      <aside id="sidebar" class="sidebar no-print"></aside>
+      <section id="output-pane" class="output-pane"></section>
+    </main>
+
+    <div id="csv-modal" hidden></div>
+    <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
