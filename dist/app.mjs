@@ -13434,7 +13434,13 @@ const $m$Main = (() => {
         cutHoriz: "Rip (H)",
         cutVert: "Crosscut (V)",
         cutTrim: "Trim",
-        hoverHint: "Hover a cut step to highlight the saw line on the diagram.",
+        hoverHint: "Click any cut to lock it on the diagram, or use ← / → right below the sheet.",
+        stepperIdle: "Step through cuts:",
+        stepperCut: "Cut",
+        stepperFence: "Fence",
+        stepperPrev: "Previous cut",
+        stepperNext: "Next cut",
+        stepperClear: "Clear",
         reusableTag: "Reusable",
         scrapTag: "Scrap",
         rotatedTag: "Rotated",
@@ -13542,7 +13548,13 @@ const $m$Main = (() => {
         cutHoriz: "Long. (H)",
         cutVert: "Trans. (V)",
         cutTrim: "Délign.",
-        hoverHint: "Survolez une étape pour surligner le trait de coupe sur le plan.",
+        hoverHint: "Cliquez sur une coupe pour la verrouiller sur le plan, ou utilisez ← / → juste sous le panneau.",
+        stepperIdle: "Parcourir les coupes :",
+        stepperCut: "Coupe",
+        stepperFence: "Guide",
+        stepperPrev: "Coupe précédente",
+        stepperNext: "Coupe suivante",
+        stepperClear: "Effacer",
         reusableTag: "Réutilisable",
         scrapTag: "Perte",
         rotatedTag: "Pivotée",
@@ -13650,6 +13662,7 @@ const $m$Main = (() => {
             showGrain: true,
           },
           activeTabs: {},
+          selectedCuts: {},
         };
       }
 
@@ -13697,6 +13710,7 @@ const $m$Main = (() => {
             showGrain: true,
           },
           activeTabs: {},
+          selectedCuts: {},
         };
       }
 
@@ -13716,6 +13730,7 @@ const $m$Main = (() => {
                 parts: parsed.parts,
                 render: parsed.render || { showCuts: true, showOffcuts: true, showBanding: true, showGrain: true },
                 activeTabs: {},
+                selectedCuts: {},
               };
             }
           }
@@ -14305,10 +14320,19 @@ const $m$Main = (() => {
             : lastResult.sheets
                 .map((sh) => {
                   const tab = state.activeTabs[sh.sheetIndex] || "cuts";
+                  const rawSel = Number(state.selectedCuts?.[sh.sheetIndex] || 0);
+                  const selCutIdx = rawSel >= 1 && rawSel <= sh.cutCount ? rawSel : 0;
+                  if (state.selectedCuts && rawSel !== selCutIdx) {
+                    state.selectedCuts[sh.sheetIndex] = selCutIdx;
+                  }
+                  const selCutObj = selCutIdx > 0 ? sh.cuts.find((c) => c.index === selCutIdx) : null;
+                  const initialSvg =
+                    selCutIdx > 0 ? api.renderSheetHighlight(currentSolveInput())(sh.sheetIndex)(selCutIdx) : sh.svg;
+
                   const cutRows = sh.cuts
                     .map(
                       (c) => `
-                    <tr class="cut-step-row ${c.isTrim ? "cut-step-trim" : ""}" data-sheet-idx="${sh.sheetIndex}" data-cut-idx="${c.index}">
+                    <tr class="cut-step-row ${c.isTrim ? "cut-step-trim" : ""} ${selCutIdx === c.index ? "is-selected" : ""}" data-sheet-idx="${sh.sheetIndex}" data-cut-idx="${c.index}">
                       <td class="mono">${c.index}</td>
                       <td><span class="cut-pill ${c.isTrim ? "pill-trim" : c.orientation === "horizontal" ? "pill-h" : "pill-v"}">${esc(
                         c.isTrim ? t("cutTrim") : c.orientation === "horizontal" ? t("cutHoriz") : t("cutVert")
@@ -14320,6 +14344,15 @@ const $m$Main = (() => {
                   `
                     )
                     .join("");
+
+                  const stepperStatusHtml = selCutObj
+                    ? `<span class="stepper-badge">#${selCutObj.index} / ${sh.cutCount}</span>
+                       <span class="cut-pill ${selCutObj.isTrim ? "pill-trim" : selCutObj.orientation === "horizontal" ? "pill-h" : "pill-v"}">${esc(
+                         selCutObj.isTrim ? t("cutTrim") : selCutObj.orientation === "horizontal" ? t("cutHoriz") : t("cutVert")
+                       )}</span>
+                       <span class="stepper-measure">${esc(t("stepperFence"))} : <strong class="mono">${esc(selCutObj.fenceText)}</strong></span>
+                       <span class="mono muted small">(${esc(selCutObj.spanText)})</span>`
+                    : `<span class="muted small">${esc(t("stepperIdle"))} 0 / ${sh.cutCount}</span>`;
 
                   const partsSummary = sh.parts
                     .map(
@@ -14365,8 +14398,27 @@ const $m$Main = (() => {
                 </div>
 
                 <div class="svg-stage" data-svg-stage="${sh.sheetIndex}">
-                  ${sh.svg}
+                  ${initialSvg}
                 </div>
+
+                ${
+                  sh.cutCount > 0
+                    ? `<div class="cut-stepper no-print" data-stepper-sheet="${sh.sheetIndex}">
+                        <div class="stepper-controls">
+                          <button class="btn-mini" data-step-dir="prev" data-step-sheet="${sh.sheetIndex}" title="${esc(t("stepperPrev"))}">←</button>
+                          <button class="btn-mini" data-step-dir="next" data-step-sheet="${sh.sheetIndex}" title="${esc(t("stepperNext"))}">→</button>
+                        </div>
+                        <div class="stepper-info" data-stepper-info="${sh.sheetIndex}">
+                          ${stepperStatusHtml}
+                        </div>
+                        ${
+                          selCutIdx > 0
+                            ? `<button class="btn-mini" data-step-dir="clear" data-step-sheet="${sh.sheetIndex}">${esc(t("stepperClear"))}</button>`
+                            : ""
+                        }
+                      </div>`
+                    : ""
+                }
 
                 <div class="sheet-details">
                   <div class="detail-tabs no-print">
@@ -14377,18 +14429,20 @@ const $m$Main = (() => {
 
                   <div class="tab-panel ${tab === "cuts" ? "open" : "print-show"}">
                     <p class="hint-line no-print">${esc(t("hoverHint"))}</p>
-                    <table class="cuts-table">
-                      <thead>
-                        <tr>
-                          <th>${esc(t("cutColIdx"))}</th>
-                          <th>${esc(t("cutColDir"))}</th>
-                          <th>${esc(t("cutColFence"))}</th>
-                          <th>${esc(t("cutColSpan"))}</th>
-                          <th>${esc(t("cutColPanel"))}</th>
-                        </tr>
-                      </thead>
-                      <tbody>${cutRows}</tbody>
-                    </table>
+                    <div class="cuts-scroll-wrap">
+                      <table class="cuts-table">
+                        <thead>
+                          <tr>
+                            <th>${esc(t("cutColIdx"))}</th>
+                            <th>${esc(t("cutColDir"))}</th>
+                            <th>${esc(t("cutColFence"))}</th>
+                            <th>${esc(t("cutColSpan"))}</th>
+                            <th>${esc(t("cutColPanel"))}</th>
+                          </tr>
+                        </thead>
+                        <tbody>${cutRows}</tbody>
+                      </table>
+                    </div>
                   </div>
 
                   <div class="tab-panel ${tab === "parts" ? "open" : ""}">
@@ -14514,22 +14568,64 @@ const $m$Main = (() => {
           });
         });
 
-        // Interactive cut-step hover -> highlight exact saw line + numbered badge via PureScript renderer
+        // Interactive cut selection (click to pin/lock + smooth scroll to diagram) & hover preview
+        function showCutOnSvg(sIdx, cIdx) {
+          const stage = el.querySelector(`[data-svg-stage="${sIdx}"]`);
+          const sheet = lastResult?.sheets.find((s) => s.sheetIndex === sIdx);
+          if (!stage || !sheet) return;
+          stage.innerHTML = cIdx > 0 ? api.renderSheetHighlight(currentSolveInput())(sIdx)(cIdx) : sheet.svg;
+        }
+
+        function selectCut(sIdx, nextIdx, scrollToDiagram) {
+          state.selectedCuts = state.selectedCuts || {};
+          state.selectedCuts[sIdx] = nextIdx;
+          renderOutputPane();
+          if (nextIdx > 0) {
+            const activeRow = el.querySelector(`.cut-step-row[data-sheet-idx="${sIdx}"][data-cut-idx="${nextIdx}"]`);
+            activeRow?.scrollIntoView?.({ block: "nearest" });
+            if (scrollToDiagram) {
+              const card = el.querySelector(`[data-sheet-card="${sIdx}"]`);
+              const rect = card?.getBoundingClientRect?.();
+              if (rect && (rect.top < 56 || rect.top > window.innerHeight * 0.65)) {
+                card.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }
+          }
+        }
+
+        el.querySelectorAll("[data-step-dir]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const sIdx = Number(btn.dataset.stepSheet);
+            const dir = btn.dataset.stepDir;
+            const sheet = lastResult?.sheets.find((s) => s.sheetIndex === sIdx);
+            if (!sheet || sheet.cutCount === 0) return;
+            const cur = Number(state.selectedCuts?.[sIdx] || 0);
+            let next = 0;
+            if (dir === "next") {
+              next = cur >= sheet.cutCount ? 1 : cur + 1;
+            } else if (dir === "prev") {
+              next = cur <= 1 ? sheet.cutCount : cur - 1;
+            } else {
+              next = 0;
+            }
+            selectCut(sIdx, next, false);
+          });
+        });
+
         el.querySelectorAll(".cut-step-row").forEach((row) => {
           const sIdx = Number(row.dataset.sheetIdx);
           const cIdx = Number(row.dataset.cutIdx);
+          row.addEventListener("click", () => {
+            const cur = Number(state.selectedCuts?.[sIdx] || 0);
+            const next = cur === cIdx ? 0 : cIdx;
+            selectCut(sIdx, next, true);
+          });
           row.addEventListener("mouseenter", () => {
-            const stage = el.querySelector(`[data-svg-stage="${sIdx}"]`);
-            if (stage) {
-              stage.innerHTML = api.renderSheetHighlight(currentSolveInput())(sIdx)(cIdx);
-            }
+            showCutOnSvg(sIdx, cIdx);
           });
           row.addEventListener("mouseleave", () => {
-            const stage = el.querySelector(`[data-svg-stage="${sIdx}"]`);
-            const sheet = lastResult?.sheets.find((s) => s.sheetIndex === sIdx);
-            if (stage && sheet) {
-              stage.innerHTML = sheet.svg;
-            }
+            const pinned = Number(state.selectedCuts?.[sIdx] || 0);
+            showCutOnSvg(sIdx, pinned);
           });
         });
       }

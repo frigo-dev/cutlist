@@ -763,7 +763,68 @@ input.invalid {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 540px;
+  max-height: 460px;
+}
+
+/* Step-by-step cut navigator glued directly below the sheet diagram */
+.cut-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px;
+  background: #f5f1e8;
+  border-bottom: 1px solid var(--border);
+}
+
+.stepper-controls {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.stepper-controls .btn-mini {
+  min-width: 32px;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+
+.stepper-info {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.stepper-badge {
+  background: #dc2626;
+  color: #ffffff;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.stepper-measure {
+  color: var(--ink);
+}
+
+.cuts-scroll-wrap {
+  max-height: 230px;
+  overflow-y: auto;
+  border: 1px solid #ede8de;
+  border-radius: 6px;
+}
+
+.cuts-scroll-wrap .cuts-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-alt);
+  z-index: 2;
 }
 
 /* Sheet details & cut sequence */
@@ -835,6 +896,16 @@ input.invalid {
 
 .cut-step-row:hover {
   background: #fef2f2;
+}
+
+.cut-step-row.is-selected {
+  background: #fee2e2;
+  box-shadow: inset 3px 0 0 #dc2626;
+}
+
+.cut-step-row.is-selected td {
+  color: #7f1d1d;
+  font-weight: 600;
 }
 
 .cut-pill {
@@ -1050,5 +1121,11 @@ input.invalid {
 
   .tab-panel.print-show {
     display: block !important;
+  }
+
+  .cuts-scroll-wrap {
+    max-height: none;
+    overflow: visible;
+    border: none;
   }
 }
