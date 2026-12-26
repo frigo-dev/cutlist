@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CutList",
+  "version": "1.3.0",
+  "identifier": "dev.frigo.cutlist",
+  "build": {
+    "frontendDist": "frontend"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "CutList",
+        "width": 1360,
+        "height": 880,
+        "minWidth": 900,
+        "minHeight": 640,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "100% offline 2D guillotine wood panel & lumber cut optimizer",
+    "longDescription": "CutList optimizes 2D through-cuts (guillotine) for wood panels, solid lumber boards, and workshop offcuts with kerf, trim, grain direction, edge banding, step-by-step cut sequence, DXF export, and local project/stock libraries.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

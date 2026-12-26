@@ -26,4 +26,18 @@ purjs --strict --spago --spago-test --main Test.Main && node output/Test.Main/ma
 ./scripts/build.sh
 ```
 
-Serve `dist/` with any static HTTP server (or deploy directly to Cloudflare Pages / GitHub Pages).
+Serve `dist/` with any static HTTP server (or deploy directly to Cloudflare Workers / Pages).
+
+## Desktop App (100% Offline: Windows / Linux / macOS)
+
+CutList Desktop uses the exact same PureScript codebase split by [`octopurs`](https://github.com/0x000000000000000000001/octopurs) (`--lib`) into a browser UI (`purjs`) and an embedded native Rust solver + local disk storage crate (`purust --lib`), hosted inside a thin Tauri 2 shell (`src-tauri/`) with zero JSON/Serde IPC and zero external network requests.
+
+```bash
+# 1. Regenerate the embedded Rust backend crate + offline frontend from PureScript
+./scripts/build-desktop.sh --release
+
+# 2. Build the native Desktop binary (or use `cargo tauri build` for .dmg / .msi / .AppImage / .deb)
+cargo build --release --manifest-path src-tauri/Cargo.toml
+```
+
+Projects (`.cutlist.json`) and named wood stock libraries (`.stock.json`) are stored as plain, human-readable JSON files in your OS app data directory (`CUTLIST_DATA_DIR` override supported).

@@ -5,6 +5,7 @@ module Cutlist.Render
   ( RenderOptions
   , defaultRenderOptions
   , renderSheetSvg
+  , renderCutHighlightOverlay
   ) where
 
 import Prelude
@@ -24,7 +25,7 @@ import Data.Array as Array
 import Data.Enum (fromEnum)
 import Data.Foldable (foldl)
 import Data.Int as Int
-import Data.Maybe (fromMaybe)
+import Data.Maybe (Maybe(..), fromMaybe)
 import Data.String as String
 import Data.String.CodeUnits as CodeUnits
 
@@ -141,9 +142,13 @@ renderSheetSvg opts sheet =
       String.joinWith "" (map (renderPart opts sheet.hasGrain sx sy sw sh) sheet.parts)
     cutsSvg =
       if opts.showCuts then
-        String.joinWith "" (map (renderCut opts sx sy sw sh) sheet.cuts)
+        String.joinWith "" (map (renderCutNormal sx sy) sheet.cuts)
       else
         ""
+    highlightSvg =
+      case Array.find (\c -> c.index == opts.highlightCutIndex) sheet.cuts of
+        Nothing -> ""
+        Just hiCut -> renderCutHighlighted opts sx sy sw sh hiCut
     dimCallouts = renderDimensionCallouts opts.unit sheet padLeft padTop drawW drawH
   in
     "<svg class=\"cutlist-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 "
@@ -155,8 +160,30 @@ renderSheetSvg opts sheet =
       <> offcutsSvg
       <> partsSvg
       <> cutsSvg
+      <> "<g class=\"cut-highlight-layer\">" <> highlightSvg <> "</g>"
       <> dimCallouts
       <> "</svg>"
+
+-- | Render the standalone SVG highlight group for a single cut step so the UI can
+-- | toggle or step through cuts instantaneously without re-running the solver.
+renderCutHighlightOverlay :: RenderOptions -> SheetPlan -> CutStep -> String
+renderCutHighlightOverlay opts sheet cut =
+  let
+    targetW = 920.0
+    lenN = max 1.0 (Int.toNumber sheet.length)
+    scale = targetW / lenN
+    padLeft = 58.0
+    padTop = 44.0
+    sx :: Dim -> Number
+    sx d = padLeft + Int.toNumber d * scale
+    sy :: Dim -> Number
+    sy d = padTop + Int.toNumber d * scale
+    sw :: Dim -> Number
+    sw d = Int.toNumber d * scale
+    sh :: Dim -> Number
+    sh d = Int.toNumber d * scale
+  in
+    renderCutHighlighted opts sx sy sw sh cut
 
 renderOffcut
   :: RenderOptions
@@ -301,7 +328,28 @@ renderBandingStripes x y w h b =
   in
     topS <> botS <> leftS <> rightS
 
-renderCut
+renderCutNormal
+  :: (Dim -> Number)
+  -> (Dim -> Number)
+  -> CutStep
+  -> String
+renderCutNormal sx sy cut =
+  let
+    lineCoords = case cut.orientation of
+      Horizontal ->
+        { x1: sx cut.start, y1: sy cut.position, x2: sx cut.end, y2: sy cut.position }
+      Vertical ->
+        { x1: sx cut.position, y1: sy cut.start, x2: sx cut.position, y2: sy cut.end }
+    strokeCol = if cut.isTrim then "#9A7B4F" else "#B45309"
+  in
+    "<g class=\"cut-line\" data-cut-index=\"" <> show cut.index <> "\">"
+      <> "<line x1=\"" <> num lineCoords.x1 <> "\" y1=\"" <> num lineCoords.y1
+      <> "\" x2=\"" <> num lineCoords.x2 <> "\" y2=\"" <> num lineCoords.y2
+      <> "\" stroke=\"" <> strokeCol <> "\" stroke-width=\"1.1\""
+      <> " stroke-opacity=\"0.55\" stroke-dasharray=\"6 3\" />"
+      <> "</g>"
+
+renderCutHighlighted
   :: RenderOptions
   -> (Dim -> Number)
   -> (Dim -> Number)
@@ -309,9 +357,8 @@ renderCut
   -> (Dim -> Number)
   -> CutStep
   -> String
-renderCut opts sx sy sw sh cut =
+renderCutHighlighted opts sx sy sw sh cut =
   let
-    isHi = opts.highlightCutIndex == cut.index
     lineCoords = case cut.orientation of
       Horizontal ->
         { x1: sx cut.start, y1: sy cut.position, x2: sx cut.end, y2: sy cut.position }
@@ -319,32 +366,23 @@ renderCut opts sx sy sw sh cut =
         { x1: sx cut.position, y1: sy cut.start, x2: sx cut.position, y2: sy cut.end }
     midX = (lineCoords.x1 + lineCoords.x2) / 2.0
     midY = (lineCoords.y1 + lineCoords.y2) / 2.0
-    strokeCol = if isHi then "#DC2626" else if cut.isTrim then "#9A7B4F" else "#B45309"
-    strokeW = if isHi then "3.2" else "1.1"
-    opacity = if isHi then "1" else "0.55"
     regionOverlay =
-      if isHi then
-        "<rect x=\"" <> num (sx cut.region.x) <> "\" y=\"" <> num (sy cut.region.y)
-          <> "\" width=\"" <> num (sw cut.region.w) <> "\" height=\"" <> num (sh cut.region.h)
-          <> "\" fill=\"#DC2626\" fill-opacity=\"0.08\" stroke=\"#DC2626\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" />"
-      else
-        ""
+      "<rect x=\"" <> num (sx cut.region.x) <> "\" y=\"" <> num (sy cut.region.y)
+        <> "\" width=\"" <> num (sw cut.region.w) <> "\" height=\"" <> num (sh cut.region.h)
+        <> "\" fill=\"#DC2626\" fill-opacity=\"0.08\" stroke=\"#DC2626\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" />"
     badgeText = if cut.isTrim then opts.trimPrefix <> show cut.seqNum else show cut.seqNum
     badge =
-      if isHi then
-        "<circle cx=\"" <> num midX <> "\" cy=\"" <> num midY <> "\" r=\"11\" fill=\"#DC2626\" />"
-          <> "<text x=\"" <> num midX <> "\" y=\"" <> num (midY + 3.5)
-          <> "\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"system-ui, sans-serif\" fill=\"#FFFFFF\">"
-          <> escapeXml badgeText <> "</text>"
-      else
-        ""
+      "<circle cx=\"" <> num midX <> "\" cy=\"" <> num midY <> "\" r=\"11\" fill=\"#DC2626\" />"
+        <> "<text x=\"" <> num midX <> "\" y=\"" <> num (midY + 3.5)
+        <> "\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"system-ui, sans-serif\" fill=\"#FFFFFF\">"
+        <> escapeXml badgeText <> "</text>"
   in
-    "<g class=\"cut-line" <> (if isHi then " cut-highlighted" else "") <> "\" data-cut-index=\"" <> show cut.index <> "\">"
+    "<g class=\"cut-line cut-highlighted\" data-cut-index=\"" <> show cut.index <> "\">"
       <> regionOverlay
       <> "<line x1=\"" <> num lineCoords.x1 <> "\" y1=\"" <> num lineCoords.y1
       <> "\" x2=\"" <> num lineCoords.x2 <> "\" y2=\"" <> num lineCoords.y2
-      <> "\" stroke=\"" <> strokeCol <> "\" stroke-width=\"" <> strokeW
-      <> "\" stroke-opacity=\"" <> opacity <> "\" stroke-dasharray=\"6 3\" />"
+      <> "\" stroke=\"#DC2626\" stroke-width=\"3.2\""
+      <> " stroke-opacity=\"1\" stroke-dasharray=\"6 3\" />"
       <> badge
       <> "</g>"
 

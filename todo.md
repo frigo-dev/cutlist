@@ -59,32 +59,33 @@
 
 *Directement issues du cahier des charges exprimé par Ry3873 (Windows, vieux PC portable d'atelier hors ligne) et Atelier Eustache (Linux).*
 
-- [ ] **Bibliothèque de stocks de bois nommés (panneaux, massif / « surfaces capables », chutes) :**
-  - Créer, nommer, modifier et supprimer plusieurs stocks (ex. « Panneaux atelier », « Pin massif raboté », « Chutes contreplaqué 18 mm »).
-  - Rappeler un stock enregistré dans n'importe quel projet pour puiser dedans lors de l'optimisation.
-  - Bouton « Réinitialiser le stock » (repartir à zéro pour un nouveau projet sans effacer les stocks enregistrés).
-  - Option de mise à jour d'un stock après découpe (déduire les planches consommées et réinjecter les chutes réutilisables).
-- [ ] **Gestionnaire de projets locaux sur disque :**
-  - Enregistrer des projets nommés dans un vrai dossier local sur l'ordinateur (fichiers `.json` lisibles, zéro base opaque).
-  - Liste des projets récents / enregistrés : rouvrir en 1 clic, renommer, supprimer, ou **dupliquer comme base de départ** pour un nouveau projet.
-  - Export/import `.cutlist.json`, CSV et DXF via les boîtes de dialogue natives du système (avec repli Web `localStorage` / téléchargement pour garder une base de code unique).
-- [ ] **Garantie 100 % hors ligne :**
-  - Aucune requête réseau externe (désactiver le script Cloudflare Web Analytics dans le build Desktop), démarrage rapide sur matériel modeste.
+- [x] **Bibliothèque de stocks de bois nommés (panneaux, massif / « surfaces capables », chutes) :**
+  - Créer, nommer, renommer, mettre à jour et supprimer plusieurs stocks (ex. « Panneaux atelier », « Pin massif raboté », « Chutes contreplaqué 18 mm ») directement depuis la carte stock et la modale « Gérer ».
+  - Rappeler un stock enregistré en remplacement (« Charger ») ou en cumul (« + ») dans n'importe quel projet.
+  - Bouton « Vider (0) » pour remettre le stock du projet à zéro sans effacer les stocks enregistrés.
+  - Action « Appliquer au stock » après découpe (aperçu clair, déduction des planches/chutes en quantité finie, réinjection des chutes réutilisables et mise à jour optionnelle d'un stock enregistré).
+- [x] **Gestionnaire de projets locaux sur disque :**
+  - Enregistrer des projets nommés (`Enregistrer` / `Ctrl/Cmd+S` et `Enregistrer sous...`) dans un vrai dossier local sur l'ordinateur (fichiers `.cutlist.json` et `.stock.json` lisibles et portables, zéro base opaque, découverte automatique des fichiers ajoutés manuellement, chemin du dossier affiché dans la modale).
+  - Modale « Projets » : rouvrir en 1 clic, filtrer, renommer, supprimer (confirmation intégrée sans popup bloquante), ou **dupliquer comme base** pour un nouveau projet sans écraser l'original.
+  - Base de code unique (`Cutlist.Engine` + `Cutlist.App`) partagée avec la version Web (`localStorage` + export/import `.cutlist.json`, CSV et DXF).
+- [x] **Garantie 100 % hors ligne :**
+  - Aucune requête réseau externe (Cloudflare Web Analytics absent du build Desktop, vérifié par `scripts/build-desktop.sh` et la CI, CSP stricte `default-src 'self'`), démarrage instantané et binaire natif léger (`7.0 Mo` en release macOS).
 
 ---
 
 ## Phase 4 : Application Desktop Tauri 2 multi-OS & CI
 
-- [ ] **Intégration `src-tauri/` dans `frigo/cutlist` :**
-  - Frontend : bundle `purjs` (`@Browser`) avec l'adaptateur binaire `__OCTO_TRANSPORT__` (~15 lignes).
-  - Backend natif : modules PureScript (`@Rust`) compilés via `purust --lib` + `octopurs --lib` (solveur + stockage disque projets/stocks), reliés par une seule commande binaire `#[tauri::command]`.
-- [ ] **Finition Desktop :**
-  - Icône CutList multi-OS générée via `cargo tauri icon`, titre de fenêtre, raccourcis clavier atelier (`Ctrl/Cmd+S`, `Ctrl/Cmd+P`, flèches pas-à-pas), impression directe de la fiche atelier.
-  - Vérification locale sur macOS (poids du binaire, temps de démarrage, fonctionnement 100 % hors réseau).
-- [ ] **Pipeline de release multi-OS (`.github/workflows/release.yml` via `tauri-apps/tauri-action`) :**
-  - Windows (`windows-latest`) : installeur `.msi` / `.exe` (NSIS).
+- [x] **Intégration `src-tauri/` dans `frigo/cutlist` :**
+  - Frontend : bundle `purjs` (`@Browser`) avec l'adaptateur binaire `__OCTO_TRANSPORT__` (`desktop/web/tauri-transport.js`, 16 lignes).
+  - Backend natif : modules PureScript (`@Rust`) compilés via `purust --lib` + `octopurs --lib` (`Cutlist.Solver`, `Cutlist.Render`, `Cutlist.Export`, `Cutlist.Desktop.Disk`), reliés par une seule commande binaire `#[tauri::command(async)] fn octo_dispatch` (`src-tauri/src/lib.rs`, 43 lignes).
+- [x] **Finition Desktop :**
+  - Icônes CutList multi-OS générées (`32x32.png`, `128x128.png`, `128x128@2x.png`, `icon.ico`, `icon.icns`), titre de fenêtre, raccourcis clavier atelier (`Ctrl/Cmd+S`, `Ctrl/Cmd+P`, flèches `← / →` pas-à-pas), surlignage instantané `0 ms` des coupes sans recalcul.
+  - Vérification locale complète sur macOS (binaire release `7.0 Mo`, `cargo test` verts, test E2E Node <-> Rust sur `Octo.Wire` + disque, et `cargo check --target x86_64-pc-windows-msvc` vert).
+- [x] **Pipeline de release multi-OS (`.github/workflows/release.yml` via `tauri-apps/tauri-action`) :**
+  - Windows (`windows-latest`) : installeur `.msi` / `-setup.exe` (NSIS).
   - Linux (`ubuntu-22.04`) : `.AppImage` (lancement direct sans installation) + `.deb` (Ubuntu / Debian / Mint).
   - macOS (`macos-latest`) : `.dmg`.
+  - Déclenchement sur tag `v*` ou manuellement (`workflow_dispatch`), publication en brouillon (*draft*) pour relecture avant mise en ligne.
 
 ---
 

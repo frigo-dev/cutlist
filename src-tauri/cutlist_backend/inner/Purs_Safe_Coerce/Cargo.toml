@@ -1,0 +1,9 @@
+[package]
+name = "Purs_Safe_Coerce"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+purust_core = { path = "../purust_core" }
+perceus_ptr = { path = "../perceus_ptr", features = ["threaded"] }
+Purs_Unsafe_Coerce = { path = "../Purs_Unsafe_Coerce" }

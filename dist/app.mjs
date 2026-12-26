@@ -9649,6 +9649,21 @@ const $m$Cutlist_Render = (() => {
     }
     return "" + whole + "." + ("" + frac);
   };
+  const renderCutHighlighted$u = (opts, sx, sy, sw, sh, cut) => {
+    const lineCoords = (() => {
+      if (cut.orientation === 0 /* Horizontal */) {
+        return { x1: sx(cut.start), y1: sy(cut.position), x2: sx(cut.end), y2: sy(cut.position) };
+      }
+      if (cut.orientation === 1 /* Vertical */) {
+        return { x1: sx(cut.position), y1: sy(cut.start), x2: sx(cut.position), y2: sy(cut.end) };
+      }
+      $runtime.fail();
+    })();
+    const midX = (lineCoords.x1 + lineCoords.x2) / 2.0;
+    const midY = (lineCoords.y1 + lineCoords.y2) / 2.0;
+    return "<g class=\"cut-line cut-highlighted\" data-cut-index=\"" + cut.index + "\"><rect x=\"" + num(sx(cut.region.x)) + "\" y=\"" + num(sy(cut.region.y)) + "\" width=\"" + num(sw(cut.region.w)) + "\" height=\"" + num(sh(cut.region.h)) + "\" fill=\"#DC2626\" fill-opacity=\"0.08\" stroke=\"#DC2626\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" /><line x1=\"" + num(lineCoords.x1) + "\" y1=\"" + num(lineCoords.y1) + "\" x2=\"" + num(lineCoords.x2) + "\" y2=\"" + num(lineCoords.y2) + "\" stroke=\"#DC2626\" stroke-width=\"3.2\" stroke-opacity=\"1\" stroke-dasharray=\"6 3\" /><circle cx=\"" + num(midX) + "\" cy=\"" + num(midY) + "\" r=\"11\" fill=\"#DC2626\" /><text x=\"" + num(midX) + "\" y=\"" + num(midY + 3.5) + "\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"system-ui, sans-serif\" fill=\"#FFFFFF\">" + $m$Cutlist_Format.escapeXml(cut.isTrim ? opts.trimPrefix + ("" + cut.seqNum) : "" + cut.seqNum) + "</text></g>";
+  };
+  const renderCutHighlighted = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => renderCutHighlighted$u($a0, $a1, $a2, $a3, $a4, $a5);
   const renderDimensionCallouts$u = (unit, sheet, padLeft, padTop, drawW, drawH) => {
     const topY = padTop - 16.0;
     const leftX = padLeft - 18.0;
@@ -9892,6 +9907,130 @@ const $m$Cutlist_Render = (() => {
     })();
     const patternId = "waste-hatch-" + sheet.sheetIndex;
     const grainId = "grain-pat-" + sheet.sheetIndex;
+    const $4 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (c) => c.index === opts.highlightCutIndex, sheet.cuts);
+    if ($4 !== $m$Data_Maybe.Nothing) {
+      return "<svg class=\"cutlist-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 " + num(drawW + 58.0 + 24.0) + " " + num(drawH + 44.0 + 26.0) + "\" data-sheet-index=\"" + ("" + sheet.sheetIndex) + "\"><defs><pattern id=\"" + patternId + "\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"#D6D0C4\" stroke-width=\"1.2\" /></pattern><pattern id=\"" + grainId + "\" width=\"48\" height=\"14\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 7 Q12 5 24 7 T48 7\" fill=\"none\" stroke=\"#C9B99B\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /></pattern></defs><rect x=\"" + num(58.0) + "\" y=\"" + num(44.0) + "\" width=\"" + num(drawW) + "\" height=\"" + num(drawH) + "\" fill=\"#EFECE4\" stroke=\"#2D2A26\" stroke-width=\"1.8\" rx=\"2\" /><rect x=\"" + num(58.0) + "\" y=\"" + num(44.0) + "\" width=\"" + num(drawW) + "\" height=\"" + num(drawH) + "\" fill=\"url(#" + patternId + ")\" />" + (opts.showGrain && sheet.hasGrain ? "<rect x=\"" + num(58.0) + "\" y=\"" + num(44.0) + "\" width=\"" + num(drawW) + "\" height=\"" + num(drawH) + "\" fill=\"url(#" + grainId + ")\" />" : "") + (sheet.trim > 0 ? "<rect x=\"" + num(58.0 + sheet.trim * scale) + "\" y=\"" + num(44.0 + sheet.trim * scale) + "\" width=\"" + num((sheet.length - Math.imul(2, sheet.trim) | 0) * scale) + "\" height=\"" + num((sheet.width - Math.imul(2, sheet.trim) | 0) * scale) + "\" fill=\"none\" stroke=\"#9A7B4F\" stroke-width=\"1\" stroke-dasharray=\"5 4\" />" : "") + (opts.showOffcuts ? (() => {
+        const $arr = sheet.offcuts;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const off = $arr[$i];
+          $res[$i] = (() => {
+            const x = 58.0 + off.rect.x * scale;
+            const y = 44.0 + off.rect.y * scale;
+            const w = off.rect.w * scale;
+            const h = off.rect.h * scale;
+            const dimText = $m$Cutlist_Format.formatDimBare$u(opts.unit, off.rect.w) + " × " + $m$Cutlist_Format.formatDimBare$u(opts.unit, off.rect.h);
+            return (off.reusable ? "<g class=\"offcut-rect offcut-reusable\"><rect x=\"" : "<g class=\"offcut-rect\"><rect x=\"") + num(x) + "\" y=\"" + num(y) + "\" width=\"" + num(w) + "\" height=\"" + num(h) + "\" fill=\"" + (off.reusable ? "#E8F4EC" : "none") + "\" fill-opacity=\"0.78\" stroke=\"" + (off.reusable ? "#4B9669" : "#BEB7AA") + "\" stroke-width=\"1\" stroke-dasharray=\"" + (off.reusable ? "5 3" : "2 3") + "\" />" + (w >= 58.0 && h >= 26.0 ? "<text x=\"" + num(x + w / 2.0) + "\" y=\"" + num(y + h / 2.0 + 3.5) + "\" text-anchor=\"middle\" font-size=\"" + (w >= 90.0 ? "10.5" : "8.5") + "\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"" + (off.reusable ? "#2B6644" : "#7E786E") + "\">" + $m$Cutlist_Format.escapeXml(dimText) + "</text>" : "") + "</g>";
+          })();
+        }
+        return $res;
+      })().join("") : "") + (() => {
+        const sheetHasGrain = sheet.hasGrain;
+        const $mf = (p) => {
+          const d = p.x;
+          const x = 58.0 + d * scale;
+          const d$1 = p.y;
+          const y = 44.0 + d$1 * scale;
+          const d$2 = p.w;
+          const w = d$2 * scale;
+          const d$3 = p.h;
+          const h = d$3 * scale;
+          const swatch = swatchForPart(p.partId);
+          const dimStr = $m$Cutlist_Format.formatDimBare$u(opts.unit, p.w) + " × " + $m$Cutlist_Format.formatDimBare$u(opts.unit, p.h) + (p.rotated ? " ↻" : "");
+          const canTwoLines = w >= 66.0 && h >= 34.0;
+          const canOneLine = w >= 42.0 && h >= 18.0;
+          const titleSize = w >= 120.0 && h >= 50.0 ? 12.0 : w >= 80.0 ? 10.5 : 9.0;
+          const dimSize = w >= 120.0 && h >= 50.0 ? 10.5 : 9.0;
+          const $5 = $m$Data_Int.unsafeClamp($m$Data_$$Number.floor((w - 10.0) / (titleSize * 0.6)));
+          const maxLen = 4 < $5 ? $5 : 4 === $5 ? 4 : 4;
+          const s = p.label;
+          const shortLabel = s.length <= maxLen ? s : maxLen <= 2 ? s.substr(0, maxLen) : s.substr(0, maxLen - 1 | 0) + "…";
+          return "<g class=\"placed-part\" data-part-id=\"" + $m$Cutlist_Format.escapeXml(p.partId) + "\"><title>" + $m$Cutlist_Format.escapeXml(p.label) + " (" + $m$Cutlist_Format.escapeXml(dimStr) + ")</title><rect x=\"" + num(x) + "\" y=\"" + num(y) + "\" width=\"" + num(w) + "\" height=\"" + num(h) + "\" fill=\"" + swatch.fill + "\" stroke=\"" + swatch.stroke + "\" stroke-width=\"1.4\" />" + (opts.showBanding ? renderBandingStripes$u(x, y, w, h, p.rotated ? { top: p.banding.left, right: p.banding.top, bottom: p.banding.right, left: p.banding.bottom } : p.banding) : "") + (opts.showGrain && (sheetHasGrain && (w >= 46.0 && h >= 26.0)) ? "<line x1=\"" + num(x + 6.0) + "\" y1=\"" + num(y + h - 5.0) + "\" x2=\"" + num((() => {
+            const $6 = w - 10.0;
+            if (22.0 < $6) {
+              return x + 22.0;
+            }
+            if (22.0 === $6) {
+              return x + 22.0;
+            }
+            return x + $6;
+          })()) + "\" y2=\"" + num(y + h - 5.0) + "\" stroke=\"" + swatch.stroke + "\" stroke-opacity=\"0.55\" stroke-width=\"1.1\" />" : "") + (() => {
+            if (canTwoLines) {
+              return "<text x=\"" + num(x + w / 2.0) + "\" y=\"" + num(y + h / 2.0 - 2.5) + "\" text-anchor=\"middle\" font-size=\"" + num(titleSize) + "\" font-weight=\"600\" font-family=\"system-ui, -apple-system, sans-serif\" fill=\"" + swatch.text + "\">" + $m$Cutlist_Format.escapeXml(shortLabel) + "</text><text x=\"" + num(x + w / 2.0) + "\" y=\"" + num(y + h / 2.0 + dimSize + 1.5) + "\" text-anchor=\"middle\" font-size=\"" + num(dimSize) + "\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"" + swatch.text + "\" fill-opacity=\"0.82\">" + $m$Cutlist_Format.escapeXml(dimStr) + "</text>";
+            }
+            if (!canTwoLines) {
+              if (canOneLine) {
+                return "<text x=\"" + num(x + w / 2.0) + "\" y=\"" + num(y + h / 2.0 + 3.0) + "\" text-anchor=\"middle\" font-size=\"8.5\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"" + swatch.text + "\">" + $m$Cutlist_Format.escapeXml((() => {
+                  const $6 = $m$Data_Int.unsafeClamp($m$Data_$$Number.floor((w - 6.0) / 5.4));
+                  const maxLen$1 = 4 < $6 ? $6 : 4 === $6 ? 4 : 4;
+                  if (w >= 55.0) {
+                    if (dimStr.length <= maxLen$1) {
+                      return dimStr;
+                    }
+                    if (maxLen$1 <= 2) {
+                      return dimStr.substr(0, maxLen$1);
+                    }
+                    return dimStr.substr(0, maxLen$1 - 1 | 0) + "…";
+                  }
+                  const s$1 = p.label;
+                  if (s$1.length <= maxLen$1) {
+                    return s$1;
+                  }
+                  if (maxLen$1 <= 2) {
+                    return s$1.substr(0, maxLen$1);
+                  }
+                  return s$1.substr(0, maxLen$1 - 1 | 0) + "…";
+                })()) + "</text>";
+              }
+              if (!canOneLine) {
+                return "";
+              }
+              $runtime.fail();
+            }
+            $runtime.fail();
+          })() + "</g>";
+        };
+        const $arr = sheet.parts;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          $res[$i] = $mf($arr[$i]);
+        }
+        return $res;
+      })().join("") + (opts.showCuts ? (() => {
+        const $arr = sheet.cuts;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const cut = $arr[$i];
+          $res[$i] = (() => {
+            if (cut.orientation === 0 /* Horizontal */) {
+              return "<g class=\"cut-line\" data-cut-index=\"" + cut.index + "\"><line x1=\"" + num(58.0 + cut.start * scale) + "\" y1=\"" + num(44.0 + cut.position * scale) + "\" x2=\"" + num(58.0 + cut.end * scale) + "\" y2=\"" + num(44.0 + cut.position * scale) + "\" stroke=\"" + (cut.isTrim ? "#9A7B4F" : "#B45309") + "\" stroke-width=\"1.1\" stroke-opacity=\"0.55\" stroke-dasharray=\"6 3\" /></g>";
+            }
+            if (cut.orientation === 1 /* Vertical */) {
+              return "<g class=\"cut-line\" data-cut-index=\"" + cut.index + "\"><line x1=\"" + num(58.0 + cut.position * scale) + "\" y1=\"" + num(44.0 + cut.start * scale) + "\" x2=\"" + num(58.0 + cut.position * scale) + "\" y2=\"" + num(44.0 + cut.end * scale) + "\" stroke=\"" + (cut.isTrim ? "#9A7B4F" : "#B45309") + "\" stroke-width=\"1.1\" stroke-opacity=\"0.55\" stroke-dasharray=\"6 3\" /></g>";
+            }
+            $runtime.fail();
+          })();
+        }
+        return $res;
+      })().join("") : "") + "<g class=\"cut-highlight-layer\">" + (() => {
+        const cut = sheet.cuts[$4._1];
+        const lineCoords = (() => {
+          if (cut.orientation === 0 /* Horizontal */) {
+            return { x1: 58.0 + cut.start * scale, y1: 44.0 + cut.position * scale, x2: 58.0 + cut.end * scale, y2: 44.0 + cut.position * scale };
+          }
+          if (cut.orientation === 1 /* Vertical */) {
+            return { x1: 58.0 + cut.position * scale, y1: 44.0 + cut.start * scale, x2: 58.0 + cut.position * scale, y2: 44.0 + cut.end * scale };
+          }
+          $runtime.fail();
+        })();
+        const midX = (lineCoords.x1 + lineCoords.x2) / 2.0;
+        const midY = (lineCoords.y1 + lineCoords.y2) / 2.0;
+        return "<g class=\"cut-line cut-highlighted\" data-cut-index=\"" + cut.index + "\"><rect x=\"" + num(58.0 + cut.region.x * scale) + "\" y=\"" + num(44.0 + cut.region.y * scale) + "\" width=\"" + num(cut.region.w * scale) + "\" height=\"" + num(cut.region.h * scale) + "\" fill=\"#DC2626\" fill-opacity=\"0.08\" stroke=\"#DC2626\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" /><line x1=\"" + num(lineCoords.x1) + "\" y1=\"" + num(lineCoords.y1) + "\" x2=\"" + num(lineCoords.x2) + "\" y2=\"" + num(lineCoords.y2) + "\" stroke=\"#DC2626\" stroke-width=\"3.2\" stroke-opacity=\"1\" stroke-dasharray=\"6 3\" /><circle cx=\"" + num(midX) + "\" cy=\"" + num(midY) + "\" r=\"11\" fill=\"#DC2626\" /><text x=\"" + num(midX) + "\" y=\"" + num(midY + 3.5) + "\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"system-ui, sans-serif\" fill=\"#FFFFFF\">" + $m$Cutlist_Format.escapeXml(cut.isTrim ? opts.trimPrefix + ("" + cut.seqNum) : "" + cut.seqNum) + "</text></g>";
+      })() + "</g>" + renderDimensionCallouts$u(opts.unit, sheet, 58.0, 44.0, drawW, drawH) + "</svg>";
+    }
     return "<svg class=\"cutlist-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 " + num(drawW + 58.0 + 24.0) + " " + num(drawH + 44.0 + 26.0) + "\" data-sheet-index=\"" + ("" + sheet.sheetIndex) + "\"><defs><pattern id=\"" + patternId + "\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"#D6D0C4\" stroke-width=\"1.2\" /></pattern><pattern id=\"" + grainId + "\" width=\"48\" height=\"14\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 7 Q12 5 24 7 T48 7\" fill=\"none\" stroke=\"#C9B99B\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /></pattern></defs><rect x=\"" + num(58.0) + "\" y=\"" + num(44.0) + "\" width=\"" + num(drawW) + "\" height=\"" + num(drawH) + "\" fill=\"#EFECE4\" stroke=\"#2D2A26\" stroke-width=\"1.8\" rx=\"2\" /><rect x=\"" + num(58.0) + "\" y=\"" + num(44.0) + "\" width=\"" + num(drawW) + "\" height=\"" + num(drawH) + "\" fill=\"url(#" + patternId + ")\" />" + (opts.showGrain && sheet.hasGrain ? "<rect x=\"" + num(58.0) + "\" y=\"" + num(44.0) + "\" width=\"" + num(drawW) + "\" height=\"" + num(drawH) + "\" fill=\"url(#" + grainId + ")\" />" : "") + (sheet.trim > 0 ? "<rect x=\"" + num(58.0 + sheet.trim * scale) + "\" y=\"" + num(44.0 + sheet.trim * scale) + "\" width=\"" + num((sheet.length - Math.imul(2, sheet.trim) | 0) * scale) + "\" height=\"" + num((sheet.width - Math.imul(2, sheet.trim) | 0) * scale) + "\" fill=\"none\" stroke=\"#9A7B4F\" stroke-width=\"1\" stroke-dasharray=\"5 4\" />" : "") + (opts.showOffcuts ? (() => {
       const $arr = sheet.offcuts;
       const $len = $arr.length;
@@ -9925,19 +10064,19 @@ const $m$Cutlist_Render = (() => {
         const canOneLine = w >= 42.0 && h >= 18.0;
         const titleSize = w >= 120.0 && h >= 50.0 ? 12.0 : w >= 80.0 ? 10.5 : 9.0;
         const dimSize = w >= 120.0 && h >= 50.0 ? 10.5 : 9.0;
-        const $4 = $m$Data_Int.unsafeClamp($m$Data_$$Number.floor((w - 10.0) / (titleSize * 0.6)));
-        const maxLen = 4 < $4 ? $4 : 4 === $4 ? 4 : 4;
+        const $5 = $m$Data_Int.unsafeClamp($m$Data_$$Number.floor((w - 10.0) / (titleSize * 0.6)));
+        const maxLen = 4 < $5 ? $5 : 4 === $5 ? 4 : 4;
         const s = p.label;
         const shortLabel = s.length <= maxLen ? s : maxLen <= 2 ? s.substr(0, maxLen) : s.substr(0, maxLen - 1 | 0) + "…";
         return "<g class=\"placed-part\" data-part-id=\"" + $m$Cutlist_Format.escapeXml(p.partId) + "\"><title>" + $m$Cutlist_Format.escapeXml(p.label) + " (" + $m$Cutlist_Format.escapeXml(dimStr) + ")</title><rect x=\"" + num(x) + "\" y=\"" + num(y) + "\" width=\"" + num(w) + "\" height=\"" + num(h) + "\" fill=\"" + swatch.fill + "\" stroke=\"" + swatch.stroke + "\" stroke-width=\"1.4\" />" + (opts.showBanding ? renderBandingStripes$u(x, y, w, h, p.rotated ? { top: p.banding.left, right: p.banding.top, bottom: p.banding.right, left: p.banding.bottom } : p.banding) : "") + (opts.showGrain && (sheetHasGrain && (w >= 46.0 && h >= 26.0)) ? "<line x1=\"" + num(x + 6.0) + "\" y1=\"" + num(y + h - 5.0) + "\" x2=\"" + num((() => {
-          const $5 = w - 10.0;
-          if (22.0 < $5) {
+          const $6 = w - 10.0;
+          if (22.0 < $6) {
             return x + 22.0;
           }
-          if (22.0 === $5) {
+          if (22.0 === $6) {
             return x + 22.0;
           }
-          return x + $5;
+          return x + $6;
         })()) + "\" y2=\"" + num(y + h - 5.0) + "\" stroke=\"" + swatch.stroke + "\" stroke-opacity=\"0.55\" stroke-width=\"1.1\" />" : "") + (() => {
           if (canTwoLines) {
             return "<text x=\"" + num(x + w / 2.0) + "\" y=\"" + num(y + h / 2.0 - 2.5) + "\" text-anchor=\"middle\" font-size=\"" + num(titleSize) + "\" font-weight=\"600\" font-family=\"system-ui, -apple-system, sans-serif\" fill=\"" + swatch.text + "\">" + $m$Cutlist_Format.escapeXml(shortLabel) + "</text><text x=\"" + num(x + w / 2.0) + "\" y=\"" + num(y + h / 2.0 + dimSize + 1.5) + "\" text-anchor=\"middle\" font-size=\"" + num(dimSize) + "\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"" + swatch.text + "\" fill-opacity=\"0.82\">" + $m$Cutlist_Format.escapeXml(dimStr) + "</text>";
@@ -9945,8 +10084,8 @@ const $m$Cutlist_Render = (() => {
           if (!canTwoLines) {
             if (canOneLine) {
               return "<text x=\"" + num(x + w / 2.0) + "\" y=\"" + num(y + h / 2.0 + 3.0) + "\" text-anchor=\"middle\" font-size=\"8.5\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"" + swatch.text + "\">" + $m$Cutlist_Format.escapeXml((() => {
-                const $5 = $m$Data_Int.unsafeClamp($m$Data_$$Number.floor((w - 6.0) / 5.4));
-                const maxLen$1 = 4 < $5 ? $5 : 4 === $5 ? 4 : 4;
+                const $6 = $m$Data_Int.unsafeClamp($m$Data_$$Number.floor((w - 6.0) / 5.4));
+                const maxLen$1 = 4 < $6 ? $6 : 4 === $6 ? 4 : 4;
                 if (w >= 55.0) {
                   if (dimStr.length <= maxLen$1) {
                     return dimStr;
@@ -9988,78 +10127,49 @@ const $m$Cutlist_Render = (() => {
       for (let $i = 0; $i < $len; $i = $i + 1) {
         const cut = $arr[$i];
         $res[$i] = (() => {
-          const isHi = opts.highlightCutIndex === cut.index;
-          const lineCoords = (() => {
-            if (cut.orientation === 0 /* Horizontal */) {
-              return { x1: 58.0 + cut.start * scale, y1: 44.0 + cut.position * scale, x2: 58.0 + cut.end * scale, y2: 44.0 + cut.position * scale };
-            }
-            if (cut.orientation === 1 /* Vertical */) {
-              return { x1: 58.0 + cut.position * scale, y1: 44.0 + cut.start * scale, x2: 58.0 + cut.position * scale, y2: 44.0 + cut.end * scale };
-            }
-            $runtime.fail();
-          })();
-          const midX = (lineCoords.x1 + lineCoords.x2) / 2.0;
-          const midY = (lineCoords.y1 + lineCoords.y2) / 2.0;
-          const badgeText = cut.isTrim ? opts.trimPrefix + ("" + cut.seqNum) : "" + cut.seqNum;
-          return (() => {
-            if (isHi) {
-              return "<g class=\"cut-line cut-highlighted\" data-cut-index=\"";
-            }
-            if (!isHi) {
-              return "<g class=\"cut-line\" data-cut-index=\"";
-            }
-            $runtime.fail();
-          })() + ("" + cut.index) + "\">" + (() => {
-            if (isHi) {
-              return "<rect x=\"" + num(58.0 + cut.region.x * scale) + "\" y=\"" + num(44.0 + cut.region.y * scale) + "\" width=\"" + num(cut.region.w * scale) + "\" height=\"" + num(cut.region.h * scale) + "\" fill=\"#DC2626\" fill-opacity=\"0.08\" stroke=\"#DC2626\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" />";
-            }
-            if (!isHi) {
-              return "";
-            }
-            $runtime.fail();
-          })() + "<line x1=\"" + num(lineCoords.x1) + "\" y1=\"" + num(lineCoords.y1) + "\" x2=\"" + num(lineCoords.x2) + "\" y2=\"" + num(lineCoords.y2) + "\" stroke=\"" + (() => {
-            if (isHi) {
-              return "#DC2626";
-            }
-            if (!isHi) {
-              if (cut.isTrim) {
-                return "#9A7B4F";
-              }
-              return "#B45309";
-            }
-            $runtime.fail();
-          })() + "\" stroke-width=\"" + (() => {
-            if (isHi) {
-              return "3.2";
-            }
-            if (!isHi) {
-              return "1.1";
-            }
-            $runtime.fail();
-          })() + "\" stroke-opacity=\"" + (() => {
-            if (isHi) {
-              return "1";
-            }
-            if (!isHi) {
-              return "0.55";
-            }
-            $runtime.fail();
-          })() + "\" stroke-dasharray=\"6 3\" />" + (() => {
-            if (isHi) {
-              return "<circle cx=\"" + num(midX) + "\" cy=\"" + num(midY) + "\" r=\"11\" fill=\"#DC2626\" /><text x=\"" + num(midX) + "\" y=\"" + num(midY + 3.5) + "\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"system-ui, sans-serif\" fill=\"#FFFFFF\">" + $m$Cutlist_Format.escapeXml(badgeText) + "</text>";
-            }
-            if (!isHi) {
-              return "";
-            }
-            $runtime.fail();
-          })() + "</g>";
+          if (cut.orientation === 0 /* Horizontal */) {
+            return "<g class=\"cut-line\" data-cut-index=\"" + cut.index + "\"><line x1=\"" + num(58.0 + cut.start * scale) + "\" y1=\"" + num(44.0 + cut.position * scale) + "\" x2=\"" + num(58.0 + cut.end * scale) + "\" y2=\"" + num(44.0 + cut.position * scale) + "\" stroke=\"" + (cut.isTrim ? "#9A7B4F" : "#B45309") + "\" stroke-width=\"1.1\" stroke-opacity=\"0.55\" stroke-dasharray=\"6 3\" /></g>";
+          }
+          if (cut.orientation === 1 /* Vertical */) {
+            return "<g class=\"cut-line\" data-cut-index=\"" + cut.index + "\"><line x1=\"" + num(58.0 + cut.position * scale) + "\" y1=\"" + num(44.0 + cut.start * scale) + "\" x2=\"" + num(58.0 + cut.position * scale) + "\" y2=\"" + num(44.0 + cut.end * scale) + "\" stroke=\"" + (cut.isTrim ? "#9A7B4F" : "#B45309") + "\" stroke-width=\"1.1\" stroke-opacity=\"0.55\" stroke-dasharray=\"6 3\" /></g>";
+          }
+          $runtime.fail();
         })();
       }
       return $res;
-    })().join("") : "") + renderDimensionCallouts$u(opts.unit, sheet, 58.0, 44.0, drawW, drawH) + "</svg>";
+    })().join("") : "") + "<g class=\"cut-highlight-layer\"></g>" + renderDimensionCallouts$u(opts.unit, sheet, 58.0, 44.0, drawW, drawH) + "</svg>";
   };
   const renderSheetSvg = ($a0) => ($a1) => renderSheetSvg$u($a0, $a1);
-  return { defaultRenderOptions: defaultRenderOptions, palette: palette, swatchForPart: swatchForPart, num: num, renderDimensionCallouts: renderDimensionCallouts, renderBandingStripes: renderBandingStripes, truncateText: truncateText, renderPart: renderPart, renderSheetSvg: renderSheetSvg, renderDimensionCallouts$u: renderDimensionCallouts$u, renderBandingStripes$u: renderBandingStripes$u, truncateText$u: truncateText$u, renderPart$u: renderPart$u, renderSheetSvg$u: renderSheetSvg$u };
+  const renderCutHighlightOverlay$u = (opts, sheet, cut) => {
+    const $0 = sheet.length;
+    const $1 = 1.0 < $0 ? $m$Data_Ordering.LT : 1.0 === $0 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+    const scale = (() => {
+      if ($1 === 0 /* LT */) {
+        return 920.0 / $0;
+      }
+      if ($1 === 2 /* EQ */) {
+        return 920.0;
+      }
+      if ($1 === 1 /* GT */) {
+        return 920.0;
+      }
+      $runtime.fail();
+    })();
+    const lineCoords = (() => {
+      if (cut.orientation === 0 /* Horizontal */) {
+        return { x1: 58.0 + cut.start * scale, y1: 44.0 + cut.position * scale, x2: 58.0 + cut.end * scale, y2: 44.0 + cut.position * scale };
+      }
+      if (cut.orientation === 1 /* Vertical */) {
+        return { x1: 58.0 + cut.position * scale, y1: 44.0 + cut.start * scale, x2: 58.0 + cut.position * scale, y2: 44.0 + cut.end * scale };
+      }
+      $runtime.fail();
+    })();
+    const midX = (lineCoords.x1 + lineCoords.x2) / 2.0;
+    const midY = (lineCoords.y1 + lineCoords.y2) / 2.0;
+    return "<g class=\"cut-line cut-highlighted\" data-cut-index=\"" + cut.index + "\"><rect x=\"" + num(58.0 + cut.region.x * scale) + "\" y=\"" + num(44.0 + cut.region.y * scale) + "\" width=\"" + num(cut.region.w * scale) + "\" height=\"" + num(cut.region.h * scale) + "\" fill=\"#DC2626\" fill-opacity=\"0.08\" stroke=\"#DC2626\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" /><line x1=\"" + num(lineCoords.x1) + "\" y1=\"" + num(lineCoords.y1) + "\" x2=\"" + num(lineCoords.x2) + "\" y2=\"" + num(lineCoords.y2) + "\" stroke=\"#DC2626\" stroke-width=\"3.2\" stroke-opacity=\"1\" stroke-dasharray=\"6 3\" /><circle cx=\"" + num(midX) + "\" cy=\"" + num(midY) + "\" r=\"11\" fill=\"#DC2626\" /><text x=\"" + num(midX) + "\" y=\"" + num(midY + 3.5) + "\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"system-ui, sans-serif\" fill=\"#FFFFFF\">" + $m$Cutlist_Format.escapeXml(cut.isTrim ? opts.trimPrefix + ("" + cut.seqNum) : "" + cut.seqNum) + "</text></g>";
+  };
+  const renderCutHighlightOverlay = ($a0) => ($a1) => ($a2) => renderCutHighlightOverlay$u($a0, $a1, $a2);
+  return { defaultRenderOptions: defaultRenderOptions, palette: palette, swatchForPart: swatchForPart, num: num, renderCutHighlighted: renderCutHighlighted, renderDimensionCallouts: renderDimensionCallouts, renderBandingStripes: renderBandingStripes, truncateText: truncateText, renderPart: renderPart, renderSheetSvg: renderSheetSvg, renderCutHighlightOverlay: renderCutHighlightOverlay, renderCutHighlighted$u: renderCutHighlighted$u, renderDimensionCallouts$u: renderDimensionCallouts$u, renderBandingStripes$u: renderBandingStripes$u, truncateText$u: truncateText$u, renderPart$u: renderPart$u, renderSheetSvg$u: renderSheetSvg$u, renderCutHighlightOverlay$u: renderCutHighlightOverlay$u };
 })();
 
 const $m$Cutlist_Solver = (() => {
@@ -13368,23 +13478,171 @@ const $m$Cutlist_Solver = (() => {
   return { SortAreaDesc: SortAreaDesc, SortMaxSideDesc: SortMaxSideDesc, SortLengthDesc: SortLengthDesc, SortWidthDesc: SortWidthDesc, SortPerimeterDesc: SortPerimeterDesc, SortMinSideDesc: SortMinSideDesc, BestAreaFit: BestAreaFit, BestShortSideFit: BestShortSideFit, BestLongSideFit: BestLongSideFit, TopLeftFit: TopLeftFit, SplitShorterLeftover: SplitShorterLeftover, SplitLongerLeftover: SplitLongerLeftover, SplitHorizontalFirst: SplitHorizontalFirst, SplitVerticalFirst: SplitVerticalFirst, fastPortfolio: fastPortfolio, fullPortfolio: fullPortfolio, pickBetter: pickBetter, sanitizeSettings: sanitizeSettings, computeMetrics: computeMetrics, comparePart: comparePart, expandAndSortParts: expandAndSortParts, buildTrimCuts: buildTrimCuts, extractGuillotineCuts: extractGuillotineCuts, extractOffcuts: extractOffcuts, finalizeSheet: finalizeSheet, groupUnplaced: groupUnplaced, buildGuillotineSubtree: buildGuillotineSubtree, replaceEmptyLeaf: replaceEmptyLeaf, applyChoice: applyChoice, diagnoseUnplaced: diagnoseUnplaced, scoreFit: scoreFit, findBestOpenPlacement: findBestOpenPlacement, canFitTracker: canFitTracker, pickBestTracker: pickBestTracker, openNewSheetForPart: openNewSheetForPart, placeOnePart: placeOnePart, solveWithStrategy: solveWithStrategy, solve: solve, pickBetter$u: pickBetter$u, computeMetrics$u: computeMetrics$u, comparePart$u: comparePart$u, expandAndSortParts$u: expandAndSortParts$u, buildTrimCuts$u: buildTrimCuts$u, extractOffcuts$u: extractOffcuts$u, finalizeSheet$u: finalizeSheet$u, buildGuillotineSubtree$u: buildGuillotineSubtree$u, replaceEmptyLeaf$u: replaceEmptyLeaf$u, applyChoice$u: applyChoice$u, diagnoseUnplaced$u: diagnoseUnplaced$u, scoreFit$u: scoreFit$u, findBestOpenPlacement$u: findBestOpenPlacement$u, canFitTracker$u: canFitTracker$u, pickBestTracker$u: pickBestTracker$u, openNewSheetForPart$u: openNewSheetForPart$u, placeOnePart$u: placeOnePart$u, solveWithStrategy$u: solveWithStrategy$u, solve$u: solve$u };
 })();
 
-const $m$Main = (() => {
+const $m$Cutlist_Engine = (() => {
+  const parseUnit = ($clause0) => {
+    if ($clause0 === "imperial") {
+      return $m$Cutlist_Types.Imperial;
+    }
+    if ($clause0 === "cm") {
+      return $m$Cutlist_Types.Centimeters;
+    }
+    return $m$Cutlist_Types.Metric;
+  };
+  const showUnit = ($clause0) => {
+    if ($clause0 === 0 /* Metric */) {
+      return "metric";
+    }
+    if ($clause0 === 1 /* Centimeters */) {
+      return "cm";
+    }
+    if ($clause0 === 2 /* Imperial */) {
+      return "imperial";
+    }
+    $runtime.fail();
+  };
+  const toStockSheet = (s) => ({ id: s.id, label: s.label, length: s.length, width: s.width, qty: s.qty <= 0 ? $m$Data_Maybe.Nothing : { _1: s.qty }, cost: s.cost, hasGrain: s.hasGrain, isOffcut: s.isOffcut });
+  const fromStockSheet = (s) => ({ id: s.id, label: s.label, length: s.length, width: s.width, qty: s.qty === $m$Data_Maybe.Nothing ? 0 : s.qty._1, cost: s.cost, hasGrain: s.hasGrain, isOffcut: s.isOffcut });
+  const toPartSpec = (p) => ({ id: p.id, label: p.label, length: p.length, width: p.width, qty: p.qty, canRotate: p.canRotate, banding: p.banding });
+  const fromPartSpec = (p) => ({ id: p.id, label: p.label, length: p.length, width: p.width, qty: p.qty, canRotate: p.canRotate, banding: p.banding });
+  const toSettings = (s) => ({ kerf: s.kerf, trim: s.trim, trimOffcuts: s.trimOffcuts, minOffcutDim: s.minOffcutDim, prioritizeCutSimplicity: s.prioritizeCutSimplicity });
+  const fromPreset = (pr) => ({ id: pr.id, nameEn: pr.nameEn, nameFr: pr.nameFr, descEn: pr.descEn, descFr: pr.descFr, unit: (() => {
+    if (pr.unit === 0 /* Metric */) {
+      return "metric";
+    }
+    if (pr.unit === 1 /* Centimeters */) {
+      return "cm";
+    }
+    if (pr.unit === 2 /* Imperial */) {
+      return "imperial";
+    }
+    $runtime.fail();
+  })(), settings: pr.settings, stocks: (() => {
+    const $arr = pr.stocks;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = fromStockSheet($arr[$i]);
+    }
+    return $res;
+  })(), parts: (() => {
+    const $arr = pr.parts;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = fromPartSpec($arr[$i]);
+    }
+    return $res;
+  })() });
+  const toJsOffcut$u = (unit, o) => ({ x: o.rect.x, y: o.rect.y, w: o.rect.w, h: o.rect.h, dimText: $m$Cutlist_Format.formatDimBare$u(unit, o.rect.w) + " × " + $m$Cutlist_Format.formatDim$u(unit, o.rect.h), reusable: o.reusable });
+  const toJsOffcut = ($a0) => ($a1) => toJsOffcut$u($a0, $a1);
+  const toJsPlaced$u = (unit, p) => ({ partId: p.partId, instanceIndex: p.instanceIndex, label: p.label, w: p.w, h: p.h, dimText: $m$Cutlist_Format.formatDimBare$u(unit, p.w) + " × " + $m$Cutlist_Format.formatDim$u(unit, p.h), rotated: p.rotated });
+  const toJsPlaced = ($a0) => ($a1) => toJsPlaced$u($a0, $a1);
+  const toJsSheet$u = (unit, flags, sheet) => {
+    const opts = { highlightCutIndex: 0, showBanding: flags.showBanding, showCuts: flags.showCuts, showGrain: flags.showGrain, showOffcuts: flags.showOffcuts, trimPrefix: flags.trimPrefix, unit };
+    const $mf$i0 = toJsOffcut(unit);
+    const $arr$i0 = sheet.offcuts;
+    const $len$i0 = $arr$i0.length;
+    const $res$i0 = new Array($len$i0);
+    for (let $i = 0; $i < $len$i0; $i = $i + 1) {
+      $res$i0[$i] = $mf$i0($arr$i0[$i]);
+    }
+    const jsOffcuts = $res$i0;
+    return { sheetIndex: sheet.sheetIndex, stockId: sheet.stockId, stockLabel: sheet.stockLabel, length: sheet.length, width: sheet.width, dimText: $m$Cutlist_Format.formatDimBare$u(unit, sheet.length) + " × " + $m$Cutlist_Format.formatDim$u(unit, sheet.width), trim: sheet.trim, cost: sheet.cost, hasGrain: sheet.hasGrain, isOffcut: sheet.isOffcut, efficiencyPct: sheet.efficiencyPct, efficiencyText: $m$Cutlist_Format.formatFixed1(sheet.efficiencyPct) + "%", cutLengthText: $m$Cutlist_Format.formatLinear$u(unit, sheet.cutLength / 10.0), partCount: sheet.parts.length, cutCount: sheet.cuts.length, svg: $m$Cutlist_Render.renderSheetSvg$u(opts, sheet), dxf: $m$Cutlist_Export.exportSheetDxf$u(unit, sheet), parts: (() => {
+      const $mf = toJsPlaced(unit);
+      const $arr = sheet.parts;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = $mf($arr[$i]);
+      }
+      return $res;
+    })(), cuts: (() => {
+      const $arr = sheet.cuts;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const c = $arr[$i];
+        $res[$i] = { index: c.index, seqNum: c.seqNum, orientation: (() => {
+          if (c.orientation === 0 /* Horizontal */) {
+            return "horizontal";
+          }
+          if (c.orientation === 1 /* Vertical */) {
+            return "vertical";
+          }
+          $runtime.fail();
+        })(), position: c.position, positionText: $m$Cutlist_Format.formatDim$u(unit, c.position), measureFromEdge: c.measureFromEdge, fenceText: $m$Cutlist_Format.formatDim$u(unit, c.measureFromEdge), span: c.span, spanText: $m$Cutlist_Format.formatDim$u(unit, c.span), regionText: $m$Cutlist_Format.formatDimBare$u(unit, c.region.w) + " × " + $m$Cutlist_Format.formatDim$u(unit, c.region.h), isTrim: c.isTrim, highlightOverlay: $m$Cutlist_Render.renderCutHighlightOverlay$u(opts, sheet, c) };
+      }
+      return $res;
+    })(), offcuts: jsOffcuts, reusableOffcuts: (() => {
+      const $arr = jsOffcuts;
+      const $len = $arr.length;
+      const $res = [];
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const $fe = $arr[$i];
+        const $w0 = $fe;
+        if ($w0.reusable) {
+          $res.push($fe);
+        }
+      }
+      return $res;
+    })() };
+  };
+  const toJsSheet = ($a0) => ($a1) => ($a2) => toJsSheet$u($a0, $a1, $a2);
+  const computePlanJs = (inp) => {
+    const unit = inp.unit === "imperial" ? $m$Cutlist_Types.Imperial : inp.unit === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric;
+    const plan = $m$Cutlist_Solver.solve$u({ kerf: inp.settings.kerf, trim: inp.settings.trim, trimOffcuts: inp.settings.trimOffcuts, minOffcutDim: inp.settings.minOffcutDim, prioritizeCutSimplicity: inp.settings.prioritizeCutSimplicity }, (() => {
+      const $arr = inp.stocks;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = toStockSheet($arr[$i]);
+      }
+      return $res;
+    })(), (() => {
+      const $arr = inp.parts;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = toPartSpec($arr[$i]);
+      }
+      return $res;
+    })());
+    return { strategy: plan.strategy._1, metrics: { sheetsUsed: plan.metrics.sheetsUsed, freshSheetsUsed: plan.metrics.freshSheetsUsed, offcutsUsed: plan.metrics.offcutsUsed, totalPartsRequested: plan.metrics.totalPartsRequested, totalPartsPlaced: plan.metrics.totalPartsPlaced, totalPartsUnplaced: plan.metrics.totalPartsUnplaced, efficiencyPct: plan.metrics.overallEfficiencyPct, efficiencyText: $m$Cutlist_Format.formatFixed1(plan.metrics.overallEfficiencyPct) + "%", usedAreaText: $m$Cutlist_Format.formatArea$u(unit, plan.metrics.totalUsedAreaMm2), wasteAreaText: $m$Cutlist_Format.formatArea$u(unit, plan.metrics.totalWasteAreaMm2), reusableOffcutAreaText: $m$Cutlist_Format.formatArea$u(unit, plan.metrics.totalReusableOffcutAreaMm2), totalCutCount: plan.metrics.totalCutCount, totalCutLengthText: $m$Cutlist_Format.formatLinear$u(unit, plan.metrics.totalCutLengthMm), totalEdgeBandingText: $m$Cutlist_Format.formatLinear$u(unit, plan.metrics.totalEdgeBandingMm), totalCost: plan.metrics.totalCost, totalCostText: $m$Cutlist_Format.formatFixed2(plan.metrics.totalCost) }, sheets: (() => {
+      const $mf = toJsSheet(unit)(inp.render);
+      const $arr = plan.sheets;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = $mf($arr[$i]);
+      }
+      return $res;
+    })(), unplaced: plan.unplaced };
+  };
+  return { parseUnit: parseUnit, showUnit: showUnit, toStockSheet: toStockSheet, fromStockSheet: fromStockSheet, toPartSpec: toPartSpec, fromPartSpec: fromPartSpec, toSettings: toSettings, fromPreset: fromPreset, toJsOffcut: toJsOffcut, toJsPlaced: toJsPlaced, toJsSheet: toJsSheet, computePlanJs: computePlanJs, toJsOffcut$u: toJsOffcut$u, toJsPlaced$u: toJsPlaced$u, toJsSheet$u: toJsSheet$u };
+})();
+
+const $m$Cutlist_App = (() => {
   const $foreign = (() => {
-    // Thin browser DOM adapter for the pure PureScript CutList engine.
+    // Shared browser DOM adapter for CutList (used by both Web `purjs` and Desktop `octopurs` + `purust --lib`).
     // All 2D guillotine solving, unit math, SVG drafting, DXF generation, CSV parsing,
-    // and presets are executed by compiled PureScript (`purjs --bundle-only`).
+    // and presets are executed by compiled PureScript.
 
     const STORAGE_KEY = "frigo.cutlist.v1";
+    const PROJECTS_KEY = "frigo.cutlist.projects.v1";
+    const STOCKS_KEY = "frigo.cutlist.stocks.v1";
 
     const I18N = {
       en: {
         subtitle: "100% local 2D guillotine panel optimizer",
         noAccount: "No account · No subscription",
+        desktopBadge: "100% offline · Native Rust engine",
         presets: "Presets",
         newProject: "New",
         projectPlaceholder: "Project name",
-        saveJson: "Save .json",
-        loadJson: "Load .json",
+        saveProject: "Save",
+        projectsBtn: "Projects",
+        saveJson: "Export .json",
+        loadJson: "Import .json",
         printPdf: "Print / PDF",
         feedbackBtn: "Feedback",
         proBtn: "Pro (soon)",
@@ -13396,9 +13654,63 @@ const $m$Main = (() => {
         priority: "Goal",
         minWaste: "Min waste",
         simplerCuts: "Fewer cuts",
-        stockTitle: "Stock sheets & offcuts",
-        addSheet: "+ Sheet",
+        stockTitle: "Wood stock (sheets, lumber, offcuts)",
+        addSheet: "+ Sheet / board",
         addOffcut: "+ Offcut",
+        stockLibEmpty: "No saved stock yet",
+        stockLibPlaceholder: "Saved stocks",
+        stockLoad: "Load",
+        stockLoadTip: "Replace current project stock with selected saved stock",
+        stockAppendTip: "Add selected saved stock items to current project stock",
+        stockSaveBtn: "Save stock",
+        stockResetBtn: "Clear (0)",
+        stockResetTip: "Reset current project stock to zero (saved stocks stay safe)",
+        stockManageBtn: "Manage",
+        applyCutBtn: "Apply cut to stock",
+        applyCutTitle: "Update stock after cutting",
+        applyCutIntro: "Review how this cut plan affects your current stock before applying:",
+        applyCutNoFinite: "All used sheets are set to unlimited quantity (∞), so no stock rows will be deducted.",
+        applyCutDeductTitle: "Consumed stock (finite quantities)",
+        applyCutRemain: "left",
+        applyCutExhausted: "exhausted",
+        applyCutAddOffcuts: "Add reusable offcuts to stock",
+        applyCutSaveLibLabel: "Also save updated stock to library:",
+        applyCutSaveLibNone: "Current project only (do not overwrite library)",
+        applyCutConfirm: "Apply update",
+        applyCutDoneToast: "Stock updated after cutting",
+        stockSaveModalTitle: "Save wood stock to library",
+        stockSaveNameLabel: "Stock name",
+        stockSavePlaceholder: "e.g. Shop plywood, Planed pine boards, 18mm offcuts",
+        stockSaveUpdate: "Update selected stock",
+        stockSaveAsNew: "Save as new stock",
+        stockSavedToast: "Stock saved to library",
+        stockLoadedToast: "Saved stock loaded into project",
+        stockAppendedToast: "Saved stock items added to project",
+        stockClearedToast: "Project stock reset to zero (saved stocks kept)",
+        stockDeletedToast: "Saved stock deleted",
+        stockRenamedToast: "Saved stock renamed",
+        stockEmptyWarn: "Add at least one sheet, board, or offcut before saving a stock.",
+        stockNameReqWarn: "Please enter a name for this stock.",
+        stocksModalTitle: "Saved wood stocks",
+        stocksModalEmpty: "No saved stocks yet. Build your shop inventory (plywood sheets, solid lumber boards, offcuts) and click Save stock to reuse it across projects.",
+        projectsModalTitle: "Saved projects",
+        projectsModalEmpty: "No saved projects yet. Click Save (Ctrl/Cmd+S) to keep the current project on disk and reopen or duplicate it anytime.",
+        projectsSaveAs: "Save as copy...",
+        projectsSaveAsPlaceholder: "New project name",
+        projectsSearchPlaceholder: "Filter projects...",
+        projectsOpen: "Open",
+        projectsDuplicate: "Use as base",
+        projectsRename: "Rename",
+        projectsDelete: "Delete",
+        projectsConfirmDelete: "Confirm?",
+        projectsActiveTag: "Active",
+        projectsSavedToast: "Project saved",
+        projectsOpenedToast: "Project opened",
+        projectsDuplicatedToast: "Opened as a new copy (original untouched)",
+        projectsDeletedToast: "Project deleted",
+        projectsRenamedToast: "Project renamed",
+        projectsDirLabel: "Local folder:",
+        projectsBrowserHint: "Stored locally in this browser. Export .json for portable backups.",
         partsTitle: "Parts to cut",
         addPart: "+ Part",
         pasteCsv: "Paste CSV",
@@ -13409,7 +13721,7 @@ const $m$Main = (() => {
         colPrice: "Cost",
         colFlags: "Options",
         colBanding: "Banding",
-        grainTip: "Sheet has wood grain along Length",
+        grainTip: "Sheet or board has wood grain along Length",
         offcutTip: "Existing workshop offcut (prioritized first)",
         rotTip: "Allow 90 deg rotation (unlock grain)",
         dupTip: "Duplicate row",
@@ -13431,7 +13743,7 @@ const $m$Main = (() => {
         showBanding: "Edge banding",
         showGrain: "Grain",
         unplacedTitle: "Some parts could not be placed",
-        emptyState: "Add at least one stock sheet and one part to generate a cut plan.",
+        emptyState: "Add at least one stock sheet or board and one part to generate a cut plan.",
         sheetLabel: "Sheet",
         downloadDxf: "DXF",
         addOffcutsBtn: "+ Save offcuts to stock",
@@ -13466,7 +13778,7 @@ const $m$Main = (() => {
         csvCancel: "Cancel",
         csvImport: "Import parts",
         csvEmptyWarn: "No valid rows found. Check dimensions and format.",
-        savedToast: "Saved locally",
+        savedToast: "Exported .cutlist.json",
         newProjectToast: "New blank project created",
         offcutsAddedToast: "Reusable offcuts added to stock",
         invalidJsonToast: "Invalid project file",
@@ -13475,35 +13787,44 @@ const $m$Main = (() => {
         printSummary: "Project summary",
         partsCount: "parts",
         cutsCount: "cuts",
+        stocksCount: "items",
         offcutBadge: "OFFCUT",
         grainBadge: "GRAIN",
         proModalTitle: "CutList Pro (One-Time License, No Subscription)",
         proModalIntro:
-          "The core 2D guillotine optimizer stays free, fast, and 100% local in your browser. A one-time Pro license (around $39, pay once forever) is planned if enough woodworkers want:",
+          "The core 2D guillotine optimizer stays free, fast, and 100% local in your browser. A standalone offline Desktop app (Windows / Linux / macOS) is available with:",
         proItems: [
-          "Multi-material projects and saved workshop sheet/offcut libraries",
-          "Printable part labels sheet (cut-and-stick labels with edge banding cues)",
-          "Batch CSV/spreadsheet sync and advanced DXF/CNC post-processing",
-          "Standalone offline desktop app (macOS / Linux / Windows)",
+          "100% offline workshop desktop app (Windows, Linux, macOS) with native Rust solver",
+          "Local disk project files and reusable named wood stocks (sheets, solid lumber, offcuts)",
+          "Printable shop sheets, step-by-step cut sequence, and DXF export",
+          "No account, no subscription, your files stay readable .json on your computer",
         ],
-        proModalCta: "Missing something specific or want early access? Tell us what would make it worth paying for once.",
+        proModalCta: "Missing something specific for your shop? Share feedback directly from the button next door.",
         feedbackModalTitle: "Workshop feedback",
         feedbackModalBody:
           "CutList is built independently for real shops. What frustrated you, or what single feature is missing for your next project?",
         copySummaryBtn: "Copy project summary",
         closeBtn: "Close",
+        okBtn: "OK",
+        cancelBtn: "Cancel",
         defaultNewName: "Untitled Project",
         defaultNewSheet: "Plywood 18mm",
         defaultNewPart: "Part 1",
+        copySuffix: "(copy)",
+        storageErrPrefix: "Storage error:",
+        solverErrPrefix: "Solver error:",
       },
       fr: {
         subtitle: "Optimiseur de découpe 2D guillotine 100 % local",
         noAccount: "Sans compte · Sans abonnement",
+        desktopBadge: "100 % hors ligne · Moteur natif Rust",
         presets: "Exemples",
         newProject: "Nouveau",
         projectPlaceholder: "Nom du projet",
-        saveJson: "Sauver .json",
-        loadJson: "Charger .json",
+        saveProject: "Enregistrer",
+        projectsBtn: "Projets",
+        saveJson: "Exporter .json",
+        loadJson: "Importer .json",
         printPdf: "Imprimer / PDF",
         feedbackBtn: "Avis",
         proBtn: "Pro (bientôt)",
@@ -13515,9 +13836,63 @@ const $m$Main = (() => {
         priority: "Priorité",
         minWaste: "Moins de chutes",
         simplerCuts: "Moins de coupes",
-        stockTitle: "Panneaux et chutes en stock",
-        addSheet: "+ Panneau",
+        stockTitle: "Stock bois (panneaux, massif, chutes)",
+        addSheet: "+ Panneau / planche",
         addOffcut: "+ Chute",
+        stockLibEmpty: "Aucun stock enregistré",
+        stockLibPlaceholder: "Stocks enregistrés",
+        stockLoad: "Charger",
+        stockLoadTip: "Remplacer le stock du projet par ce stock enregistré",
+        stockAppendTip: "Ajouter les planches/panneaux de ce stock au projet en cours",
+        stockSaveBtn: "Sauver stock",
+        stockResetBtn: "Vider (0)",
+        stockResetTip: "Remettre le stock du projet à zéro (les stocks enregistrés sont conservés)",
+        stockManageBtn: "Gérer",
+        applyCutBtn: "Appliquer au stock",
+        applyCutTitle: "Mettre à jour le stock après découpe",
+        applyCutIntro: "Vérifiez les modifications sur votre stock avant d'appliquer :",
+        applyCutNoFinite: "Tous les panneaux utilisés sont en quantité illimitée (∞), aucune ligne ne sera déduite.",
+        applyCutDeductTitle: "Matière consommée (quantités finies)",
+        applyCutRemain: "restant",
+        applyCutExhausted: "épuisé",
+        applyCutAddOffcuts: "Réinjecter les chutes réutilisables dans le stock",
+        applyCutSaveLibLabel: "Mettre aussi à jour un stock enregistré :",
+        applyCutSaveLibNone: "Projet courant uniquement (ne pas modifier la bibliothèque)",
+        applyCutConfirm: "Appliquer",
+        applyCutDoneToast: "Stock mis à jour après découpe",
+        stockSaveModalTitle: "Enregistrer un stock de bois",
+        stockSaveNameLabel: "Nom du stock",
+        stockSavePlaceholder: "Ex. Panneaux atelier, Pin massif raboté, Chutes CP 18 mm",
+        stockSaveUpdate: "Mettre à jour le stock sélectionné",
+        stockSaveAsNew: "Enregistrer comme nouveau stock",
+        stockSavedToast: "Stock enregistré dans la bibliothèque",
+        stockLoadedToast: "Stock enregistré chargé dans le projet",
+        stockAppendedToast: "Stock ajouté au projet en cours",
+        stockClearedToast: "Stock du projet remis à zéro (vos stocks enregistrés sont conservés)",
+        stockDeletedToast: "Stock supprimé",
+        stockRenamedToast: "Stock renommé",
+        stockEmptyWarn: "Ajoutez au moins un panneau, une planche ou une chute avant d'enregistrer un stock.",
+        stockNameReqWarn: "Veuillez saisir un nom pour ce stock.",
+        stocksModalTitle: "Bibliothèque de stocks bois",
+        stocksModalEmpty: "Aucun stock enregistré pour le moment. Saisissez vos panneaux, planches massif (surfaces capables) ou chutes puis cliquez sur « Sauver stock » pour les rappeler sur vos prochains projets.",
+        projectsModalTitle: "Projets enregistrés",
+        projectsModalEmpty: "Aucun projet enregistré pour le moment. Cliquez sur « Enregistrer » (Ctrl/Cmd+S) pour conserver vos projets et les rouvrir ou les dupliquer comme base.",
+        projectsSaveAs: "Enregistrer sous...",
+        projectsSaveAsPlaceholder: "Nom de la copie du projet",
+        projectsSearchPlaceholder: "Filtrer les projets...",
+        projectsOpen: "Ouvrir",
+        projectsDuplicate: "Dupliquer comme base",
+        projectsRename: "Renommer",
+        projectsDelete: "Supprimer",
+        projectsConfirmDelete: "Confirmer ?",
+        projectsActiveTag: "Ouvert",
+        projectsSavedToast: "Projet enregistré",
+        projectsOpenedToast: "Projet ouvert",
+        projectsDuplicatedToast: "Copie ouverte comme nouveau projet (original intact)",
+        projectsDeletedToast: "Projet supprimé",
+        projectsRenamedToast: "Projet renommé",
+        projectsDirLabel: "Dossier local :",
+        projectsBrowserHint: "Stockés localement dans votre navigateur. Exportez en .json pour sauvegarder un fichier.",
         partsTitle: "Pièces à découper",
         addPart: "+ Pièce",
         pasteCsv: "Coller CSV",
@@ -13528,7 +13903,7 @@ const $m$Main = (() => {
         colPrice: "Prix",
         colFlags: "Options",
         colBanding: "Chants",
-        grainTip: "Panneau avec sens du fil (le long de la longueur)",
+        grainTip: "Panneau ou planche avec sens du fil (le long de la longueur)",
         offcutTip: "Chute existante en stock (utilisée en priorité)",
         rotTip: "Autoriser la rotation à 90° (fil libre)",
         dupTip: "Dupliquer",
@@ -13550,7 +13925,7 @@ const $m$Main = (() => {
         showBanding: "Chants",
         showGrain: "Sens du fil",
         unplacedTitle: "Certaines pièces n'ont pas pu être placées",
-        emptyState: "Ajoutez au moins un panneau en stock et une pièce pour générer un plan.",
+        emptyState: "Ajoutez au moins un panneau ou une planche en stock et une pièce pour générer un plan.",
         sheetLabel: "Panneau",
         downloadDxf: "DXF",
         addOffcutsBtn: "+ Ajouter les chutes au stock",
@@ -13585,7 +13960,7 @@ const $m$Main = (() => {
         csvCancel: "Annuler",
         csvImport: "Importer les pièces",
         csvEmptyWarn: "Aucune ligne valide détectée. Vérifiez les dimensions et le format.",
-        savedToast: "Projet enregistré localement",
+        savedToast: "Fichier .cutlist.json exporté",
         newProjectToast: "Nouveau projet vierge créé",
         offcutsAddedToast: "Chutes réutilisables ajoutées au stock",
         invalidJsonToast: "Fichier projet invalide",
@@ -13594,39 +13969,45 @@ const $m$Main = (() => {
         printSummary: "Récapitulatif du projet",
         partsCount: "pièces",
         cutsCount: "coupes",
+        stocksCount: "lignes",
         offcutBadge: "CHUTE",
         grainBadge: "FIL",
-        proModalTitle: "CutList Pro (licence à vie, sans abonnement)",
+        proModalTitle: "CutList Bureau hors ligne (sans abonnement)",
         proModalIntro:
-          "Le cœur de CutList reste gratuit, rapide et 100 % local dans votre navigateur. Une licence Pro en paiement unique (autour de 39 euros, payée une seule fois) est prévue si assez d'ateliers souhaitent :",
+          "Le cœur de CutList reste gratuit, rapide et 100 % local dans votre navigateur. Une version bureau hors ligne autonome (Windows, Linux, macOS) inclut :",
         proItems: [
-          "Projets multi-matériaux et bibliothèque persistante de panneaux et chutes",
-          "Planche d'étiquettes atelier imprimables (avec repères de chants)",
-          "Import/export tableur avancé et options DXF/CNC dédiées",
-          "Application bureau hors ligne autonome (macOS / Linux / Windows)",
+          "Application bureau 100 % hors ligne (Windows, Linux, macOS) avec moteur natif Rust",
+          "Enregistrement local sur disque de vos projets et de vos stocks bois nommés (panneaux, massif, chutes)",
+          "Fiches atelier imprimables, ordre de coupe pas-à-pas et export DXF",
+          "Sans compte et sans abonnement, vos fichiers restent en .json lisible sur votre ordinateur",
         ],
-        proModalCta: "Il vous manque une fonction précise ou vous voulez être prévenu à la sortie ? Dites-nous ce qui vous ferait gagner du temps à l'atelier.",
+        proModalCta: "Il vous manque une fonction précise à l'atelier ? Partagez votre retour via le bouton Avis.",
         feedbackModalTitle: "Votre avis compte",
         feedbackModalBody:
           "CutList est développé de façon indépendante pour de vrais ateliers. Qu'est-ce qui vous a gêné ou quelle fonction manque pour votre prochain meuble ?",
         copySummaryBtn: "Copier le résumé du projet",
         closeBtn: "Fermer",
+        okBtn: "Valider",
+        cancelBtn: "Annuler",
         defaultNewName: "Nouveau projet",
         defaultNewSheet: "Contreplaqué 18 mm",
         defaultNewPart: "Pièce 1",
+        copySuffix: "(copie)",
+        storageErrPrefix: "Erreur de stockage :",
+        solverErrPrefix: "Erreur du solveur :",
       },
     };
 
     const UNPLACED_FR = {
-      "No stock sheets configured": "Aucun panneau en stock configuré",
-      "Stock sheet quantity exhausted": "Quantité de panneaux en stock épuisée",
+      "No stock sheets configured": "Aucun panneau ou planche en stock configuré",
+      "Stock sheet quantity exhausted": "Quantité de panneaux ou planches en stock épuisée",
       "Exceeds sheet length along locked grain direction": "Dépasse la longueur du panneau dans le sens du fil verrouillé",
       "Larger than usable area of all available stock sheets": "Plus grande que la zone utile de tous les panneaux disponibles",
       "Does not fit usable sheet bounds": "Ne rentre pas dans la zone utile du panneau",
     };
 
     function uid(prefix) {
-      return `${prefix}-${Math.random().toString(36).slice(2, 8)}`;
+      return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
     }
 
     function esc(s) {
@@ -13649,6 +14030,23 @@ const $m$Main = (() => {
       return "metric";
     }
 
+    function formatIsoDate(iso, lang) {
+      if (!iso) return "";
+      try {
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return iso;
+        return d.toLocaleString(lang === "fr" ? "fr-FR" : "en-US", {
+          year: "numeric",
+          month: "short",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      } catch (_) {
+        return iso;
+      }
+    }
+
     function downloadText(filename, content, mime) {
       const blob = new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
@@ -13661,10 +14059,197 @@ const $m$Main = (() => {
       URL.revokeObjectURL(url);
     }
 
+    // =============================================================================
+    // Default browser `localStorage` persistence backend (used by Web `Main.purs`)
+    // =============================================================================
+
+    function readBucket(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function writeBucket(storageKey, mapObj) {
+      localStorage.setItem(storageKey, JSON.stringify(mapObj));
+    }
+
+    function listBucketEntries(storageKey) {
+      const bucket = readBucket(storageKey);
+      return Object.values(bucket)
+        .map((item) => ({
+          id: String(item.id || ""),
+          name: String(item.name || ""),
+          updatedAt: String(item.updatedAt || ""),
+          summary: String(item.summary || ""),
+        }))
+        .filter((e) => e.id.length > 0)
+        .sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+    }
+
+    function loadBucketEntry(storageKey, id) {
+      const bucket = readBucket(storageKey);
+      const item = bucket[id];
+      if (!item) {
+        return {
+          found: false,
+          entry: { id: "", name: "", updatedAt: "", summary: "" },
+          payload: "",
+        };
+      }
+      return {
+        found: true,
+        entry: {
+          id: String(item.id || id),
+          name: String(item.name || ""),
+          updatedAt: String(item.updatedAt || ""),
+          summary: String(item.summary || ""),
+        },
+        payload: String(item.payload || ""),
+      };
+    }
+
+    function saveBucketEntry(storageKey, prefix, inp) {
+      const bucket = readBucket(storageKey);
+      const id = inp.id && inp.id.trim().length > 0 ? inp.id.trim() : uid(prefix);
+      const updatedAt = new Date().toISOString();
+      const entry = {
+        id,
+        name: String(inp.name || "").trim() || id,
+        updatedAt,
+        summary: String(inp.summary || ""),
+      };
+      bucket[id] = { ...entry, payload: String(inp.payload || "") };
+      writeBucket(storageKey, bucket);
+      return entry;
+    }
+
+    function deleteBucketEntry(storageKey, id) {
+      const bucket = readBucket(storageKey);
+      if (!(id in bucket)) return false;
+      delete bucket[id];
+      writeBucket(storageKey, bucket);
+      return true;
+    }
+
+    const makeBrowserStorage = () => ({
+      listProjects: (onOk) => (onErr) => () => {
+        try {
+          onOk(listBucketEntries(PROJECTS_KEY))();
+        } catch (e) {
+          onErr(String(e))();
+        }
+      },
+      loadProject: (id) => (onOk) => (onErr) => () => {
+        try {
+          onOk(loadBucketEntry(PROJECTS_KEY, id))();
+        } catch (e) {
+          onErr(String(e))();
+        }
+      },
+      saveProject: (inp) => (onOk) => (onErr) => () => {
+        try {
+          onOk(saveBucketEntry(PROJECTS_KEY, "proj", inp))();
+        } catch (e) {
+          onErr(String(e))();
+        }
+      },
+      deleteProject: (id) => (onOk) => (onErr) => () => {
+        try {
+          onOk(deleteBucketEntry(PROJECTS_KEY, id))();
+        } catch (e) {
+          onErr(String(e))();
+        }
+      },
+      listStocks: (onOk) => (onErr) => () => {
+        try {
+          onOk(listBucketEntries(STOCKS_KEY))();
+        } catch (e) {
+          onErr(String(e))();
+        }
+      },
+      loadStock: (id) => (onOk) => (onErr) => () => {
+        try {
+          onOk(loadBucketEntry(STOCKS_KEY, id))();
+        } catch (e) {
+          onErr(String(e))();
+        }
+      },
+      saveStock: (inp) => (onOk) => (onErr) => () => {
+        try {
+          onOk(saveBucketEntry(STOCKS_KEY, "stk", inp))();
+        } catch (e) {
+          onErr(String(e))();
+        }
+      },
+      deleteStock: (id) => (onOk) => (onErr) => () => {
+        try {
+          onOk(deleteBucketEntry(STOCKS_KEY, id))();
+        } catch (e) {
+          onErr(String(e))();
+        }
+      },
+      getDataDir: (onOk) => (_onErr) => () => {
+        onOk("")();
+      },
+    });
+
+    // =============================================================================
+    // Shared CutList UI (mounts identically on Web and Desktop)
+    // =============================================================================
+
     const mountApp = (api) => () => {
       if (typeof document === "undefined") {
         return;
       }
+
+      const callCompute = (inp) =>
+        new Promise((resolve, reject) => {
+          api.computePlanAsync(inp)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
+        });
+
+      const store = {
+        listProjects: () =>
+          new Promise((resolve, reject) => {
+            api.storage.listProjects((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
+          }),
+        loadProject: (id) =>
+          new Promise((resolve, reject) => {
+            api.storage.loadProject(id)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
+          }),
+        saveProject: (inp) =>
+          new Promise((resolve, reject) => {
+            api.storage.saveProject(inp)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
+          }),
+        deleteProject: (id) =>
+          new Promise((resolve, reject) => {
+            api.storage.deleteProject(id)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
+          }),
+        listStocks: () =>
+          new Promise((resolve, reject) => {
+            api.storage.listStocks((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
+          }),
+        loadStock: (id) =>
+          new Promise((resolve, reject) => {
+            api.storage.loadStock(id)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
+          }),
+        saveStock: (inp) =>
+          new Promise((resolve, reject) => {
+            api.storage.saveStock(inp)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
+          }),
+        deleteStock: (id) =>
+          new Promise((resolve, reject) => {
+            api.storage.deleteStock(id)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
+          }),
+        getDataDir: () =>
+          new Promise((resolve, reject) => {
+            api.storage.getDataDir((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
+          }),
+      };
 
       const presets = api.getPresets(undefined);
 
@@ -13673,6 +14258,9 @@ const $m$Main = (() => {
           lang: lang || "en",
           unit: normalizeUnit(preset.unit),
           projectName: lang === "fr" ? preset.nameFr : preset.nameEn,
+          activeProjectId: "",
+          activeStockId: "",
+          dirty: false,
           settings: { ...preset.settings },
           stocks: preset.stocks.map((s) => ({ ...s })),
           parts: preset.parts.map((p) => ({ ...p, banding: { ...p.banding } })),
@@ -13694,6 +14282,9 @@ const $m$Main = (() => {
           lang,
           unit,
           projectName: dict.defaultNewName,
+          activeProjectId: "",
+          activeStockId: "",
+          dirty: true,
           settings: {
             kerf: 32,
             trim: 0,
@@ -13746,6 +14337,9 @@ const $m$Main = (() => {
                 lang: parsed.lang === "fr" ? "fr" : "en",
                 unit: normalizeUnit(parsed.unit),
                 projectName: parsed.projectName || (parsed.lang === "fr" ? "Mon projet" : "My Cutlist"),
+                activeProjectId: typeof parsed.activeProjectId === "string" ? parsed.activeProjectId : "",
+                activeStockId: typeof parsed.activeStockId === "string" ? parsed.activeStockId : "",
+                dirty: false,
                 settings: parsed.settings,
                 stocks: parsed.stocks,
                 parts: parsed.parts,
@@ -13764,6 +14358,10 @@ const $m$Main = (() => {
       let state = loadInitialState();
       let lastResult = null;
       let lastSolveMs = 0;
+      let solveSeq = 0;
+      let savedProjects = [];
+      let savedStocks = [];
+      let dataDir = "";
 
       const t = (key) => (I18N[state.lang] || I18N.en)[key] || key;
 
@@ -13774,6 +14372,25 @@ const $m$Main = (() => {
         return reason;
       }
 
+      function markDirty() {
+        if (!state.dirty) {
+          state.dirty = true;
+          updateSaveButtonBadge();
+        }
+      }
+
+      function updateSaveButtonBadge() {
+        const btn = document.getElementById("btn-save-project");
+        if (btn) {
+          btn.textContent = `${t("saveProject")}${state.dirty ? " •" : ""}`;
+          btn.classList.toggle("is-dirty", Boolean(state.dirty));
+        }
+        const projBtn = document.getElementById("btn-open-projects");
+        if (projBtn) {
+          projBtn.textContent = `${t("projectsBtn")} (${savedProjects.length})`;
+        }
+      }
+
       function persistState() {
         try {
           localStorage.setItem(
@@ -13782,6 +14399,8 @@ const $m$Main = (() => {
               lang: state.lang,
               unit: state.unit,
               projectName: state.projectName,
+              activeProjectId: state.activeProjectId,
+              activeStockId: state.activeStockId,
               settings: state.settings,
               stocks: state.stocks,
               parts: state.parts,
@@ -13799,7 +14418,7 @@ const $m$Main = (() => {
         el.textContent = msg;
         el.classList.add("visible");
         clearTimeout(el._timer);
-        el._timer = setTimeout(() => el.classList.remove("visible"), 2200);
+        el._timer = setTimeout(() => el.classList.remove("visible"), 2400);
       }
 
       function currentSolveInput() {
@@ -13813,6 +14432,65 @@ const $m$Main = (() => {
             trimPrefix: state.lang === "fr" ? "D" : "T",
           },
         };
+      }
+
+      function buildProjectSummary() {
+        const totalParts = state.parts.reduce((acc, p) => acc + Math.max(0, Number(p.qty) || 0), 0);
+        const totalStocks = state.stocks.length;
+        return `${totalParts} ${t("partsCount")} · ${totalStocks} ${t("stocksCount")}`;
+      }
+
+      function buildStockSummary(stocks) {
+        const offcuts = stocks.filter((s) => s.isOffcut).length;
+        const sheets = stocks.length - offcuts;
+        if (offcuts > 0 && sheets > 0) {
+          return `${sheets} + ${offcuts} ${t("offcutLabel")}`;
+        }
+        if (offcuts > 0) {
+          return `${offcuts} ${t("offcutLabel")}`;
+        }
+        return `${sheets} ${t("stocksCount")}`;
+      }
+
+      function serializeProjectPayload() {
+        return JSON.stringify(
+          {
+            version: 1,
+            projectName: state.projectName,
+            unit: state.unit,
+            settings: state.settings,
+            stocks: state.stocks,
+            parts: state.parts,
+          },
+          null,
+          2
+        );
+      }
+
+      function serializeStockPayload(name, stocks) {
+        return JSON.stringify(
+          {
+            version: 1,
+            name,
+            unit: state.unit,
+            stocks,
+          },
+          null,
+          2
+        );
+      }
+
+      function cloneStocksFreshIds(stocks) {
+        return stocks.map((s) => ({
+          id: uid(s.isOffcut ? "offcut" : "sheet"),
+          label: String(s.label || ""),
+          length: Number(s.length) || 0,
+          width: Number(s.width) || 0,
+          qty: Number(s.qty) || 0,
+          cost: Number(s.cost) || 0,
+          hasGrain: Boolean(s.hasGrain),
+          isOffcut: Boolean(s.isOffcut),
+        }));
       }
 
       function cutStepBadge(c) {
@@ -13833,12 +14511,153 @@ const $m$Main = (() => {
         return c.orientation === "horizontal" ? t("cutHoriz") : t("cutVert");
       }
 
+      async function refreshLibraries() {
+        try {
+          const [projs, stks, dir] = await Promise.all([
+            store.listProjects(),
+            store.listStocks(),
+            store.getDataDir(),
+          ]);
+          savedProjects = Array.isArray(projs) ? projs : [];
+          savedStocks = Array.isArray(stks) ? stks : [];
+          dataDir = typeof dir === "string" ? dir : "";
+          if (state.activeStockId && !savedStocks.some((s) => s.id === state.activeStockId)) {
+            state.activeStockId = "";
+          }
+          if (state.activeProjectId && !savedProjects.some((p) => p.id === state.activeProjectId)) {
+            state.activeProjectId = "";
+          }
+          updateSaveButtonBadge();
+          renderStockLibraryBar();
+        } catch (err) {
+          showToast(`${t("storageErrPrefix")} ${err.message}`);
+        }
+      }
+
+      async function saveCurrentProject(asNewName) {
+        const targetName =
+          typeof asNewName === "string" && asNewName.trim().length > 0
+            ? asNewName.trim()
+            : (state.projectName || "").trim() || t("defaultNewName");
+        const targetId = typeof asNewName === "string" ? "" : state.activeProjectId || "";
+        state.projectName = targetName;
+        try {
+          const saved = await store.saveProject({
+            id: targetId,
+            name: targetName,
+            summary: buildProjectSummary(),
+            payload: serializeProjectPayload(),
+          });
+          state.activeProjectId = saved.id;
+          state.dirty = false;
+          persistState();
+          savedProjects = await store.listProjects();
+          renderHeader();
+          showToast(`${t("projectsSavedToast")} : ${saved.name}`);
+          return saved;
+        } catch (err) {
+          showToast(`${t("storageErrPrefix")} ${err.message}`);
+          return null;
+        }
+      }
+
+      async function openSavedProject(id, asCopy) {
+        try {
+          const loaded = await store.loadProject(id);
+          if (!loaded || !loaded.found) {
+            showToast(t("invalidJsonToast"));
+            return false;
+          }
+          const data = JSON.parse(loaded.payload);
+          if (!Array.isArray(data.stocks) || !Array.isArray(data.parts)) {
+            throw new Error("Invalid project payload");
+          }
+          const baseName = loaded.entry.name || data.projectName || t("defaultNewName");
+          state.unit = normalizeUnit(data.unit);
+          state.projectName = asCopy ? `${baseName} ${t("copySuffix")}` : baseName;
+          state.activeProjectId = asCopy ? "" : loaded.entry.id;
+          state.activeStockId = "";
+          state.dirty = Boolean(asCopy);
+          if (data.settings) {
+            state.settings = { ...state.settings, ...data.settings };
+          }
+          state.stocks = data.stocks.map((s) => ({ ...s }));
+          state.parts = data.parts.map((p) => ({
+            ...p,
+            banding: p.banding ? { ...p.banding } : { top: false, bottom: false, left: false, right: false },
+          }));
+          state.selectedCuts = {};
+          state.activeTabs = {};
+          renderAll();
+          showToast(asCopy ? t("projectsDuplicatedToast") : `${t("projectsOpenedToast")} : ${state.projectName}`);
+          return true;
+        } catch (_) {
+          showToast(t("invalidJsonToast"));
+          return false;
+        }
+      }
+
+      async function loadSavedStockIntoProject(stockId, mode) {
+        if (!stockId) return false;
+        try {
+          const loaded = await store.loadStock(stockId);
+          if (!loaded || !loaded.found) return false;
+          const data = JSON.parse(loaded.payload);
+          if (!Array.isArray(data.stocks)) return false;
+          const cloned = cloneStocksFreshIds(data.stocks);
+          if (mode === "append") {
+            state.stocks.push(...cloned);
+            showToast(`${t("stockAppendedToast")} (${loaded.entry.name})`);
+          } else {
+            state.stocks = cloned;
+            state.activeStockId = loaded.entry.id;
+            showToast(`${t("stockLoadedToast")} (${loaded.entry.name})`);
+          }
+          markDirty();
+          renderSidebar();
+          recomputeAndRenderOutput();
+          return true;
+        } catch (err) {
+          showToast(`${t("storageErrPrefix")} ${err.message}`);
+          return false;
+        }
+      }
+
       function recomputeAndRenderOutput() {
-        const t0 = performance.now();
-        lastResult = api.computePlan(currentSolveInput());
-        lastSolveMs = Math.max(0.1, performance.now() - t0);
-        renderOutputPane();
         persistState();
+        const mySeq = ++solveSeq;
+        const t0 = performance.now();
+        callCompute(currentSolveInput())
+          .then((res) => {
+            if (mySeq !== solveSeq) return;
+            lastResult = res;
+            lastSolveMs = Math.max(0.1, performance.now() - t0);
+            renderOutputPane();
+          })
+          .catch((err) => {
+            if (mySeq !== solveSeq) return;
+            showToast(`${t("solverErrPrefix")} ${err.message}`);
+          });
+      }
+
+      function exportCurrentProjectJson() {
+        const slug =
+          (state.projectName || "cutlist")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "") || "cutlist";
+        downloadText(`${slug}.cutlist.json`, serializeProjectPayload(), "application/json");
+        showToast(t("savedToast"));
+      }
+
+      function triggerImportJsonFile() {
+        const fileInput = document.getElementById("input-load-json");
+        if (fileInput) {
+          fileInput.value = "";
+          fileInput.click();
+        }
       }
 
       function renderHeader() {
@@ -13853,6 +14672,8 @@ const $m$Main = (() => {
           )
           .join("");
 
+        const badgeText = api.isDesktop ? t("desktopBadge") : t("noAccount");
+
         el.innerHTML = `
           <div class="header-left">
             <div class="brand">
@@ -13864,7 +14685,7 @@ const $m$Main = (() => {
           t("projectPlaceholder")
         )}" aria-label="${esc(t("projectPlaceholder"))}" />
                 </div>
-                <p class="brand-sub">${esc(t("subtitle"))} · <span class="badge-soft">${esc(t("noAccount"))}</span></p>
+                <p class="brand-sub">${esc(t("subtitle"))} · <span class="badge-soft">${esc(badgeText)}</span></p>
               </div>
             </div>
           </div>
@@ -13884,11 +14705,13 @@ const $m$Main = (() => {
               <button class="${state.lang === "fr" ? "active" : ""}" data-lang="fr">FR</button>
             </div>
             <div class="header-actions">
-              <button class="btn-secondary" id="btn-save-json">${esc(t("saveJson"))}</button>
-              <button class="btn-secondary" id="btn-load-json">${esc(t("loadJson"))}</button>
+              <button class="btn-secondary ${state.dirty ? "is-dirty" : ""}" id="btn-save-project" title="Ctrl/Cmd+S">${esc(t("saveProject"))}${
+          state.dirty ? " •" : ""
+        }</button>
+              <button class="btn-secondary" id="btn-open-projects">${esc(t("projectsBtn"))} (${savedProjects.length})</button>
               <button class="btn-primary" id="btn-print">${esc(t("printPdf"))}</button>
               <button class="btn-ghost" id="btn-feedback">${esc(t("feedbackBtn"))}</button>
-              <button class="btn-pro" id="btn-pro">${esc(t("proBtn"))}</button>
+              ${api.isDesktop ? "" : `<button class="btn-pro" id="btn-pro">${esc(t("proBtn"))}</button>`}
               <input type="file" id="input-load-json" accept=".json,application/json" hidden />
             </div>
           </div>
@@ -13900,6 +14723,7 @@ const $m$Main = (() => {
           if (printHeading) {
             printHeading.textContent = `${t("printTitle")} · ${state.projectName}`;
           }
+          markDirty();
           persistState();
         });
 
@@ -13922,6 +14746,7 @@ const $m$Main = (() => {
         el.querySelectorAll("[data-unit]").forEach((btn) => {
           btn.addEventListener("click", () => {
             state.unit = normalizeUnit(btn.dataset.unit);
+            markDirty();
             renderAll();
           });
         });
@@ -13933,32 +14758,13 @@ const $m$Main = (() => {
           });
         });
 
-        el.querySelector("#btn-save-json")?.addEventListener("click", () => {
-          const payload = JSON.stringify(
-            {
-              version: 1,
-              projectName: state.projectName,
-              unit: state.unit,
-              settings: state.settings,
-              stocks: state.stocks,
-              parts: state.parts,
-            },
-            null,
-            2
-          );
-          const slug =
-            (state.projectName || "cutlist")
-              .normalize("NFD")
-              .replace(/[\u0300-\u036f]/g, "")
-              .toLowerCase()
-              .replace(/[^a-z0-9]+/g, "-")
-              .replace(/^-|-$/g, "") || "cutlist";
-          downloadText(`${slug}.cutlist.json`, payload, "application/json");
-          showToast(t("savedToast"));
+        el.querySelector("#btn-save-project")?.addEventListener("click", () => {
+          saveCurrentProject();
         });
 
+        el.querySelector("#btn-open-projects")?.addEventListener("click", openProjectsModal);
+
         const fileInput = el.querySelector("#input-load-json");
-        el.querySelector("#btn-load-json")?.addEventListener("click", () => fileInput?.click());
         fileInput?.addEventListener("change", (ev) => {
           const file = ev.target.files?.[0];
           if (!file) return;
@@ -13970,7 +14776,10 @@ const $m$Main = (() => {
                 throw new Error("Invalid");
               }
               state.unit = normalizeUnit(data.unit);
-              state.projectName = data.projectName || file.name.replace(/\.json$/i, "");
+              state.projectName = data.projectName || file.name.replace(/\.cutlist\.json$/i, "").replace(/\.json$/i, "");
+              state.activeProjectId = "";
+              state.activeStockId = "";
+              state.dirty = true;
               if (data.settings) state.settings = { ...state.settings, ...data.settings };
               state.stocks = data.stocks;
               state.parts = data.parts;
@@ -13985,6 +14794,67 @@ const $m$Main = (() => {
         el.querySelector("#btn-print")?.addEventListener("click", () => window.print());
         el.querySelector("#btn-feedback")?.addEventListener("click", openFeedbackModal);
         el.querySelector("#btn-pro")?.addEventListener("click", openProModal);
+      }
+
+      function renderStockLibraryBar() {
+        const bar = document.getElementById("stock-lib-bar");
+        if (!bar) return;
+
+        const optionsHtml =
+          savedStocks.length === 0
+            ? `<option value="">${esc(t("stockLibEmpty"))}</option>`
+            : `<option value="">${esc(t("stockLibPlaceholder"))} (${savedStocks.length})</option>` +
+              savedStocks
+                .map(
+                  (s) =>
+                    `<option value="${esc(s.id)}" ${state.activeStockId === s.id ? "selected" : ""}>${esc(s.name)}${
+                      s.summary ? ` (${esc(s.summary)})` : ""
+                    }</option>`
+                )
+                .join("");
+
+        bar.innerHTML = `
+          <div class="stock-lib-row">
+            <select class="stock-lib-select" id="stock-lib-select" ${savedStocks.length === 0 ? "disabled" : ""}>
+              ${optionsHtml}
+            </select>
+            <button class="btn-mini" id="btn-stock-load" title="${esc(t("stockLoadTip"))}" ${savedStocks.length === 0 ? "disabled" : ""}>${esc(
+          t("stockLoad")
+        )}</button>
+            <button class="btn-mini" id="btn-stock-append" title="${esc(t("stockAppendTip"))}" ${savedStocks.length === 0 ? "disabled" : ""}>+</button>
+          </div>
+          <div class="stock-lib-actions">
+            <button class="btn-mini btn-mini-accent" id="btn-stock-save">${esc(t("stockSaveBtn"))}</button>
+            <button class="btn-mini" id="btn-stock-reset" title="${esc(t("stockResetTip"))}">${esc(t("stockResetBtn"))}</button>
+            <button class="btn-mini" id="btn-stock-manage">${esc(t("stockManageBtn"))} (${savedStocks.length})</button>
+          </div>
+        `;
+
+        const sel = bar.querySelector("#stock-lib-select");
+        const getSelectedId = () => sel?.value || "";
+
+        bar.querySelector("#btn-stock-load")?.addEventListener("click", () => {
+          const id = getSelectedId();
+          if (id) loadSavedStockIntoProject(id, "replace");
+        });
+
+        bar.querySelector("#btn-stock-append")?.addEventListener("click", () => {
+          const id = getSelectedId();
+          if (id) loadSavedStockIntoProject(id, "append");
+        });
+
+        bar.querySelector("#btn-stock-save")?.addEventListener("click", openSaveStockModal);
+
+        bar.querySelector("#btn-stock-reset")?.addEventListener("click", () => {
+          state.stocks = [];
+          state.activeStockId = "";
+          markDirty();
+          renderSidebar();
+          recomputeAndRenderOutput();
+          showToast(t("stockClearedToast"));
+        });
+
+        bar.querySelector("#btn-stock-manage")?.addEventListener("click", openManageStocksModal);
       }
 
       function renderSidebar() {
@@ -14078,6 +14948,7 @@ const $m$Main = (() => {
                 <button class="btn-mini btn-mini-green" id="btn-add-offcut">${esc(t("addOffcut"))}</button>
               </div>
             </div>
+            <div class="stock-lib-bar" id="stock-lib-bar"></div>
             <div class="table-wrap">
               <table class="edit-table">
                 <thead>
@@ -14121,6 +14992,8 @@ const $m$Main = (() => {
           </section>
         `;
 
+        renderStockLibraryBar();
+
         // Bind shop settings (live recompute without re-rendering sidebar so focus stays intact)
         const bindDimSetting = (selector, field) => {
           const inp = el.querySelector(selector);
@@ -14129,6 +15002,7 @@ const $m$Main = (() => {
             if (parsed >= 0) {
               inp.classList.remove("invalid");
               state.settings[field] = parsed;
+              markDirty();
               recomputeAndRenderOutput();
             } else {
               inp.classList.add("invalid");
@@ -14146,6 +15020,7 @@ const $m$Main = (() => {
 
         el.querySelector("#set-priority")?.addEventListener("change", (ev) => {
           state.settings.prioritizeCutSimplicity = ev.target.value === "cuts";
+          markDirty();
           recomputeAndRenderOutput();
         });
 
@@ -14162,6 +15037,7 @@ const $m$Main = (() => {
             hasGrain: true,
             isOffcut: false,
           });
+          markDirty();
           renderSidebar();
           recomputeAndRenderOutput();
         });
@@ -14178,6 +15054,7 @@ const $m$Main = (() => {
             hasGrain: false,
             isOffcut: true,
           });
+          markDirty();
           renderSidebar();
           recomputeAndRenderOutput();
         });
@@ -14194,6 +15071,7 @@ const $m$Main = (() => {
             canRotate: true,
             banding: { top: false, bottom: false, left: false, right: false },
           });
+          markDirty();
           renderSidebar();
           recomputeAndRenderOutput();
         });
@@ -14226,6 +15104,7 @@ const $m$Main = (() => {
                 const c = parseFloat(inp.value);
                 stock.cost = Number.isFinite(c) && c >= 0 ? c : 0;
               }
+              markDirty();
               recomputeAndRenderOutput();
             });
             if (field === "length" || field === "width") {
@@ -14242,6 +15121,7 @@ const $m$Main = (() => {
             btn.addEventListener("click", () => {
               const field = btn.dataset.stoggle;
               state.stocks[idx][field] = !state.stocks[idx][field];
+              markDirty();
               renderSidebar();
               recomputeAndRenderOutput();
             });
@@ -14249,6 +15129,7 @@ const $m$Main = (() => {
 
           tr.querySelector("[data-sdel]")?.addEventListener("click", () => {
             state.stocks.splice(idx, 1);
+            markDirty();
             renderSidebar();
             recomputeAndRenderOutput();
           });
@@ -14277,6 +15158,7 @@ const $m$Main = (() => {
                 const n = parseInt(inp.value, 10);
                 part.qty = Number.isFinite(n) && n >= 1 ? n : 1;
               }
+              markDirty();
               recomputeAndRenderOutput();
             });
             if (field === "length" || field === "width") {
@@ -14294,6 +15176,7 @@ const $m$Main = (() => {
               const edge = btn.dataset.band;
               state.parts[idx].banding[edge] = !state.parts[idx].banding[edge];
               btn.classList.toggle("on", state.parts[idx].banding[edge]);
+              markDirty();
               recomputeAndRenderOutput();
             });
           });
@@ -14303,6 +15186,7 @@ const $m$Main = (() => {
               const field = btn.dataset.ptoggle;
               state.parts[idx][field] = !state.parts[idx][field];
               btn.classList.toggle("on", state.parts[idx][field]);
+              markDirty();
               recomputeAndRenderOutput();
             });
           });
@@ -14314,16 +15198,63 @@ const $m$Main = (() => {
               id: uid("part"),
               banding: { ...orig.banding },
             });
+            markDirty();
             renderSidebar();
             recomputeAndRenderOutput();
           });
 
           tr.querySelector("[data-pdel]")?.addEventListener("click", () => {
             state.parts.splice(idx, 1);
+            markDirty();
             renderSidebar();
             recomputeAndRenderOutput();
           });
         });
+      }
+
+      function showCutOverlayOnStage(rootEl, sIdx, cIdx) {
+        const stage = rootEl.querySelector(`[data-svg-stage="${sIdx}"]`);
+        const sheet = lastResult?.sheets.find((s) => s.sheetIndex === sIdx);
+        if (!stage || !sheet) return;
+        const layer = stage.querySelector(".cut-highlight-layer");
+        if (!layer) return;
+        if (cIdx > 0) {
+          const cutObj = sheet.cuts.find((c) => c.index === cIdx);
+          layer.innerHTML = cutObj ? cutObj.highlightOverlay : "";
+        } else {
+          layer.innerHTML = "";
+        }
+      }
+
+      function stepSheetCut(sIdx, dir, scrollToDiagram) {
+        const el = document.getElementById("output-pane");
+        const sheet = lastResult?.sheets.find((s) => s.sheetIndex === sIdx);
+        if (!el || !sheet || sheet.cutCount === 0) return;
+        const cur = Number(state.selectedCuts?.[sIdx] || 0);
+        let next = 0;
+        if (dir === "next") {
+          next = cur >= sheet.cutCount ? 1 : cur + 1;
+        } else if (dir === "prev") {
+          next = cur <= 1 ? sheet.cutCount : cur - 1;
+        } else if (typeof dir === "number") {
+          next = dir;
+        } else {
+          next = 0;
+        }
+        state.selectedCuts = state.selectedCuts || {};
+        state.selectedCuts[sIdx] = next;
+        renderOutputPane();
+        if (next > 0) {
+          const activeRow = el.querySelector(`.cut-step-row[data-sheet-idx="${sIdx}"][data-cut-idx="${next}"]`);
+          activeRow?.scrollIntoView?.({ block: "nearest" });
+          if (scrollToDiagram) {
+            const card = el.querySelector(`[data-sheet-card="${sIdx}"]`);
+            const rect = card?.getBoundingClientRect?.();
+            if (rect && (rect.top < 56 || rect.top > window.innerHeight * 0.65)) {
+              card.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        }
       }
 
       function renderOutputPane() {
@@ -14368,8 +15299,6 @@ const $m$Main = (() => {
                     state.selectedCuts[sh.sheetIndex] = selCutIdx;
                   }
                   const selCutObj = selCutIdx > 0 ? sh.cuts.find((c) => c.index === selCutIdx) : null;
-                  const initialSvg =
-                    selCutIdx > 0 ? api.renderSheetHighlight(currentSolveInput())(sh.sheetIndex)(selCutIdx) : sh.svg;
 
                   const cutRows = sh.cuts
                     .map(
@@ -14441,7 +15370,7 @@ const $m$Main = (() => {
                 </div>
 
                 <div class="svg-stage" data-svg-stage="${sh.sheetIndex}">
-                  ${initialSvg}
+                  ${sh.svg}
                 </div>
 
                 ${
@@ -14552,13 +15481,31 @@ const $m$Main = (() => {
               <label class="chk-pill"><input type="checkbox" data-render="showBanding" ${state.render.showBanding ? "checked" : ""} /> ${esc(t("showBanding"))}</label>
               <label class="chk-pill"><input type="checkbox" data-render="showGrain" ${state.render.showGrain ? "checked" : ""} /> ${esc(t("showGrain"))}</label>
             </div>
-            <span class="perf-pill mono" title="PureScript solver via purjs">${esc(lastResult.strategy)} · ${lastSolveMs.toFixed(1)} ms</span>
+            <div class="overlay-right">
+              ${
+                lastResult.sheets.length > 0
+                  ? `<button class="btn-mini btn-mini-green" id="btn-apply-cut-stock">${esc(t("applyCutBtn"))}</button>`
+                  : ""
+              }
+              <span class="perf-pill mono" title="${esc(api.engineLabel || "PureScript")}">${esc(lastResult.strategy)} · ${lastSolveMs.toFixed(1)} ms</span>
+            </div>
           </div>
 
           <div class="sheets-stack">
             ${sheetsHtml}
           </div>
         `;
+
+        // Re-apply currently pinned cut overlays cleanly inside each SVG's highlight layer
+        lastResult.sheets.forEach((sh) => {
+          const sel = Number(state.selectedCuts?.[sh.sheetIndex] || 0);
+          if (sel > 0) {
+            showCutOverlayOnStage(el, sh.sheetIndex, sel);
+          }
+        });
+
+        // Apply cut plan to stock button
+        el.querySelector("#btn-apply-cut-stock")?.addEventListener("click", openApplyCutModal);
 
         // Overlay toggles
         el.querySelectorAll("[data-render]").forEach((chk) => {
@@ -14605,78 +15552,48 @@ const $m$Main = (() => {
                 isOffcut: true,
               });
             });
+            markDirty();
             renderSidebar();
             recomputeAndRenderOutput();
             showToast(t("offcutsAddedToast"));
           });
         });
 
-        // Interactive cut selection (click to pin/lock + smooth scroll to diagram) & hover preview
-        function showCutOnSvg(sIdx, cIdx) {
-          const stage = el.querySelector(`[data-svg-stage="${sIdx}"]`);
-          const sheet = lastResult?.sheets.find((s) => s.sheetIndex === sIdx);
-          if (!stage || !sheet) return;
-          stage.innerHTML = cIdx > 0 ? api.renderSheetHighlight(currentSolveInput())(sIdx)(cIdx) : sheet.svg;
-        }
-
-        function selectCut(sIdx, nextIdx, scrollToDiagram) {
-          state.selectedCuts = state.selectedCuts || {};
-          state.selectedCuts[sIdx] = nextIdx;
-          renderOutputPane();
-          if (nextIdx > 0) {
-            const activeRow = el.querySelector(`.cut-step-row[data-sheet-idx="${sIdx}"][data-cut-idx="${nextIdx}"]`);
-            activeRow?.scrollIntoView?.({ block: "nearest" });
-            if (scrollToDiagram) {
-              const card = el.querySelector(`[data-sheet-card="${sIdx}"]`);
-              const rect = card?.getBoundingClientRect?.();
-              if (rect && (rect.top < 56 || rect.top > window.innerHeight * 0.65)) {
-                card.scrollIntoView({ behavior: "smooth", block: "start" });
-              }
-            }
-          }
-        }
-
+        // Stepper arrows
         el.querySelectorAll("[data-step-dir]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const sIdx = Number(btn.dataset.stepSheet);
-            const dir = btn.dataset.stepDir;
-            const sheet = lastResult?.sheets.find((s) => s.sheetIndex === sIdx);
-            if (!sheet || sheet.cutCount === 0) return;
-            const cur = Number(state.selectedCuts?.[sIdx] || 0);
-            let next = 0;
-            if (dir === "next") {
-              next = cur >= sheet.cutCount ? 1 : cur + 1;
-            } else if (dir === "prev") {
-              next = cur <= 1 ? sheet.cutCount : cur - 1;
-            } else {
-              next = 0;
-            }
-            selectCut(sIdx, next, false);
+            stepSheetCut(sIdx, btn.dataset.stepDir, false);
           });
         });
 
+        // Click to pin & instant 0ms hover preview via pre-rendered PureScript highlightOverlay
         el.querySelectorAll(".cut-step-row").forEach((row) => {
           const sIdx = Number(row.dataset.sheetIdx);
           const cIdx = Number(row.dataset.cutIdx);
           row.addEventListener("click", () => {
             const cur = Number(state.selectedCuts?.[sIdx] || 0);
             const next = cur === cIdx ? 0 : cIdx;
-            selectCut(sIdx, next, true);
+            stepSheetCut(sIdx, next, true);
           });
           row.addEventListener("mouseenter", () => {
-            showCutOnSvg(sIdx, cIdx);
+            showCutOverlayOnStage(el, sIdx, cIdx);
           });
           row.addEventListener("mouseleave", () => {
             const pinned = Number(state.selectedCuts?.[sIdx] || 0);
-            showCutOnSvg(sIdx, pinned);
+            showCutOverlayOnStage(el, sIdx, pinned);
           });
         });
       }
 
-      function showModal(innerHtml, wireFn) {
+      // ===========================================================================
+      // Modals (zero window.prompt / window.confirm for seamless Web & Tauri UX)
+      // ===========================================================================
+
+      function showModal(innerHtml, wireFn, extraClass) {
         const modal = document.getElementById("csv-modal");
         if (!modal) return;
-        modal.innerHTML = `<div class="modal-backdrop"><div class="modal-box">${innerHtml}</div></div>`;
+        modal.innerHTML = `<div class="modal-backdrop"><div class="modal-box ${extraClass || ""}">${innerHtml}</div></div>`;
         modal.hidden = false;
         const close = () => {
           modal.hidden = true;
@@ -14686,6 +15603,587 @@ const $m$Main = (() => {
           if (ev.target.classList.contains("modal-backdrop")) close();
         });
         wireFn(modal, close);
+      }
+
+      function openSaveStockModal() {
+        if (state.stocks.length === 0) {
+          showToast(t("stockEmptyWarn"));
+          return;
+        }
+        const existing = savedStocks.find((s) => s.id === state.activeStockId);
+        const defaultName = existing ? existing.name : `${state.projectName || "Stock"}`;
+        showModal(
+          `
+            <h3>${esc(t("stockSaveModalTitle"))}</h3>
+            <label class="modal-field">
+              <span>${esc(t("stockSaveNameLabel"))}</span>
+              <input type="text" id="stock-save-name" value="${esc(defaultName)}" placeholder="${esc(t("stockSavePlaceholder"))}" />
+            </label>
+            <p class="muted small">${state.stocks.length} ${esc(t("stocksCount"))} (${esc(buildStockSummary(state.stocks))})</p>
+            <p class="modal-err" id="stock-save-err"></p>
+            <div class="modal-actions">
+              <button class="btn-secondary" id="stock-save-cancel">${esc(t("cancelBtn"))}</button>
+              ${
+                existing
+                  ? `<button class="btn-secondary" id="stock-save-new">${esc(t("stockSaveAsNew"))}</button>
+                     <button class="btn-primary" id="stock-save-update">${esc(t("stockSaveUpdate"))}</button>`
+                  : `<button class="btn-primary" id="stock-save-new">${esc(t("stockSaveBtn"))}</button>`
+              }
+            </div>
+          `,
+          (modal, close) => {
+            const nameInp = modal.querySelector("#stock-save-name");
+            const errEl = modal.querySelector("#stock-save-err");
+            nameInp?.focus();
+            nameInp?.select();
+
+            const doSave = async (targetId) => {
+              const name = (nameInp?.value || "").trim();
+              if (!name) {
+                if (errEl) errEl.textContent = t("stockNameReqWarn");
+                return;
+              }
+              try {
+                const saved = await store.saveStock({
+                  id: targetId,
+                  name,
+                  summary: buildStockSummary(state.stocks),
+                  payload: serializeStockPayload(name, state.stocks),
+                });
+                state.activeStockId = saved.id;
+                persistState();
+                savedStocks = await store.listStocks();
+                renderStockLibraryBar();
+                close();
+                showToast(`${t("stockSavedToast")} : ${saved.name}`);
+              } catch (err) {
+                if (errEl) errEl.textContent = `${t("storageErrPrefix")} ${err.message}`;
+              }
+            };
+
+            modal.querySelector("#stock-save-cancel")?.addEventListener("click", close);
+            modal.querySelector("#stock-save-update")?.addEventListener("click", () => doSave(existing.id));
+            modal.querySelector("#stock-save-new")?.addEventListener("click", () => doSave(""));
+          }
+        );
+      }
+
+      function openManageStocksModal() {
+        let renameId = "";
+        let confirmDelId = "";
+
+        const renderList = (modal, close) => {
+          const listHtml =
+            savedStocks.length === 0
+              ? `<p class="muted small empty-list-msg">${esc(t("stocksModalEmpty"))}</p>`
+              : `<div class="lib-list">
+                  ${savedStocks
+                    .map((s) => {
+                      const isRenaming = renameId === s.id;
+                      const isDelConfirm = confirmDelId === s.id;
+                      return `
+                      <div class="lib-row" data-stk-row="${esc(s.id)}">
+                        <div class="lib-row-main">
+                          ${
+                            isRenaming
+                              ? `<div class="inline-rename">
+                                  <input type="text" class="in-text" data-rename-input="${esc(s.id)}" value="${esc(s.name)}" />
+                                  <button class="btn-mini btn-mini-accent" data-rename-ok="${esc(s.id)}">${esc(t("okBtn"))}</button>
+                                  <button class="btn-mini" data-rename-cancel>${esc(t("cancelBtn"))}</button>
+                                </div>`
+                              : `<div class="lib-row-title">
+                                  <strong>${esc(s.name)}</strong>
+                                  ${state.activeStockId === s.id ? `<span class="tag-green">${esc(t("projectsActiveTag"))}</span>` : ""}
+                                </div>
+                                <div class="lib-row-meta muted small">${esc(s.summary)}${s.updatedAt ? ` · ${esc(formatIsoDate(s.updatedAt, state.lang))}` : ""}</div>`
+                          }
+                        </div>
+                        <div class="lib-row-actions">
+                          <button class="btn-mini btn-mini-accent" data-stk-load="${esc(s.id)}">${esc(t("stockLoad"))}</button>
+                          <button class="btn-mini" data-stk-append="${esc(s.id)}" title="${esc(t("stockAppendTip"))}">+</button>
+                          <button class="btn-mini" data-stk-rename="${esc(s.id)}">${esc(t("projectsRename"))}</button>
+                          <button class="btn-mini ${isDelConfirm ? "btn-mini-danger" : ""}" data-stk-del="${esc(s.id)}">${esc(
+                        isDelConfirm ? t("projectsConfirmDelete") : t("projectsDelete")
+                      )}</button>
+                        </div>
+                      </div>`;
+                    })
+                    .join("")}
+                </div>`;
+
+          const box = modal.querySelector(".modal-box");
+          if (!box) return;
+          box.innerHTML = `
+            <div class="modal-head">
+              <h3>${esc(t("stocksModalTitle"))} (${savedStocks.length})</h3>
+              <button class="btn-mini btn-mini-accent" id="stk-modal-save-cur">${esc(t("stockSaveBtn"))}</button>
+            </div>
+            ${listHtml}
+            <div class="modal-actions" style="margin-top: 14px;">
+              <button class="btn-primary" id="stk-modal-close">${esc(t("closeBtn"))}</button>
+            </div>
+          `;
+
+          box.querySelector("#stk-modal-close")?.addEventListener("click", close);
+          box.querySelector("#stk-modal-save-cur")?.addEventListener("click", () => {
+            close();
+            openSaveStockModal();
+          });
+
+          box.querySelectorAll("[data-stk-load]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              await loadSavedStockIntoProject(btn.dataset.stkLoad, "replace");
+              close();
+            });
+          });
+
+          box.querySelectorAll("[data-stk-append]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              await loadSavedStockIntoProject(btn.dataset.stkAppend, "append");
+              close();
+            });
+          });
+
+          box.querySelectorAll("[data-stk-rename]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              renameId = btn.dataset.stkRename;
+              confirmDelId = "";
+              renderList(modal, close);
+              const inp = modal.querySelector(`[data-rename-input="${renameId}"]`);
+              inp?.focus();
+              inp?.select();
+            });
+          });
+
+          box.querySelector("[data-rename-cancel]")?.addEventListener("click", () => {
+            renameId = "";
+            renderList(modal, close);
+          });
+
+          box.querySelectorAll("[data-rename-ok]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const id = btn.dataset.renameOk;
+              const inp = modal.querySelector(`[data-rename-input="${id}"]`);
+              const newName = (inp?.value || "").trim();
+              if (!newName) return;
+              try {
+                const loaded = await store.loadStock(id);
+                if (loaded && loaded.found) {
+                  const data = JSON.parse(loaded.payload);
+                  data.name = newName;
+                  await store.saveStock({
+                    id,
+                    name: newName,
+                    summary: loaded.entry.summary,
+                    payload: JSON.stringify(data, null, 2),
+                  });
+                  savedStocks = await store.listStocks();
+                  renderStockLibraryBar();
+                  showToast(t("stockRenamedToast"));
+                }
+              } catch (err) {
+                showToast(`${t("storageErrPrefix")} ${err.message}`);
+              }
+              renameId = "";
+              renderList(modal, close);
+            });
+          });
+
+          box.querySelectorAll("[data-stk-del]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const id = btn.dataset.stkDel;
+              if (confirmDelId !== id) {
+                confirmDelId = id;
+                renameId = "";
+                renderList(modal, close);
+                return;
+              }
+              try {
+                await store.deleteStock(id);
+                if (state.activeStockId === id) {
+                  state.activeStockId = "";
+                  persistState();
+                }
+                savedStocks = await store.listStocks();
+                renderStockLibraryBar();
+                showToast(t("stockDeletedToast"));
+              } catch (err) {
+                showToast(`${t("storageErrPrefix")} ${err.message}`);
+              }
+              confirmDelId = "";
+              renderList(modal, close);
+            });
+          });
+        };
+
+        showModal("", renderList, "modal-wide");
+      }
+
+      function openApplyCutModal() {
+        if (!lastResult || lastResult.sheets.length === 0) return;
+        // Count consumption by stockId across sheets
+        const usedByStockId = new Map();
+        lastResult.sheets.forEach((sh) => {
+          usedByStockId.set(sh.stockId, (usedByStockId.get(sh.stockId) || 0) + 1);
+        });
+
+        const finiteChanges = [];
+        state.stocks.forEach((s) => {
+          const used = usedByStockId.get(s.id) || 0;
+          if (used > 0 && s.qty > 0) {
+            const remaining = Math.max(0, s.qty - used);
+            finiteChanges.push({ stock: s, used, remaining });
+          }
+        });
+
+        const allReusableOffcuts = [];
+        lastResult.sheets.forEach((sh) => {
+          sh.reusableOffcuts.forEach((o, i) => {
+            allReusableOffcuts.push({
+              label: `${sh.stockLabel} (${state.lang === "fr" ? "Chute" : "Offcut"} ${i + 1})`,
+              length: o.w,
+              width: o.h,
+              dimText: o.dimText,
+              hasGrain: sh.hasGrain,
+            });
+          });
+        });
+
+        const changesHtml =
+          finiteChanges.length === 0
+            ? `<p class="muted small">${esc(t("applyCutNoFinite"))}</p>`
+            : `<p class="small bold" style="margin: 8px 0 4px;">${esc(t("applyCutDeductTitle"))} :</p>
+               <ul class="pro-list">
+                 ${finiteChanges
+                   .map(
+                     (ch) =>
+                       `<li><strong>−${ch.used}</strong> × ${esc(ch.stock.label)} (${
+                         ch.remaining > 0 ? `${ch.remaining} ${esc(t("applyCutRemain"))}` : `<em>${esc(t("applyCutExhausted"))}</em>`
+                       })</li>`
+                   )
+                   .join("")}
+               </ul>`;
+
+        const libOptionsHtml =
+          savedStocks.length > 0
+            ? `<label class="modal-field" style="margin-top: 10px;">
+                 <span>${esc(t("applyCutSaveLibLabel"))}</span>
+                 <select id="apply-cut-lib-target">
+                   <option value="">${esc(t("applyCutSaveLibNone"))}</option>
+                   ${savedStocks
+                     .map(
+                       (s) =>
+                         `<option value="${esc(s.id)}" ${state.activeStockId === s.id ? "selected" : ""}>${esc(s.name)}</option>`
+                     )
+                     .join("")}
+                 </select>
+               </label>`
+            : "";
+
+        showModal(
+          `
+            <h3>${esc(t("applyCutTitle"))}</h3>
+            <p class="muted small">${esc(t("applyCutIntro"))}</p>
+            ${changesHtml}
+            ${
+              allReusableOffcuts.length > 0
+                ? `<label class="chk-pill" style="margin-top: 10px;">
+                     <input type="checkbox" id="apply-cut-add-offcuts" checked />
+                     <span>${esc(t("applyCutAddOffcuts"))} (${allReusableOffcuts.length})</span>
+                   </label>`
+                : ""
+            }
+            ${libOptionsHtml}
+            <div class="modal-actions" style="margin-top: 14px;">
+              <button class="btn-secondary" id="apply-cut-cancel">${esc(t("cancelBtn"))}</button>
+              <button class="btn-primary" id="apply-cut-confirm">${esc(t("applyCutConfirm"))}</button>
+            </div>
+          `,
+          (modal, close) => {
+            modal.querySelector("#apply-cut-cancel")?.addEventListener("click", close);
+            modal.querySelector("#apply-cut-confirm")?.addEventListener("click", async () => {
+              const addOffcuts = Boolean(modal.querySelector("#apply-cut-add-offcuts")?.checked);
+              const libTargetId = modal.querySelector("#apply-cut-lib-target")?.value || "";
+
+              const nextStocks = [];
+              state.stocks.forEach((s) => {
+                const used = usedByStockId.get(s.id) || 0;
+                if (used > 0 && s.qty > 0) {
+                  const rem = s.qty - used;
+                  if (rem > 0) {
+                    nextStocks.push({ ...s, qty: rem });
+                  }
+                } else {
+                  nextStocks.push({ ...s });
+                }
+              });
+
+              if (addOffcuts) {
+                allReusableOffcuts.forEach((o) => {
+                  nextStocks.unshift({
+                    id: uid("offcut"),
+                    label: o.label,
+                    length: o.length,
+                    width: o.width,
+                    qty: 1,
+                    cost: 0,
+                    hasGrain: o.hasGrain,
+                    isOffcut: true,
+                  });
+                });
+              }
+
+              state.stocks = nextStocks;
+              markDirty();
+
+              if (libTargetId) {
+                const targetEntry = savedStocks.find((s) => s.id === libTargetId);
+                if (targetEntry) {
+                  try {
+                    await store.saveStock({
+                      id: targetEntry.id,
+                      name: targetEntry.name,
+                      summary: buildStockSummary(state.stocks),
+                      payload: serializeStockPayload(targetEntry.name, state.stocks),
+                    });
+                    savedStocks = await store.listStocks();
+                  } catch (err) {
+                    showToast(`${t("storageErrPrefix")} ${err.message}`);
+                  }
+                }
+              }
+
+              close();
+              renderSidebar();
+              recomputeAndRenderOutput();
+              showToast(t("applyCutDoneToast"));
+            });
+          }
+        );
+      }
+
+      function openProjectsModal() {
+        let filterText = "";
+        let renameId = "";
+        let confirmDelId = "";
+        let showSaveAs = false;
+
+        const renderBody = (modal, close) => {
+          const box = modal.querySelector(".modal-box");
+          if (!box) return;
+
+          const q = filterText.trim().toLowerCase();
+          const filtered = q
+            ? savedProjects.filter((p) => p.name.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q))
+            : savedProjects;
+
+          const dirBanner = dataDir
+            ? `<p class="dir-banner mono small"><strong>${esc(t("projectsDirLabel"))}</strong> ${esc(dataDir)}</p>`
+            : `<p class="muted small" style="margin: 0 0 10px;">${esc(t("projectsBrowserHint"))}</p>`;
+
+          const saveAsBar = showSaveAs
+            ? `<div class="save-as-bar">
+                 <input type="text" class="in-text" id="proj-save-as-input" value="${esc(state.projectName)} ${esc(t("copySuffix"))}" placeholder="${esc(
+                t("projectsSaveAsPlaceholder")
+              )}" />
+                 <button class="btn-mini btn-mini-accent" id="proj-save-as-ok">${esc(t("okBtn"))}</button>
+                 <button class="btn-mini" id="proj-save-as-cancel">${esc(t("cancelBtn"))}</button>
+               </div>`
+            : "";
+
+          const listHtml =
+            filtered.length === 0
+              ? `<p class="muted small empty-list-msg">${esc(t("projectsModalEmpty"))}</p>`
+              : `<div class="lib-list">
+                  ${filtered
+                    .map((p) => {
+                      const isRenaming = renameId === p.id;
+                      const isDelConfirm = confirmDelId === p.id;
+                      const isActive = state.activeProjectId === p.id;
+                      return `
+                      <div class="lib-row ${isActive ? "is-active" : ""}">
+                        <div class="lib-row-main">
+                          ${
+                            isRenaming
+                              ? `<div class="inline-rename">
+                                  <input type="text" class="in-text" data-proj-rename-input="${esc(p.id)}" value="${esc(p.name)}" />
+                                  <button class="btn-mini btn-mini-accent" data-proj-rename-ok="${esc(p.id)}">${esc(t("okBtn"))}</button>
+                                  <button class="btn-mini" data-proj-rename-cancel>${esc(t("cancelBtn"))}</button>
+                                </div>`
+                              : `<div class="lib-row-title">
+                                  <strong>${esc(p.name)}</strong>
+                                  ${isActive ? `<span class="tag-green">${esc(t("projectsActiveTag"))}</span>` : ""}
+                                </div>
+                                <div class="lib-row-meta muted small">${esc(p.summary)}${p.updatedAt ? ` · ${esc(formatIsoDate(p.updatedAt, state.lang))}` : ""}</div>`
+                          }
+                        </div>
+                        <div class="lib-row-actions">
+                          <button class="btn-mini btn-mini-accent" data-proj-open="${esc(p.id)}">${esc(t("projectsOpen"))}</button>
+                          <button class="btn-mini" data-proj-dup="${esc(p.id)}">${esc(t("projectsDuplicate"))}</button>
+                          <button class="btn-mini" data-proj-rename="${esc(p.id)}">${esc(t("projectsRename"))}</button>
+                          <button class="btn-mini ${isDelConfirm ? "btn-mini-danger" : ""}" data-proj-del="${esc(p.id)}">${esc(
+                        isDelConfirm ? t("projectsConfirmDelete") : t("projectsDelete")
+                      )}</button>
+                        </div>
+                      </div>`;
+                    })
+                    .join("")}
+                </div>`;
+
+          box.innerHTML = `
+            <div class="modal-head">
+              <h3>${esc(t("projectsModalTitle"))} (${savedProjects.length})</h3>
+              <div class="head-btns">
+                <button class="btn-mini btn-mini-accent" id="proj-modal-save-as">${esc(t("projectsSaveAs"))}</button>
+                <button class="btn-mini" id="proj-modal-export">${esc(t("saveJson"))}</button>
+                <button class="btn-mini" id="proj-modal-import">${esc(t("loadJson"))}</button>
+              </div>
+            </div>
+            ${dirBanner}
+            ${saveAsBar}
+            ${
+              savedProjects.length >= 4
+                ? `<input type="text" class="in-text proj-search-input" id="proj-search-input" value="${esc(filterText)}" placeholder="${esc(
+                    t("projectsSearchPlaceholder")
+                  )}" />`
+                : ""
+            }
+            ${listHtml}
+            <div class="modal-actions" style="margin-top: 14px;">
+              <button class="btn-primary" id="proj-modal-close">${esc(t("closeBtn"))}</button>
+            </div>
+          `;
+
+          box.querySelector("#proj-modal-close")?.addEventListener("click", close);
+          box.querySelector("#proj-modal-export")?.addEventListener("click", exportCurrentProjectJson);
+          box.querySelector("#proj-modal-import")?.addEventListener("click", () => {
+            close();
+            triggerImportJsonFile();
+          });
+
+          box.querySelector("#proj-modal-save-as")?.addEventListener("click", () => {
+            showSaveAs = !showSaveAs;
+            renderBody(modal, close);
+            const inp = box.querySelector("#proj-save-as-input");
+            inp?.focus();
+            inp?.select();
+          });
+
+          box.querySelector("#proj-save-as-cancel")?.addEventListener("click", () => {
+            showSaveAs = false;
+            renderBody(modal, close);
+          });
+
+          box.querySelector("#proj-save-as-ok")?.addEventListener("click", async () => {
+            const inp = box.querySelector("#proj-save-as-input");
+            const val = (inp?.value || "").trim();
+            if (!val) return;
+            await saveCurrentProject(val);
+            showSaveAs = false;
+            renderBody(modal, close);
+          });
+
+          box.querySelector("#proj-search-input")?.addEventListener("input", (ev) => {
+            filterText = ev.target.value;
+            renderBody(modal, close);
+            const inp = box.querySelector("#proj-search-input");
+            if (inp) {
+              inp.focus();
+              inp.setSelectionRange(filterText.length, filterText.length);
+            }
+          });
+
+          box.querySelectorAll("[data-proj-open]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const ok = await openSavedProject(btn.dataset.projOpen, false);
+              if (ok) close();
+            });
+          });
+
+          box.querySelectorAll("[data-proj-dup]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const ok = await openSavedProject(btn.dataset.projDup, true);
+              if (ok) close();
+            });
+          });
+
+          box.querySelectorAll("[data-proj-rename]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              renameId = btn.dataset.projRename;
+              confirmDelId = "";
+              renderBody(modal, close);
+              const inp = box.querySelector(`[data-proj-rename-input="${renameId}"]`);
+              inp?.focus();
+              inp?.select();
+            });
+          });
+
+          box.querySelector("[data-proj-rename-cancel]")?.addEventListener("click", () => {
+            renameId = "";
+            renderBody(modal, close);
+          });
+
+          box.querySelectorAll("[data-proj-rename-ok]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const id = btn.dataset.projRenameOk;
+              const inp = box.querySelector(`[data-proj-rename-input="${id}"]`);
+              const newName = (inp?.value || "").trim();
+              if (!newName) return;
+              try {
+                const loaded = await store.loadProject(id);
+                if (loaded && loaded.found) {
+                  const data = JSON.parse(loaded.payload);
+                  data.projectName = newName;
+                  await store.saveProject({
+                    id,
+                    name: newName,
+                    summary: loaded.entry.summary,
+                    payload: JSON.stringify(data, null, 2),
+                  });
+                  if (state.activeProjectId === id) {
+                    state.projectName = newName;
+                    renderHeader();
+                  }
+                  savedProjects = await store.listProjects();
+                  updateSaveButtonBadge();
+                  showToast(t("projectsRenamedToast"));
+                }
+              } catch (err) {
+                showToast(`${t("storageErrPrefix")} ${err.message}`);
+              }
+              renameId = "";
+              renderBody(modal, close);
+            });
+          });
+
+          box.querySelectorAll("[data-proj-del]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const id = btn.dataset.projDel;
+              if (confirmDelId !== id) {
+                confirmDelId = id;
+                renameId = "";
+                renderBody(modal, close);
+                return;
+              }
+              try {
+                await store.deleteProject(id);
+                if (state.activeProjectId === id) {
+                  state.activeProjectId = "";
+                  persistState();
+                }
+                savedProjects = await store.listProjects();
+                updateSaveButtonBadge();
+                showToast(t("projectsDeletedToast"));
+              } catch (err) {
+                showToast(`${t("storageErrPrefix")} ${err.message}`);
+              }
+              confirmDelId = "";
+              renderBody(modal, close);
+            });
+          });
+        };
+
+        showModal("", renderBody, "modal-wide");
       }
 
       function openCsvModal() {
@@ -14711,6 +16209,7 @@ const $m$Main = (() => {
                 return;
               }
               state.parts.push(...parsed);
+              markDirty();
               close();
               renderSidebar();
               recomputeAndRenderOutput();
@@ -14763,6 +16262,25 @@ const $m$Main = (() => {
         );
       }
 
+      // Global keyboard shortcuts (Ctrl/Cmd+S to save, Left/Right arrows to step cuts)
+      window.addEventListener("keydown", (ev) => {
+        if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "s") {
+          ev.preventDefault();
+          saveCurrentProject();
+          return;
+        }
+        const tag = (ev.target?.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (!document.getElementById("csv-modal")?.hidden) return;
+        if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+          const firstSheet = lastResult?.sheets?.[0];
+          if (firstSheet && firstSheet.cutCount > 0) {
+            ev.preventDefault();
+            stepSheetCut(firstSheet.sheetIndex, ev.key === "ArrowRight" ? "next" : "prev", false);
+          }
+        }
+      });
+
       function renderAll() {
         renderHeader();
         renderSidebar();
@@ -14770,201 +16288,42 @@ const $m$Main = (() => {
       }
 
       renderAll();
+      refreshLibraries();
     };
 
-    return { mountApp: mountApp };
+    return { makeBrowserStorage: makeBrowserStorage, mountApp: mountApp };
   })();
-  const parseUnit = ($clause0) => {
-    if ($clause0 === "imperial") {
-      return $m$Cutlist_Types.Imperial;
-    }
-    if ($clause0 === "cm") {
-      return $m$Cutlist_Types.Centimeters;
-    }
-    return $m$Cutlist_Types.Metric;
+  return { makeBrowserStorage: $foreign.makeBrowserStorage, mountApp: $foreign.mountApp };
+})();
+
+const $m$Main = (() => {
+  const main = () => {
+    const storage = $m$Cutlist_App.makeBrowserStorage();
+    return $m$Cutlist_App.mountApp({ isDesktop: false, engineLabel: "PureScript / purjs", getPresets: (_unused4) => {
+      const $arr = $m$Cutlist_Presets.allPresets;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = $m$Cutlist_Engine.fromPreset($arr[$i]);
+      }
+      return $res;
+    }, formatDim: (u) => (d) => $m$Cutlist_Format.formatDim$u(u === "imperial" ? $m$Cutlist_Types.Imperial : u === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric, d), formatDimBare: (u) => (d) => $m$Cutlist_Format.formatDimBare$u(u === "imperial" ? $m$Cutlist_Types.Imperial : u === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric, d), parseDim: (u) => (s) => {
+      const $0 = $m$Cutlist_Format.parseDim$u(u === "imperial" ? $m$Cutlist_Types.Imperial : u === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric, s);
+      if ($0 === $m$Data_Maybe.Nothing) {
+        return -1;
+      }
+      return $0._1;
+    }, parseCsv: (u) => (idx) => (raw) => {
+      const $arr = $m$Cutlist_Export.parsePartsCsv$u(u === "imperial" ? $m$Cutlist_Types.Imperial : u === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric, idx, raw);
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = $m$Cutlist_Engine.fromPartSpec($arr[$i]);
+      }
+      return $res;
+    }, computePlanAsync: (inp) => (onOk) => (_unused24) => onOk($m$Cutlist_Engine.computePlanJs(inp)), storage })();
   };
-  const showUnit = ($clause0) => {
-    if ($clause0 === 0 /* Metric */) {
-      return "metric";
-    }
-    if ($clause0 === 1 /* Centimeters */) {
-      return "cm";
-    }
-    if ($clause0 === 2 /* Imperial */) {
-      return "imperial";
-    }
-    $runtime.fail();
-  };
-  const toStockSheet = (s) => ({ id: s.id, label: s.label, length: s.length, width: s.width, qty: s.qty <= 0 ? $m$Data_Maybe.Nothing : { _1: s.qty }, cost: s.cost, hasGrain: s.hasGrain, isOffcut: s.isOffcut });
-  const fromStockSheet = (s) => ({ id: s.id, label: s.label, length: s.length, width: s.width, qty: s.qty === $m$Data_Maybe.Nothing ? 0 : s.qty._1, cost: s.cost, hasGrain: s.hasGrain, isOffcut: s.isOffcut });
-  const toPartSpec = (p) => ({ id: p.id, label: p.label, length: p.length, width: p.width, qty: p.qty, canRotate: p.canRotate, banding: p.banding });
-  const fromPartSpec = (p) => ({ id: p.id, label: p.label, length: p.length, width: p.width, qty: p.qty, canRotate: p.canRotate, banding: p.banding });
-  const toSettings = (s) => ({ kerf: s.kerf, trim: s.trim, trimOffcuts: s.trimOffcuts, minOffcutDim: s.minOffcutDim, prioritizeCutSimplicity: s.prioritizeCutSimplicity });
-  const fromPreset = (pr) => ({ id: pr.id, nameEn: pr.nameEn, nameFr: pr.nameFr, descEn: pr.descEn, descFr: pr.descFr, unit: (() => {
-    if (pr.unit === 0 /* Metric */) {
-      return "metric";
-    }
-    if (pr.unit === 1 /* Centimeters */) {
-      return "cm";
-    }
-    if (pr.unit === 2 /* Imperial */) {
-      return "imperial";
-    }
-    $runtime.fail();
-  })(), settings: pr.settings, stocks: (() => {
-    const $arr = pr.stocks;
-    const $len = $arr.length;
-    const $res = new Array($len);
-    for (let $i = 0; $i < $len; $i = $i + 1) {
-      $res[$i] = fromStockSheet($arr[$i]);
-    }
-    return $res;
-  })(), parts: (() => {
-    const $arr = pr.parts;
-    const $len = $arr.length;
-    const $res = new Array($len);
-    for (let $i = 0; $i < $len; $i = $i + 1) {
-      $res[$i] = fromPartSpec($arr[$i]);
-    }
-    return $res;
-  })() });
-  const toJsCut$u = (unit, c) => ({ index: c.index, seqNum: c.seqNum, orientation: (() => {
-    if (c.orientation === 0 /* Horizontal */) {
-      return "horizontal";
-    }
-    if (c.orientation === 1 /* Vertical */) {
-      return "vertical";
-    }
-    $runtime.fail();
-  })(), position: c.position, positionText: $m$Cutlist_Format.formatDim$u(unit, c.position), measureFromEdge: c.measureFromEdge, fenceText: $m$Cutlist_Format.formatDim$u(unit, c.measureFromEdge), span: c.span, spanText: $m$Cutlist_Format.formatDim$u(unit, c.span), regionText: $m$Cutlist_Format.formatDimBare$u(unit, c.region.w) + " × " + $m$Cutlist_Format.formatDim$u(unit, c.region.h), isTrim: c.isTrim });
-  const toJsCut = ($a0) => ($a1) => toJsCut$u($a0, $a1);
-  const toJsOffcut$u = (unit, o) => ({ x: o.rect.x, y: o.rect.y, w: o.rect.w, h: o.rect.h, dimText: $m$Cutlist_Format.formatDimBare$u(unit, o.rect.w) + " × " + $m$Cutlist_Format.formatDim$u(unit, o.rect.h), reusable: o.reusable });
-  const toJsOffcut = ($a0) => ($a1) => toJsOffcut$u($a0, $a1);
-  const toJsPlaced$u = (unit, p) => ({ partId: p.partId, instanceIndex: p.instanceIndex, label: p.label, w: p.w, h: p.h, dimText: $m$Cutlist_Format.formatDimBare$u(unit, p.w) + " × " + $m$Cutlist_Format.formatDim$u(unit, p.h), rotated: p.rotated });
-  const toJsPlaced = ($a0) => ($a1) => toJsPlaced$u($a0, $a1);
-  const toJsSheet$u = (unit, flags, hiCut, sheet) => {
-    const $mf$i0 = toJsOffcut(unit);
-    const $arr$i0 = sheet.offcuts;
-    const $len$i0 = $arr$i0.length;
-    const $res$i0 = new Array($len$i0);
-    for (let $i = 0; $i < $len$i0; $i = $i + 1) {
-      $res$i0[$i] = $mf$i0($arr$i0[$i]);
-    }
-    const jsOffcuts = $res$i0;
-    return { sheetIndex: sheet.sheetIndex, stockId: sheet.stockId, stockLabel: sheet.stockLabel, length: sheet.length, width: sheet.width, dimText: $m$Cutlist_Format.formatDimBare$u(unit, sheet.length) + " × " + $m$Cutlist_Format.formatDim$u(unit, sheet.width), trim: sheet.trim, cost: sheet.cost, hasGrain: sheet.hasGrain, isOffcut: sheet.isOffcut, efficiencyPct: sheet.efficiencyPct, efficiencyText: $m$Cutlist_Format.formatFixed1(sheet.efficiencyPct) + "%", cutLengthText: $m$Cutlist_Format.formatLinear$u(unit, sheet.cutLength / 10.0), partCount: sheet.parts.length, cutCount: sheet.cuts.length, svg: $m$Cutlist_Render.renderSheetSvg$u({ highlightCutIndex: hiCut, showBanding: flags.showBanding, showCuts: flags.showCuts, showGrain: flags.showGrain, showOffcuts: flags.showOffcuts, trimPrefix: flags.trimPrefix, unit }, sheet), dxf: $m$Cutlist_Export.exportSheetDxf$u(unit, sheet), parts: (() => {
-      const $mf = toJsPlaced(unit);
-      const $arr = sheet.parts;
-      const $len = $arr.length;
-      const $res = new Array($len);
-      for (let $i = 0; $i < $len; $i = $i + 1) {
-        $res[$i] = $mf($arr[$i]);
-      }
-      return $res;
-    })(), cuts: (() => {
-      const $mf = toJsCut(unit);
-      const $arr = sheet.cuts;
-      const $len = $arr.length;
-      const $res = new Array($len);
-      for (let $i = 0; $i < $len; $i = $i + 1) {
-        $res[$i] = $mf($arr[$i]);
-      }
-      return $res;
-    })(), offcuts: jsOffcuts, reusableOffcuts: (() => {
-      const $arr = jsOffcuts;
-      const $len = $arr.length;
-      const $res = [];
-      for (let $i = 0; $i < $len; $i = $i + 1) {
-        const $fe = $arr[$i];
-        const $w0 = $fe;
-        if ($w0.reusable) {
-          $res.push($fe);
-        }
-      }
-      return $res;
-    })() };
-  };
-  const toJsSheet = ($a0) => ($a1) => ($a2) => ($a3) => toJsSheet$u($a0, $a1, $a2, $a3);
-  const computePlanJs = (inp) => {
-    const unit = inp.unit === "imperial" ? $m$Cutlist_Types.Imperial : inp.unit === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric;
-    const plan = $m$Cutlist_Solver.solve$u({ kerf: inp.settings.kerf, trim: inp.settings.trim, trimOffcuts: inp.settings.trimOffcuts, minOffcutDim: inp.settings.minOffcutDim, prioritizeCutSimplicity: inp.settings.prioritizeCutSimplicity }, (() => {
-      const $arr = inp.stocks;
-      const $len = $arr.length;
-      const $res = new Array($len);
-      for (let $i = 0; $i < $len; $i = $i + 1) {
-        $res[$i] = toStockSheet($arr[$i]);
-      }
-      return $res;
-    })(), (() => {
-      const $arr = inp.parts;
-      const $len = $arr.length;
-      const $res = new Array($len);
-      for (let $i = 0; $i < $len; $i = $i + 1) {
-        $res[$i] = toPartSpec($arr[$i]);
-      }
-      return $res;
-    })());
-    return { strategy: plan.strategy._1, metrics: { sheetsUsed: plan.metrics.sheetsUsed, freshSheetsUsed: plan.metrics.freshSheetsUsed, offcutsUsed: plan.metrics.offcutsUsed, totalPartsRequested: plan.metrics.totalPartsRequested, totalPartsPlaced: plan.metrics.totalPartsPlaced, totalPartsUnplaced: plan.metrics.totalPartsUnplaced, efficiencyPct: plan.metrics.overallEfficiencyPct, efficiencyText: $m$Cutlist_Format.formatFixed1(plan.metrics.overallEfficiencyPct) + "%", usedAreaText: $m$Cutlist_Format.formatArea$u(unit, plan.metrics.totalUsedAreaMm2), wasteAreaText: $m$Cutlist_Format.formatArea$u(unit, plan.metrics.totalWasteAreaMm2), reusableOffcutAreaText: $m$Cutlist_Format.formatArea$u(unit, plan.metrics.totalReusableOffcutAreaMm2), totalCutCount: plan.metrics.totalCutCount, totalCutLengthText: $m$Cutlist_Format.formatLinear$u(unit, plan.metrics.totalCutLengthMm), totalEdgeBandingText: $m$Cutlist_Format.formatLinear$u(unit, plan.metrics.totalEdgeBandingMm), totalCost: plan.metrics.totalCost, totalCostText: $m$Cutlist_Format.formatFixed2(plan.metrics.totalCost) }, sheets: (() => {
-      const $mf = toJsSheet(unit)(inp.render)(0);
-      const $arr = plan.sheets;
-      const $len = $arr.length;
-      const $res = new Array($len);
-      for (let $i = 0; $i < $len; $i = $i + 1) {
-        $res[$i] = $mf($arr[$i]);
-      }
-      return $res;
-    })(), unplaced: plan.unplaced };
-  };
-  const renderSheetHighlightJs$u = (inp, sheetIdx, hiCut) => {
-    const $0 = inp.unit === "imperial" ? $m$Cutlist_Types.Imperial : inp.unit === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric;
-    const $1 = $m$Cutlist_Solver.solve$u({ kerf: inp.settings.kerf, trim: inp.settings.trim, trimOffcuts: inp.settings.trimOffcuts, minOffcutDim: inp.settings.minOffcutDim, prioritizeCutSimplicity: inp.settings.prioritizeCutSimplicity }, (() => {
-      const $arr = inp.stocks;
-      const $len = $arr.length;
-      const $res = new Array($len);
-      for (let $i = 0; $i < $len; $i = $i + 1) {
-        $res[$i] = toStockSheet($arr[$i]);
-      }
-      return $res;
-    })(), (() => {
-      const $arr = inp.parts;
-      const $len = $arr.length;
-      const $res = new Array($len);
-      for (let $i = 0; $i < $len; $i = $i + 1) {
-        $res[$i] = toPartSpec($arr[$i]);
-      }
-      return $res;
-    })()).sheets;
-    const $2 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (s) => s.sheetIndex === sheetIdx, $1);
-    if ($2 !== $m$Data_Maybe.Nothing) {
-      return $m$Cutlist_Render.renderSheetSvg$u({ highlightCutIndex: hiCut, showBanding: inp.render.showBanding, showCuts: inp.render.showCuts, showGrain: inp.render.showGrain, showOffcuts: inp.render.showOffcuts, trimPrefix: inp.render.trimPrefix, unit: $0 }, $1[$2._1]);
-    }
-    return "";
-  };
-  const renderSheetHighlightJs = ($a0) => ($a1) => ($a2) => renderSheetHighlightJs$u($a0, $a1, $a2);
-  const api = { getPresets: (_unused1) => {
-    const $arr = $m$Cutlist_Presets.allPresets;
-    const $len = $arr.length;
-    const $res = new Array($len);
-    for (let $i = 0; $i < $len; $i = $i + 1) {
-      $res[$i] = fromPreset($arr[$i]);
-    }
-    return $res;
-  }, formatDim: (u) => (d) => $m$Cutlist_Format.formatDim$u(u === "imperial" ? $m$Cutlist_Types.Imperial : u === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric, d), formatDimBare: (u) => (d) => $m$Cutlist_Format.formatDimBare$u(u === "imperial" ? $m$Cutlist_Types.Imperial : u === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric, d), parseDim: (u) => (s) => {
-    const $0 = $m$Cutlist_Format.parseDim$u(u === "imperial" ? $m$Cutlist_Types.Imperial : u === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric, s);
-    if ($0 === $m$Data_Maybe.Nothing) {
-      return -1;
-    }
-    return $0._1;
-  }, parseCsv: (u) => (idx) => (raw) => {
-    const $arr = $m$Cutlist_Export.parsePartsCsv$u(u === "imperial" ? $m$Cutlist_Types.Imperial : u === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric, idx, raw);
-    const $len = $arr.length;
-    const $res = new Array($len);
-    for (let $i = 0; $i < $len; $i = $i + 1) {
-      $res[$i] = fromPartSpec($arr[$i]);
-    }
-    return $res;
-  }, computePlan: computePlanJs, renderSheetHighlight: renderSheetHighlightJs };
-  const main = /*#__PURE__*/ $foreign.mountApp(api);
-  return { parseUnit: parseUnit, showUnit: showUnit, toStockSheet: toStockSheet, fromStockSheet: fromStockSheet, toPartSpec: toPartSpec, fromPartSpec: fromPartSpec, toSettings: toSettings, fromPreset: fromPreset, toJsCut: toJsCut, toJsOffcut: toJsOffcut, toJsPlaced: toJsPlaced, toJsSheet: toJsSheet, computePlanJs: computePlanJs, renderSheetHighlightJs: renderSheetHighlightJs, api: api, main: main, toJsCut$u: toJsCut$u, toJsOffcut$u: toJsOffcut$u, toJsPlaced$u: toJsPlaced$u, toJsSheet$u: toJsSheet$u, renderSheetHighlightJs$u: renderSheetHighlightJs$u, mountApp: $foreign.mountApp };
+  return { main: main };
 })();
 
 $m$Main.main();

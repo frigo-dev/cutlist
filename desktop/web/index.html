@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CutList</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header id="app-header" class="app-header no-print"></header>
+
+    <main class="workspace">
+      <aside id="sidebar" class="sidebar no-print"></aside>
+      <section id="output-pane" class="output-pane"></section>
+    </main>
+
+    <div id="csv-modal" hidden></div>
+    <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+    <script src="./tauri-transport.js"></script>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

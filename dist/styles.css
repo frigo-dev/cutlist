@@ -306,6 +306,190 @@ body {
   color: var(--green);
 }
 
+.btn-mini-danger {
+  border-color: var(--red);
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.btn-secondary.is-dirty {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+
+.btn-mini:disabled,
+select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Saved wood stocks library bar inside stock card */
+.stock-lib-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  margin-bottom: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.stock-lib-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stock-lib-select {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.stock-lib-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.overlay-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Wide library modals (projects & saved stocks) */
+.modal-box.modal-wide {
+  max-width: 640px;
+}
+
+.modal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.modal-head h3 {
+  margin: 0;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin: 8px 0;
+}
+
+.modal-field input,
+.modal-field select {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.dir-banner {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 9px;
+  margin: 0 0 10px;
+  word-break: break-all;
+}
+
+.save-as-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+}
+
+.proj-search-input {
+  margin-bottom: 8px;
+  padding: 6px 8px;
+}
+
+.lib-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.lib-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-alt);
+}
+
+.lib-row.is-active {
+  border-color: #93c9ab;
+  background: #f4fbf6;
+}
+
+.lib-row-main {
+  flex: 1;
+  min-width: 180px;
+}
+
+.lib-row-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+}
+
+.lib-row-meta {
+  margin-top: 2px;
+}
+
+.lib-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.inline-rename {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.empty-list-msg {
+  padding: 14px 10px;
+  text-align: center;
+  background: var(--surface-alt);
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+}
+
 /* Workspace layout */
 .workspace {
   display: grid;

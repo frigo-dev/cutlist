@@ -4,3 +4,7 @@ output/
 .mu-cache/
 node_modules/
 .DS_Store
+desktop/.octopurs/
+src-tauri/target/
+src-tauri/cutlist_backend/target/
+src-tauri/gen/

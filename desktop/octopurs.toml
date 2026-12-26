@@ -1,0 +1,7 @@
+entry = "MainDesktop"
+target = "browser"
+server = "rust"
+mode = "library"
+lib_name = "cutlist_backend"
+extra_sources = "../src/Cutlist/**/*.purs"
+trace = false

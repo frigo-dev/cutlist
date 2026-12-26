@@ -1,0 +1,22 @@
+[package]
+name = "cutlist-desktop"
+version = "1.3.0"
+description = "CutList: 100% offline 2D guillotine panel & lumber cut optimizer"
+authors = ["frigo-dev"]
+edition = "2021"
+
+[lib]
+name = "cutlist_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+cutlist_backend = { path = "cutlist_backend" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
