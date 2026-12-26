@@ -10,14 +10,18 @@ module Cutlist.App
 import Prelude
 
 import Cutlist.Engine
-  ( JsPart
+  ( JsBarResult1D
+  , JsPart
   , JsPart1D
   , JsPlan1DResult
   , JsPlanResult
   , JsPreset
   , JsPreset1D
+  , JsSheetResult
   , JsSolve1DInput
   , JsSolveInput
+  , JsStock
+  , JsStock1D
   , StorageEntry
   , StorageLoadResult
   , StorageSaveInput
@@ -50,6 +54,8 @@ type AppApi =
   , computePlan1DAsync :: JsSolve1DInput -> (JsPlan1DResult -> Effect Unit) -> (String -> Effect Unit) -> Effect Unit
   , exportPdf2DAsync :: JsSolveInput -> String -> String -> (String -> Effect Unit) -> (String -> Effect Unit) -> Effect Unit
   , exportPdf1DAsync :: JsSolve1DInput -> String -> String -> (String -> Effect Unit) -> (String -> Effect Unit) -> Effect Unit
+  , applyCutToStock2D :: Boolean -> String -> Array JsStock -> Array JsSheetResult -> Array JsStock
+  , applyCutToStock1D :: Boolean -> String -> Array JsStock1D -> Array JsBarResult1D -> Array JsStock1D
   , storage :: AppStorageApi
   }
 

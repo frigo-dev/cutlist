@@ -3285,45 +3285,15 @@ export const mountApp = (api) => () => {
         modal.querySelector("#apply-cut-confirm")?.addEventListener("click", async () => {
           const addOffcuts = Boolean(modal.querySelector("#apply-cut-add-offcuts")?.checked);
           const libTargetId = modal.querySelector("#apply-cut-lib-target")?.value || "";
+          const offcutWord = state.lang === "fr" ? "Chute" : "Offcut";
 
-          const nextStocks = [];
-          curStocks.forEach((s) => {
-            const used = usedByStockId.get(s.id) || 0;
-            if (used > 0 && s.qty > 0) {
-              const rem = s.qty - used;
-              if (rem > 0) {
-                nextStocks.push({ ...s, qty: rem });
-              }
-            } else {
-              nextStocks.push({ ...s });
-            }
-          });
-
-          if (addOffcuts) {
-            allReusableOffcuts.forEach((o) => {
-              if (is1D) {
-                nextStocks.unshift({
-                  id: uid("offcut1d"),
-                  label: o.label,
-                  length: o.length,
-                  qty: 1,
-                  cost: 0,
-                  isOffcut: true,
-                });
-              } else {
-                nextStocks.unshift({
-                  id: uid("offcut"),
-                  label: o.label,
-                  length: o.length,
-                  width: o.width,
-                  qty: 1,
-                  cost: 0,
-                  hasGrain: o.hasGrain,
-                  isOffcut: true,
-                });
-              }
-            });
-          }
+          const existingIds = new Set(curStocks.map((s) => s.id));
+          const computed = is1D
+            ? api.applyCutToStock1D(addOffcuts)(offcutWord)(curStocks)(usedUnits)
+            : api.applyCutToStock2D(addOffcuts)(offcutWord)(curStocks)(usedUnits);
+          const nextStocks = computed.map((s) =>
+            existingIds.has(s.id) ? { ...s } : { ...s, id: uid(is1D ? "offcut1d" : "offcut") }
+          );
 
           if (is1D) {
             state.stocks1d = nextStocks;

@@ -7,7 +7,9 @@ import Prelude
 
 import Cutlist.App (makeBrowserStorage, mountApp)
 import Cutlist.Engine
-  ( computePlan1DJs
+  ( applyCutToStock1D
+  , applyCutToStock2D
+  , computePlan1DJs
   , computePlanJs
   , exportPdf1DJs
   , exportPdf2DJs
@@ -40,5 +42,7 @@ main = do
     , computePlan1DAsync: \inp onOk _ -> onOk (computePlan1DJs inp)
     , exportPdf2DAsync: \inp lang name onOk _ -> onOk (exportPdf2DJs inp lang name)
     , exportPdf1DAsync: \inp lang name onOk _ -> onOk (exportPdf1DJs inp lang name)
+    , applyCutToStock2D
+    , applyCutToStock1D
     , storage
     }

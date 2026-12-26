@@ -42,6 +42,8 @@ module Cutlist.Engine
   , computePlan1DJs
   , exportPdf2DJs
   , exportPdf1DJs
+  , applyCutToStock2D
+  , applyCutToStock1D
   ) where
 
 import Prelude
@@ -87,6 +89,7 @@ import Cutlist.Types
   , UnplacedPart
   )
 import Data.Array as Array
+import Data.Foldable (foldl)
 import Data.Maybe (Maybe(..), fromMaybe)
 
 -- =============================================================================
@@ -658,3 +661,84 @@ exportPdf1DJs inp lang projectName =
     plan = solve1D inp.settings inp.stocks inp.parts
   in
     exportPlan1DPdf unit lang projectName plan
+
+-- =============================================================================
+-- Pure "Apply cut to stock" transitions (deduct finite stock, preserve unlimited,
+-- optionally reinject only reusable offcuts)
+-- =============================================================================
+
+countStockUsage :: forall r. String -> Array { stockId :: String | r } -> Int
+countStockUsage sid =
+  foldl (\acc item -> if item.stockId == sid then acc + 1 else acc) 0
+
+applyCutToStock2D :: Boolean -> String -> Array JsStock -> Array JsSheetResult -> Array JsStock
+applyCutToStock2D addOffcuts offcutWord stocks sheets =
+  let
+    deducted = Array.mapMaybe deductOne stocks
+    reinjected =
+      if addOffcuts then
+        Array.concatMap
+          (\sh ->
+            Array.mapWithIndex
+              (\i o ->
+                { id: "offcut-" <> show sh.sheetIndex <> "-" <> show (i + 1)
+                , label: sh.stockLabel <> " (" <> offcutWord <> " " <> show (i + 1) <> ")"
+                , length: o.w
+                , width: o.h
+                , qty: 1
+                , cost: 0.0
+                , hasGrain: sh.hasGrain
+                , isOffcut: true
+                }
+              )
+              sh.reusableOffcuts
+          )
+          sheets
+      else
+        []
+  in
+    reinjected <> deducted
+  where
+  deductOne s =
+    let used = countStockUsage s.id sheets
+    in
+      if used > 0 && s.qty > 0 then
+        let rem = s.qty - used
+        in if rem > 0 then Just (s { qty = rem }) else Nothing
+      else
+        Just s
+
+applyCutToStock1D :: Boolean -> String -> Array JsStock1D -> Array JsBarResult1D -> Array JsStock1D
+applyCutToStock1D addOffcuts offcutWord stocks bars =
+  let
+    deducted = Array.mapMaybe deductOne stocks
+    reinjected =
+      if addOffcuts then
+        Array.mapMaybe
+          (\b ->
+            if b.reusable && b.leftover > 0 then
+              Just
+                { id: "offcut1d-" <> show b.barIndex
+                , label: b.stockLabel <> " (" <> offcutWord <> ")"
+                , length: b.leftover
+                , qty: 1
+                , cost: 0.0
+                , isOffcut: true
+                }
+            else
+              Nothing
+          )
+          bars
+      else
+        []
+  in
+    reinjected <> deducted
+  where
+  deductOne s =
+    let used = countStockUsage s.id bars
+    in
+      if used > 0 && s.qty > 0 then
+        let rem = s.qty - used
+        in if rem > 0 then Just (s { qty = rem }) else Nothing
+      else
+        Just s

@@ -6498,45 +6498,15 @@ const $m$Cutlist_App = (() => {
             modal.querySelector("#apply-cut-confirm")?.addEventListener("click", async () => {
               const addOffcuts = Boolean(modal.querySelector("#apply-cut-add-offcuts")?.checked);
               const libTargetId = modal.querySelector("#apply-cut-lib-target")?.value || "";
+              const offcutWord = state.lang === "fr" ? "Chute" : "Offcut";
 
-              const nextStocks = [];
-              curStocks.forEach((s) => {
-                const used = usedByStockId.get(s.id) || 0;
-                if (used > 0 && s.qty > 0) {
-                  const rem = s.qty - used;
-                  if (rem > 0) {
-                    nextStocks.push({ ...s, qty: rem });
-                  }
-                } else {
-                  nextStocks.push({ ...s });
-                }
-              });
-
-              if (addOffcuts) {
-                allReusableOffcuts.forEach((o) => {
-                  if (is1D) {
-                    nextStocks.unshift({
-                      id: uid("offcut1d"),
-                      label: o.label,
-                      length: o.length,
-                      qty: 1,
-                      cost: 0,
-                      isOffcut: true,
-                    });
-                  } else {
-                    nextStocks.unshift({
-                      id: uid("offcut"),
-                      label: o.label,
-                      length: o.length,
-                      width: o.width,
-                      qty: 1,
-                      cost: 0,
-                      hasGrain: o.hasGrain,
-                      isOffcut: true,
-                    });
-                  }
-                });
-              }
+              const existingIds = new Set(curStocks.map((s) => s.id));
+              const computed = is1D
+                ? api.applyCutToStock1D(addOffcuts)(offcutWord)(curStocks)(usedUnits)
+                : api.applyCutToStock2D(addOffcuts)(offcutWord)(curStocks)(usedUnits);
+              const nextStocks = computed.map((s) =>
+                existingIds.has(s.id) ? { ...s } : { ...s, id: uid(is1D ? "offcut1d" : "offcut") }
+              );
 
               if (is1D) {
                 state.stocks1d = nextStocks;
@@ -7675,96 +7645,6 @@ const $m$Cutlist_Types = (() => {
   const inToDim = (inches) => $m$Data_Int.unsafeClamp($m$Data_$$Number.round(inches * 254.0));
   const dimToIn = (d) => d / 254.0;
   return { Metric: Metric, Centimeters: Centimeters, Imperial: Imperial, GrainFree: GrainFree, GrainLength: GrainLength, GrainWidth: GrainWidth, eqUnitSystem: eqUnitSystem, eqGrainDirection: eqGrainDirection, noBanding: noBanding, allBanding: allBanding, defaultSettings: defaultSettings, mmToDim: mmToDim, cmToDim: cmToDim, inToDim: inToDim, dimToIn: dimToIn };
-})();
-
-const $m$Cutlist_Engine = (() => {
-  const parseUnit = ($clause0) => {
-    if ($clause0 === "imperial") {
-      return $m$Cutlist_Types.Imperial;
-    }
-    if ($clause0 === "cm") {
-      return $m$Cutlist_Types.Centimeters;
-    }
-    return $m$Cutlist_Types.Metric;
-  };
-  const showUnit = ($clause0) => {
-    if ($clause0 === 0 /* Metric */) {
-      return "metric";
-    }
-    if ($clause0 === 1 /* Centimeters */) {
-      return "cm";
-    }
-    if ($clause0 === 2 /* Imperial */) {
-      return "imperial";
-    }
-    $runtime.fail();
-  };
-  const showGrain = ($clause0) => {
-    if ($clause0 === 0 /* GrainFree */) {
-      return "free";
-    }
-    if ($clause0 === 1 /* GrainLength */) {
-      return "length";
-    }
-    if ($clause0 === 2 /* GrainWidth */) {
-      return "width";
-    }
-    $runtime.fail();
-  };
-  const fromStockSheet = (s) => ({ id: s.id, label: s.label, length: s.length, width: s.width, qty: s.qty === $m$Data_Maybe.Nothing ? 0 : s.qty._1, cost: s.cost, hasGrain: s.hasGrain, isOffcut: s.isOffcut });
-  const fromPartSpec = (p) => ({ id: p.id, label: p.label, length: p.length, width: p.width, qty: p.qty, canRotate: p.grain === 0 /* GrainFree */, grain: (() => {
-    if (p.grain === 0 /* GrainFree */) {
-      return "free";
-    }
-    if (p.grain === 1 /* GrainLength */) {
-      return "length";
-    }
-    if (p.grain === 2 /* GrainWidth */) {
-      return "width";
-    }
-    $runtime.fail();
-  })(), banding: p.banding });
-  const fromPreset = (pr) => ({ id: pr.id, nameEn: pr.nameEn, nameFr: pr.nameFr, descEn: pr.descEn, descFr: pr.descFr, unit: (() => {
-    if (pr.unit === 0 /* Metric */) {
-      return "metric";
-    }
-    if (pr.unit === 1 /* Centimeters */) {
-      return "cm";
-    }
-    if (pr.unit === 2 /* Imperial */) {
-      return "imperial";
-    }
-    $runtime.fail();
-  })(), settings: pr.settings, stocks: (() => {
-    const $arr = pr.stocks;
-    const $len = $arr.length;
-    const $res = new Array($len);
-    for (let $i = 0; $i < $len; $i = $i + 1) {
-      $res[$i] = fromStockSheet($arr[$i]);
-    }
-    return $res;
-  })(), parts: (() => {
-    const $arr = pr.parts;
-    const $len = $arr.length;
-    const $res = new Array($len);
-    for (let $i = 0; $i < $len; $i = $i + 1) {
-      $res[$i] = fromPartSpec($arr[$i]);
-    }
-    return $res;
-  })() });
-  const fromPreset1D = (pr) => ({ id: pr.id, nameEn: pr.nameEn, nameFr: pr.nameFr, descEn: pr.descEn, descFr: pr.descFr, unit: (() => {
-    if (pr.unit === 0 /* Metric */) {
-      return "metric";
-    }
-    if (pr.unit === 1 /* Centimeters */) {
-      return "cm";
-    }
-    if (pr.unit === 2 /* Imperial */) {
-      return "imperial";
-    }
-    $runtime.fail();
-  })(), settings: pr.settings, stocks: pr.stocks, parts: pr.parts });
-  return { parseUnit: parseUnit, showUnit: showUnit, showGrain: showGrain, fromStockSheet: fromStockSheet, fromPartSpec: fromPartSpec, fromPreset: fromPreset, fromPreset1D: fromPreset1D };
 })();
 
 const $m$Data_Functor_App = (() => {
@@ -11686,6 +11566,167 @@ const $m$Data_$$Array = (() => {
   return { unsafeIndex: unsafeIndex, toUnfoldable: toUnfoldable, cons: cons, uncons: uncons, findMap: findMap, intersperse: intersperse, mapWithIndex: mapWithIndex, foldl: foldl, index: index, snoc: snoc, transpose: transpose, slice: slice, drop: drop, takeEnd: takeEnd, groupBy: groupBy, deleteAt: deleteAt, findIndex: findIndex, deleteBy: deleteBy, $$delete: $$delete, unzip: unzip, fromFoldable: fromFoldable, $$null: $$null, init: init, last: last, unsnoc: unsnoc, concatMap: concatMap, updateAtIndices: updateAtIndices, scanl: scanl, span: span, takeWhile: takeWhile, sortBy: sortBy, groupAllBy: groupAllBy, any: any, singleton: singleton, findLastIndex: findLastIndex, insertAt: insertAt, insertBy: insertBy, insert: insert, filter: filter, modifyAtIndices: modifyAtIndices, scanr: scanr, head: head, sortWith: sortWith, nubBy: nubBy, nub: nub, foldr: foldr, difference: difference, all: all, range: range, elemIndex: elemIndex, elem: elem, partition: partition, sort: sort, take: take, dropEnd: dropEnd, nubByEq: nubByEq, nubEq: nubEq, intersectBy: intersectBy, intersect: intersect, foldM: foldM, replicate: replicate, notElem: notElem, splitAt: splitAt, dropWhile: dropWhile, foldRecM: foldRecM, many: many, some: some, updateAt: updateAt, mapMaybe: mapMaybe, filterA: filterA, foldMap: foldMap, zipWith: zipWith, tail: tail, elemLastIndex: elemLastIndex, modifyAt: modifyAt, fold: fold, group: group, unionBy: unionBy, union: union, zipWithA: zipWithA, find: find, alterAt: alterAt, catMaybes: catMaybes, intercalate: intercalate, groupAll: groupAll, zip: zip, unsafeIndex$u: unsafeIndex$u, toUnfoldable$u: toUnfoldable$u, cons$u: cons$u, findMap$u: findMap$u, intersperse$u: intersperse$u, index$u: index$u, snoc$u: snoc$u, slice$u: slice$u, drop$u: drop$u, takeEnd$u: takeEnd$u, groupBy$u: groupBy$u, deleteAt$u: deleteAt$u, findIndex$u: findIndex$u, deleteBy$u: deleteBy$u, concatMap$u: concatMap$u, updateAtIndices$u: updateAtIndices$u, scanl$u: scanl$u, span$u: span$u, takeWhile$u: takeWhile$u, sortBy$u: sortBy$u, groupAllBy$u: groupAllBy$u, any$u: any$u, findLastIndex$u: findLastIndex$u, insertAt$u: insertAt$u, insertBy$u: insertBy$u, filter$u: filter$u, modifyAtIndices$u: modifyAtIndices$u, scanr$u: scanr$u, sortWith$u: sortWith$u, nubBy$u: nubBy$u, all$u: all$u, range$u: range$u, elemIndex$u: elemIndex$u, elem$u: elem$u, partition$u: partition$u, sort$u: sort$u, take$u: take$u, dropEnd$u: dropEnd$u, nubByEq$u: nubByEq$u, intersectBy$u: intersectBy$u, replicate$u: replicate$u, notElem$u: notElem$u, splitAt$u: splitAt$u, dropWhile$u: dropWhile$u, updateAt$u: updateAt$u, mapMaybe$u: mapMaybe$u, zipWith$u: zipWith$u, elemLastIndex$u: elemLastIndex$u, modifyAt$u: modifyAt$u, group$u: group$u, unionBy$u: unionBy$u, zipWithA$u: zipWithA$u, find$u: find$u, alterAt$u: alterAt$u, _deleteAt: $foreign._deleteAt, _insertAt: $foreign._insertAt, _updateAt: $foreign._updateAt, allImpl: $foreign.allImpl, anyImpl: $foreign.anyImpl, concat: $foreign.concat, filterImpl: $foreign.filterImpl, findIndexImpl: $foreign.findIndexImpl, findLastIndexImpl: $foreign.findLastIndexImpl, findMapImpl: $foreign.findMapImpl, fromFoldableImpl: $foreign.fromFoldableImpl, indexImpl: $foreign.indexImpl, length: $foreign.length, partitionImpl: $foreign.partitionImpl, rangeImpl: $foreign.rangeImpl, replicateImpl: $foreign.replicateImpl, reverse: $foreign.reverse, scanlImpl: $foreign.scanlImpl, scanrImpl: $foreign.scanrImpl, sliceImpl: $foreign.sliceImpl, sortByImpl: $foreign.sortByImpl, unconsImpl: $foreign.unconsImpl, unsafeIndexImpl: $foreign.unsafeIndexImpl, zipWithImpl: $foreign.zipWithImpl };
 })();
 
+const $m$Cutlist_Engine = (() => {
+  const parseUnit = ($clause0) => {
+    if ($clause0 === "imperial") {
+      return $m$Cutlist_Types.Imperial;
+    }
+    if ($clause0 === "cm") {
+      return $m$Cutlist_Types.Centimeters;
+    }
+    return $m$Cutlist_Types.Metric;
+  };
+  const showUnit = ($clause0) => {
+    if ($clause0 === 0 /* Metric */) {
+      return "metric";
+    }
+    if ($clause0 === 1 /* Centimeters */) {
+      return "cm";
+    }
+    if ($clause0 === 2 /* Imperial */) {
+      return "imperial";
+    }
+    $runtime.fail();
+  };
+  const showGrain = ($clause0) => {
+    if ($clause0 === 0 /* GrainFree */) {
+      return "free";
+    }
+    if ($clause0 === 1 /* GrainLength */) {
+      return "length";
+    }
+    if ($clause0 === 2 /* GrainWidth */) {
+      return "width";
+    }
+    $runtime.fail();
+  };
+  const fromStockSheet = (s) => ({ id: s.id, label: s.label, length: s.length, width: s.width, qty: s.qty === $m$Data_Maybe.Nothing ? 0 : s.qty._1, cost: s.cost, hasGrain: s.hasGrain, isOffcut: s.isOffcut });
+  const fromPartSpec = (p) => ({ id: p.id, label: p.label, length: p.length, width: p.width, qty: p.qty, canRotate: p.grain === 0 /* GrainFree */, grain: (() => {
+    if (p.grain === 0 /* GrainFree */) {
+      return "free";
+    }
+    if (p.grain === 1 /* GrainLength */) {
+      return "length";
+    }
+    if (p.grain === 2 /* GrainWidth */) {
+      return "width";
+    }
+    $runtime.fail();
+  })(), banding: p.banding });
+  const fromPreset = (pr) => ({ id: pr.id, nameEn: pr.nameEn, nameFr: pr.nameFr, descEn: pr.descEn, descFr: pr.descFr, unit: (() => {
+    if (pr.unit === 0 /* Metric */) {
+      return "metric";
+    }
+    if (pr.unit === 1 /* Centimeters */) {
+      return "cm";
+    }
+    if (pr.unit === 2 /* Imperial */) {
+      return "imperial";
+    }
+    $runtime.fail();
+  })(), settings: pr.settings, stocks: (() => {
+    const $arr = pr.stocks;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = fromStockSheet($arr[$i]);
+    }
+    return $res;
+  })(), parts: (() => {
+    const $arr = pr.parts;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = fromPartSpec($arr[$i]);
+    }
+    return $res;
+  })() });
+  const fromPreset1D = (pr) => ({ id: pr.id, nameEn: pr.nameEn, nameFr: pr.nameFr, descEn: pr.descEn, descFr: pr.descFr, unit: (() => {
+    if (pr.unit === 0 /* Metric */) {
+      return "metric";
+    }
+    if (pr.unit === 1 /* Centimeters */) {
+      return "cm";
+    }
+    if (pr.unit === 2 /* Imperial */) {
+      return "imperial";
+    }
+    $runtime.fail();
+  })(), settings: pr.settings, stocks: pr.stocks, parts: pr.parts });
+  const countStockUsage = (sid) => $m$Data_Foldable.foldlArray((acc) => (item) => {
+    if (item.stockId === sid) {
+      return acc + 1 | 0;
+    }
+    return acc;
+  })(0);
+  const applyCutToStock2D$u = (addOffcuts, offcutWord, stocks, sheets) => (addOffcuts ? $m$Control_Bind.arrayBind(sheets)((sh) => {
+    const $arr = sh.reusableOffcuts;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      const i$1 = $i;
+      const o = $arr[$i];
+      $res[$i] = { id: "offcut-" + sh.sheetIndex + "-" + ("" + (i$1 + 1 | 0)), label: sh.stockLabel + " (" + offcutWord + " " + ("" + (i$1 + 1 | 0)) + ")", length: o.w, width: o.h, qty: 1, cost: 0.0, hasGrain: sh.hasGrain, isOffcut: true };
+    }
+    return $res;
+  }) : []).concat($m$Control_Bind.arrayBind(stocks)((x) => {
+    const $0 = x.id;
+    const $arr = sheets;
+    const $len = $arr.length;
+    let $acc = 0;
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      const acc$1 = $acc;
+      const item = $arr[$i];
+      if (item.stockId === $0) {
+        $acc = acc$1 + 1 | 0;
+      } else {
+        $acc = acc$1;
+      }
+    }
+    const used = $acc;
+    if (used > 0 && x.qty > 0) {
+      const rem = x.qty - used | 0;
+      if (rem > 0) {
+        return [{ cost: x.cost, hasGrain: x.hasGrain, id: x.id, isOffcut: x.isOffcut, label: x.label, length: x.length, qty: rem, width: x.width }];
+      }
+      return [];
+    }
+    return [x];
+  }));
+  const applyCutToStock2D = ($a0) => ($a1) => ($a2) => ($a3) => applyCutToStock2D$u($a0, $a1, $a2, $a3);
+  const applyCutToStock1D$u = (addOffcuts, offcutWord, stocks, bars) => (addOffcuts ? $m$Control_Bind.arrayBind(bars)((x) => {
+    if (x.reusable && x.leftover > 0) {
+      return [{ id: "offcut1d-" + x.barIndex, label: x.stockLabel + " (" + offcutWord + ")", length: x.leftover, qty: 1, cost: 0.0, isOffcut: true }];
+    }
+    return [];
+  }) : []).concat($m$Control_Bind.arrayBind(stocks)((x) => {
+    const $0 = x.id;
+    const $arr = bars;
+    const $len = $arr.length;
+    let $acc = 0;
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      const acc$1 = $acc;
+      const item = $arr[$i];
+      if (item.stockId === $0) {
+        $acc = acc$1 + 1 | 0;
+      } else {
+        $acc = acc$1;
+      }
+    }
+    const used = $acc;
+    if (used > 0 && x.qty > 0) {
+      const rem = x.qty - used | 0;
+      if (rem > 0) {
+        return [{ cost: x.cost, id: x.id, isOffcut: x.isOffcut, label: x.label, length: x.length, qty: rem }];
+      }
+      return [];
+    }
+    return [x];
+  }));
+  const applyCutToStock1D = ($a0) => ($a1) => ($a2) => ($a3) => applyCutToStock1D$u($a0, $a1, $a2, $a3);
+  return { parseUnit: parseUnit, showUnit: showUnit, showGrain: showGrain, fromStockSheet: fromStockSheet, fromPartSpec: fromPartSpec, fromPreset: fromPreset, fromPreset1D: fromPreset1D, countStockUsage: countStockUsage, applyCutToStock2D: applyCutToStock2D, applyCutToStock1D: applyCutToStock1D, applyCutToStock2D$u: applyCutToStock2D$u, applyCutToStock1D$u: applyCutToStock1D$u };
+})();
+
 const $m$Data_$$String_Pattern = (() => {
   const Pattern = (x) => x;
   const Replacement = (x) => x;
@@ -14968,7 +15009,7 @@ const $m$MainDesktop = (() => {
         }
         $runtime.fail();
       };
-      return $m$Octo_Runtime.callUdsImpl("rust")(1)("MainDesktop.purs:46")(reqBytes)((err) => k$1({ tag: 0 /* Left */, _1: err }))((ok) => k$1({ tag: 1 /* Right */, _1: ok }))();
+      return $m$Octo_Runtime.callUdsImpl("rust")(1)("MainDesktop.purs:48")(reqBytes)((err) => k$1({ tag: 0 /* Left */, _1: err }))((ok) => k$1({ tag: 1 /* Right */, _1: ok }))();
     };
   } });
   const solve1DOnServer = (inp) => ({ _1: (k) => {
@@ -15101,7 +15142,7 @@ const $m$MainDesktop = (() => {
         }
         $runtime.fail();
       };
-      return $m$Octo_Runtime.callUdsImpl("rust")(2)("MainDesktop.purs:49")(reqBytes)((err) => k$1({ tag: 0 /* Left */, _1: err }))((ok) => k$1({ tag: 1 /* Right */, _1: ok }))();
+      return $m$Octo_Runtime.callUdsImpl("rust")(2)("MainDesktop.purs:51")(reqBytes)((err) => k$1({ tag: 0 /* Left */, _1: err }))((ok) => k$1({ tag: 1 /* Right */, _1: ok }))();
     };
   } });
   const exportPdf2DOnServer$u = (inp, lang, name) => ({ _1: (k) => {
@@ -15170,7 +15211,7 @@ const $m$MainDesktop = (() => {
       $m$Octo_Runtime.writeString(__octo_req_w)(name)();
       const reqBytes = $m$Octo_Runtime.finishWriter(__octo_req_w)();
       $m$Octo_Runtime.popAutoShm(prevShm)();
-      return $m$Octo_Runtime.callUdsImpl("rust")(3)("MainDesktop.purs:52")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
+      return $m$Octo_Runtime.callUdsImpl("rust")(3)("MainDesktop.purs:54")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
         const $1 = $m$Octo_Runtime.newReader(ok);
         return () => {
           const __octo_res_r = $1();
@@ -15224,7 +15265,7 @@ const $m$MainDesktop = (() => {
       $m$Octo_Runtime.writeString(__octo_req_w)(name)();
       const reqBytes = $m$Octo_Runtime.finishWriter(__octo_req_w)();
       $m$Octo_Runtime.popAutoShm(prevShm)();
-      return $m$Octo_Runtime.callUdsImpl("rust")(4)("MainDesktop.purs:55")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
+      return $m$Octo_Runtime.callUdsImpl("rust")(4)("MainDesktop.purs:57")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
         const $1 = $m$Octo_Runtime.newReader(ok);
         return () => {
           const __octo_res_r = $1();
@@ -15242,7 +15283,7 @@ const $m$MainDesktop = (() => {
       const __octo_req_w = $m$Octo_Runtime.newWriter();
       const reqBytes = $m$Octo_Runtime.finishWriter(__octo_req_w)();
       $m$Octo_Runtime.popAutoShm(prevShm)();
-      return $m$Octo_Runtime.callUdsImpl("rust")(5)("MainDesktop.purs:58")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
+      return $m$Octo_Runtime.callUdsImpl("rust")(5)("MainDesktop.purs:60")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
         const $1 = $m$Octo_Runtime.newReader(ok);
         return () => {
           const __octo_res_r = $1();
@@ -15269,7 +15310,7 @@ const $m$MainDesktop = (() => {
       $m$Octo_Runtime.writeString(__octo_req_w)(id)();
       const reqBytes = $m$Octo_Runtime.finishWriter(__octo_req_w)();
       $m$Octo_Runtime.popAutoShm(prevShm)();
-      return $m$Octo_Runtime.callUdsImpl("rust")(6)("MainDesktop.purs:61")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
+      return $m$Octo_Runtime.callUdsImpl("rust")(6)("MainDesktop.purs:63")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
         const $1 = $m$Octo_Runtime.newReader(ok);
         return () => {
           const __octo_res_r = $1();
@@ -15297,7 +15338,7 @@ const $m$MainDesktop = (() => {
       $m$Octo_Runtime.writeString(__octo_req_w)(inp.summary)();
       const reqBytes = $m$Octo_Runtime.finishWriter(__octo_req_w)();
       $m$Octo_Runtime.popAutoShm(prevShm)();
-      return $m$Octo_Runtime.callUdsImpl("rust")(7)("MainDesktop.purs:64")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
+      return $m$Octo_Runtime.callUdsImpl("rust")(7)("MainDesktop.purs:66")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
         const $1 = $m$Octo_Runtime.newReader(ok);
         return () => {
           const __octo_res_r = $1();
@@ -15319,7 +15360,7 @@ const $m$MainDesktop = (() => {
       $m$Octo_Runtime.writeString(__octo_req_w)(id)();
       const reqBytes = $m$Octo_Runtime.finishWriter(__octo_req_w)();
       $m$Octo_Runtime.popAutoShm(prevShm)();
-      return $m$Octo_Runtime.callUdsImpl("rust")(8)("MainDesktop.purs:67")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
+      return $m$Octo_Runtime.callUdsImpl("rust")(8)("MainDesktop.purs:69")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
         const $1 = $m$Octo_Runtime.newReader(ok);
         return () => {
           const __octo_res_r = $1();
@@ -15336,7 +15377,7 @@ const $m$MainDesktop = (() => {
       const __octo_req_w = $m$Octo_Runtime.newWriter();
       const reqBytes = $m$Octo_Runtime.finishWriter(__octo_req_w)();
       $m$Octo_Runtime.popAutoShm(prevShm)();
-      return $m$Octo_Runtime.callUdsImpl("rust")(9)("MainDesktop.purs:70")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
+      return $m$Octo_Runtime.callUdsImpl("rust")(9)("MainDesktop.purs:72")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
         const $1 = $m$Octo_Runtime.newReader(ok);
         return () => {
           const __octo_res_r = $1();
@@ -15363,7 +15404,7 @@ const $m$MainDesktop = (() => {
       $m$Octo_Runtime.writeString(__octo_req_w)(id)();
       const reqBytes = $m$Octo_Runtime.finishWriter(__octo_req_w)();
       $m$Octo_Runtime.popAutoShm(prevShm)();
-      return $m$Octo_Runtime.callUdsImpl("rust")(10)("MainDesktop.purs:73")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
+      return $m$Octo_Runtime.callUdsImpl("rust")(10)("MainDesktop.purs:75")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
         const $1 = $m$Octo_Runtime.newReader(ok);
         return () => {
           const __octo_res_r = $1();
@@ -15391,7 +15432,7 @@ const $m$MainDesktop = (() => {
       $m$Octo_Runtime.writeString(__octo_req_w)(inp.summary)();
       const reqBytes = $m$Octo_Runtime.finishWriter(__octo_req_w)();
       $m$Octo_Runtime.popAutoShm(prevShm)();
-      return $m$Octo_Runtime.callUdsImpl("rust")(11)("MainDesktop.purs:76")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
+      return $m$Octo_Runtime.callUdsImpl("rust")(11)("MainDesktop.purs:78")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
         const $1 = $m$Octo_Runtime.newReader(ok);
         return () => {
           const __octo_res_r = $1();
@@ -15413,7 +15454,7 @@ const $m$MainDesktop = (() => {
       $m$Octo_Runtime.writeString(__octo_req_w)(id)();
       const reqBytes = $m$Octo_Runtime.finishWriter(__octo_req_w)();
       $m$Octo_Runtime.popAutoShm(prevShm)();
-      return $m$Octo_Runtime.callUdsImpl("rust")(12)("MainDesktop.purs:79")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
+      return $m$Octo_Runtime.callUdsImpl("rust")(12)("MainDesktop.purs:81")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
         const $1 = $m$Octo_Runtime.newReader(ok);
         return () => {
           const __octo_res_r = $1();
@@ -15430,7 +15471,7 @@ const $m$MainDesktop = (() => {
       const __octo_req_w = $m$Octo_Runtime.newWriter();
       const reqBytes = $m$Octo_Runtime.finishWriter(__octo_req_w)();
       $m$Octo_Runtime.popAutoShm(prevShm)();
-      return $m$Octo_Runtime.callUdsImpl("rust")(13)("MainDesktop.purs:82")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
+      return $m$Octo_Runtime.callUdsImpl("rust")(13)("MainDesktop.purs:84")(reqBytes)((err) => k({ tag: 0 /* Left */, _1: err }))((ok) => {
         const $1 = $m$Octo_Runtime.newReader(ok);
         return () => {
           const __octo_res_r = $1();
@@ -15503,7 +15544,7 @@ const $m$MainDesktop = (() => {
         return onErr($case_arg_0._1);
       }
       $runtime.fail();
-    }), storage: { listProjects: (onOk) => (onErr) => listProjectsOnServer._1(($case_arg_0) => {
+    }), applyCutToStock2D: $m$Cutlist_Engine.applyCutToStock2D, applyCutToStock1D: $m$Cutlist_Engine.applyCutToStock1D, storage: { listProjects: (onOk) => (onErr) => listProjectsOnServer._1(($case_arg_0) => {
       if ($case_arg_0.tag === 1 /* Right */) {
         return onOk($case_arg_0._1);
       }

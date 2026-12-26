@@ -18,6 +18,8 @@ import Cutlist.Engine
   , StorageEntry
   , StorageLoadResult
   , StorageSaveInput
+  , applyCutToStock1D
+  , applyCutToStock2D
   , computePlan1DJs
   , computePlanJs
   , exportPdf1DJs
@@ -97,6 +99,8 @@ main = runMain @Browser do
     , computePlan1DAsync: \inp onOk onErr -> dispatchAsync (solve1DOnServer inp) onOk onErr
     , exportPdf2DAsync: \inp lang name onOk onErr -> dispatchAsync (exportPdf2DOnServer inp lang name) onOk onErr
     , exportPdf1DAsync: \inp lang name onOk onErr -> dispatchAsync (exportPdf1DOnServer inp lang name) onOk onErr
+    , applyCutToStock2D
+    , applyCutToStock1D
     , storage:
         { listProjects: \onOk onErr -> dispatchAsync listProjectsOnServer onOk onErr
         , loadProject: \id onOk onErr -> dispatchAsync (loadProjectOnServer id) onOk onErr

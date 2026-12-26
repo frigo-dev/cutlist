@@ -466,7 +466,7 @@ fn is_windows_reserved(stem: &str) -> bool {
     )
 }
 
-fn sanitize_id(raw: &str) -> String {
+pub fn sanitize_id(raw: &str) -> String {
     let mut out = String::new();
     let mut prev_dash = false;
     for ch in raw.chars() {

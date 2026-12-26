@@ -72,11 +72,13 @@ exportPlan2DPdf :: UnitSystem -> String -> String -> CutPlan -> String
 exportPlan2DPdf unit lang projectName plan =
   let
     isFr = lang == "fr"
-    pages =
+    bodies =
       if Array.null plan.sheets then
         [ renderEmptyPage isFr projectName ]
       else
         Array.concatMap (renderSheetPages unit isFr projectName plan) plan.sheets
+    totalPages = max 1 (Array.length bodies)
+    pages = Array.mapWithIndex (\i body -> body <> drawFooter isFr (i + 1) totalPages) bodies
   in
     assemblePdf pages
 
@@ -122,13 +124,13 @@ renderSheetPages unit isFr projectName plan sheet =
     firstBatch = Array.take 24 sheet.cuts
     overflow = Array.drop 24 sheet.cuts
     table1 = drawCuts2ColTable unit isFr firstBatch 212.0
-    page1 = drawHeaderBar title subtitle <> diagram <> table1 <> drawFooter isFr sheet.sheetIndex (Array.length plan.sheets)
-    extraPages = renderOverflowCutPages unit isFr title sheet.sheetIndex (Array.length plan.sheets) overflow
+    page1 = drawHeaderBar title subtitle <> diagram <> table1
+    extraPages = renderOverflowCutPages unit isFr title overflow
   in
     Array.cons page1 extraPages
 
-renderOverflowCutPages :: UnitSystem -> Boolean -> String -> Int -> Int -> Array CutStep -> Array String
-renderOverflowCutPages unit isFr title sheetIdx totalSheets cuts =
+renderOverflowCutPages :: UnitSystem -> Boolean -> String -> Array CutStep -> Array String
+renderOverflowCutPages unit isFr title cuts =
   if Array.null cuts then []
   else
     let
@@ -138,9 +140,8 @@ renderOverflowCutPages unit isFr title sheetIdx totalSheets cuts =
       pg =
         drawHeaderBar title sub
           <> drawCuts2ColTable unit isFr chunk 515.0
-          <> drawFooter isFr sheetIdx totalSheets
     in
-      Array.cons pg (renderOverflowCutPages unit isFr title sheetIdx totalSheets rest)
+      Array.cons pg (renderOverflowCutPages unit isFr title rest)
 
 drawSheetDiagram :: UnitSystem -> Boolean -> SheetPlan -> String
 drawSheetDiagram unit isFr sheet =

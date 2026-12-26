@@ -56,6 +56,9 @@ jobs:
           test -f src-tauri/cutlist_backend/Cargo.toml
           ! grep -qi "cloudflareinsights\|beacon\.min\.js" src-tauri/frontend/index.html
 
+      - name: Run Rust anti-regression tests (Disk.rs + Octo.Wire)
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
       - name: Build and bundle CutList Desktop
         uses: tauri-apps/tauri-action@v0
         env:

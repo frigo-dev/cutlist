@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Unified anti-regression test runner for CutList:
+#   1. PureScript 10-suite business/invariant/PDF/Engine test suite (`Test.Main` via `purjs --strict`)
+#   2. Web bundle build (`dist/app.mjs`) + Node DOM UI smoke test (`test/smoke-ui.mjs`)
+#   3. Rust FFI (`Disk.rs`) + Tauri host + `octopurs`/`purust` `Octo.Wire` integration tests (`cargo test`)
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PURJS="${PURJS:-/Users/0x1/Documents/htdocs/purjs/bin/purjs}"
+
+cd "$ROOT_DIR"
+
+echo "=== [1/3] PureScript anti-regression test suite (Test.Main) ==="
+"$PURJS" --strict --spago --spago-test --main Test.Main
+node --input-type=module -e "import { main } from './output/Test.Main/index.js'; main();"
+
+echo ""
+echo "=== [2/3] Web build + Node DOM UI smoke test (dist/app.mjs) ==="
+./scripts/build.sh
+node test/smoke-ui.mjs
+
+echo ""
+echo "=== [3/3] Rust FFI (Disk.rs) + Octo.Wire integration tests (cargo test) ==="
+cargo test --manifest-path src-tauri/Cargo.toml
+
+echo ""
+echo "ALL CUTLIST ANTI-REGRESSION CHECKS PASSED!"
