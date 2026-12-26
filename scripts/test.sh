@@ -6,7 +6,15 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PURJS="${PURJS:-/Users/0x1/Documents/htdocs/purjs/bin/purjs}"
+if [ -z "${PURJS:-}" ]; then
+  if command -v purjs >/dev/null 2>&1; then
+    PURJS="$(command -v purjs)"
+  elif [ -x "$ROOT_DIR/../../purjs/bin/purjs" ]; then
+    PURJS="$ROOT_DIR/../../purjs/bin/purjs"
+  else
+    PURJS="purjs"
+  fi
+fi
 
 cd "$ROOT_DIR"
 

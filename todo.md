@@ -97,7 +97,8 @@
   - Partager les installeurs Windows (Ry3873) et Linux `.AppImage` / `.deb` (Atelier Eustache) sur le fil L'Air du Bois, noter la mention SmartScreen / Gatekeeper (binaires non signés en bêta), et corriger les frictions terrain.
 - [ ] **Partage technique (écosystème PureScript & Rust) :**
   - Publier le retour d'expérience concret sur `purust --lib` + `octopurs` transport pluggable + Tauri 2 (une vraie app atelier Windows/Linux/macOS comme démonstration).
-- [ ] **Monétisation (si la bêta Desktop est validée par de vrais utilisateurs) :**
-  - Immatriculation micro-entreprise BNC (INPI, `formalites.entreprises.gouv.fr`) + page de paiement via Merchant of Record (Polar.sh ou Lemon Squeezy).
-  - Modèle envisagé : version Web gratuite + version Desktop hors ligne à **paiement unique** (sans abonnement, ex. 19 à 39 EUR selon retours).
-  - Financer la signature de code (Azure Trusted Signing Windows / Apple Developer notarization) dès que les premières ventes la couvrent.
+- [ ] **Modèle Open Source (`AGPL-3.0`) & financement durable (modèle Ardour / Krita / Aseprite) :**
+  - Code source publié sous licence libre **GNU AGPL-3.0** (`LICENSE`), compilable et modifiable librement (copyleft fort incluant les déploiements SaaS).
+  - Séparation claire entre le code libre et la marque/logo **CutList** + installeurs officiels précompilés et signés.
+  - Immatriculation micro-entreprise BNC (INPI, `formalites.entreprises.gouv.fr`) + page de paiement via Merchant of Record (Polar.sh ou Lemon Squeezy) après la bêta si l'adoption terrain se confirme.
+  - Modèle cible : version Web gratuite + code source libre (`AGPL-3.0`) + installeurs Desktop officiels précompilés et signés à **paiement unique** (sans abonnement, ex. 19 à 39 EUR) pour financer la maintenance et les certificats de signature (Azure Trusted Signing Windows / Apple Developer notarization).

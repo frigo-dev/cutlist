@@ -2,7 +2,15 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-OCTOPURS="${OCTOPURS:-/Users/0x1/Documents/htdocs/octopurs/bin/octopurs}"
+if [ -z "${OCTOPURS:-}" ]; then
+  if command -v octopurs >/dev/null 2>&1; then
+    OCTOPURS="$(command -v octopurs)"
+  elif [ -x "$ROOT_DIR/../../octopurs/bin/octopurs" ]; then
+    OCTOPURS="$ROOT_DIR/../../octopurs/bin/octopurs"
+  else
+    OCTOPURS="octopurs"
+  fi
+fi
 PROFILE_FLAG="${1:---release}"
 
 cd "$ROOT_DIR"
