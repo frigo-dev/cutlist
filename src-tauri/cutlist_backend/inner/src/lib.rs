@@ -12,7 +12,7 @@ pub use Purs_Octo_Gen_WorkerRust::*;
 pub fn purust_init() {
     static INIT: std::sync::Once = std::sync::Once::new();
     INIT.call_once(|| {
-    purust_core::__purust_init_value_enums([Purs_Cutlist_Solver::FitHeuristic::__purust_box_u8, Purs_Cutlist_Solver::SortOrder::__purust_box_u8, Purs_Cutlist_Solver::SplitRule::__purust_box_u8, Purs_Cutlist_Types::CutOrientation::__purust_box_u8, Purs_Cutlist_Types::UnitSystem::__purust_box_u8], [Purs_Cutlist_Solver::FitHeuristic::__purust_unbox_u8, Purs_Cutlist_Solver::SortOrder::__purust_unbox_u8, Purs_Cutlist_Solver::SplitRule::__purust_unbox_u8, Purs_Cutlist_Types::CutOrientation::__purust_unbox_u8, Purs_Cutlist_Types::UnitSystem::__purust_unbox_u8]);
+    purust_core::__purust_init_value_enums([Purs_Cutlist_Solver::FitHeuristic::__purust_box_u8, Purs_Cutlist_Solver::SortOrder::__purust_box_u8, Purs_Cutlist_Solver::SplitRule::__purust_box_u8, Purs_Cutlist_Types::CutOrientation::__purust_box_u8, Purs_Cutlist_Types::GrainDirection::__purust_box_u8, Purs_Cutlist_Types::UnitSystem::__purust_box_u8], [Purs_Cutlist_Solver::FitHeuristic::__purust_unbox_u8, Purs_Cutlist_Solver::SortOrder::__purust_unbox_u8, Purs_Cutlist_Solver::SplitRule::__purust_unbox_u8, Purs_Cutlist_Types::CutOrientation::__purust_unbox_u8, Purs_Cutlist_Types::GrainDirection::__purust_unbox_u8, Purs_Cutlist_Types::UnitSystem::__purust_unbox_u8]);
     });
 }
 

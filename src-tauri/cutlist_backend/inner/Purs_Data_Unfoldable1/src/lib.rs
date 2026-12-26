@@ -187,7 +187,6 @@ pub fn Data_Unfoldable1_range(mut purs_local_0: perceus_ptr::PerceusPtr<crate::U
 }, crate::mk_int(purs_local_1))
 }
 
-#[inline]
 pub fn Data_Unfoldable1_iterateN(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Unfoldable1>, mut purs_local_1: i64, mut purs_local_2: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut purs_local_3: crate::UnknownType) -> crate::UnknownType {
 ((purs_local_0).unfoldr1).invoke(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType| -> perceus_ptr::PerceusPtr<Purs_Data_Tuple::Tuple> {
     let mut purs_local_4 = (_a0).into_class_perceus::<Purs_Data_Tuple::Tuple>();

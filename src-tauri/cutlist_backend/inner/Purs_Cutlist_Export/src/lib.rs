@@ -97,6 +97,16 @@ use Purs_Unsafe_Coerce::*;
 
 
 
+#[inline]
+fn Cutlist_Export_dxfRect__into(mut purs_local_0: purust_core::PursString, mut purs_local_1: f64, mut purs_local_2: f64, mut purs_local_3: f64, mut purs_local_4: f64, __purust_out: &mut String) {
+{ let __si_s: purust_core::PursString = Data_String_Common_joinWith(const { purust_core::PursString::from_static_inline_ascii("\u{a}") }, crate::mk_array(vec![purust_core::Value::SharedString(Cutlist_Export_dxfLine(purs_local_0.clone(), purs_local_1.clone(), purs_local_2.clone(), (purs_local_1.clone() + purs_local_3.clone()), purs_local_2.clone())), purust_core::Value::SharedString(Cutlist_Export_dxfLine(purs_local_0.clone(), (purs_local_1.clone() + purs_local_3.clone()), purs_local_2.clone(), (purs_local_1.clone() + purs_local_3.clone()), (purs_local_2.clone() + purs_local_4.clone()))), purust_core::Value::SharedString(Cutlist_Export_dxfLine(purs_local_0.clone(), (purs_local_1.clone() + purs_local_3), (purs_local_2.clone() + purs_local_4.clone()), purs_local_1.clone(), (purs_local_2.clone() + purs_local_4.clone()))), purust_core::Value::SharedString(Cutlist_Export_dxfLine(purs_local_0, purs_local_1.clone(), (purs_local_2.clone() + purs_local_4), purs_local_1, purs_local_2))])); __purust_out.push_str(__si_s.as_str()); }
+}
+
+#[inline]
+fn Cutlist_Export_dxfText__into(mut purs_local_0: purust_core::PursString, mut purs_local_1: f64, mut purs_local_2: f64, mut purs_local_3: f64, mut purs_local_4: purust_core::PursString, __purust_out: &mut String) {
+{ let __si_s: purust_core::PursString = Data_String_Common_joinWith(const { purust_core::PursString::from_static_inline_ascii("\u{a}") }, crate::mk_array(vec![purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("0") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("TEXT") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("8") }), purust_core::Value::SharedString(purs_local_0), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("10") }), purust_core::Value::SharedString(Cutlist_Export_fmtNum(purs_local_1)), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("20") }), purust_core::Value::SharedString(Cutlist_Export_fmtNum(purs_local_2)), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("40") }), purust_core::Value::SharedString(Cutlist_Export_fmtNum(purs_local_3)), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("1") }), purust_core::Value::SharedString(Data_String_Common_replaceAll(const { purust_core::PursString::from_static_inline_ascii("\u{a}") }, const { purust_core::PursString::from_static_inline_ascii(" ") }, purs_local_4))])); __purust_out.push_str(__si_s.as_str()); }
+}
+
 pub fn Cutlist_Export_fmtNum(mut purs_local_0: f64) -> purust_core::PursString {
 {
     let mut purs_local_1 = Data_Int_unsafeClamp(Data_Number_round((purs_local_0 * 100.0)));
@@ -141,29 +151,10 @@ pub fn Cutlist_Export_fmtNum(mut purs_local_0: f64) -> purust_core::PursString {
 }
 }
 
-#[inline]
 pub fn Cutlist_Export_dxfLine(mut purs_local_0: purust_core::PursString, mut purs_local_1: f64, mut purs_local_2: f64, mut purs_local_3: f64, mut purs_local_4: f64) -> purust_core::PursString {
 Data_String_Common_joinWith(const { purust_core::PursString::from_static_inline_ascii("\u{a}") }, crate::mk_array(vec![purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("0") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("LINE") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("8") }), purust_core::Value::SharedString(purs_local_0), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("10") }), purust_core::Value::SharedString(Cutlist_Export_fmtNum(purs_local_1)), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("20") }), purust_core::Value::SharedString(Cutlist_Export_fmtNum(purs_local_2)), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("11") }), purust_core::Value::SharedString(Cutlist_Export_fmtNum(purs_local_3)), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("21") }), purust_core::Value::SharedString(Cutlist_Export_fmtNum(purs_local_4))]))
 }
 
-#[inline(always)]
-fn Cutlist_Export_cutToDxf__ho<__F0: Fn(i64) -> f64 + Clone + Send + Sync + 'static, __F1: Fn(f64) -> f64 + Clone + Send + Sync + 'static>(mut purs_local_0: __F0, mut purs_local_1: __F1, mut purs_local_2: crate::UnknownType) -> purust_core::PursString {
-if { let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb) { __rr.orientation == (Purs_Cutlist_Types::CutOrientation::Horizontal as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("orientation").unwrap_class::<Purs_Cutlist_Types::CutOrientation>(), Purs_Cutlist_Types::CutOrientation::Horizontal) } } {
-        {
-    let mut purs_local_3 = (purs_local_1)((purs_local_0)(/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.position) as i64) } else { (__rb0.__purust_borrow_position_slow()).unwrap_int() } })));
-    Cutlist_Export_dxfLine(const { purust_core::PursString::from_static_inline_ascii("CUTS") }, (purs_local_0)(/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.start) as i64) } else { (__rb0.__purust_borrow_start_slow()).unwrap_int() } })), purs_local_3.clone(), (purs_local_0)(/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.end) as i64) } else { (__rb0.__purust_borrow_end_slow()).unwrap_int() } })), purs_local_3)
-}
-    } else if { let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb) { __rr.orientation == (Purs_Cutlist_Types::CutOrientation::Vertical as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("orientation").unwrap_class::<Purs_Cutlist_Types::CutOrientation>(), Purs_Cutlist_Types::CutOrientation::Vertical) } } {
-        {
-    let mut purs_local_3_s1 = (purs_local_0)(/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.position) as i64) } else { (__rb0.__purust_borrow_position_slow()).unwrap_int() } }));
-    Cutlist_Export_dxfLine(const { purust_core::PursString::from_static_inline_ascii("CUTS") }, purs_local_3_s1.clone(), (purs_local_1)((purs_local_0)(/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.start) as i64) } else { (__rb0.__purust_borrow_start_slow()).unwrap_int() } }))), purs_local_3_s1, (purs_local_1)((purs_local_0)(/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.end) as i64) } else { (__rb0.__purust_borrow_end_slow()).unwrap_int() } }))))
-}
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-
-#[inline]
 pub fn Cutlist_Export_cutToDxf(mut purs_local_0: purust_core::Func1<i64, f64>, mut purs_local_1: purust_core::Func1<f64, f64>, mut purs_local_2: crate::UnknownType) -> purust_core::PursString {
 if { let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb) { __rr.orientation == (Purs_Cutlist_Types::CutOrientation::Horizontal as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("orientation").unwrap_class::<Purs_Cutlist_Types::CutOrientation>(), Purs_Cutlist_Types::CutOrientation::Horizontal) } } {
         {
@@ -180,73 +171,12 @@ if { let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust
     }
 }
 
-#[inline]
-fn Cutlist_Export_dxfRect__into(mut purs_local_0: purust_core::PursString, mut purs_local_1: f64, mut purs_local_2: f64, mut purs_local_3: f64, mut purs_local_4: f64, __purust_out: &mut String) {
-{ let __si_s: purust_core::PursString = Data_String_Common_joinWith(const { purust_core::PursString::from_static_inline_ascii("\u{a}") }, crate::mk_array(vec![purust_core::Value::SharedString(Cutlist_Export_dxfLine(purs_local_0.clone(), purs_local_1.clone(), purs_local_2.clone(), (purs_local_1.clone() + purs_local_3.clone()), purs_local_2.clone())), purust_core::Value::SharedString(Cutlist_Export_dxfLine(purs_local_0.clone(), (purs_local_1.clone() + purs_local_3.clone()), purs_local_2.clone(), (purs_local_1.clone() + purs_local_3.clone()), (purs_local_2.clone() + purs_local_4.clone()))), purust_core::Value::SharedString(Cutlist_Export_dxfLine(purs_local_0.clone(), (purs_local_1.clone() + purs_local_3), (purs_local_2.clone() + purs_local_4.clone()), purs_local_1.clone(), (purs_local_2.clone() + purs_local_4.clone()))), purust_core::Value::SharedString(Cutlist_Export_dxfLine(purs_local_0, purs_local_1.clone(), (purs_local_2.clone() + purs_local_4), purs_local_1, purs_local_2))])); __purust_out.push_str(__si_s.as_str()); }
-}
-
 pub fn Cutlist_Export_dxfRect(mut purs_local_0: purust_core::PursString, mut purs_local_1: f64, mut purs_local_2: f64, mut purs_local_3: f64, mut purs_local_4: f64) -> purust_core::PursString {
 Data_String_Common_joinWith(const { purust_core::PursString::from_static_inline_ascii("\u{a}") }, crate::mk_array(vec![purust_core::Value::SharedString(Cutlist_Export_dxfLine(purs_local_0.clone(), purs_local_1.clone(), purs_local_2.clone(), (purs_local_1.clone() + purs_local_3.clone()), purs_local_2.clone())), purust_core::Value::SharedString(Cutlist_Export_dxfLine(purs_local_0.clone(), (purs_local_1.clone() + purs_local_3.clone()), purs_local_2.clone(), (purs_local_1.clone() + purs_local_3.clone()), (purs_local_2.clone() + purs_local_4.clone()))), purust_core::Value::SharedString(Cutlist_Export_dxfLine(purs_local_0.clone(), (purs_local_1.clone() + purs_local_3), (purs_local_2.clone() + purs_local_4.clone()), purs_local_1.clone(), (purs_local_2.clone() + purs_local_4.clone()))), purust_core::Value::SharedString(Cutlist_Export_dxfLine(purs_local_0, purs_local_1.clone(), (purs_local_2.clone() + purs_local_4), purs_local_1, purs_local_2))]))
 }
 
-#[inline]
-fn Cutlist_Export_dxfText__into(mut purs_local_0: purust_core::PursString, mut purs_local_1: f64, mut purs_local_2: f64, mut purs_local_3: f64, mut purs_local_4: purust_core::PursString, __purust_out: &mut String) {
-{ let __si_s: purust_core::PursString = Data_String_Common_joinWith(const { purust_core::PursString::from_static_inline_ascii("\u{a}") }, crate::mk_array(vec![purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("0") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("TEXT") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("8") }), purust_core::Value::SharedString(purs_local_0), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("10") }), purust_core::Value::SharedString(Cutlist_Export_fmtNum(purs_local_1)), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("20") }), purust_core::Value::SharedString(Cutlist_Export_fmtNum(purs_local_2)), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("40") }), purust_core::Value::SharedString(Cutlist_Export_fmtNum(purs_local_3)), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("1") }), purust_core::Value::SharedString(Data_String_Common_replaceAll(const { purust_core::PursString::from_static_inline_ascii("\u{a}") }, const { purust_core::PursString::from_static_inline_ascii(" ") }, purs_local_4))])); __purust_out.push_str(__si_s.as_str()); }
-}
-
-#[inline]
 pub fn Cutlist_Export_dxfText(mut purs_local_0: purust_core::PursString, mut purs_local_1: f64, mut purs_local_2: f64, mut purs_local_3: f64, mut purs_local_4: purust_core::PursString) -> purust_core::PursString {
 Data_String_Common_joinWith(const { purust_core::PursString::from_static_inline_ascii("\u{a}") }, crate::mk_array(vec![purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("0") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("TEXT") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("8") }), purust_core::Value::SharedString(purs_local_0), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("10") }), purust_core::Value::SharedString(Cutlist_Export_fmtNum(purs_local_1)), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("20") }), purust_core::Value::SharedString(Cutlist_Export_fmtNum(purs_local_2)), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("40") }), purust_core::Value::SharedString(Cutlist_Export_fmtNum(purs_local_3)), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("1") }), purust_core::Value::SharedString(Data_String_Common_replaceAll(const { purust_core::PursString::from_static_inline_ascii("\u{a}") }, const { purust_core::PursString::from_static_inline_ascii(" ") }, purs_local_4))]))
-}
-
-#[inline(always)]
-fn Cutlist_Export_partToDxf__ho<__F0: Fn(i64) -> f64 + Clone + Send + Sync + 'static, __F1: Fn(f64) -> f64 + Clone + Send + Sync + 'static>(mut purs_local_0: __F0, mut purs_local_1: __F1, mut purs_local_2: crate::UnknownType) -> purust_core::PursString {
-{
-    let mut purs_local_3 = (purs_local_0)(/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.x) as i64) } else { (__rb0.__purust_borrow_x_slow()).unwrap_int() } }));
-    let mut purs_local_4 = (purs_local_0)(/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.w) as i64) } else { (__rb0.__purust_borrow_w_slow()).unwrap_int() } }));
-    let mut purs_local_5 = (purs_local_0)(/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.h) as i64) } else { (__rb0.__purust_borrow_h_slow()).unwrap_int() } }));
-    let mut purs_local_6 = (purs_local_1)(((purs_local_0)(/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.y) as i64) } else { (__rb0.__purust_borrow_y_slow()).unwrap_int() } })) + purs_local_5.clone()));
-    {
-    let mut __sb_buf = String::with_capacity(32 + "\u{a}".len() + 32);
-    let __sb: &mut String = &mut __sb_buf;
-    Cutlist_Export_dxfRect__into(const { purust_core::PursString::from_static_inline_ascii("PARTS") }, purs_local_3.clone(), purs_local_6.clone(), purs_local_4.clone(), purs_local_5.clone(), &mut *__sb);
-    __sb.push_str("\u{a}");
-    Cutlist_Export_dxfText__into(const { purust_core::PursString::from_static_inline_ascii("LABELS") }, (purs_local_3.clone() + (purs_local_4.clone() / 2.0)), (purs_local_6.clone() + (purs_local_5.clone() / 2.0)), {
-    let mut purs_local_7 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, purs_local_4.clone(), purs_local_5.clone());
-    let mut purs_local_8 = if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::LT) {
-        (purs_local_4.clone() * 0.16)
-    } else if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        (purs_local_4.clone() * 0.16)
-    } else if matches!((purs_local_7), Purs_Data_Ordering::Ordering::GT) {
-        (purs_local_5.clone() * 0.16)
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    };
-    let mut purs_local_9 = (purs_local_0)(180);
-    let mut purs_local_10 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, purs_local_8.clone(), purs_local_9.clone());
-    let mut purs_local_11 = if matches!((purs_local_10.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_8
-    } else if matches!((purs_local_10.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        purs_local_8
-    } else if matches!((purs_local_10), Purs_Data_Ordering::Ordering::GT) {
-        purs_local_9
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    };
-    let mut purs_local_12 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, 1.0, purs_local_11.clone());
-    if matches!((purs_local_12.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_11
-    } else if matches!((purs_local_12.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        1.0
-    } else if matches!((purs_local_12), Purs_Data_Ordering::Ordering::GT) {
-        1.0
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}, ({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb) { __rr.label.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("label") } }).into_purs_string(), &mut *__sb);
-    purust_core::PursString::from_std_string(__sb_buf)
-}
-}
 }
 
 pub fn Cutlist_Export_partToDxf(mut purs_local_0: purust_core::Func1<i64, f64>, mut purs_local_1: purust_core::Func1<f64, f64>, mut purs_local_2: crate::UnknownType) -> purust_core::PursString {
@@ -294,118 +224,6 @@ pub fn Cutlist_Export_partToDxf(mut purs_local_0: purust_core::Func1<i64, f64>, 
     }
 }, ({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb) { __rr.label.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("label") } }).into_purs_string(), &mut *__sb);
     purust_core::PursString::from_std_string(__sb_buf)
-}
-}
-}
-
-#[inline]
-fn Cutlist_Export_exportSheetDxf__flatrec(mut purs_local_0: Purs_Cutlist_Types::UnitSystem, purs_local_1: &purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width) -> purust_core::PursString {
-{
-    let mut purs_local_2_s1 = {
-    let mut purs_local_0 = purs_local_0.clone();
-    purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: i64| -> f64 {
-    let mut purs_local_2 = _a0;
-    if matches!((purs_local_0.clone()), Purs_Cutlist_Types::UnitSystem::Metric) {
-        (Data_Int_toNumber(purs_local_2) / 10.0)
-    } else if matches!((purs_local_0.clone()), Purs_Cutlist_Types::UnitSystem::Centimeters) {
-        (Data_Int_toNumber(purs_local_2) / 100.0)
-    } else if matches!((purs_local_0.clone()), Purs_Cutlist_Types::UnitSystem::Imperial) {
-        (Data_Int_toNumber(purs_local_2) / 254.0)
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}))
-};
-    {
-    let mut purs_local_3 = (purs_local_2_s1).invoke(/* purust record: direct slot scalar */(((purs_local_1.width) as i64)));
-    let mut purs_local_4 = (purs_local_2_s1).invoke(/* purust record: direct slot scalar */(((purs_local_1.length) as i64)));
-    Data_String_Common_joinWith(const { purust_core::PursString::from_static_inline_ascii("\u{a}") }, {
-    let __flt_arr = crate::mk_array(vec![purust_core::Value::SharedString(Data_String_Common_joinWith(const { purust_core::PursString::from_static_inline_ascii("\u{a}") }, crate::mk_array(vec![purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("0") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("SECTION") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("2") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("HEADER") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("9") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("$INSUNITS") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("70") }), purust_core::Value::SharedString(if matches!((purs_local_0.clone()), Purs_Cutlist_Types::UnitSystem::Metric) {
-        const { purust_core::PursString::from_static_inline_ascii("4") }
-    } else if matches!((purs_local_0.clone()), Purs_Cutlist_Types::UnitSystem::Centimeters) {
-        const { purust_core::PursString::from_static_inline_ascii("5") }
-    } else if matches!((purs_local_0), Purs_Cutlist_Types::UnitSystem::Imperial) {
-        const { purust_core::PursString::from_static_inline_ascii("1") }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("0") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("ENDSEC") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("0") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("SECTION") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("2") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("ENTITIES") })]))), purust_core::Value::SharedString(Cutlist_Export_dxfRect(const { purust_core::PursString::from_static_inline_ascii("SHEET") }, 0.0, 0.0, purs_local_4.clone(), purs_local_3.clone())), purust_core::Value::SharedString(if (/* purust record: direct slot scalar */(((purs_local_1.trim) as i64)) > 0) {
-        {
-    let mut purs_local_5_s1 = (purs_local_2_s1).invoke(/* purust record: direct slot scalar */(((purs_local_1.trim) as i64)));
-    Cutlist_Export_dxfRect(const { purust_core::PursString::from_static_inline_ascii("TRIM") }, purs_local_5_s1.clone(), purs_local_5_s1.clone(), (purs_local_4 - (2.0 * purs_local_5_s1.clone())), (purs_local_3.clone() - (2.0 * purs_local_5_s1)))
-}
-    } else {
-        const { purust_core::PursString::from_static_inline_ascii("") }
-    }), purust_core::Value::SharedString({
-    let __fm_f = {
-        let mut eval_arg_0 = purs_local_2_s1.clone();
-        let mut eval_arg_1 = {
-    let mut purs_local_3 = purs_local_3.clone();
-    purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: f64| -> f64 {
-    let mut purs_local_5_s2 = _a0;
-    (purs_local_3.clone() - purs_local_5_s2)
-}))
-};
-    purust_core::Func1::Shared(std::sync::Arc::new(move |mut eta_0: crate::UnknownType| -> purust_core::PursString {
-    let mut eval_arg_0 = eval_arg_0.clone();
-    let mut eval_arg_1 = eval_arg_1.clone();
-    Cutlist_Export_partToDxf(eval_arg_0, eval_arg_1, eta_0)
-}))
-};
-    let __fm_arr_own = purs_local_1.parts.as_ref().unwrap().clone();
-    let __fm_arr: &crate::UnknownType = &__fm_arr_own;
-    let mut __fm_out = String::with_capacity(__fm_arr.array_len().saturating_mul(8));
-    if let std::option::Option::Some(__fm_slice) = __fm_arr.boxed_array_slice_now() {
-        for (__jw_i, __fm_el) in (__fm_slice.iter()).enumerate() { if __jw_i > 0 { __fm_out.push_str("\u{a}"); }
-let __fm_s = __fm_f(__fm_el.clone()); __fm_out.push_str(__fm_s.as_str()); }
-    } else {
-        for (__jw_i, __fm_el) in (__fm_arr.array_iter()).enumerate() { if __jw_i > 0 { __fm_out.push_str("\u{a}"); }
-let __fm_s = __fm_f(__fm_el.clone()); __fm_out.push_str(__fm_s.as_str()); }
-    }
-    purust_core::PursString::from_std_string(__fm_out)
-}), purust_core::Value::SharedString({
-    let __fm_f = {
-        let mut eval_arg_0 = purs_local_2_s1;
-        let mut eval_arg_1 = purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: f64| -> f64 {
-    let mut purs_local_5_s3 = _a0;
-    (purs_local_3.clone() - purs_local_5_s3)
-}));
-    purust_core::Func1::Shared(std::sync::Arc::new(move |mut eta_0: crate::UnknownType| -> purust_core::PursString {
-    let mut eval_arg_0 = eval_arg_0.clone();
-    let mut eval_arg_1 = eval_arg_1.clone();
-    Cutlist_Export_cutToDxf(eval_arg_0, eval_arg_1, eta_0)
-}))
-};
-    let __fm_arr_own = purs_local_1.cuts.as_ref().unwrap().clone();
-    let __fm_arr: &crate::UnknownType = &__fm_arr_own;
-    let mut __fm_out = String::with_capacity(__fm_arr.array_len().saturating_mul(8));
-    if let std::option::Option::Some(__fm_slice) = __fm_arr.boxed_array_slice_now() {
-        for (__jw_i, __fm_el) in (__fm_slice.iter()).enumerate() { if __jw_i > 0 { __fm_out.push_str("\u{a}"); }
-let __fm_s = __fm_f(__fm_el.clone()); __fm_out.push_str(__fm_s.as_str()); }
-    } else {
-        for (__jw_i, __fm_el) in (__fm_arr.array_iter()).enumerate() { if __jw_i > 0 { __fm_out.push_str("\u{a}"); }
-let __fm_s = __fm_f(__fm_el.clone()); __fm_out.push_str(__fm_s.as_str()); }
-    }
-    purust_core::PursString::from_std_string(__fm_out)
-}), purust_core::Value::SharedString(Data_String_Common_joinWith(const { purust_core::PursString::from_static_inline_ascii("\u{a}") }, crate::mk_array(vec![purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("0") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("ENDSEC") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("0") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("EOF") }), purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("") })])))]);
-    match purust_core::IntItemsRef::from(&__flt_arr) {
-        purust_core::IntItemsRef::Boxed(__flt_vals) => {
-            let mut __flt_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__flt_vals.len());
-            for __flt_el in __flt_vals.iter() {
-            let mut purs_local_5 = (__flt_el.clone()).into_purs_string();
-                if !((purs_local_5.as_str() == "")) { __flt_out.push(__flt_el.clone()); }
-            }
-            crate::mk_array(__flt_out)
-        }
-        _ => {
-            let mut __flt_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__flt_arr.array_len());
-            for __flt_el in __flt_arr.array_iter() {
-            let mut purs_local_5 = (__flt_el.clone()).into_purs_string();
-                if !((purs_local_5.as_str() == "")) { __flt_out.push(__flt_el); }
-            }
-            crate::mk_array(__flt_out)
-        }
-    }
-})
 }
 }
 }

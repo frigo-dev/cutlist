@@ -55,6 +55,65 @@ fn app_version(app: tauri::AppHandle) -> String {
     app.package_info().version.to_string()
 }
 
+/// Saves an exported PDF, DXF, or JSON file directly into the user's OS Downloads folder
+/// (with collision-safe naming so existing files are never overwritten silently).
+/// Avoids WebKitGTK / WKWebView `<a download>` blob quirks across Linux, macOS, and Windows.
+#[tauri::command]
+fn save_export_file(
+    app: tauri::AppHandle,
+    filename: String,
+    content: String,
+) -> Result<String, String> {
+    let base_dir = app
+        .path()
+        .download_dir()
+        .or_else(|_| app.path().document_dir())
+        .or_else(|_| app.path().app_data_dir())
+        .map_err(|e| format!("Cannot resolve Downloads directory: {}", e))?;
+    std::fs::create_dir_all(&base_dir)
+        .map_err(|e| format!("Cannot create export directory: {}", e))?;
+
+    let raw_name = std::path::Path::new(&filename)
+        .file_name()
+        .and_then(|s| s.to_str())
+        .unwrap_or("cutlist-export.pdf");
+    let safe_name: String = raw_name
+        .chars()
+        .map(|c| match c {
+            'a'..='z' | 'A'..='Z' | '0'..='9' | '.' | '-' | '_' => c,
+            _ => '-',
+        })
+        .collect();
+    let safe_name = if safe_name.trim_matches('.').is_empty() {
+        "cutlist-export.pdf".to_string()
+    } else {
+        safe_name
+    };
+
+    let mut target = base_dir.join(&safe_name);
+    if target.exists() {
+        let p = std::path::Path::new(&safe_name);
+        let stem = p.file_stem().and_then(|s| s.to_str()).unwrap_or("cutlist");
+        let ext = p.extension().and_then(|s| s.to_str()).unwrap_or("");
+        for n in 2..=999 {
+            let candidate_name = if ext.is_empty() {
+                format!("{}-{}", stem, n)
+            } else {
+                format!("{}-{}.{}", stem, n, ext)
+            };
+            let cand = base_dir.join(candidate_name);
+            if !cand.exists() {
+                target = cand;
+                break;
+            }
+        }
+    }
+
+    std::fs::write(&target, content.as_bytes())
+        .map_err(|e| format!("Failed to write {}: {}", target.display(), e))?;
+    Ok(target.to_string_lossy().into_owned())
+}
+
 /// Explicitly checks GitHub Releases for a signed update ONLY when clicked by the user.
 /// Never runs at startup so offline workshop PCs stay 100% network-free.
 #[tauri::command]
@@ -162,6 +221,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             octo_dispatch,
             app_version,
+            save_export_file,
             check_update,
             install_update
         ])
@@ -188,9 +248,9 @@ mod tests {
         let _ = std::fs::remove_dir_all(&tmp);
         std::env::set_var("CUTLIST_DATA_DIR", &tmp);
 
-        // Op #10 is getDataDirOnServer (0-arg endpoint, returns Octo.Wire UTF-8 string)
-        let op10 = 10i32.to_le_bytes();
-        let bytes = dispatch_raw_frame(&op10).expect("op #10 getDataDir must succeed");
+        // Op #13 is getDataDirOnServer (0-arg endpoint, returns Octo.Wire UTF-8 string)
+        let op13 = 13i32.to_le_bytes();
+        let bytes = dispatch_raw_frame(&op13).expect("op #13 getDataDir must succeed");
         let expected = tmp.to_string_lossy();
         let text = String::from_utf8_lossy(&bytes);
         assert!(

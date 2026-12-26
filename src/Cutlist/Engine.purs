@@ -1,8 +1,8 @@
 -- | Pure, zero-FFI DTO boundary and solving facade shared identically by both
 -- | the static Web build (`purjs`) and the Desktop native Rust backend (`purust --lib` via `octopurs`).
 -- |
--- | Every type here uses plain records, arrays, and primitives so it crosses both JS FFI
--- | and `Octo.Wire` binary IPC with zero wrapper overhead.
+-- | Supports both 2D guillotine panel optimization (with explicit 3-state grain direction)
+-- | and 1D linear bar optimization (battens, moldings, timber rails), plus native Vector PDF 1.4 export.
 module Cutlist.Engine
   ( JsStock
   , JsPart
@@ -16,6 +16,16 @@ module Cutlist.Engine
   , JsSheetResult
   , JsMetrics
   , JsPlanResult
+  , JsStock1D
+  , JsPart1D
+  , JsSettings1D
+  , JsPreset1D
+  , JsSolve1DInput
+  , JsCutStep1D
+  , JsPlaced1D
+  , JsBarResult1D
+  , JsMetrics1D
+  , JsPlan1DResult
   , StorageEntry
   , StorageSaveInput
   , StorageLoadResult
@@ -27,7 +37,11 @@ module Cutlist.Engine
   , fromPartSpec
   , toSettings
   , fromPreset
+  , fromPreset1D
   , computePlanJs
+  , computePlan1DJs
+  , exportPdf2DJs
+  , exportPdf1DJs
   ) where
 
 import Prelude
@@ -41,14 +55,28 @@ import Cutlist.Format
   , formatMoney
   , formatPercent
   )
+import Cutlist.Pdf (exportPlan1DPdf, exportPlan2DPdf)
 import Cutlist.Presets (PresetProject)
 import Cutlist.Render (RenderOptions, defaultRenderOptions, renderCutHighlightOverlay, renderSheetSvg)
+import Cutlist.Render1D (renderBar1DSvg)
 import Cutlist.Solver (solve)
+import Cutlist.Solver1D
+  ( BarPlan1D
+  , CutStep1D
+  , Part1D
+  , Placed1D
+  , Preset1D
+  , Settings1D
+  , StockBar1D
+  , Unplaced1D
+  , solve1D
+  )
 import Cutlist.Types
   ( CutOrientation(..)
   , CutSettings
   , CutStep
   , EdgeBanding
+  , GrainDirection(..)
   , Offcut
   , PartSpec
   , PlacedPart
@@ -60,6 +88,10 @@ import Cutlist.Types
   )
 import Data.Array as Array
 import Data.Maybe (Maybe(..), fromMaybe)
+
+-- =============================================================================
+-- 2D Panel DTOs
+-- =============================================================================
 
 type JsStock =
   { id :: String
@@ -78,7 +110,8 @@ type JsPart =
   , length :: Int
   , width :: Int
   , qty :: Int
-  , canRotate :: Boolean
+  , canRotate :: Boolean -- kept for 100% backwards compatibility with v1.0-v1.3 .cutlist.json
+  , grain :: String -- "free" | "length" | "width" (takes precedence when non-empty)
   , banding :: EdgeBanding
   }
 
@@ -202,7 +235,103 @@ type JsPlanResult =
   , unplaced :: Array UnplacedPart
   }
 
--- | Portable metadata record for saved local projects and named wood stocks.
+-- =============================================================================
+-- 1D Linear Bar DTOs
+-- =============================================================================
+
+type JsStock1D = StockBar1D
+type JsPart1D = Part1D
+type JsSettings1D = Settings1D
+
+type JsPreset1D =
+  { id :: String
+  , nameEn :: String
+  , nameFr :: String
+  , descEn :: String
+  , descFr :: String
+  , unit :: String
+  , settings :: JsSettings1D
+  , stocks :: Array JsStock1D
+  , parts :: Array JsPart1D
+  }
+
+type JsSolve1DInput =
+  { unit :: String
+  , trimPrefix :: String
+  , settings :: JsSettings1D
+  , stocks :: Array JsStock1D
+  , parts :: Array JsPart1D
+  }
+
+type JsCutStep1D =
+  { index :: Int
+  , seqNum :: Int
+  , position :: Int
+  , positionText :: String
+  , measure :: Int
+  , measureText :: String
+  , label :: String
+  , isTrim :: Boolean
+  }
+
+type JsPlaced1D =
+  { partId :: String
+  , instanceIndex :: Int
+  , label :: String
+  , start :: Int
+  , length :: Int
+  , dimText :: String
+  }
+
+type JsBarResult1D =
+  { barIndex :: Int
+  , stockId :: String
+  , stockLabel :: String
+  , length :: Int
+  , dimText :: String
+  , trim :: Int
+  , cost :: Number
+  , isOffcut :: Boolean
+  , leftover :: Int
+  , leftoverText :: String
+  , reusable :: Boolean
+  , efficiencyPct :: Number
+  , efficiencyText :: String
+  , partCount :: Int
+  , cutCount :: Int
+  , svg :: String
+  , parts :: Array JsPlaced1D
+  , cuts :: Array JsCutStep1D
+  }
+
+type JsMetrics1D =
+  { barsUsed :: Int
+  , freshBarsUsed :: Int
+  , offcutsUsed :: Int
+  , totalPartsRequested :: Int
+  , totalPartsPlaced :: Int
+  , totalPartsUnplaced :: Int
+  , efficiencyPct :: Number
+  , efficiencyText :: String
+  , usedLengthText :: String
+  , wasteLengthText :: String
+  , reusableOffcutText :: String
+  , totalCutCount :: Int
+  , totalCost :: Number
+  , totalCostText :: String
+  }
+
+type JsPlan1DResult =
+  { strategy :: String
+  , metrics :: JsMetrics1D
+  , bars :: Array JsBarResult1D
+  , unplaced :: Array Unplaced1D
+  }
+
+-- =============================================================================
+-- Storage DTOs
+-- =============================================================================
+
 type StorageEntry =
   { id :: String
   , name :: String
@@ -223,6 +352,10 @@ type StorageLoadResult =
   , payload :: String
   }
 
+-- =============================================================================
+-- Conversions
+-- =============================================================================
+
 parseUnit :: String -> UnitSystem
 parseUnit "imperial" = Imperial
 parseUnit "cm" = Centimeters
@@ -232,6 +365,18 @@ showUnit :: UnitSystem -> String
 showUnit Metric = "metric"
 showUnit Centimeters = "cm"
 showUnit Imperial = "imperial"
+
+parseGrain :: String -> Boolean -> GrainDirection
+parseGrain g canRot = case g of
+  "width" -> GrainWidth
+  "length" -> GrainLength
+  "free" -> GrainFree
+  _ -> if canRot then GrainFree else GrainLength
+
+showGrain :: GrainDirection -> String
+showGrain GrainFree = "free"
+showGrain GrainLength = "length"
+showGrain GrainWidth = "width"
 
 toStockSheet :: JsStock -> StockSheet
 toStockSheet s =
@@ -264,7 +409,7 @@ toPartSpec p =
   , length: p.length
   , width: p.width
   , qty: p.qty
-  , canRotate: p.canRotate
+  , grain: parseGrain p.grain p.canRotate
   , banding: p.banding
   }
 
@@ -275,7 +420,8 @@ fromPartSpec p =
   , length: p.length
   , width: p.width
   , qty: p.qty
-  , canRotate: p.canRotate
+  , canRotate: p.grain == GrainFree
+  , grain: showGrain p.grain
   , banding: p.banding
   }
 
@@ -300,6 +446,23 @@ fromPreset pr =
   , stocks: map fromStockSheet pr.stocks
   , parts: map fromPartSpec pr.parts
   }
+
+fromPreset1D :: Preset1D -> JsPreset1D
+fromPreset1D pr =
+  { id: pr.id
+  , nameEn: pr.nameEn
+  , nameFr: pr.nameFr
+  , descEn: pr.descEn
+  , descFr: pr.descFr
+  , unit: showUnit pr.unit
+  , settings: pr.settings
+  , stocks: pr.stocks
+  , parts: pr.parts
+  }
+
+-- =============================================================================
+-- 2D & 1D Solving + Vector PDF Export
+-- =============================================================================
 
 toJsSheet :: UnitSystem -> JsRenderFlags -> SheetPlan -> JsSheetResult
 toJsSheet unit flags sheet =
@@ -407,3 +570,91 @@ computePlanJs inp =
     , sheets: map (toJsSheet unit inp.render) plan.sheets
     , unplaced: plan.unplaced
     }
+
+toJsBar1D :: UnitSystem -> String -> BarPlan1D -> JsBarResult1D
+toJsBar1D unit trimPref b =
+  { barIndex: b.barIndex
+  , stockId: b.stockId
+  , stockLabel: b.stockLabel
+  , length: b.length
+  , dimText: formatDim unit b.length
+  , trim: b.trim
+  , cost: b.cost
+  , isOffcut: b.isOffcut
+  , leftover: b.leftover
+  , leftoverText: formatDim unit b.leftover
+  , reusable: b.reusable
+  , efficiencyPct: b.efficiencyPct
+  , efficiencyText: formatPercent b.efficiencyPct
+  , partCount: Array.length b.parts
+  , cutCount: Array.length b.cuts
+  , svg: renderBar1DSvg unit trimPref b
+  , parts: map (toJsPlaced1D unit) b.parts
+  , cuts: map (toJsCut1D unit) b.cuts
+  }
+
+toJsPlaced1D :: UnitSystem -> Placed1D -> JsPlaced1D
+toJsPlaced1D unit p =
+  { partId: p.partId
+  , instanceIndex: p.instanceIndex
+  , label: p.label
+  , start: p.start
+  , length: p.length
+  , dimText: formatDim unit p.length
+  }
+
+toJsCut1D :: UnitSystem -> CutStep1D -> JsCutStep1D
+toJsCut1D unit c =
+  { index: c.index
+  , seqNum: c.seqNum
+  , position: c.position
+  , positionText: formatDim unit c.position
+  , measure: c.measure
+  , measureText: formatDim unit c.measure
+  , label: c.label
+  , isTrim: c.isTrim
+  }
+
+computePlan1DJs :: JsSolve1DInput -> JsPlan1DResult
+computePlan1DJs inp =
+  let
+    unit = parseUnit inp.unit
+    plan = solve1D inp.settings inp.stocks inp.parts
+    m = plan.metrics
+  in
+    { strategy: plan.strategy
+    , metrics:
+        { barsUsed: m.barsUsed
+        , freshBarsUsed: m.freshBarsUsed
+        , offcutsUsed: m.offcutsUsed
+        , totalPartsRequested: m.totalPartsRequested
+        , totalPartsPlaced: m.totalPartsPlaced
+        , totalPartsUnplaced: m.totalPartsUnplaced
+        , efficiencyPct: m.overallEfficiencyPct
+        , efficiencyText: formatPercent m.overallEfficiencyPct
+        , usedLengthText: formatLinear unit m.totalUsedLengthMm
+        , wasteLengthText: formatLinear unit m.totalWasteLengthMm
+        , reusableOffcutText: formatLinear unit m.totalReusableOffcutMm
+        , totalCutCount: m.totalCutCount
+        , totalCost: m.totalCost
+        , totalCostText: formatMoney m.totalCost
+        }
+    , bars: map (toJsBar1D unit inp.trimPrefix) plan.bars
+    , unplaced: plan.unplaced
+    }
+
+exportPdf2DJs :: JsSolveInput -> String -> String -> String
+exportPdf2DJs inp lang projectName =
+  let
+    unit = parseUnit inp.unit
+    plan = solve (toSettings inp.settings) (map toStockSheet inp.stocks) (map toPartSpec inp.parts)
+  in
+    exportPlan2DPdf unit lang projectName plan
+
+exportPdf1DJs :: JsSolve1DInput -> String -> String -> String
+exportPdf1DJs inp lang projectName =
+  let
+    unit = parseUnit inp.unit
+    plan = solve1D inp.settings inp.stocks inp.parts
+  in
+    exportPlan1DPdf unit lang projectName plan

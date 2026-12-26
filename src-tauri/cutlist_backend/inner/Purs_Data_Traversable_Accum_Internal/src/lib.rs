@@ -92,7 +92,7 @@ purust_core::adt_new(Purs_Control_Apply::Apply { apply: purust_core::Func2::Stat
     let mut _base = purs_local_4;
     let (mut __purust_upd_accum, mut __purust_upd_value) = if let std::option::Option::Some(__rm) = purust_core::Record_accum_value::make_mut_in_value(&mut _base) { (__rm.accum.take().unwrap(), __rm.value.take().unwrap()) } else { let __d0 = _base.get_accum(); _base.set_accum(purust_core::Value::Unit); let __d1 = _base.get_value(); _base.set_value(purust_core::Value::Unit); (__d0, __d1) };
     let _lit_v_0 = __purust_upd_accum;
-    let _lit_v_1 = { let __rc_a0 = __purust_upd_value; let __rb = &purs_local_3; if let std::option::Option::Some(__rr) = purust_core::Record_accum_value::borrow_from_value(__rb) { __rr.value.as_ref().unwrap().call_func1(__rc_a0) } else { purust_core::cold_call(|| (__rb.__purust_dyn_borrow_slow("value")).call_func1(__rc_a0)) } };
+    let _lit_v_1 = { let __rc_a0 = __purust_upd_value; let __rb = &purs_local_3; if let std::option::Option::Some(__rr) = purust_core::Record_accum_value::borrow_from_value(__rb) { __rr.value.as_ref().unwrap().call_func1(__rc_a0) } else { __rb.__purust_dyn_call_func1("value", __rc_a0) } };
     if let std::option::Option::Some(__rm) = purust_core::Record_accum_value::make_mut_in_value(&mut _base) {
         std::mem::forget(std::mem::replace(&mut __rm.accum, std::option::Option::Some(_lit_v_0)));
         std::mem::forget(std::mem::replace(&mut __rm.value, std::option::Option::Some(_lit_v_1)));

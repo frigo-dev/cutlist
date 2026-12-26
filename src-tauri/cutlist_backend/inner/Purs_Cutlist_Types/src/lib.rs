@@ -73,6 +73,16 @@ impl CutOrientation { #[inline] pub fn __purust_box(self) -> purust_core::Value 
 impl purust_core::PurustFreeze for CutOrientation {}
 purust_core::purust_impl_perceus_adt!(CutOrientation);
 
+#[derive(Clone, Copy)]
+pub enum GrainDirection {
+    GrainFree,
+    GrainLength,
+    GrainWidth
+}
+impl GrainDirection { #[inline] pub fn __purust_box(self) -> purust_core::Value { static __PURUST_BOXED: std::sync::OnceLock<[purust_core::Value; 3]> = std::sync::OnceLock::new(); __PURUST_BOXED.get_or_init(|| purust_core::module_values::with_immortal_heap(|| [ purust_core::Value::box_shared(purust_core::adt_immortal(GrainDirection::GrainFree)), purust_core::Value::box_shared(purust_core::adt_immortal(GrainDirection::GrainLength)), purust_core::Value::box_shared(purust_core::adt_immortal(GrainDirection::GrainWidth)) ]))[self as usize].clone() } #[inline(always)] pub fn __purust_from_u8(v: u8) -> Self { match v { 1 => Self::GrainLength, 2 => Self::GrainWidth, _ => Self::GrainFree } } pub fn __purust_box_u8(v: u8) -> purust_core::Value { Self::__purust_from_u8(v).__purust_box() } pub fn __purust_unbox_u8(v: &purust_core::Value) -> std::option::Option<u8> { v.try_unwrap_class::<Self>().map(|r| *r as u8) } }
+impl purust_core::PurustFreeze for GrainDirection {}
+purust_core::purust_impl_perceus_adt!(GrainDirection);
+
 #[derive(Clone)]
 pub enum GuillotineNode {
     EmptyLeaf(i64, crate::UnknownType),
@@ -93,18 +103,6 @@ purust_core::purust_impl_perceus_adt!(StrategyId);
 
 
 
-fn Cutlist_Types___purust_rebuild_EmptyLeaf(a0: i64, a1: crate::UnknownType, mut __purust_cell: perceus_ptr::PerceusPtr<crate::GuillotineNode>) -> perceus_ptr::PerceusPtr<crate::GuillotineNode> {
-let payload = crate::GuillotineNode::EmptyLeaf(a0, a1);
-if let std::option::Option::Some(slot) = purust_core::arc_get_mut_fast(&mut __purust_cell) { *slot = payload; __purust_cell } else { purust_core::adt_new(payload) }
-}
-fn Cutlist_Types___purust_rebuild_PlacedLeaf(a0: crate::UnknownType, mut __purust_cell: perceus_ptr::PerceusPtr<crate::GuillotineNode>) -> perceus_ptr::PerceusPtr<crate::GuillotineNode> {
-let payload = crate::GuillotineNode::PlacedLeaf(a0);
-if let std::option::Option::Some(slot) = purust_core::arc_get_mut_fast(&mut __purust_cell) { *slot = payload; __purust_cell } else { purust_core::adt_new(payload) }
-}
-fn Cutlist_Types___purust_rebuild_SplitNode(a0: crate::UnknownType, mut __purust_cell: perceus_ptr::PerceusPtr<crate::GuillotineNode>) -> perceus_ptr::PerceusPtr<crate::GuillotineNode> {
-let payload = crate::GuillotineNode::SplitNode(a0);
-if let std::option::Option::Some(slot) = purust_core::arc_get_mut_fast(&mut __purust_cell) { *slot = payload; __purust_cell } else { purust_core::adt_new(payload) }
-}
 pub fn Cutlist_Types_Metric() -> crate::UnitSystem {
 crate::UnitSystem::Metric
 }
@@ -123,6 +121,18 @@ crate::CutOrientation::Horizontal
 
 pub fn Cutlist_Types_Vertical() -> crate::CutOrientation {
 crate::CutOrientation::Vertical
+}
+
+pub fn Cutlist_Types_GrainFree() -> crate::GrainDirection {
+crate::GrainDirection::GrainFree
+}
+
+pub fn Cutlist_Types_GrainLength() -> crate::GrainDirection {
+crate::GrainDirection::GrainLength
+}
+
+pub fn Cutlist_Types_GrainWidth() -> crate::GrainDirection {
+crate::GrainDirection::GrainWidth
 }
 
 #[inline]
@@ -145,9 +155,22 @@ pub fn Cutlist_Types_StrategyId(mut a0: purust_core::PursString) -> perceus_ptr:
 (purust_core::Func1::Static(|mut a0: purust_core::PursString| -> perceus_ptr::PerceusPtr<crate::StrategyId> { purust_core::adt_new(crate::StrategyId::StrategyId(a0)) } as fn(purust_core::PursString) -> perceus_ptr::PerceusPtr<crate::StrategyId>)).invoke(a0)
 }
 
-#[inline]
-fn Cutlist_Types_rectArea__flatrec(purs_local_0: &purust_core::Record_h_w_x_y) -> f64 {
-(Data_Int_toNumber(/* purust record: direct slot scalar */(((purs_local_0.w) as i64))) * Data_Int_toNumber(/* purust record: direct slot scalar */(((purs_local_0.h) as i64))))
+pub fn Cutlist_Types_eqGrainDirection() -> perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq> {
+static __PURUST_MODULE_VALUE: purust_core::module_values::Cell<perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>> = purust_core::module_values::Cell::new();
+let slot = &__PURUST_MODULE_VALUE;
+slot.get_or_init_immortal("Cutlist_Types_eqGrainDirection", || {
+purust_core::adt_new(Purs_Data_Eq::Eq { eq: purust_core::Func2::Static(|mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> bool {
+    let mut purs_local_0 = (_a0).unwrap_class::<crate::GrainDirection>().clone();
+    let mut purs_local_1 = (_a1).unwrap_class::<crate::GrainDirection>().clone();
+    if matches!((purs_local_0.clone()), crate::GrainDirection::GrainFree) {
+        matches!((purs_local_1), crate::GrainDirection::GrainFree)
+    } else if matches!((purs_local_0.clone()), crate::GrainDirection::GrainLength) {
+        matches!((purs_local_1), crate::GrainDirection::GrainLength)
+    } else {
+        (matches!((purs_local_0), crate::GrainDirection::GrainWidth) && matches!((purs_local_1), crate::GrainDirection::GrainWidth))
+    }
+} as fn(crate::UnknownType, crate::UnknownType) -> bool) })
+}).clone()
 }
 
 #[inline]
@@ -170,28 +193,6 @@ pub fn Cutlist_Types_dimToIn(mut purs_local_0: i64) -> f64 {
 (Data_Int_toNumber(purs_local_0) / 254.0)
 }
 
-#[inline]
-fn Cutlist_Types_bandingLengthForPart__flatrec(purs_local_0: &purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y) -> i64 {
-(((((((((if /* purust record: direct embedded scalar */(purs_local_0.banding.top) {
-        /* purust record: direct slot scalar */(((purs_local_0.origLength) as i64))
-    } else {
-        0
-    }) as i32).wrapping_add((if /* purust record: direct embedded scalar */(purs_local_0.banding.bottom) {
-        /* purust record: direct slot scalar */(((purs_local_0.origLength) as i64))
-    } else {
-        0
-    }) as i32) as i64)) as i32).wrapping_add((if /* purust record: direct embedded scalar */(purs_local_0.banding.left) {
-        /* purust record: direct slot scalar */(((purs_local_0.origWidth) as i64))
-    } else {
-        0
-    }) as i32) as i64)) as i32).wrapping_add((if /* purust record: direct embedded scalar */(purs_local_0.banding.right) {
-        /* purust record: direct slot scalar */(((purs_local_0.origWidth) as i64))
-    } else {
-        0
-    }) as i32) as i64)
-}
-
-#[inline]
 pub fn Cutlist_Types_bandingLengthForPart(mut purs_local_0: crate::UnknownType) -> i64 {
 (((((((((if /* purust record: direct scalar */({ let __rb0 = &(purs_local_0); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { __rr0.banding.top } else { (__rb0.__purust_borrow_banding_slow().__purust_borrow_top()).unwrap_bool() } }) {
         /* purust record: direct scalar */({ let __rb0 = &(purs_local_0); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.origLength) as i64) } else { (__rb0.__purust_borrow_origLength_slow()).unwrap_int() } })
@@ -212,16 +213,6 @@ pub fn Cutlist_Types_bandingLengthForPart(mut purs_local_0: crate::UnknownType) 
     }) as i32) as i64)
 }
 
-#[inline]
-fn Cutlist_Types_effectiveBanding__flatrec(purs_local_0: &purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y) -> purust_core::Record_bottom_left_right_top {
-if /* purust record: direct slot scalar */(purs_local_0.rotated) {
-        Record_bottom_left_right_top { top: /* purust record: direct embedded scalar */(purs_local_0.banding.left), right: /* purust record: direct embedded scalar */(purs_local_0.banding.top), bottom: /* purust record: direct embedded scalar */(purs_local_0.banding.right), left: /* purust record: direct embedded scalar */(purs_local_0.banding.bottom), ..Default::default() }
-    } else {
-        (purs_local_0.banding)
-    }
-}
-
-#[inline]
 pub fn Cutlist_Types_effectiveBanding(mut purs_local_0: crate::UnknownType) -> crate::UnknownType {
 if /* purust record: direct scalar */({ let __rb0 = &(purs_local_0); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { __rr0.rotated } else { (__rb0.__purust_borrow_rotated_slow()).unwrap_bool() } }) {
         purust_core::Record_bottom_left_right_top::into_value(Record_bottom_left_right_top { top: /* purust record: direct scalar */({ let __rb0 = &(purs_local_0); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { __rr0.banding.left } else { (__rb0.__purust_borrow_banding_slow().__purust_borrow_left()).unwrap_bool() } }), right: /* purust record: direct scalar */({ let __rb0 = &(purs_local_0); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { __rr0.banding.top } else { (__rb0.__purust_borrow_banding_slow().__purust_borrow_top()).unwrap_bool() } }), bottom: /* purust record: direct scalar */({ let __rb0 = &(purs_local_0); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { __rr0.banding.right } else { (__rb0.__purust_borrow_banding_slow().__purust_borrow_right()).unwrap_bool() } }), left: /* purust record: direct scalar */({ let __rb0 = &(purs_local_0); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { __rr0.banding.bottom } else { (__rb0.__purust_borrow_banding_slow().__purust_borrow_bottom()).unwrap_bool() } }), ..Default::default() })

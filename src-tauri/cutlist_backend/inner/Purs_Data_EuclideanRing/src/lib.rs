@@ -98,7 +98,6 @@ pub fn Data_EuclideanRing_gcd(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Dat
     }
 }
 
-#[inline]
 pub fn Data_EuclideanRing_lcm(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>, mut purs_local_1: perceus_ptr::PerceusPtr<crate::EuclideanRing>, mut purs_local_4: crate::UnknownType, mut purs_local_5: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_2 = ((((((purs_local_1).CommutativeRing0).invoke(purust_core::Value::Unit)).Ring0.clone()).invoke(purust_core::Value::Unit)).Semiring0.clone()).invoke(purust_core::Value::Unit);

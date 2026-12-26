@@ -74,7 +74,6 @@ purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2
 })) })
 }
 
-#[inline]
 pub fn Data_Ord_Min_monoidMin(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Bounded::Bounded>) -> perceus_ptr::PerceusPtr<Purs_Data_Monoid::Monoid> {
 {
     let mut purs_local_1 = ((purs_local_0).Ord0).invoke(purust_core::Value::Unit);

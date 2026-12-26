@@ -263,7 +263,6 @@ pub fn Data_Int_fromNumber(mut a0: f64) -> perceus_ptr::PerceusPtr<Purs_Data_May
     { match Data_Int_fromNumber__unboxed(a0) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(crate::mk_int(__ub_v))), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
 }
 
-#[inline]
 pub fn Data_Int_unsafeClamp(mut purs_local_0: f64) -> i64 {
 if !(Data_Number_isFinite(purs_local_0.clone())) {
         0
@@ -306,7 +305,7 @@ Data_Int_unsafeClamp(Data_Number_round(purs_local_0))
 }
 
 #[inline]
-fn Data_Int_fromStringAs__unboxed<const __PURUST_ASCII_1: bool>(mut a0: i64, mut a1: &str) -> std::option::Option<i64> {
+fn Data_Int_fromStringAs__unboxed(mut a0: i64, mut a1: &str) -> std::option::Option<i64> {
     let mut __purust_arg_0: i64 = a0;
     let mut __purust_arg_1: &str = a1;
 { let __purust_int_r: i64 = __purust_arg_0; purust_core::purust_int_from_string_opt(__purust_int_r, __purust_arg_1) }
@@ -314,12 +313,12 @@ fn Data_Int_fromStringAs__unboxed<const __PURUST_ASCII_1: bool>(mut a0: i64, mut
 
 #[inline]
 pub fn Data_Int_fromStringAs__sborrow(mut a0: i64, mut a1: &str) -> perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> {
-    { match (if a1.is_ascii() { Data_Int_fromStringAs__unboxed::<true>(a0, a1) } else { Data_Int_fromStringAs__unboxed::<false>(a0, a1) }) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(crate::mk_int(__ub_v))), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
+    { match Data_Int_fromStringAs__unboxed(a0, a1) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(crate::mk_int(__ub_v))), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
 }
 
 #[inline]
 pub fn Data_Int_fromStringAs__xunboxed(mut a0: i64, mut a1: &str) -> std::option::Option<i64> {
-    (if a1.is_ascii() { Data_Int_fromStringAs__unboxed::<true>(a0, a1) } else { Data_Int_fromStringAs__unboxed::<false>(a0, a1) })
+    Data_Int_fromStringAs__unboxed(a0, a1)
 }
 
 #[inline]
@@ -328,19 +327,19 @@ pub fn Data_Int_fromStringAs(mut a0: i64, mut a1: purust_core::PursString) -> pe
 }
 
 #[inline]
-fn Data_Int_fromString__unboxed<const __PURUST_ASCII_0: bool>(mut a0: &str) -> std::option::Option<i64> {
+fn Data_Int_fromString__unboxed(mut a0: &str) -> std::option::Option<i64> {
     let mut __purust_arg_0: &str = a0;
-Data_Int_fromStringAs__unboxed::<__PURUST_ASCII_0>(10, __purust_arg_0)
+Data_Int_fromStringAs__unboxed(10, __purust_arg_0)
 }
 
 #[inline]
 pub fn Data_Int_fromString__sborrow(mut a0: &str) -> perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> {
-    { match (if a0.is_ascii() { Data_Int_fromString__unboxed::<true>(a0) } else { Data_Int_fromString__unboxed::<false>(a0) }) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(crate::mk_int(__ub_v))), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
+    { match Data_Int_fromString__unboxed(a0) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(crate::mk_int(__ub_v))), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
 }
 
 #[inline]
 pub fn Data_Int_fromString__xunboxed(mut a0: &str) -> std::option::Option<i64> {
-    (if a0.is_ascii() { Data_Int_fromString__unboxed::<true>(a0) } else { Data_Int_fromString__unboxed::<false>(a0) })
+    Data_Int_fromString__unboxed(a0)
 }
 
 #[inline]

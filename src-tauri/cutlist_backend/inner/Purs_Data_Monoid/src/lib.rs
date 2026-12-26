@@ -73,7 +73,6 @@ purust_core::adt_new(crate::Monoid { mempty: (Purs_Data_Ordering::Ordering::EQ).
 }).clone()
 }
 
-#[inline]
 pub fn Data_Monoid_monoidFn(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Monoid>) -> perceus_ptr::PerceusPtr<crate::Monoid> {
 {
     let mut purs_local_1 = (purs_local_0).mempty.clone();
@@ -148,7 +147,6 @@ purust_core::adt_new(crate::MonoidRecord { memptyRecord: purust_core::Func1::Sta
 }).clone()
 }
 
-#[inline]
 pub fn Data_Monoid_monoidRecordCons(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Symbol::IsSymbol>, mut purs_local_1: perceus_ptr::PerceusPtr<crate::Monoid>, mut purs_local_4: crate::UnknownType, mut purs_local_5: perceus_ptr::PerceusPtr<crate::MonoidRecord>) -> perceus_ptr::PerceusPtr<crate::MonoidRecord> {
 {
     let mut purs_local_2 = (purs_local_1).mempty.clone();
@@ -183,7 +181,6 @@ pub fn Data_Monoid_monoidRecordCons(mut purs_local_0: perceus_ptr::PerceusPtr<Pu
 }
 }
 
-#[inline]
 pub fn Data_Monoid_power(mut a0: perceus_ptr::PerceusPtr<crate::Monoid>, mut a1: crate::UnknownType, mut a2: i64) -> crate::UnknownType {
     let __purust_arg_0: crate::UnknownType = a1;
     let __purust_arg_1: i64 = a2;

@@ -167,7 +167,6 @@ if (purs_local_0 == "") {
     }
 }
 
-#[inline]
 pub fn Cutlist_Desktop_Disk_parseLoadResult__sborrow(mut purs_local_0: &str) -> crate::UnknownType {
     { let (__ub_0, __ub_1, __ub_2) = (if purs_local_0.is_ascii() { Cutlist_Desktop_Disk_parseLoadResult__unboxed::<true>(purs_local_0) } else { Cutlist_Desktop_Disk_parseLoadResult__unboxed::<false>(purs_local_0) }); purust_core::Record_entry_found_payload::into_value(Record_entry_found_payload { entry: Some(__ub_0), found: __ub_1, payload: Some(purust_core::Value::SharedString(__ub_2)), ..Default::default() }) }
 }
@@ -226,7 +225,7 @@ pub fn Cutlist_Desktop_Disk_saveProject__eff(mut purs_local_0: crate::UnknownTyp
     {
     let mut purs_local_2 = (Cutlist_Desktop_Disk_saveKindImpl__eff(const { purust_core::PursString::from_static_inline_ascii("projects") }, ({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_id_name_payload_summary::borrow_from_value(__rb) { __rr.id.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("id") } }).into_purs_string(), ({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_id_name_payload_summary::borrow_from_value(__rb) { __rr.name.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("name") } }).into_purs_string(), ({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_id_name_payload_summary::borrow_from_value(__rb) { __rr.summary.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("summary") } }).into_purs_string(), ({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_id_name_payload_summary::borrow_from_value(__rb) { __rr.payload.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("payload") } }).into_purs_string())).into_purs_string();
     {
-    let mut purs_local_3: std::option::Option<crate::UnknownType> = (match (purs_local_2.as_str(),) { (__purust_cg_a_0,) => if str::is_ascii(__purust_cg_a_0) { Cutlist_Desktop_Disk_parseEntryLine__unboxed::<true>(__purust_cg_a_0) } else { purust_core::cold_call(|| Cutlist_Desktop_Disk_parseEntryLine__unboxed::<false>(__purust_cg_a_0)) } });
+    let mut purs_local_3: std::option::Option<crate::UnknownType> = (match (purs_local_2.as_str(),) { (__purust_cg_a_0,) => if str::is_ascii(__purust_cg_a_0) { Cutlist_Desktop_Disk_parseEntryLine__unboxed::<true>(__purust_cg_a_0) } else { Cutlist_Desktop_Disk_parseEntryLine__unboxed::<false>(__purust_cg_a_0) } });
     if (purs_local_3).is_some() {
         let mut __purust_uf_purs_local_3 = match purs_local_3 { std::option::Option::Some(__uf) => __uf, _ => unreachable!() };
         __purust_uf_purs_local_3
@@ -248,7 +247,6 @@ pub fn Cutlist_Desktop_Disk_saveProject__eff(mut purs_local_0: crate::UnknownTyp
 }
 }
 
-#[inline]
 pub fn Cutlist_Desktop_Disk_saveProject(mut __eff_a_0: crate::UnknownType) -> crate::UnknownType {
 purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
     _u.drop_fast();
@@ -310,7 +308,7 @@ pub fn Cutlist_Desktop_Disk_saveStock__eff(mut purs_local_0: crate::UnknownType)
     {
     let mut purs_local_2 = (Cutlist_Desktop_Disk_saveKindImpl__eff(const { purust_core::PursString::from_static_inline_ascii("stocks") }, ({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_id_name_payload_summary::borrow_from_value(__rb) { __rr.id.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("id") } }).into_purs_string(), ({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_id_name_payload_summary::borrow_from_value(__rb) { __rr.name.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("name") } }).into_purs_string(), ({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_id_name_payload_summary::borrow_from_value(__rb) { __rr.summary.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("summary") } }).into_purs_string(), ({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_id_name_payload_summary::borrow_from_value(__rb) { __rr.payload.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("payload") } }).into_purs_string())).into_purs_string();
     {
-    let mut purs_local_3: std::option::Option<crate::UnknownType> = (match (purs_local_2.as_str(),) { (__purust_cg_a_0,) => if str::is_ascii(__purust_cg_a_0) { Cutlist_Desktop_Disk_parseEntryLine__unboxed::<true>(__purust_cg_a_0) } else { purust_core::cold_call(|| Cutlist_Desktop_Disk_parseEntryLine__unboxed::<false>(__purust_cg_a_0)) } });
+    let mut purs_local_3: std::option::Option<crate::UnknownType> = (match (purs_local_2.as_str(),) { (__purust_cg_a_0,) => if str::is_ascii(__purust_cg_a_0) { Cutlist_Desktop_Disk_parseEntryLine__unboxed::<true>(__purust_cg_a_0) } else { Cutlist_Desktop_Disk_parseEntryLine__unboxed::<false>(__purust_cg_a_0) } });
     if (purs_local_3).is_some() {
         let mut __purust_uf_purs_local_3 = match purs_local_3 { std::option::Option::Some(__uf) => __uf, _ => unreachable!() };
         __purust_uf_purs_local_3
@@ -332,7 +330,6 @@ pub fn Cutlist_Desktop_Disk_saveStock__eff(mut purs_local_0: crate::UnknownType)
 }
 }
 
-#[inline]
 pub fn Cutlist_Desktop_Disk_saveStock(mut __eff_a_0: crate::UnknownType) -> crate::UnknownType {
 purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
     _u.drop_fast();

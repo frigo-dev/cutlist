@@ -60,14 +60,6 @@ purust_core::purust_impl_perceus_adt!(Either);
 
 
 
-fn Data_Either___purust_rebuild_Left(a0: crate::UnknownType, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Either>) -> perceus_ptr::PerceusPtr<crate::Either> {
-let payload = crate::Either::Left(a0);
-if let std::option::Option::Some(slot) = purust_core::arc_get_mut_fast(&mut __purust_cell) { *slot = payload; __purust_cell } else { purust_core::adt_new(payload) }
-}
-fn Data_Either___purust_rebuild_Right(a0: crate::UnknownType, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Either>) -> perceus_ptr::PerceusPtr<crate::Either> {
-let payload = crate::Either::Right(a0);
-if let std::option::Option::Some(slot) = purust_core::arc_get_mut_fast(&mut __purust_cell) { *slot = payload; __purust_cell } else { purust_core::adt_new(payload) }
-}
 #[inline]
 pub fn Data_Either_Left(mut a0: crate::UnknownType) -> perceus_ptr::PerceusPtr<crate::Either> {
 (purust_core::Func1::Static(|mut a0: crate::UnknownType| -> perceus_ptr::PerceusPtr<crate::Either> { purust_core::adt_new(crate::Either::Left(a0)) } as fn(crate::UnknownType) -> perceus_ptr::PerceusPtr<crate::Either>)).invoke(a0)
@@ -255,7 +247,6 @@ purust_core::adt_new(Purs_Control_Extend::Extend { extend: purust_core::Func2::S
 }).clone()
 }
 
-#[inline]
 pub fn Data_Either_showEither(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Show::Show>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Show::Show>) -> perceus_ptr::PerceusPtr<Purs_Data_Show::Show> {
 purust_core::adt_new(Purs_Data_Show::Show { show: purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType| -> purust_core::PursString {
     let mut purs_local_2 = (_a0).into_class_perceus::<crate::Either>();
@@ -287,7 +278,6 @@ purust_core::adt_new(Purs_Data_Show::Show { show: purust_core::Func1::Shared(std
 })) })
 }
 
-#[inline]
 pub fn Data_Either_eqEither(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>) -> perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq> {
 purust_core::adt_new(Purs_Data_Eq::Eq { eq: purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> bool {
     let mut purs_local_2 = (_a0).into_class_perceus::<crate::Either>();
@@ -373,7 +363,6 @@ pub fn Data_Either_boundedEither(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_
 }
 }
 
-#[inline]
 pub fn Data_Either_semigroupEither(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup>) -> perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup> {
 purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
     let mut purs_local_1 = (_a0).into_class_perceus::<crate::Either>();
@@ -424,7 +413,6 @@ purust_core::adt_new(Purs_Data_Generic_Rep::Generic { to: purust_core::Func1::St
 }).clone()
 }
 
-#[inline]
 pub fn Data_Either_eq1Either(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>) -> perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq1> {
 purust_core::adt_new(Purs_Data_Eq::Eq1 { eq1: purust_core::Func3::Shared(std::sync::Arc::new(move |mut _a0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>, mut _a1: crate::UnknownType, mut _a2: crate::UnknownType| -> bool {
     let mut purs_local_1 = _a0;
@@ -630,18 +618,6 @@ if matches!((purs_local_0).as_ref(), crate::Either::Left(..)) {
         purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__purust_uf_purs_local_0))
     } else if matches!((purs_local_0).as_ref(), crate::Either::Right(..)) {
         Purs_Data_Maybe::Maybe::__purust_ctor_Nothing()
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-
-#[inline]
-fn Data_Either_note__purust_reuse(mut purs_local_0: crate::UnknownType, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Either>) -> perceus_ptr::PerceusPtr<crate::Either> {
-if matches!((purs_local_1).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
-        Data_Either___purust_rebuild_Left(purs_local_0, __purust_cell)
-    } else if matches!((purs_local_1).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        let mut __purust_uf_purs_local_1 = match purust_core::arc_try_unwrap_fast(purs_local_1) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__uf)) => __uf, std::result::Result::Err(__rc) => match __rc.as_ref() { Purs_Data_Maybe::Maybe::Just(ref __uf) => __uf.clone(), _ => unreachable!() }, _ => unreachable!() };
-        Data_Either___purust_rebuild_Right(__purust_uf_purs_local_1, __purust_cell)
     } else {
         unimplemented!() /* Unsupported Expr: Fail */
     }

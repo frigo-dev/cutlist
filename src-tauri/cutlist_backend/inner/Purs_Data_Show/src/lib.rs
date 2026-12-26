@@ -180,7 +180,6 @@ purust_core::adt_new(crate::ShowRecordFields { showRecordFields: purust_core::Fu
 })) })
 }
 
-#[inline]
 pub fn Data_Show_showRecordFieldsCons(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Symbol::IsSymbol>, mut purs_local_1: perceus_ptr::PerceusPtr<crate::ShowRecordFields>, mut purs_local_2: perceus_ptr::PerceusPtr<crate::Show>) -> perceus_ptr::PerceusPtr<crate::ShowRecordFields> {
 purust_core::adt_new(crate::ShowRecordFields { showRecordFields: purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: Purs_Type_Proxy::Proxy, mut _a1: crate::UnknownType| -> purust_core::PursString {
     let mut purs_local_4 = _a1;

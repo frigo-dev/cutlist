@@ -129,6 +129,93 @@ purust_core::purust_impl_perceus_adt!(SplitRule);
 
 
 
+#[inline]
+fn Cutlist_Solver_sanitizeSettings__flatrec(purs_local_0: &purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts) -> purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts {
+Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts { kerf: (({
+    let mut purs_local_1 = match (0).cmp(&(/* purust record: direct slot scalar */(((purs_local_0.kerf) as i64)))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
+    if matches!((purs_local_1.clone()), Purs_Data_Ordering::Ordering::LT) {
+        /* purust record: direct slot scalar */(((purs_local_0.kerf) as i64))
+    } else if matches!((purs_local_1.clone()), Purs_Data_Ordering::Ordering::EQ) {
+        0
+    } else if matches!((purs_local_1), Purs_Data_Ordering::Ordering::GT) {
+        0
+    } else {
+        unimplemented!() /* Unsupported Expr: Fail */
+    }
+}) as i32), trim: (({
+    let mut purs_local_1_s1 = match (0).cmp(&(/* purust record: direct slot scalar */(((purs_local_0.trim) as i64)))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
+    if matches!((purs_local_1_s1.clone()), Purs_Data_Ordering::Ordering::LT) {
+        /* purust record: direct slot scalar */(((purs_local_0.trim) as i64))
+    } else if matches!((purs_local_1_s1.clone()), Purs_Data_Ordering::Ordering::EQ) {
+        0
+    } else if matches!((purs_local_1_s1), Purs_Data_Ordering::Ordering::GT) {
+        0
+    } else {
+        unimplemented!() /* Unsupported Expr: Fail */
+    }
+}) as i32), trimOffcuts: /* purust record: direct slot scalar */(purs_local_0.trimOffcuts), minOffcutDim: (({
+    let mut purs_local_1_s2 = match (1).cmp(&(/* purust record: direct slot scalar */(((purs_local_0.minOffcutDim) as i64)))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
+    if matches!((purs_local_1_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
+        /* purust record: direct slot scalar */(((purs_local_0.minOffcutDim) as i64))
+    } else if matches!((purs_local_1_s2.clone()), Purs_Data_Ordering::Ordering::EQ) {
+        1
+    } else if matches!((purs_local_1_s2), Purs_Data_Ordering::Ordering::GT) {
+        1
+    } else {
+        unimplemented!() /* Unsupported Expr: Fail */
+    }
+}) as i32), prioritizeCutSimplicity: /* purust record: direct slot scalar */(purs_local_0.prioritizeCutSimplicity), ..Default::default() }
+}
+
+#[inline]
+fn Cutlist_Solver_solveWithStrategy__flatrec(mut purs_local_0: crate::UnknownType, purs_local_1: &purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts, mut purs_local_2: crate::UnknownType, mut purs_local_3: crate::UnknownType) -> purust_core::Record_metrics_settings_sheets_strategy_unplaced {
+{
+    let __purust_dr_val_purs_local_4_s1 = Data_Foldable_foldlArray({
+        let mut eval_arg_0 = purs_local_0.clone();
+        let mut eval_arg_1 = purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::into_value((*(purs_local_1)).clone());
+    purust_core::Func2::Shared(std::sync::Arc::new(move |mut eta_0: crate::UnknownType, mut eta_1: crate::UnknownType| -> crate::UnknownType {
+    let mut eval_arg_0 = eval_arg_0.clone();
+    let mut eval_arg_1 = eval_arg_1.clone();
+    Cutlist_Solver_placeOnePart(eval_arg_0, eval_arg_1, eta_0, eta_1)
+}))
+}, purust_core::Record_openSheets_trackers_unplaced::into_value(Record_openSheets_trackers_unplaced { openSheets: Some(purust_core::empty_array()), trackers: Some({
+    let mut __map_arr = purs_local_2;
+    let mut __map_fn = |__map_arg: crate::UnknownType| -> crate::UnknownType {
+        let mut purs_local_4 = __map_arg;
+        purust_core::Record_remaining_stock::into_value(Record_remaining_stock { stock: Some(purs_local_4.clone()), remaining: Some({ let mut __purust_dm = purs_local_4; match purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::try_unique_mut_in_value(&mut __purust_dm) { std::option::Option::Some(std::result::Result::Ok(__rm)) => std::mem::replace(&mut __rm.qty, std::option::Option::Some(purust_core::Value::Unit)).unwrap(), std::option::Option::Some(std::result::Result::Err(__rr)) => __rr.qty.as_ref().unwrap().clone(), std::option::Option::None => __purust_dm.__purust_dyn_get_slow("qty") } }), ..Default::default() })
+    };
+    purust_core::__purust_map_boxed_cow(__map_arr, &mut __map_fn)
+}), unplaced: Some(purust_core::empty_array()), ..Default::default() }), Cutlist_Solver_expandAndSortParts__vborrow(/* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::SortOrder::__purust_from_u8(__rr.sortOrder) } else { *(__rb.__purust_borrow_sortOrder_slow()).unwrap_class::<crate::SortOrder>() } }), &purs_local_3));
+    let mut __purust_dr_slow_purs_local_4_s1: std::option::Option<Box<Record_openSheets_trackers_unplaced>> = std::option::Option::None;
+    let __purust_dr_purs_local_4_s1: &Record_openSheets_trackers_unplaced = if let std::option::Option::Some(__r) = purust_core::Record_openSheets_trackers_unplaced::borrow_from_value(&__purust_dr_val_purs_local_4_s1) { __r } else { __purust_dr_slow_purs_local_4_s1 = std::option::Option::Some(__purust_dr_val_purs_local_4_s1.clone().__purust_materialize_Record_openSheets_trackers_unplaced()); __purust_dr_slow_purs_local_4_s1.as_deref().unwrap() };
+    {
+    let mut purs_local_5 = {
+    let mut __map_arr = __purust_dr_purs_local_4_s1.openSheets.as_ref().unwrap().clone();
+    let mut __map_fn = |__map_i: usize, __map_arg: crate::UnknownType| -> crate::UnknownType {
+        let mut __purust_arr_el0: i64 = __map_i as i64;
+        let mut __purust_arr_el1 = __map_arg;
+        Cutlist_Solver_finalizeSheet__vborrow(&(purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::into_value((*(purs_local_1)).clone())), __purust_arr_el0, &__purust_arr_el1)
+    };
+    purust_core::__purust_map_boxed_cow_idx(__map_arr, &mut __map_fn)
+};
+    {
+    let mut purs_local_6 = Cutlist_Solver_groupUnplaced__vborrow(&(__purust_dr_purs_local_4_s1.unplaced.as_ref().unwrap().clone()));
+    {
+    let mut _base = purs_local_0;
+    let mut __purust_upd_name = match purust_core::Record_fitHeuristic_name_sortOrder_splitRule::try_unique_mut_in_value(&mut _base) { std::option::Option::Some(std::result::Result::Ok(__rm)) => { __rm.name.take().unwrap() }, std::option::Option::Some(std::result::Result::Err(__rr)) => { __rr.name.as_ref().unwrap().clone() }, std::option::Option::None => { let __d0 = _base.get_name(); __d0 } };
+    drop(_base);
+    let _lit_v_0 = Some(/*pbx:Purs_Cutlist_Types::StrategyId*/purust_core::Value::box_shared(purust_core::adt_new(Purs_Cutlist_Types::StrategyId::StrategyId((__purust_upd_name).into_purs_string()))));
+    let _lit_v_1 = (*(purs_local_1)).clone();
+    let _lit_v_2 = Some(purs_local_5.clone());
+    let _lit_v_3 = Some(purs_local_6.clone());
+    let _lit_v_4 = Some(Cutlist_Solver_computeMetrics__vborrow(&purs_local_3, &purs_local_5, &purs_local_6));
+    Record_metrics_settings_sheets_strategy_unplaced { strategy: _lit_v_0, settings: _lit_v_1, sheets: _lit_v_2, unplaced: _lit_v_3, metrics: _lit_v_4, ..Default::default() }
+}
+}
+}
+}
+}
+
 pub fn Cutlist_Solver_SortAreaDesc() -> crate::SortOrder {
 crate::SortOrder::SortAreaDesc
 }
@@ -403,2044 +490,6 @@ slot.get_or_init("Cutlist_Solver_fullPortfolio", || {
 }).clone()
 }
 
-fn Cutlist_Solver_pickBetter__flatrec(purs_local_0: &purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> purust_core::Record_metrics_settings_sheets_strategy_unplaced {
-if {
-    let mut purs_local_3 = match (/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { ((__rr1.totalPartsUnplaced) as i64) } else { (__rb1.__purust_borrow_totalPartsUnplaced_slow()).unwrap_int() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalPartsUnplaced()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { ((__rr1.totalPartsUnplaced) as i64) } else { (__rb1.__purust_borrow_totalPartsUnplaced_slow()).unwrap_int() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalPartsUnplaced()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    let mut purs_local_4 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, /* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { __rr1.totalCost } else { (__rb1.__purust_borrow_totalCost_slow()).unwrap_number() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalCost()).unwrap_number() } }), /* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { __rr1.totalCost } else { (__rb1.__purust_borrow_totalCost_slow()).unwrap_number() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalCost()).unwrap_number() } }));
-    let mut purs_local_5_s2 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, {
-    let mut __fl_acc: f64 = 0.0;
-    let __fl_arr = { let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb) { __rr.sheets.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("sheets") } };
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_5: f64 = __fl_acc;
-            let purs_local_6 = __fl_el;
-                __fl_acc = if /* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.isOffcut } else { (__rb0.__purust_borrow_isOffcut_slow()).unwrap_bool() } }) {
-        purs_local_5
-    } else {
-        (purs_local_5 + /* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.grossArea } else { (__rb0.__purust_borrow_grossArea_slow()).unwrap_number() } }))
-    };
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_5: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_6 = &__fl_el_owned;
-                __fl_acc = if /* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.isOffcut } else { (__rb0.__purust_borrow_isOffcut_slow()).unwrap_bool() } }) {
-        purs_local_5
-    } else {
-        (purs_local_5 + /* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.grossArea } else { (__rb0.__purust_borrow_grossArea_slow()).unwrap_number() } }))
-    };
-            }
-        }
-    __fl_acc
-}, {
-    let mut __fl_acc: f64 = 0.0;
-    let __fl_arr = { let __rb = &(purs_local_1); if let std::option::Option::Some(__rr) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb) { __rr.sheets.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("sheets") } };
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_5_s1: f64 = __fl_acc;
-            let purs_local_6_s1 = __fl_el;
-                __fl_acc = if /* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.isOffcut } else { (__rb0.__purust_borrow_isOffcut_slow()).unwrap_bool() } }) {
-        purs_local_5_s1
-    } else {
-        (purs_local_5_s1 + /* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.grossArea } else { (__rb0.__purust_borrow_grossArea_slow()).unwrap_number() } }))
-    };
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_5_s1: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_6_s1 = &__fl_el_owned;
-                __fl_acc = if /* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.isOffcut } else { (__rb0.__purust_borrow_isOffcut_slow()).unwrap_bool() } }) {
-        purs_local_5_s1
-    } else {
-        (purs_local_5_s1 + /* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.grossArea } else { (__rb0.__purust_borrow_grossArea_slow()).unwrap_number() } }))
-    };
-            }
-        }
-    __fl_acc
-});
-    let mut purs_local_6_s2 = match (/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { ((__rr1.sheetsUsed) as i64) } else { (__rb1.__purust_borrow_sheetsUsed_slow()).unwrap_int() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_sheetsUsed()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { ((__rr1.sheetsUsed) as i64) } else { (__rb1.__purust_borrow_sheetsUsed_slow()).unwrap_int() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_sheetsUsed()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if /* purust record: direct slot scalar */(purs_local_0.prioritizeCutSimplicity) {
-        {
-    let mut purs_local_7 = match (/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { ((__rr1.totalCutCount) as i64) } else { (__rb1.__purust_borrow_totalCutCount_slow()).unwrap_int() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalCutCount()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { ((__rr1.totalCutCount) as i64) } else { (__rb1.__purust_borrow_totalCutCount_slow()).unwrap_int() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalCutCount()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    let mut purs_local_8 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, /* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { __rr1.totalReusableOffcutAreaMm2 } else { (__rb1.__purust_borrow_totalReusableOffcutAreaMm2_slow()).unwrap_number() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalReusableOffcutAreaMm2()).unwrap_number() } }), /* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { __rr1.totalReusableOffcutAreaMm2 } else { (__rb1.__purust_borrow_totalReusableOffcutAreaMm2_slow()).unwrap_number() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalReusableOffcutAreaMm2()).unwrap_number() } }));
-    if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_6_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_6_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_6_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_6_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_6_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_6_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_7), Purs_Data_Ordering::Ordering::EQ) {
-        {
-    let mut purs_local_9 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, /* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { __rr1.totalCutLengthMm } else { (__rb1.__purust_borrow_totalCutLengthMm_slow()).unwrap_number() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalCutLengthMm()).unwrap_number() } }), /* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { __rr1.totalCutLengthMm } else { (__rb1.__purust_borrow_totalCutLengthMm_slow()).unwrap_number() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalCutLengthMm()).unwrap_number() } }));
-    let mut purs_local_10 = if matches!((purs_local_8.clone()), Purs_Data_Ordering::Ordering::LT) {
-        Purs_Data_Ordering::Ordering::LT
-    } else if matches!((purs_local_8.clone()), Purs_Data_Ordering::Ordering::GT) {
-        Purs_Data_Ordering::Ordering::GT
-    } else if matches!((purs_local_8), Purs_Data_Ordering::Ordering::EQ) {
-        purs_local_9
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    };
-    if matches!((purs_local_6_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_6_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_6_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        matches!((purs_local_10), Purs_Data_Ordering::Ordering::LT)
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-    } else {
-        {
-    let mut purs_local_7_s1 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, /* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { __rr1.totalReusableOffcutAreaMm2 } else { (__rb1.__purust_borrow_totalReusableOffcutAreaMm2_slow()).unwrap_number() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalReusableOffcutAreaMm2()).unwrap_number() } }), /* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { __rr1.totalReusableOffcutAreaMm2 } else { (__rb1.__purust_borrow_totalReusableOffcutAreaMm2_slow()).unwrap_number() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalReusableOffcutAreaMm2()).unwrap_number() } }));
-    let mut purs_local_8_s1 = match (/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { ((__rr1.totalCutCount) as i64) } else { (__rb1.__purust_borrow_totalCutCount_slow()).unwrap_int() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalCutCount()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { ((__rr1.totalCutCount) as i64) } else { (__rb1.__purust_borrow_totalCutCount_slow()).unwrap_int() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalCutCount()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_7_s1.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_6_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_6_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_6_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_7_s1.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_6_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_6_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_6_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_7_s1), Purs_Data_Ordering::Ordering::EQ) {
-        {
-    let mut purs_local_9_s1 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, /* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { __rr1.totalCutLengthMm } else { (__rb1.__purust_borrow_totalCutLengthMm_slow()).unwrap_number() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalCutLengthMm()).unwrap_number() } }), /* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { __rr1.totalCutLengthMm } else { (__rb1.__purust_borrow_totalCutLengthMm_slow()).unwrap_number() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalCutLengthMm()).unwrap_number() } }));
-    let mut purs_local_10_s1 = if matches!((purs_local_8_s1.clone()), Purs_Data_Ordering::Ordering::LT) {
-        Purs_Data_Ordering::Ordering::LT
-    } else if matches!((purs_local_8_s1.clone()), Purs_Data_Ordering::Ordering::GT) {
-        Purs_Data_Ordering::Ordering::GT
-    } else if matches!((purs_local_8_s1), Purs_Data_Ordering::Ordering::EQ) {
-        purs_local_9_s1
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    };
-    if matches!((purs_local_6_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_6_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_6_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_5_s2), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        true
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::GT) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        false
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::EQ) {
-        if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        true
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::GT) {
-        false
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::EQ) {
-        matches!((purs_local_10_s1), Purs_Data_Ordering::Ordering::LT)
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-    }
-} {
-        { let __ub_v = purs_local_2; if let std::option::Option::Some(__ub_r) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_metrics_settings_sheets_strategy_unplaced() } }
-    } else {
-        { let __ub_v = purs_local_1; if let std::option::Option::Some(__ub_r) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_metrics_settings_sheets_strategy_unplaced() } }
-    }
-}
-
 fn Cutlist_Solver_pickBetter__vborrow(purs_local_0: &crate::UnknownType, purs_local_1: &crate::UnknownType, purs_local_2: &crate::UnknownType) -> crate::UnknownType {
 if {
     let mut purs_local_3 = match (/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { ((__rr1.totalPartsUnplaced) as i64) } else { (__rb1.__purust_borrow_totalPartsUnplaced_slow()).unwrap_int() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalPartsUnplaced()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.metrics.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::borrow_from_value(__rb1) { ((__rr1.totalPartsUnplaced) as i64) } else { (__rb1.__purust_borrow_totalPartsUnplaced_slow()).unwrap_int() } }) } else { (__rb0.__purust_borrow_metrics_slow().__purust_borrow_totalPartsUnplaced()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
@@ -2448,21 +497,11 @@ if {
     let mut purs_local_5_s2 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, {
     let mut __fl_acc: f64 = 0.0;
     let __fl_arr = { let __rb = purs_local_2; if let std::option::Option::Some(__rr) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb) { __rr.sheets.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("sheets") } };
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
             let mut purs_local_5: f64 = __fl_acc;
             let purs_local_6 = __fl_el;
-                __fl_acc = if /* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.isOffcut } else { (__rb0.__purust_borrow_isOffcut_slow()).unwrap_bool() } }) {
-        purs_local_5
-    } else {
-        (purs_local_5 + /* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.grossArea } else { (__rb0.__purust_borrow_grossArea_slow()).unwrap_number() } }))
-    };
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_5: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_6 = &__fl_el_owned;
                 __fl_acc = if /* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.isOffcut } else { (__rb0.__purust_borrow_isOffcut_slow()).unwrap_bool() } }) {
         purs_local_5
     } else {
@@ -2474,21 +513,11 @@ if {
 }, {
     let mut __fl_acc: f64 = 0.0;
     let __fl_arr = { let __rb = purs_local_1; if let std::option::Option::Some(__rr) = purust_core::Record_metrics_settings_sheets_strategy_unplaced::borrow_from_value(__rb) { __rr.sheets.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("sheets") } };
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
             let mut purs_local_5_s1: f64 = __fl_acc;
             let purs_local_6_s1 = __fl_el;
-                __fl_acc = if /* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.isOffcut } else { (__rb0.__purust_borrow_isOffcut_slow()).unwrap_bool() } }) {
-        purs_local_5_s1
-    } else {
-        (purs_local_5_s1 + /* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.grossArea } else { (__rb0.__purust_borrow_grossArea_slow()).unwrap_number() } }))
-    };
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_5_s1: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_6_s1 = &__fl_el_owned;
                 __fl_acc = if /* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.isOffcut } else { (__rb0.__purust_borrow_isOffcut_slow()).unwrap_bool() } }) {
         purs_local_5_s1
     } else {
@@ -4484,44 +2513,6 @@ pub fn Cutlist_Solver_pickBetter(mut purs_local_0: crate::UnknownType, mut purs_
     Cutlist_Solver_pickBetter__vborrow(&purs_local_0, &purs_local_1, &purs_local_2)
 }
 
-#[inline]
-fn Cutlist_Solver_sanitizeSettings__flatrec(purs_local_0: &purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts) -> purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts {
-Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts { kerf: (({
-    let mut purs_local_1 = match (0).cmp(&(/* purust record: direct slot scalar */(((purs_local_0.kerf) as i64)))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_1.clone()), Purs_Data_Ordering::Ordering::LT) {
-        /* purust record: direct slot scalar */(((purs_local_0.kerf) as i64))
-    } else if matches!((purs_local_1.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        0
-    } else if matches!((purs_local_1), Purs_Data_Ordering::Ordering::GT) {
-        0
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}) as i32), trim: (({
-    let mut purs_local_1_s1 = match (0).cmp(&(/* purust record: direct slot scalar */(((purs_local_0.trim) as i64)))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_1_s1.clone()), Purs_Data_Ordering::Ordering::LT) {
-        /* purust record: direct slot scalar */(((purs_local_0.trim) as i64))
-    } else if matches!((purs_local_1_s1.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        0
-    } else if matches!((purs_local_1_s1), Purs_Data_Ordering::Ordering::GT) {
-        0
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}) as i32), trimOffcuts: /* purust record: direct slot scalar */(purs_local_0.trimOffcuts), minOffcutDim: (({
-    let mut purs_local_1_s2 = match (1).cmp(&(/* purust record: direct slot scalar */(((purs_local_0.minOffcutDim) as i64)))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_1_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        /* purust record: direct slot scalar */(((purs_local_0.minOffcutDim) as i64))
-    } else if matches!((purs_local_1_s2.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        1
-    } else if matches!((purs_local_1_s2), Purs_Data_Ordering::Ordering::GT) {
-        1
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}) as i32), prioritizeCutSimplicity: /* purust record: direct slot scalar */(purs_local_0.prioritizeCutSimplicity), ..Default::default() }
-}
-
 fn Cutlist_Solver_sanitizeSettings__unboxed(purs_local_0: &crate::UnknownType) -> (i64, i64, bool, i64, bool) {
 ({
     let mut purs_local_1 = match (0).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_0; if let std::option::Option::Some(__rr0) = purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::borrow_from_value(__rb0) { ((__rr0.kerf) as i64) } else { (__rb0.__purust_borrow_kerf_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
@@ -4568,432 +2559,6 @@ pub fn Cutlist_Solver_sanitizeSettings(mut purs_local_0: crate::UnknownType) -> 
     Cutlist_Solver_sanitizeSettings__vborrow(&purs_local_0)
 }
 
-fn Cutlist_Solver_computeMetrics__flatrec(mut purs_local_0: crate::UnknownType, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2 {
-{
-    let mut purs_local_3 = ((purs_local_1).array_len() as i64);
-    {
-    let mut purs_local_4_s1 = (({
-    let __flt_arr = purs_local_1.clone();
-    let mut __flt_pred = |__flt_arg: &crate::UnknownType| -> bool {
-        let purs_local_4 = __flt_arg;
-        /* purust record: direct scalar */({ let __rb0 = purs_local_4; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.isOffcut } else { (__rb0.__purust_borrow_isOffcut_slow()).unwrap_bool() } })
-    };
-    match purust_core::IntItemsRef::from(&__flt_arr) {
-        purust_core::IntItemsRef::Boxed(__s) => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__s.len()); for __flt_el in __s.iter() { if __flt_pred(__flt_el) { __o.push(__flt_el.clone()); } } crate::mk_array(__o) }
-        _ => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__flt_arr.array_len()); for __flt_el in __flt_arr.array_iter() { if __flt_pred(&__flt_el) { __o.push(__flt_el); } } crate::mk_array(__o) }
-    }
-}).array_len() as i64);
-    {
-    let mut purs_local_5_s1 = ({
-    let mut __fl_acc: f64 = 0.0;
-    let __fl_arr = purs_local_1.clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_5: f64 = __fl_acc;
-            let purs_local_6 = __fl_el;
-                __fl_acc = (purs_local_5 + /* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.grossArea } else { (__rb0.__purust_borrow_grossArea_slow()).unwrap_number() } }));
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_5: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_6 = &__fl_el_owned;
-                __fl_acc = (purs_local_5 + /* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.grossArea } else { (__rb0.__purust_borrow_grossArea_slow()).unwrap_number() } }));
-            }
-        }
-    __fl_acc
-} / 100.0);
-    {
-    let mut purs_local_6_s2 = ({
-    let mut __fl_acc: f64 = 0.0;
-    let __fl_arr = purs_local_1.clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_6_s1: f64 = __fl_acc;
-            let purs_local_7 = __fl_el;
-                __fl_acc = (purs_local_6_s1 + /* purust record: direct scalar */({ let __rb0 = purs_local_7; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.usedArea } else { (__rb0.__purust_borrow_usedArea_slow()).unwrap_number() } }));
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_6_s1: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_7 = &__fl_el_owned;
-                __fl_acc = (purs_local_6_s1 + /* purust record: direct scalar */({ let __rb0 = purs_local_7; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.usedArea } else { (__rb0.__purust_borrow_usedArea_slow()).unwrap_number() } }));
-            }
-        }
-    __fl_acc
-} / 100.0);
-    Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2 { sheetsUsed: ((purs_local_3.clone()) as i32), freshSheetsUsed: (((((purs_local_3) as i32).wrapping_sub((purs_local_4_s1.clone()) as i32) as i64)) as i32), offcutsUsed: ((purs_local_4_s1) as i32), totalPartsRequested: (({
-    let mut __fl_acc: i64 = 0;
-    let __fl_arr = purs_local_0;
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_7_s1: i64 = __fl_acc;
-            let purs_local_8 = __fl_el;
-                __fl_acc = {
-    let mut purs_local_9 = match (0).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_8; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_9.clone()), Purs_Data_Ordering::Ordering::LT) {
-        (((purs_local_7_s1) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_8; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } })) as i32) as i64)
-    } else if matches!((purs_local_9.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        (((purs_local_7_s1) as i32).wrapping_add((0) as i32) as i64)
-    } else if matches!((purs_local_9), Purs_Data_Ordering::Ordering::GT) {
-        (((purs_local_7_s1) as i32).wrapping_add((0) as i32) as i64)
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-};
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_7_s1: i64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_8 = &__fl_el_owned;
-                __fl_acc = {
-    let mut purs_local_9 = match (0).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_8; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_9.clone()), Purs_Data_Ordering::Ordering::LT) {
-        (((purs_local_7_s1) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_8; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } })) as i32) as i64)
-    } else if matches!((purs_local_9.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        (((purs_local_7_s1) as i32).wrapping_add((0) as i32) as i64)
-    } else if matches!((purs_local_9), Purs_Data_Ordering::Ordering::GT) {
-        (((purs_local_7_s1) as i32).wrapping_add((0) as i32) as i64)
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-};
-            }
-        }
-    __fl_acc
-}) as i32), totalPartsPlaced: (({
-    let mut __fl_acc: i64 = 0;
-    let __fl_arr = purs_local_1.clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_7_s2: i64 = __fl_acc;
-            let purs_local_8_s1 = __fl_el;
-                __fl_acc = (((purs_local_7_s2) as i32).wrapping_add((({ let __rb = purs_local_8_s1; if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.parts.as_ref().unwrap().array_len() } else { __rb.__purust_dyn_borrow_slow("parts").array_len() } } as i64)) as i32) as i64);
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_7_s2: i64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_8_s1 = &__fl_el_owned;
-                __fl_acc = (((purs_local_7_s2) as i32).wrapping_add((({ let __rb = purs_local_8_s1; if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.parts.as_ref().unwrap().array_len() } else { __rb.__purust_dyn_borrow_slow("parts").array_len() } } as i64)) as i32) as i64);
-            }
-        }
-    __fl_acc
-}) as i32), totalPartsUnplaced: (({
-    let mut __fl_acc: i64 = 0;
-    let __fl_arr = purs_local_2;
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_7_s3: i64 = __fl_acc;
-            let purs_local_8_s2 = __fl_el;
-                __fl_acc = (((purs_local_7_s3) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_8_s2; if let std::option::Option::Some(__rr0) = purust_core::Record_label_length_partId_qty_reason_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } })) as i32) as i64);
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_7_s3: i64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_8_s2 = &__fl_el_owned;
-                __fl_acc = (((purs_local_7_s3) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_8_s2; if let std::option::Option::Some(__rr0) = purust_core::Record_label_length_partId_qty_reason_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } })) as i32) as i64);
-            }
-        }
-    __fl_acc
-}) as i32), totalGrossAreaMm2: purs_local_5_s1.clone(), totalUsedAreaMm2: purs_local_6_s2.clone(), totalWasteAreaMm2: {
-    let mut purs_local_7_s4 = (purs_local_5_s1.clone() - purs_local_6_s2.clone());
-    let mut purs_local_8_s3 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, 0.0, purs_local_7_s4.clone());
-    if matches!((purs_local_8_s3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_7_s4
-    } else if matches!((purs_local_8_s3.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        0.0
-    } else if matches!((purs_local_8_s3), Purs_Data_Ordering::Ordering::GT) {
-        0.0
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}, totalReusableOffcutAreaMm2: ({
-    let mut __fl_acc: f64 = 0.0;
-    let __fl_arr = purs_local_1.clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_7_s5: f64 = __fl_acc;
-            let purs_local_8_s4 = __fl_el;
-                __fl_acc = (purs_local_7_s5 + {
-    let mut __fl_acc: f64 = 0.0;
-    let __fl_arr = { let __rb = purs_local_8_s4; if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.offcuts.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("offcuts") } };
-        if let std::option::Option::Some(__fl_flat) = __fl_arr.borrow_flat_records::<purust_core::Record_rect_reusable>() {
-            for __fr_fl_purs_local_10 in __fl_flat.iter() {
-            let mut purs_local_9_s1: f64 = __fl_acc;
-                __fl_acc = if /* purust record: direct slot scalar */(__fr_fl_purs_local_10.reusable) {
-        (purs_local_9_s1 + (Data_Int_toNumber(/* purust record: direct embedded scalar */(((__fr_fl_purs_local_10.rect.w) as i64))) * Data_Int_toNumber(/* purust record: direct embedded scalar */(((__fr_fl_purs_local_10.rect.h) as i64)))))
-    } else {
-        purs_local_9_s1
-    };
-            }
-        } else if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_9_s1: f64 = __fl_acc;
-            let purs_local_10 = __fl_el;
-                __fl_acc = if /* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { __rr0.reusable } else { (__rb0.__purust_borrow_reusable_slow()).unwrap_bool() } }) {
-        (purs_local_9_s1 + (Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } }))))
-    } else {
-        purs_local_9_s1
-    };
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_9_s1: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_10 = &__fl_el_owned;
-                __fl_acc = if /* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { __rr0.reusable } else { (__rb0.__purust_borrow_reusable_slow()).unwrap_bool() } }) {
-        (purs_local_9_s1 + (Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } }))))
-    } else {
-        purs_local_9_s1
-    };
-            }
-        }
-    __fl_acc
-});
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_7_s5: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_8_s4 = &__fl_el_owned;
-                __fl_acc = (purs_local_7_s5 + {
-    let mut __fl_acc: f64 = 0.0;
-    let __fl_arr = { let __rb = purs_local_8_s4; if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.offcuts.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("offcuts") } };
-        if let std::option::Option::Some(__fl_flat) = __fl_arr.borrow_flat_records::<purust_core::Record_rect_reusable>() {
-            for __fr_fl_purs_local_10 in __fl_flat.iter() {
-            let mut purs_local_9_s1: f64 = __fl_acc;
-                __fl_acc = if /* purust record: direct slot scalar */(__fr_fl_purs_local_10.reusable) {
-        (purs_local_9_s1 + (Data_Int_toNumber(/* purust record: direct embedded scalar */(((__fr_fl_purs_local_10.rect.w) as i64))) * Data_Int_toNumber(/* purust record: direct embedded scalar */(((__fr_fl_purs_local_10.rect.h) as i64)))))
-    } else {
-        purs_local_9_s1
-    };
-            }
-        } else if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_9_s1: f64 = __fl_acc;
-            let purs_local_10 = __fl_el;
-                __fl_acc = if /* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { __rr0.reusable } else { (__rb0.__purust_borrow_reusable_slow()).unwrap_bool() } }) {
-        (purs_local_9_s1 + (Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } }))))
-    } else {
-        purs_local_9_s1
-    };
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_9_s1: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_10 = &__fl_el_owned;
-                __fl_acc = if /* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { __rr0.reusable } else { (__rb0.__purust_borrow_reusable_slow()).unwrap_bool() } }) {
-        (purs_local_9_s1 + (Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } }))))
-    } else {
-        purs_local_9_s1
-    };
-            }
-        }
-    __fl_acc
-});
-            }
-        }
-    __fl_acc
-} / 100.0), overallEfficiencyPct: if (purs_local_5_s1.clone() > 0.0) {
-        ((purs_local_6_s2 / purs_local_5_s1) * 100.0)
-    } else {
-        0.0
-    }, totalCutCount: (({
-    let mut __fl_acc: i64 = 0;
-    let __fl_arr = purs_local_1.clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_7_s6: i64 = __fl_acc;
-            let purs_local_8_s5 = __fl_el;
-                __fl_acc = (((purs_local_7_s6) as i32).wrapping_add((({ let __rb = purs_local_8_s5; if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.cuts.as_ref().unwrap().array_len() } else { __rb.__purust_dyn_borrow_slow("cuts").array_len() } } as i64)) as i32) as i64);
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_7_s6: i64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_8_s5 = &__fl_el_owned;
-                __fl_acc = (((purs_local_7_s6) as i32).wrapping_add((({ let __rb = purs_local_8_s5; if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.cuts.as_ref().unwrap().array_len() } else { __rb.__purust_dyn_borrow_slow("cuts").array_len() } } as i64)) as i32) as i64);
-            }
-        }
-    __fl_acc
-}) as i32), totalCutLengthMm: ({
-    let mut __fl_acc: f64 = 0.0;
-    let __fl_arr = purs_local_1.clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_7_s7: f64 = __fl_acc;
-            let purs_local_8_s6 = __fl_el;
-                __fl_acc = (purs_local_7_s7 + /* purust record: direct scalar */({ let __rb0 = purs_local_8_s6; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.cutLength } else { (__rb0.__purust_borrow_cutLength_slow()).unwrap_number() } }));
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_7_s7: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_8_s6 = &__fl_el_owned;
-                __fl_acc = (purs_local_7_s7 + /* purust record: direct scalar */({ let __rb0 = purs_local_8_s6; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.cutLength } else { (__rb0.__purust_borrow_cutLength_slow()).unwrap_number() } }));
-            }
-        }
-    __fl_acc
-} / 10.0), totalEdgeBandingMm: (Data_Int_toNumber({
-    let mut __fl_acc: i64 = 0;
-    let __fl_arr = purs_local_1.clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_7_s8: i64 = __fl_acc;
-            let purs_local_8_s7 = __fl_el;
-                __fl_acc = (((purs_local_7_s8) as i32).wrapping_add(({
-    let mut __fl_acc: i64 = 0;
-    let __fl_arr = {
-    let __map_arr = { let __rb = purs_local_8_s7; if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.parts.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("parts") } };
-    let mut __map_out: std::vec::Vec<i32> = std::vec::Vec::with_capacity(__map_arr.array_len());
-        for __map_el in __map_arr.array_iter() {
-            let mut __purust_arr_el = __map_el;
-            __map_out.push((Cutlist_Types_bandingLengthForPart(__purust_arr_el)) as i32);
-        }
-    crate::mk_int32_array(__map_out)
-};
-    match purust_core::IntItemsRef::from(&__fl_arr) {
-        purust_core::IntItemsRef::Ints32(__fl_ints) => {
-        if !__fl_ints.is_empty() && ((__fl_acc as i32) as i64) == __fl_acc {
-            let mut __fl_acc_i32: i32 = __fl_acc as i32;
-            for &__fl_el32 in __fl_ints.iter() {
-                let mut __fl_eta_0: i32 = __fl_acc_i32;
-                let mut __fl_eta_1: i32 = __fl_el32;
-                __fl_acc_i32 = (__fl_eta_0).wrapping_add(__fl_eta_1);
-            }
-            __fl_acc = __fl_acc_i32 as i64;
-        } else {
-        for &__fl_el32 in __fl_ints.iter() {
-            let __fl_el: i64 = __fl_el32 as i64;
-            let mut __fl_eta_0: i64 = __fl_acc;
-            let mut __fl_eta_1: i64 = __fl_el;
-            __fl_acc = (((__fl_eta_0) as i32).wrapping_add((__fl_eta_1) as i32) as i64);
-        }
-        }
-        }
-        purust_core::IntItemsRef::Ints(__fl_ints) => {
-        if !__fl_ints.is_empty() && ((__fl_acc as i32) as i64) == __fl_acc {
-            let mut __fl_acc_i32: i32 = __fl_acc as i32;
-            for &__fl_el in __fl_ints.iter() {
-                let mut __fl_eta_0: i32 = __fl_acc_i32;
-            let mut __fl_eta_1: i64 = __fl_el;
-                __fl_acc_i32 = (__fl_eta_0).wrapping_add(((__fl_eta_1) as i32));
-            }
-            __fl_acc = __fl_acc_i32 as i64;
-        } else {
-        for &__fl_el in __fl_ints.iter() {
-            let mut __fl_eta_0: i64 = __fl_acc;
-            let mut __fl_eta_1: i64 = __fl_el;
-            __fl_acc = (((__fl_eta_0) as i32).wrapping_add((__fl_eta_1) as i32) as i64);
-        }
-        }
-        }
-        _ => {
-        for __fl_el in __fl_arr.array_iter() {
-            let mut __fl_eta_0: i64 = __fl_acc;
-            let mut __fl_eta_1 = (__fl_el).into_int();
-            __fl_acc = (((__fl_eta_0) as i32).wrapping_add((__fl_eta_1) as i32) as i64);
-        }
-        }
-    }
-    __fl_acc
-}) as i32) as i64);
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_7_s8: i64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_8_s7 = &__fl_el_owned;
-                __fl_acc = (((purs_local_7_s8) as i32).wrapping_add(({
-    let mut __fl_acc: i64 = 0;
-    let __fl_arr = {
-    let __map_arr = { let __rb = purs_local_8_s7; if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.parts.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("parts") } };
-    let mut __map_out: std::vec::Vec<i32> = std::vec::Vec::with_capacity(__map_arr.array_len());
-        for __map_el in __map_arr.array_iter() {
-            let mut __purust_arr_el = __map_el;
-            __map_out.push((Cutlist_Types_bandingLengthForPart(__purust_arr_el)) as i32);
-        }
-    crate::mk_int32_array(__map_out)
-};
-    match purust_core::IntItemsRef::from(&__fl_arr) {
-        purust_core::IntItemsRef::Ints32(__fl_ints) => {
-        if !__fl_ints.is_empty() && ((__fl_acc as i32) as i64) == __fl_acc {
-            let mut __fl_acc_i32: i32 = __fl_acc as i32;
-            for &__fl_el32 in __fl_ints.iter() {
-                let mut __fl_eta_0: i32 = __fl_acc_i32;
-                let mut __fl_eta_1: i32 = __fl_el32;
-                __fl_acc_i32 = (__fl_eta_0).wrapping_add(__fl_eta_1);
-            }
-            __fl_acc = __fl_acc_i32 as i64;
-        } else {
-        for &__fl_el32 in __fl_ints.iter() {
-            let __fl_el: i64 = __fl_el32 as i64;
-            let mut __fl_eta_0: i64 = __fl_acc;
-            let mut __fl_eta_1: i64 = __fl_el;
-            __fl_acc = (((__fl_eta_0) as i32).wrapping_add((__fl_eta_1) as i32) as i64);
-        }
-        }
-        }
-        purust_core::IntItemsRef::Ints(__fl_ints) => {
-        if !__fl_ints.is_empty() && ((__fl_acc as i32) as i64) == __fl_acc {
-            let mut __fl_acc_i32: i32 = __fl_acc as i32;
-            for &__fl_el in __fl_ints.iter() {
-                let mut __fl_eta_0: i32 = __fl_acc_i32;
-            let mut __fl_eta_1: i64 = __fl_el;
-                __fl_acc_i32 = (__fl_eta_0).wrapping_add(((__fl_eta_1) as i32));
-            }
-            __fl_acc = __fl_acc_i32 as i64;
-        } else {
-        for &__fl_el in __fl_ints.iter() {
-            let mut __fl_eta_0: i64 = __fl_acc;
-            let mut __fl_eta_1: i64 = __fl_el;
-            __fl_acc = (((__fl_eta_0) as i32).wrapping_add((__fl_eta_1) as i32) as i64);
-        }
-        }
-        }
-        _ => {
-        for __fl_el in __fl_arr.array_iter() {
-            let mut __fl_eta_0: i64 = __fl_acc;
-            let mut __fl_eta_1 = (__fl_el).into_int();
-            __fl_acc = (((__fl_eta_0) as i32).wrapping_add((__fl_eta_1) as i32) as i64);
-        }
-        }
-    }
-    __fl_acc
-}) as i32) as i64);
-            }
-        }
-    __fl_acc
-}) / 10.0), totalCost: {
-    let mut __fl_acc: f64 = 0.0;
-    let __fl_arr = purs_local_1;
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_7_s9: f64 = __fl_acc;
-            let purs_local_8_s8 = __fl_el;
-                __fl_acc = (purs_local_7_s9 + /* purust record: direct scalar */({ let __rb0 = purs_local_8_s8; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.cost } else { (__rb0.__purust_borrow_cost_slow()).unwrap_number() } }));
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_7_s9: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_8_s8 = &__fl_el_owned;
-                __fl_acc = (purs_local_7_s9 + /* purust record: direct scalar */({ let __rb0 = purs_local_8_s8; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.cost } else { (__rb0.__purust_borrow_cost_slow()).unwrap_number() } }));
-            }
-        }
-    __fl_acc
-}, ..Default::default() }
-}
-}
-}
-}
-}
-
 fn Cutlist_Solver_computeMetrics__vborrow(purs_local_0: &crate::UnknownType, purs_local_1: &crate::UnknownType, purs_local_2: &crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_3 = ((purs_local_1).array_len() as i64);
@@ -5003,25 +2568,16 @@ fn Cutlist_Solver_computeMetrics__vborrow(purs_local_0: &crate::UnknownType, pur
         let purs_local_4 = __flt_arg;
         /* purust record: direct scalar */({ let __rb0 = purs_local_4; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.isOffcut } else { (__rb0.__purust_borrow_isOffcut_slow()).unwrap_bool() } })
     };
-    match purust_core::IntItemsRef::from(&__flt_arr) {
-        purust_core::IntItemsRef::Boxed(__s) => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__s.len()); for __flt_el in __s.iter() { if __flt_pred(__flt_el) { __o.push(__flt_el.clone()); } } crate::mk_array(__o) }
-        _ => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__flt_arr.array_len()); for __flt_el in __flt_arr.array_iter() { if __flt_pred(&__flt_el) { __o.push(__flt_el); } } crate::mk_array(__o) }
-    }
+    purust_core::__purust_filter_any_ref(&__flt_arr, &mut __flt_pred)
 }).array_len() as i64);
     let mut purs_local_5_s1 = ({
     let mut __fl_acc: f64 = 0.0;
     let __fl_arr = (*purs_local_1).clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
             let mut purs_local_5: f64 = __fl_acc;
             let purs_local_6 = __fl_el;
-                __fl_acc = (purs_local_5 + /* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.grossArea } else { (__rb0.__purust_borrow_grossArea_slow()).unwrap_number() } }));
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_5: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_6 = &__fl_el_owned;
                 __fl_acc = (purs_local_5 + /* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.grossArea } else { (__rb0.__purust_borrow_grossArea_slow()).unwrap_number() } }));
             }
         }
@@ -5030,17 +2586,11 @@ fn Cutlist_Solver_computeMetrics__vborrow(purs_local_0: &crate::UnknownType, pur
     let mut purs_local_6_s2 = ({
     let mut __fl_acc: f64 = 0.0;
     let __fl_arr = (*purs_local_1).clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
             let mut purs_local_6_s1: f64 = __fl_acc;
             let purs_local_7 = __fl_el;
-                __fl_acc = (purs_local_6_s1 + /* purust record: direct scalar */({ let __rb0 = purs_local_7; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.usedArea } else { (__rb0.__purust_borrow_usedArea_slow()).unwrap_number() } }));
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_6_s1: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_7 = &__fl_el_owned;
                 __fl_acc = (purs_local_6_s1 + /* purust record: direct scalar */({ let __rb0 = purs_local_7; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.usedArea } else { (__rb0.__purust_borrow_usedArea_slow()).unwrap_number() } }));
             }
         }
@@ -5049,32 +2599,15 @@ fn Cutlist_Solver_computeMetrics__vborrow(purs_local_0: &crate::UnknownType, pur
     purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::into_value(Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2 { sheetsUsed: ((purs_local_3.clone()) as i32), freshSheetsUsed: (((((purs_local_3) as i32).wrapping_sub((purs_local_4_s1.clone()) as i32) as i64)) as i32), offcutsUsed: ((purs_local_4_s1) as i32), totalPartsRequested: (({
     let mut __fl_acc: i64 = 0;
     let __fl_arr = (*purs_local_0).clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
             let mut purs_local_7_s1: i64 = __fl_acc;
             let purs_local_8 = __fl_el;
                 __fl_acc = {
-    let mut purs_local_9 = match (0).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_8; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
+    let mut purs_local_9 = match (0).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_8; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
     if matches!((purs_local_9.clone()), Purs_Data_Ordering::Ordering::LT) {
-        (((purs_local_7_s1) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_8; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } })) as i32) as i64)
-    } else if matches!((purs_local_9.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        (((purs_local_7_s1) as i32).wrapping_add((0) as i32) as i64)
-    } else if matches!((purs_local_9), Purs_Data_Ordering::Ordering::GT) {
-        (((purs_local_7_s1) as i32).wrapping_add((0) as i32) as i64)
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-};
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_7_s1: i64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_8 = &__fl_el_owned;
-                __fl_acc = {
-    let mut purs_local_9 = match (0).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_8; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_9.clone()), Purs_Data_Ordering::Ordering::LT) {
-        (((purs_local_7_s1) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_8; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } })) as i32) as i64)
+        (((purs_local_7_s1) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_8; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } })) as i32) as i64)
     } else if matches!((purs_local_9.clone()), Purs_Data_Ordering::Ordering::EQ) {
         (((purs_local_7_s1) as i32).wrapping_add((0) as i32) as i64)
     } else if matches!((purs_local_9), Purs_Data_Ordering::Ordering::GT) {
@@ -5089,17 +2622,11 @@ fn Cutlist_Solver_computeMetrics__vborrow(purs_local_0: &crate::UnknownType, pur
 }) as i32), totalPartsPlaced: (({
     let mut __fl_acc: i64 = 0;
     let __fl_arr = (*purs_local_1).clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
             let mut purs_local_7_s2: i64 = __fl_acc;
             let purs_local_8_s1 = __fl_el;
-                __fl_acc = (((purs_local_7_s2) as i32).wrapping_add((({ let __rb = purs_local_8_s1; if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.parts.as_ref().unwrap().array_len() } else { __rb.__purust_dyn_borrow_slow("parts").array_len() } } as i64)) as i32) as i64);
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_7_s2: i64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_8_s1 = &__fl_el_owned;
                 __fl_acc = (((purs_local_7_s2) as i32).wrapping_add((({ let __rb = purs_local_8_s1; if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.parts.as_ref().unwrap().array_len() } else { __rb.__purust_dyn_borrow_slow("parts").array_len() } } as i64)) as i32) as i64);
             }
         }
@@ -5107,17 +2634,11 @@ fn Cutlist_Solver_computeMetrics__vborrow(purs_local_0: &crate::UnknownType, pur
 }) as i32), totalPartsUnplaced: (({
     let mut __fl_acc: i64 = 0;
     let __fl_arr = (*purs_local_2).clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
             let mut purs_local_7_s3: i64 = __fl_acc;
             let purs_local_8_s2 = __fl_el;
-                __fl_acc = (((purs_local_7_s3) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_8_s2; if let std::option::Option::Some(__rr0) = purust_core::Record_label_length_partId_qty_reason_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } })) as i32) as i64);
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_7_s3: i64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_8_s2 = &__fl_el_owned;
                 __fl_acc = (((purs_local_7_s3) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_8_s2; if let std::option::Option::Some(__rr0) = purust_core::Record_label_length_partId_qty_reason_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } })) as i32) as i64);
             }
         }
@@ -5137,79 +2658,19 @@ fn Cutlist_Solver_computeMetrics__vborrow(purs_local_0: &crate::UnknownType, pur
 }, totalReusableOffcutAreaMm2: ({
     let mut __fl_acc: f64 = 0.0;
     let __fl_arr = (*purs_local_1).clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
             let mut purs_local_7_s5: f64 = __fl_acc;
             let purs_local_8_s4 = __fl_el;
                 __fl_acc = (purs_local_7_s5 + {
     let mut __fl_acc: f64 = 0.0;
     let __fl_arr = { let __rb = purs_local_8_s4; if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.offcuts.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("offcuts") } };
-        if let std::option::Option::Some(__fl_flat) = __fl_arr.borrow_flat_records::<purust_core::Record_rect_reusable>() {
-            for __fr_fl_purs_local_10 in __fl_flat.iter() {
-            let mut purs_local_9_s1: f64 = __fl_acc;
-                __fl_acc = if /* purust record: direct slot scalar */(__fr_fl_purs_local_10.reusable) {
-        (purs_local_9_s1 + (Data_Int_toNumber(/* purust record: direct embedded scalar */(((__fr_fl_purs_local_10.rect.w) as i64))) * Data_Int_toNumber(/* purust record: direct embedded scalar */(((__fr_fl_purs_local_10.rect.h) as i64)))))
-    } else {
-        purs_local_9_s1
-    };
-            }
-        } else if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
             let mut purs_local_9_s1: f64 = __fl_acc;
             let purs_local_10 = __fl_el;
-                __fl_acc = if /* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { __rr0.reusable } else { (__rb0.__purust_borrow_reusable_slow()).unwrap_bool() } }) {
-        (purs_local_9_s1 + (Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } }))))
-    } else {
-        purs_local_9_s1
-    };
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_9_s1: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_10 = &__fl_el_owned;
-                __fl_acc = if /* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { __rr0.reusable } else { (__rb0.__purust_borrow_reusable_slow()).unwrap_bool() } }) {
-        (purs_local_9_s1 + (Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } }))))
-    } else {
-        purs_local_9_s1
-    };
-            }
-        }
-    __fl_acc
-});
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_7_s5: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_8_s4 = &__fl_el_owned;
-                __fl_acc = (purs_local_7_s5 + {
-    let mut __fl_acc: f64 = 0.0;
-    let __fl_arr = { let __rb = purs_local_8_s4; if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.offcuts.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("offcuts") } };
-        if let std::option::Option::Some(__fl_flat) = __fl_arr.borrow_flat_records::<purust_core::Record_rect_reusable>() {
-            for __fr_fl_purs_local_10 in __fl_flat.iter() {
-            let mut purs_local_9_s1: f64 = __fl_acc;
-                __fl_acc = if /* purust record: direct slot scalar */(__fr_fl_purs_local_10.reusable) {
-        (purs_local_9_s1 + (Data_Int_toNumber(/* purust record: direct embedded scalar */(((__fr_fl_purs_local_10.rect.w) as i64))) * Data_Int_toNumber(/* purust record: direct embedded scalar */(((__fr_fl_purs_local_10.rect.h) as i64)))))
-    } else {
-        purs_local_9_s1
-    };
-            }
-        } else if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_9_s1: f64 = __fl_acc;
-            let purs_local_10 = __fl_el;
-                __fl_acc = if /* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { __rr0.reusable } else { (__rb0.__purust_borrow_reusable_slow()).unwrap_bool() } }) {
-        (purs_local_9_s1 + (Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } }))))
-    } else {
-        purs_local_9_s1
-    };
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_9_s1: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_10 = &__fl_el_owned;
                 __fl_acc = if /* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { __rr0.reusable } else { (__rb0.__purust_borrow_reusable_slow()).unwrap_bool() } }) {
         (purs_local_9_s1 + (Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_10; if let std::option::Option::Some(__rr0) = purust_core::Record_rect_reusable::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } }))))
     } else {
@@ -5229,17 +2690,11 @@ fn Cutlist_Solver_computeMetrics__vborrow(purs_local_0: &crate::UnknownType, pur
     }, totalCutCount: (({
     let mut __fl_acc: i64 = 0;
     let __fl_arr = (*purs_local_1).clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
             let mut purs_local_7_s6: i64 = __fl_acc;
             let purs_local_8_s5 = __fl_el;
-                __fl_acc = (((purs_local_7_s6) as i32).wrapping_add((({ let __rb = purs_local_8_s5; if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.cuts.as_ref().unwrap().array_len() } else { __rb.__purust_dyn_borrow_slow("cuts").array_len() } } as i64)) as i32) as i64);
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_7_s6: i64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_8_s5 = &__fl_el_owned;
                 __fl_acc = (((purs_local_7_s6) as i32).wrapping_add((({ let __rb = purs_local_8_s5; if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.cuts.as_ref().unwrap().array_len() } else { __rb.__purust_dyn_borrow_slow("cuts").array_len() } } as i64)) as i32) as i64);
             }
         }
@@ -5247,17 +2702,11 @@ fn Cutlist_Solver_computeMetrics__vborrow(purs_local_0: &crate::UnknownType, pur
 }) as i32), totalCutLengthMm: ({
     let mut __fl_acc: f64 = 0.0;
     let __fl_arr = (*purs_local_1).clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
             let mut purs_local_7_s7: f64 = __fl_acc;
             let purs_local_8_s6 = __fl_el;
-                __fl_acc = (purs_local_7_s7 + /* purust record: direct scalar */({ let __rb0 = purs_local_8_s6; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.cutLength } else { (__rb0.__purust_borrow_cutLength_slow()).unwrap_number() } }));
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_7_s7: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_8_s6 = &__fl_el_owned;
                 __fl_acc = (purs_local_7_s7 + /* purust record: direct scalar */({ let __rb0 = purs_local_8_s6; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.cutLength } else { (__rb0.__purust_borrow_cutLength_slow()).unwrap_number() } }));
             }
         }
@@ -5265,73 +2714,11 @@ fn Cutlist_Solver_computeMetrics__vborrow(purs_local_0: &crate::UnknownType, pur
 } / 10.0), totalEdgeBandingMm: (Data_Int_toNumber({
     let mut __fl_acc: i64 = 0;
     let __fl_arr = (*purs_local_1).clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
             let mut purs_local_7_s8: i64 = __fl_acc;
             let purs_local_8_s7 = __fl_el;
-                __fl_acc = (((purs_local_7_s8) as i32).wrapping_add(({
-    let mut __fl_acc: i64 = 0;
-    let __fl_arr = {
-    let __map_arr = { let __rb = purs_local_8_s7; if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.parts.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("parts") } };
-    let mut __map_out: std::vec::Vec<i32> = std::vec::Vec::with_capacity(__map_arr.array_len());
-        for __map_el in __map_arr.array_iter() {
-            let mut __purust_arr_el = __map_el;
-            __map_out.push((Cutlist_Types_bandingLengthForPart(__purust_arr_el)) as i32);
-        }
-    crate::mk_int32_array(__map_out)
-};
-    match purust_core::IntItemsRef::from(&__fl_arr) {
-        purust_core::IntItemsRef::Ints32(__fl_ints) => {
-        if !__fl_ints.is_empty() && ((__fl_acc as i32) as i64) == __fl_acc {
-            let mut __fl_acc_i32: i32 = __fl_acc as i32;
-            for &__fl_el32 in __fl_ints.iter() {
-                let mut __fl_eta_0: i32 = __fl_acc_i32;
-                let mut __fl_eta_1: i32 = __fl_el32;
-                __fl_acc_i32 = (__fl_eta_0).wrapping_add(__fl_eta_1);
-            }
-            __fl_acc = __fl_acc_i32 as i64;
-        } else {
-        for &__fl_el32 in __fl_ints.iter() {
-            let __fl_el: i64 = __fl_el32 as i64;
-            let mut __fl_eta_0: i64 = __fl_acc;
-            let mut __fl_eta_1: i64 = __fl_el;
-            __fl_acc = (((__fl_eta_0) as i32).wrapping_add((__fl_eta_1) as i32) as i64);
-        }
-        }
-        }
-        purust_core::IntItemsRef::Ints(__fl_ints) => {
-        if !__fl_ints.is_empty() && ((__fl_acc as i32) as i64) == __fl_acc {
-            let mut __fl_acc_i32: i32 = __fl_acc as i32;
-            for &__fl_el in __fl_ints.iter() {
-                let mut __fl_eta_0: i32 = __fl_acc_i32;
-            let mut __fl_eta_1: i64 = __fl_el;
-                __fl_acc_i32 = (__fl_eta_0).wrapping_add(((__fl_eta_1) as i32));
-            }
-            __fl_acc = __fl_acc_i32 as i64;
-        } else {
-        for &__fl_el in __fl_ints.iter() {
-            let mut __fl_eta_0: i64 = __fl_acc;
-            let mut __fl_eta_1: i64 = __fl_el;
-            __fl_acc = (((__fl_eta_0) as i32).wrapping_add((__fl_eta_1) as i32) as i64);
-        }
-        }
-        }
-        _ => {
-        for __fl_el in __fl_arr.array_iter() {
-            let mut __fl_eta_0: i64 = __fl_acc;
-            let mut __fl_eta_1 = (__fl_el).into_int();
-            __fl_acc = (((__fl_eta_0) as i32).wrapping_add((__fl_eta_1) as i32) as i64);
-        }
-        }
-    }
-    __fl_acc
-}) as i32) as i64);
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_7_s8: i64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_8_s7 = &__fl_el_owned;
                 __fl_acc = (((purs_local_7_s8) as i32).wrapping_add(({
     let mut __fl_acc: i64 = 0;
     let __fl_arr = {
@@ -5395,17 +2782,11 @@ fn Cutlist_Solver_computeMetrics__vborrow(purs_local_0: &crate::UnknownType, pur
 }) / 10.0), totalCost: {
     let mut __fl_acc: f64 = 0.0;
     let __fl_arr = (*purs_local_1).clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
             let mut purs_local_7_s9: f64 = __fl_acc;
             let purs_local_8_s8 = __fl_el;
-                __fl_acc = (purs_local_7_s9 + /* purust record: direct scalar */({ let __rb0 = purs_local_8_s8; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.cost } else { (__rb0.__purust_borrow_cost_slow()).unwrap_number() } }));
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_7_s9: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_8_s8 = &__fl_el_owned;
                 __fl_acc = (purs_local_7_s9 + /* purust record: direct scalar */({ let __rb0 = purs_local_8_s8; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { __rr0.cost } else { (__rb0.__purust_borrow_cost_slow()).unwrap_number() } }));
             }
         }
@@ -5419,158 +2800,60 @@ pub fn Cutlist_Solver_computeMetrics(mut purs_local_0: crate::UnknownType, mut p
     Cutlist_Solver_computeMetrics__vborrow(&purs_local_0, &purs_local_1, &purs_local_2)
 }
 
-fn Cutlist_Solver_comparePart__flatrec(mut purs_local_0: crate::SortOrder, purs_local_1: &purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width, purs_local_2: &purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width) -> Purs_Data_Ordering::Ordering {
-{
-    let mut purs_local_3_s4 = if matches!((purs_local_0.clone()), crate::SortOrder::SortAreaDesc) {
-        Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, (Data_Int_toNumber(/* purust record: direct slot scalar */(((purs_local_2.length) as i64))) * Data_Int_toNumber(/* purust record: direct slot scalar */(((purs_local_2.width) as i64)))), (Data_Int_toNumber(/* purust record: direct slot scalar */(((purs_local_1.length) as i64))) * Data_Int_toNumber(/* purust record: direct slot scalar */(((purs_local_1.width) as i64)))))
-    } else if matches!((purs_local_0.clone()), crate::SortOrder::SortMaxSideDesc) {
-        match ({
-    let mut purs_local_3 = match (/* purust record: direct slot scalar */(((purs_local_2.length) as i64))).cmp(&(/* purust record: direct slot scalar */(((purs_local_2.width) as i64)))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        /* purust record: direct slot scalar */(((purs_local_2.width) as i64))
-    } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        /* purust record: direct slot scalar */(((purs_local_2.length) as i64))
-    } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::GT) {
-        /* purust record: direct slot scalar */(((purs_local_2.length) as i64))
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}).cmp(&({
-    let mut purs_local_3_s1 = match (/* purust record: direct slot scalar */(((purs_local_1.length) as i64))).cmp(&(/* purust record: direct slot scalar */(((purs_local_1.width) as i64)))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_3_s1.clone()), Purs_Data_Ordering::Ordering::LT) {
-        /* purust record: direct slot scalar */(((purs_local_1.width) as i64))
-    } else if matches!((purs_local_3_s1.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        /* purust record: direct slot scalar */(((purs_local_1.length) as i64))
-    } else if matches!((purs_local_3_s1), Purs_Data_Ordering::Ordering::GT) {
-        /* purust record: direct slot scalar */(((purs_local_1.length) as i64))
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-})) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT }
-    } else if matches!((purs_local_0.clone()), crate::SortOrder::SortLengthDesc) {
-        match (/* purust record: direct slot scalar */(((purs_local_2.length) as i64))).cmp(&(/* purust record: direct slot scalar */(((purs_local_1.length) as i64)))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT }
-    } else if matches!((purs_local_0.clone()), crate::SortOrder::SortWidthDesc) {
-        match (/* purust record: direct slot scalar */(((purs_local_2.width) as i64))).cmp(&(/* purust record: direct slot scalar */(((purs_local_1.width) as i64)))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT }
-    } else if matches!((purs_local_0.clone()), crate::SortOrder::SortPerimeterDesc) {
-        match ((((/* purust record: direct slot scalar */(((purs_local_2.length) as i64))) as i32).wrapping_add((/* purust record: direct slot scalar */(((purs_local_2.width) as i64))) as i32) as i64)).cmp(&((((/* purust record: direct slot scalar */(((purs_local_1.length) as i64))) as i32).wrapping_add((/* purust record: direct slot scalar */(((purs_local_1.width) as i64))) as i32) as i64))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT }
-    } else if matches!((purs_local_0), crate::SortOrder::SortMinSideDesc) {
-        match ({
-    let mut purs_local_3_s2 = match (/* purust record: direct slot scalar */(((purs_local_2.length) as i64))).cmp(&(/* purust record: direct slot scalar */(((purs_local_2.width) as i64)))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_3_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        /* purust record: direct slot scalar */(((purs_local_2.length) as i64))
-    } else if matches!((purs_local_3_s2.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        /* purust record: direct slot scalar */(((purs_local_2.length) as i64))
-    } else if matches!((purs_local_3_s2), Purs_Data_Ordering::Ordering::GT) {
-        /* purust record: direct slot scalar */(((purs_local_2.width) as i64))
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}).cmp(&({
-    let mut purs_local_3_s3 = match (/* purust record: direct slot scalar */(((purs_local_1.length) as i64))).cmp(&(/* purust record: direct slot scalar */(((purs_local_1.width) as i64)))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_3_s3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        /* purust record: direct slot scalar */(((purs_local_1.length) as i64))
-    } else if matches!((purs_local_3_s3.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        /* purust record: direct slot scalar */(((purs_local_1.length) as i64))
-    } else if matches!((purs_local_3_s3), Purs_Data_Ordering::Ordering::GT) {
-        /* purust record: direct slot scalar */(((purs_local_1.width) as i64))
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-})) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    };
-    if matches!((purs_local_3_s4.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        {
-    let mut purs_local_4_s2 = match ({
-    let mut purs_local_4 = match (/* purust record: direct slot scalar */(((purs_local_2.length) as i64))).cmp(&(/* purust record: direct slot scalar */(((purs_local_2.width) as i64)))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        /* purust record: direct slot scalar */(((purs_local_2.width) as i64))
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        /* purust record: direct slot scalar */(((purs_local_2.length) as i64))
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::GT) {
-        /* purust record: direct slot scalar */(((purs_local_2.length) as i64))
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}).cmp(&({
-    let mut purs_local_4_s1 = match (/* purust record: direct slot scalar */(((purs_local_1.length) as i64))).cmp(&(/* purust record: direct slot scalar */(((purs_local_1.width) as i64)))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_4_s1.clone()), Purs_Data_Ordering::Ordering::LT) {
-        /* purust record: direct slot scalar */(((purs_local_1.width) as i64))
-    } else if matches!((purs_local_4_s1.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        /* purust record: direct slot scalar */(((purs_local_1.length) as i64))
-    } else if matches!((purs_local_4_s1), Purs_Data_Ordering::Ordering::GT) {
-        /* purust record: direct slot scalar */(((purs_local_1.length) as i64))
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-})) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_4_s2.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        { let __ord_s_a = (purs_local_1.partId.as_ref().unwrap().clone()).into_purs_string(); let __ord_s_b = (purs_local_2.partId.as_ref().unwrap().clone()).into_purs_string(); match (__ord_s_a.as_str()).cmp(__ord_s_b.as_str()) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT } }
-    } else {
-        purs_local_4_s2
-    }
-}
-    } else {
-        purs_local_3_s4
-    }
-}
-}
-
 fn Cutlist_Solver_comparePart__vborrow(mut purs_local_0: crate::SortOrder, purs_local_1: &crate::UnknownType, purs_local_2: &crate::UnknownType) -> Purs_Data_Ordering::Ordering {
 {
     let mut purs_local_3_s4 = if matches!((purs_local_0.clone()), crate::SortOrder::SortAreaDesc) {
-        Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, (Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))), (Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))))
+        Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, (Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))), (Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))))
     } else if matches!((purs_local_0.clone()), crate::SortOrder::SortMaxSideDesc) {
         match ({
-    let mut purs_local_3 = match (/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
+    let mut purs_local_3 = match (/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
     if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })
     } else if matches!((purs_local_3.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
     } else if matches!((purs_local_3), Purs_Data_Ordering::Ordering::GT) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
     } else {
         unimplemented!() /* Unsupported Expr: Fail */
     }
 }).cmp(&({
-    let mut purs_local_3_s1 = match (/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
+    let mut purs_local_3_s1 = match (/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
     if matches!((purs_local_3_s1.clone()), Purs_Data_Ordering::Ordering::LT) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })
     } else if matches!((purs_local_3_s1.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
     } else if matches!((purs_local_3_s1), Purs_Data_Ordering::Ordering::GT) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
     } else {
         unimplemented!() /* Unsupported Expr: Fail */
     }
 })) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT }
     } else if matches!((purs_local_0.clone()), crate::SortOrder::SortLengthDesc) {
-        match (/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT }
+        match (/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT }
     } else if matches!((purs_local_0.clone()), crate::SortOrder::SortWidthDesc) {
-        match (/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT }
+        match (/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT }
     } else if matches!((purs_local_0.clone()), crate::SortOrder::SortPerimeterDesc) {
-        match ((((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32) as i64)).cmp(&((((/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32) as i64))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT }
+        match ((((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32) as i64)).cmp(&((((/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32) as i64))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT }
     } else if matches!((purs_local_0), crate::SortOrder::SortMinSideDesc) {
         match ({
-    let mut purs_local_3_s2 = match (/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
+    let mut purs_local_3_s2 = match (/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
     if matches!((purs_local_3_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
     } else if matches!((purs_local_3_s2.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
     } else if matches!((purs_local_3_s2), Purs_Data_Ordering::Ordering::GT) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })
     } else {
         unimplemented!() /* Unsupported Expr: Fail */
     }
 }).cmp(&({
-    let mut purs_local_3_s3 = match (/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
+    let mut purs_local_3_s3 = match (/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
     if matches!((purs_local_3_s3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
     } else if matches!((purs_local_3_s3.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
     } else if matches!((purs_local_3_s3), Purs_Data_Ordering::Ordering::GT) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })
     } else {
         unimplemented!() /* Unsupported Expr: Fail */
     }
@@ -5581,30 +2864,30 @@ fn Cutlist_Solver_comparePart__vborrow(mut purs_local_0: crate::SortOrder, purs_
     if matches!((purs_local_3_s4.clone()), Purs_Data_Ordering::Ordering::EQ) {
         {
     let mut purs_local_4_s2 = match ({
-    let mut purs_local_4 = match (/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
+    let mut purs_local_4 = match (/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
     if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })
     } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
     } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::GT) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
     } else {
         unimplemented!() /* Unsupported Expr: Fail */
     }
 }).cmp(&({
-    let mut purs_local_4_s1 = match (/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
+    let mut purs_local_4_s1 = match (/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
     if matches!((purs_local_4_s1.clone()), Purs_Data_Ordering::Ordering::LT) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })
     } else if matches!((purs_local_4_s1.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
     } else if matches!((purs_local_4_s1), Purs_Data_Ordering::Ordering::GT) {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
+        /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })
     } else {
         unimplemented!() /* Unsupported Expr: Fail */
     }
 })) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
     if matches!((purs_local_4_s2.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        { let __ord_s_a = ({ let __rb = purs_local_1; if let std::option::Option::Some(__rr) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.partId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("partId") } }).into_purs_string(); let __ord_s_b = ({ let __rb = purs_local_2; if let std::option::Option::Some(__rr) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.partId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("partId") } }).into_purs_string(); match (__ord_s_a.as_str()).cmp(__ord_s_b.as_str()) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT } }
+        { let __ord_s_a = ({ let __rb = purs_local_1; if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.partId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("partId") } }).into_purs_string(); let __ord_s_b = ({ let __rb = purs_local_2; if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.partId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("partId") } }).into_purs_string(); match (__ord_s_a.as_str()).cmp(__ord_s_b.as_str()) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT } }
     } else {
         purs_local_4_s2
     }
@@ -5634,14 +2917,14 @@ fn Cutlist_Solver_expandAndSortParts__vborrow(mut purs_local_0: crate::SortOrder
     let __ab_arr = (*purs_local_1).clone();
     for __ab_el in __ab_arr.array_iter() {
             let mut purs_local_2 = __ab_el;
-        if ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } }) <= 0) || ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }) <= 0) || (/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }) <= 0))) {
+        if ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } }) <= 0) || ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }) <= 0) || (/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }) <= 0))) {
         {}
     } else {
         {
-    let __map_arr = (Data_Array_rangeImpl()).call_func2(crate::mk_int(1), { let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Int((__rr.qty) as i64) } else { __rb.__purust_dyn_get_slow("qty") } });
+    let __map_arr = (Data_Array_rangeImpl()).call_func2(crate::mk_int(1), { let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_id_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Int((__rr.qty) as i64) } else { __rb.__purust_dyn_get_slow("qty") } });
     let mut __map_fn = |__map_arg: i64| -> crate::UnknownType {
         let mut purs_local_3: i64 = __map_arg;
-        purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::into_value(Record_banding_canRotate_instanceIndex_label_length_partId_width { partId: Some({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb) { __rr.id.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("id") } }), instanceIndex: ((purs_local_3) as i32), label: Some({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb) { __rr.label.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("label") } }), length: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32), width: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32), canRotate: /* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { __rr0.canRotate } else { (__rb0.__purust_borrow_canRotate_slow()).unwrap_bool() } }), banding: { let __ub_v = { let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb) { purust_core::Record_bottom_left_right_top::into_value(__rr.banding) } else { __rb.__purust_dyn_get_slow("banding") } }; if let std::option::Option::Some(__ub_r) = purust_core::Record_bottom_left_right_top::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_bottom_left_right_top() } }, ..Default::default() })
+        purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::into_value(Record_banding_grain_instanceIndex_label_length_partId_width { partId: Some({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_id_label_length_qty_width::borrow_from_value(__rb) { __rr.id.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("id") } }), instanceIndex: ((purs_local_3) as i32), label: Some({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_id_label_length_qty_width::borrow_from_value(__rb) { __rr.label.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("label") } }), length: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32), width: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32), grain: ((/* purust record: direct enum */({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_id_label_length_qty_width::borrow_from_value(__rb) { Purs_Cutlist_Types::GrainDirection::__purust_from_u8(__rr.grain) } else { *(__rb.__purust_borrow_grain_slow()).unwrap_class::<Purs_Cutlist_Types::GrainDirection>() } })) as u8), banding: { let __ub_v = { let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_id_label_length_qty_width::borrow_from_value(__rb) { purust_core::Record_bottom_left_right_top::into_value(__rr.banding) } else { __rb.__purust_dyn_get_slow("banding") } }; if let std::option::Option::Some(__ub_r) = purust_core::Record_bottom_left_right_top::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_bottom_left_right_top() } }, ..Default::default() })
     };
     match purust_core::IntItemsRef::from(&__map_arr) {
         purust_core::IntItemsRef::Ints32(__s) => { for &__x in __s.iter() { __ab_out.push(__map_fn(__x as i64)); } }
@@ -5711,160 +2994,6 @@ pub fn Cutlist_Solver_extractOffcuts(mut purs_local_0: i64, mut purs_local_1: pe
         unimplemented!() /* Unsupported Expr: Fail */
     };
     }
-}
-
-fn Cutlist_Solver_finalizeSheet__flatrec(purs_local_0: &purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts, mut purs_local_1: i64, purs_local_2: &purust_core::Record_freeNodes_nextNodeId_parts_stock_tree_trim) -> purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width {
-{
-    let mut purs_local_3_s2 = {
-    let mut __map_arr = Data_Semigroup_concatArray(Cutlist_Solver_buildTrimCuts(/* purust record: direct slot chain scalar */({ let __rb0 = (purs_local_2.stock.as_ref().unwrap()); if let std::option::Option::Some(__rr0) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }), /* purust record: direct slot chain scalar */({ let __rb0 = (purs_local_2.stock.as_ref().unwrap()); if let std::option::Option::Some(__rr0) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }), /* purust record: direct slot scalar */(((purs_local_2.trim) as i64))), {
-    let mut __map_arr = Cutlist_Solver_extractGuillotineCuts((purs_local_2.tree.as_ref().unwrap().clone()).into_class_perceus::<Purs_Cutlist_Types::GuillotineNode>());
-    if let std::option::Option::Some(__map_sl) = __map_arr.try_mut_flat_records::<purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start>() {
-            for (__map_i, __fr_slot_purs_local_4_s1) in __map_sl.iter_mut().enumerate() {
-                let mut purs_local_3_s1: i64 = __map_i as i64;
-                let __fr_new: purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start = { let __cr_upd_0 = (((purs_local_3_s1) as i32).wrapping_add((1) as i32) as i64); let mut __cr_out = (*(__fr_slot_purs_local_4_s1)).clone(); __cr_out.seqNum = ((__cr_upd_0) as i32); __cr_out };
-                *__fr_slot_purs_local_4_s1 = __fr_new;
-            }
-            __map_arr
-    } else if let std::option::Option::Some(__map_sl) = __map_arr.borrow_flat_records::<purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start>() {
-            let mut __map_out: std::vec::Vec<purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start> = std::vec::Vec::with_capacity(__map_sl.len());
-            for (__map_i, __fr_slot_purs_local_4_s1) in __map_sl.iter().enumerate() {
-                let mut purs_local_3_s1: i64 = __map_i as i64;
-                __map_out.push({ let __cr_upd_0 = (((purs_local_3_s1) as i32).wrapping_add((1) as i32) as i64); let mut __cr_out = (*(__fr_slot_purs_local_4_s1)).clone(); __cr_out.seqNum = ((__cr_upd_0) as i32); __cr_out });
-            }
-            purust_core::mk_flat_records(__map_out)
-    } else {
-        purust_core::cold_call(|| {
-            let mut __map_out: std::vec::Vec<purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start> = std::vec::Vec::with_capacity(__map_arr.array_len());
-            for (__map_i, __map_el) in __map_arr.array_iter().enumerate() {
-                let mut purs_local_3_s1: i64 = __map_i as i64;
-                let mut purs_local_4_s1 = __map_el;
-                __map_out.push({ let __ub_v = {
-    let mut _base = purs_local_4_s1;
-    let _record_update_0 = (((purs_local_3_s1) as i32).wrapping_add((1) as i32) as i64);
-    if let std::option::Option::Some(__rm) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::make_mut_in_value(&mut _base) {
-        __rm.seqNum = ((_record_update_0) as i32);
-    } else {
-        _base.__purust_dyn_set_slow("seqNum", crate::mk_int(_record_update_0));
-    }
-    _base
-}; if let std::option::Option::Some(__ub_r) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start() } });
-            }
-            purust_core::mk_flat_records(__map_out)
-        })
-    }
-});
-    if let std::option::Option::Some(__map_sl) = __map_arr.try_mut_flat_records::<purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start>() {
-            for (__map_i, __fr_slot_purs_local_4) in __map_sl.iter_mut().enumerate() {
-                let mut purs_local_3: i64 = __map_i as i64;
-                let __fr_new: purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start = { let __cr_upd_0 = (((purs_local_3) as i32).wrapping_add((1) as i32) as i64); let mut __cr_out = (*(__fr_slot_purs_local_4)).clone(); __cr_out.index = ((__cr_upd_0) as i32); __cr_out };
-                *__fr_slot_purs_local_4 = __fr_new;
-            }
-            __map_arr
-    } else if let std::option::Option::Some(__map_sl) = __map_arr.borrow_flat_records::<purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start>() {
-            let mut __map_out: std::vec::Vec<purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start> = std::vec::Vec::with_capacity(__map_sl.len());
-            for (__map_i, __fr_slot_purs_local_4) in __map_sl.iter().enumerate() {
-                let mut purs_local_3: i64 = __map_i as i64;
-                __map_out.push({ let __cr_upd_0 = (((purs_local_3) as i32).wrapping_add((1) as i32) as i64); let mut __cr_out = (*(__fr_slot_purs_local_4)).clone(); __cr_out.index = ((__cr_upd_0) as i32); __cr_out });
-            }
-            purust_core::mk_flat_records(__map_out)
-    } else {
-        purust_core::cold_call(|| {
-            let mut __map_out: std::vec::Vec<purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start> = std::vec::Vec::with_capacity(__map_arr.array_len());
-            for (__map_i, __map_el) in __map_arr.array_iter().enumerate() {
-                let mut purs_local_3: i64 = __map_i as i64;
-                let mut purs_local_4 = __map_el;
-                __map_out.push({ let __ub_v = {
-    let mut _base = purs_local_4;
-    let _record_update_0 = (((purs_local_3) as i32).wrapping_add((1) as i32) as i64);
-    if let std::option::Option::Some(__rm) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::make_mut_in_value(&mut _base) {
-        __rm.index = ((_record_update_0) as i32);
-    } else {
-        _base.__purust_dyn_set_slow("index", crate::mk_int(_record_update_0));
-    }
-    _base
-}; if let std::option::Option::Some(__ub_r) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start() } });
-            }
-            purust_core::mk_flat_records(__map_out)
-        })
-    }
-};
-    {
-    let mut purs_local_4_s2 = (Data_Int_toNumber(/* purust record: direct slot chain scalar */({ let __rb0 = (purs_local_2.stock.as_ref().unwrap()); if let std::option::Option::Some(__rr0) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct slot chain scalar */({ let __rb0 = (purs_local_2.stock.as_ref().unwrap()); if let std::option::Option::Some(__rr0) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })));
-    {
-    let mut purs_local_5_s1 = {
-    let mut __fl_acc: f64 = 0.0;
-    let __fl_arr = purs_local_2.parts.as_ref().unwrap().clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_5: f64 = __fl_acc;
-            let purs_local_6 = __fl_el;
-                __fl_acc = (purs_local_5 + (Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.w) as i64) } else { (__rb0.__purust_borrow_w_slow()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.h) as i64) } else { (__rb0.__purust_borrow_h_slow()).unwrap_int() } }))));
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_5: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_6 = &__fl_el_owned;
-                __fl_acc = (purs_local_5 + (Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.w) as i64) } else { (__rb0.__purust_borrow_w_slow()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.h) as i64) } else { (__rb0.__purust_borrow_h_slow()).unwrap_int() } }))));
-            }
-        }
-    __fl_acc
-};
-    Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width { sheetIndex: (((((purs_local_1) as i32).wrapping_add((1) as i32) as i64)) as i32), stockId: Some({ let __rb = purs_local_2.stock.as_ref().unwrap(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { __rr.id.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("id") } }), stockLabel: Some({ let __rb = purs_local_2.stock.as_ref().unwrap(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { __rr.label.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("label") } }), length: ((/* purust record: direct slot chain scalar */({ let __rb0 = (purs_local_2.stock.as_ref().unwrap()); if let std::option::Option::Some(__rr0) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32), width: ((/* purust record: direct slot chain scalar */({ let __rb0 = (purs_local_2.stock.as_ref().unwrap()); if let std::option::Option::Some(__rr0) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32), trim: ((/* purust record: direct slot scalar */(((purs_local_2.trim) as i64))) as i32), cost: /* purust record: direct slot chain scalar */({ let __rb0 = (purs_local_2.stock.as_ref().unwrap()); if let std::option::Option::Some(__rr0) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb0) { __rr0.cost } else { (__rb0.__purust_borrow_cost_slow()).unwrap_number() } }), hasGrain: /* purust record: direct slot chain scalar */({ let __rb0 = (purs_local_2.stock.as_ref().unwrap()); if let std::option::Option::Some(__rr0) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb0) { __rr0.hasGrain } else { (__rb0.__purust_borrow_hasGrain_slow()).unwrap_bool() } }), isOffcut: /* purust record: direct slot chain scalar */({ let __rb0 = (purs_local_2.stock.as_ref().unwrap()); if let std::option::Option::Some(__rr0) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb0) { __rr0.isOffcut } else { (__rb0.__purust_borrow_isOffcut_slow()).unwrap_bool() } }), parts: Some(purs_local_2.parts.as_ref().unwrap().clone()), offcuts: Some(Cutlist_Solver_extractOffcuts(/* purust record: direct slot scalar */(((purs_local_0.minOffcutDim) as i64)), (purs_local_2.tree.as_ref().unwrap().clone()).into_class_perceus::<Purs_Cutlist_Types::GuillotineNode>())), cuts: Some(purs_local_3_s2.clone()), tree: Some(purs_local_2.tree.as_ref().unwrap().clone()), usedArea: purs_local_5_s1.clone(), usableArea: (Data_Int_toNumber({
-    let mut purs_local_6_s1 = (((/* purust record: direct slot chain scalar */({ let __rb0 = (purs_local_2.stock.as_ref().unwrap()); if let std::option::Option::Some(__rr0) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32).wrapping_sub(((((2) as i32).wrapping_mul((/* purust record: direct slot scalar */(((purs_local_2.trim) as i64))) as i32) as i64)) as i32) as i64);
-    let mut purs_local_7 = match (0).cmp(&(purs_local_6_s1.clone())) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_6_s1
-    } else if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        0
-    } else if matches!((purs_local_7), Purs_Data_Ordering::Ordering::GT) {
-        0
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}) * Data_Int_toNumber({
-    let mut purs_local_6_s2 = (((/* purust record: direct slot chain scalar */({ let __rb0 = (purs_local_2.stock.as_ref().unwrap()); if let std::option::Option::Some(__rr0) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32).wrapping_sub(((((2) as i32).wrapping_mul((/* purust record: direct slot scalar */(((purs_local_2.trim) as i64))) as i32) as i64)) as i32) as i64);
-    let mut purs_local_7_s1 = match (0).cmp(&(purs_local_6_s2.clone())) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_7_s1.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_6_s2
-    } else if matches!((purs_local_7_s1.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        0
-    } else if matches!((purs_local_7_s1), Purs_Data_Ordering::Ordering::GT) {
-        0
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-})), grossArea: purs_local_4_s2.clone(), efficiencyPct: if (purs_local_4_s2.clone() > 0.0) {
-        ((purs_local_5_s1 / purs_local_4_s2) * 100.0)
-    } else {
-        0.0
-    }, cutLength: {
-    let mut __fl_acc: f64 = 0.0;
-    let __fl_arr = purs_local_3_s2;
-        if let std::option::Option::Some(__fl_flat) = __fl_arr.borrow_flat_records::<purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start>() {
-            for __fr_fl_purs_local_7_s2 in __fl_flat.iter() {
-            let mut purs_local_6_s3: f64 = __fl_acc;
-                __fl_acc = (purs_local_6_s3 + Data_Int_toNumber(/* purust record: direct slot scalar */(((__fr_fl_purs_local_7_s2.span) as i64))));
-            }
-        } else if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_6_s3: f64 = __fl_acc;
-            let purs_local_7_s2 = __fl_el;
-                __fl_acc = (purs_local_6_s3 + Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_7_s2; if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.span) as i64) } else { (__rb0.__purust_borrow_span_slow()).unwrap_int() } })));
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_6_s3: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_7_s2 = &__fl_el_owned;
-                __fl_acc = (purs_local_6_s3 + Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_7_s2; if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.span) as i64) } else { (__rb0.__purust_borrow_span_slow()).unwrap_int() } })));
-            }
-        }
-    __fl_acc
-}, ..Default::default() }
-}
-}
-}
 }
 
 fn Cutlist_Solver_finalizeSheet__vborrow(purs_local_0: &crate::UnknownType, mut purs_local_1: i64, purs_local_2: &crate::UnknownType) -> crate::UnknownType {
@@ -5946,17 +3075,11 @@ fn Cutlist_Solver_finalizeSheet__vborrow(purs_local_0: &crate::UnknownType, mut 
     let mut purs_local_5_s1 = {
     let mut __fl_acc: f64 = 0.0;
     let __fl_arr = { let __rb = purs_local_2; if let std::option::Option::Some(__rr) = purust_core::Record_freeNodes_nextNodeId_parts_stock_tree_trim::borrow_from_value(__rb) { __rr.parts.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("parts") } };
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
             let mut purs_local_5: f64 = __fl_acc;
             let purs_local_6 = __fl_el;
-                __fl_acc = (purs_local_5 + (Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.w) as i64) } else { (__rb0.__purust_borrow_w_slow()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.h) as i64) } else { (__rb0.__purust_borrow_h_slow()).unwrap_int() } }))));
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_5: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_6 = &__fl_el_owned;
                 __fl_acc = (purs_local_5 + (Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.w) as i64) } else { (__rb0.__purust_borrow_w_slow()).unwrap_int() } })) * Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_6; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.h) as i64) } else { (__rb0.__purust_borrow_h_slow()).unwrap_int() } }))));
             }
         }
@@ -5998,17 +3121,11 @@ fn Cutlist_Solver_finalizeSheet__vborrow(purs_local_0: &crate::UnknownType, mut 
             let mut purs_local_6_s3: f64 = __fl_acc;
                 __fl_acc = (purs_local_6_s3 + Data_Int_toNumber(/* purust record: direct slot scalar */(((__fr_fl_purs_local_7_s2.span) as i64))));
             }
-        } else if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        } else {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
             let mut purs_local_6_s3: f64 = __fl_acc;
             let purs_local_7_s2 = __fl_el;
-                __fl_acc = (purs_local_6_s3 + Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_7_s2; if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.span) as i64) } else { (__rb0.__purust_borrow_span_slow()).unwrap_int() } })));
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_6_s3: f64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_7_s2 = &__fl_el_owned;
                 __fl_acc = (purs_local_6_s3 + Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = purs_local_7_s2; if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.span) as i64) } else { (__rb0.__purust_borrow_span_slow()).unwrap_int() } })));
             }
         }
@@ -6036,13 +3153,13 @@ fn Cutlist_Solver_groupUnplaced__vborrow(purs_local_0: &crate::UnknownType) -> c
         purust_core::IntItemsRef::Boxed(__fi_vals) => {
             for (__fi_i, __fi_el) in __fi_vals.iter().enumerate() {
             let purs_local_3 = __fi_el;
-                if ((({ let __rb = purs_local_3; if let std::option::Option::Some(__rr) = purust_core::Record_label_length_partId_qty_reason_width::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.partId.as_ref().unwrap()) } else { __rb.__purust_borrow_partId_slow() } }).unwrap_string_ref() == (({ let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = &(purs_local_2); if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_part_reason::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.part.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("part") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.partId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("partId") } } }).into_purs_string()).as_str()) && (({ let __rb = purs_local_3; if let std::option::Option::Some(__rr) = purust_core::Record_label_length_partId_qty_reason_width::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.reason.as_ref().unwrap()) } else { __rb.__purust_borrow_reason_slow() } }).unwrap_string_ref() == ({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_part_reason::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.reason.as_ref().unwrap()) } else { __rb.__purust_borrow_reason_slow() } }).unwrap_string_ref())) { __fi_res = std::option::Option::Some(__fi_i as i64); break; }
+                if ((({ let __rb = purs_local_3; if let std::option::Option::Some(__rr) = purust_core::Record_label_length_partId_qty_reason_width::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.partId.as_ref().unwrap()) } else { __rb.__purust_borrow_partId_slow() } }).unwrap_string_ref() == (({ let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = &(purs_local_2); if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_part_reason::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.part.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("part") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.partId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("partId") } } }).into_purs_string()).as_str()) && (({ let __rb = purs_local_3; if let std::option::Option::Some(__rr) = purust_core::Record_label_length_partId_qty_reason_width::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.reason.as_ref().unwrap()) } else { __rb.__purust_borrow_reason_slow() } }).unwrap_string_ref() == ({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_part_reason::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.reason.as_ref().unwrap()) } else { __rb.__purust_borrow_reason_slow() } }).unwrap_string_ref())) { __fi_res = std::option::Option::Some(__fi_i as i64); break; }
             }
         }
         _ => {
             for (__fi_i, __fi_el) in ((&purs_local_1)).array_iter().enumerate() {
             let purs_local_3 = &__fi_el;
-                if ((({ let __rb = purs_local_3; if let std::option::Option::Some(__rr) = purust_core::Record_label_length_partId_qty_reason_width::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.partId.as_ref().unwrap()) } else { __rb.__purust_borrow_partId_slow() } }).unwrap_string_ref() == (({ let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = &(purs_local_2); if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_part_reason::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.part.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("part") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.partId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("partId") } } }).into_purs_string()).as_str()) && (({ let __rb = purs_local_3; if let std::option::Option::Some(__rr) = purust_core::Record_label_length_partId_qty_reason_width::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.reason.as_ref().unwrap()) } else { __rb.__purust_borrow_reason_slow() } }).unwrap_string_ref() == ({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_part_reason::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.reason.as_ref().unwrap()) } else { __rb.__purust_borrow_reason_slow() } }).unwrap_string_ref())) { __fi_res = std::option::Option::Some(__fi_i as i64); break; }
+                if ((({ let __rb = purs_local_3; if let std::option::Option::Some(__rr) = purust_core::Record_label_length_partId_qty_reason_width::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.partId.as_ref().unwrap()) } else { __rb.__purust_borrow_partId_slow() } }).unwrap_string_ref() == (({ let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = &(purs_local_2); if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_part_reason::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.part.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("part") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.partId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("partId") } } }).into_purs_string()).as_str()) && (({ let __rb = purs_local_3; if let std::option::Option::Some(__rr) = purust_core::Record_label_length_partId_qty_reason_width::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.reason.as_ref().unwrap()) } else { __rb.__purust_borrow_reason_slow() } }).unwrap_string_ref() == ({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_part_reason::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.reason.as_ref().unwrap()) } else { __rb.__purust_borrow_reason_slow() } }).unwrap_string_ref())) { __fi_res = std::option::Option::Some(__fi_i as i64); break; }
             }
         }
     }
@@ -6094,10 +3211,10 @@ __nu_ok = true;
     let mut _base = purs_local_2;
     let (mut __purust_upd_part, mut __purust_upd_reason) = match purust_core::Record_part_reason::try_unique_mut_in_value(&mut _base) { std::option::Option::Some(std::result::Result::Ok(__rm)) => { (__rm.part.take().unwrap(), __rm.reason.take().unwrap()) }, std::option::Option::Some(std::result::Result::Err(__rr)) => { (__rr.part.as_ref().unwrap().clone(), __rr.reason.as_ref().unwrap().clone()) }, std::option::Option::None => { let __d0 = _base.get_part(); let __d1 = _base.get_reason(); (__d0, __d1) } };
     drop(_base);
-    let _lit_v_0 = { let __rb = &(__purust_upd_part); if let std::option::Option::Some(__rr) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.partId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("partId") } };
-    let _lit_v_1 = { let __rb = &(__purust_upd_part); if let std::option::Option::Some(__rr) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.label.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("label") } };
-    let _lit_v_2 = /* purust record: direct scalar */({ let __rb0 = &(__purust_upd_part); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } });
-    let _lit_v_3 = /* purust record: direct scalar */({ let __rb0 = &(__purust_upd_part); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } });
+    let _lit_v_0 = { let __rb = &(__purust_upd_part); if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.partId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("partId") } };
+    let _lit_v_1 = { let __rb = &(__purust_upd_part); if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.label.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("label") } };
+    let _lit_v_2 = /* purust record: direct scalar */({ let __rb0 = &(__purust_upd_part); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } });
+    let _lit_v_3 = /* purust record: direct scalar */({ let __rb0 = &(__purust_upd_part); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } });
     let _lit_v_4 = 1;
     let _lit_v_5 = __purust_upd_reason;
     purust_core::Record_label_length_partId_qty_reason_width::into_value(Record_label_length_partId_qty_reason_width { partId: Some(_lit_v_0), label: Some(_lit_v_1), length: ((_lit_v_2) as i32), width: ((_lit_v_3) as i32), qty: ((_lit_v_4) as i32), reason: Some(_lit_v_5), ..Default::default() })
@@ -6360,75 +3477,11 @@ pub fn Cutlist_Solver_replaceEmptyLeaf(mut purs_local_0: i64, mut purs_local_1: 
     }
 }
 
-#[inline]
-fn Cutlist_Solver_applyChoice__flatrec(mut purs_local_0: crate::SplitRule, purs_local_1: &purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts, mut purs_local_2: crate::UnknownType, purs_local_3: &purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width, mut purs_local_4: crate::UnknownType) -> crate::UnknownType {
-{
-    let mut purs_local_6_s1: std::option::Option<crate::UnknownType> = if let std::option::Option::Some(mut __purust_opt_purs_local_5) = (&purs_local_4).array_get_opt(({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb) { purust_core::Value::Int((__rr.sheetIdx) as i64) } else { __rb.__purust_dyn_get_slow("sheetIdx") } }).into_int()) {
-        { let __ua_i: i64 = ({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb) { purust_core::Value::Int((__rr.sheetIdx) as i64) } else { __rb.__purust_dyn_get_slow("sheetIdx") } }).into_int(); let __ua_v = {
-    let mut purs_local_6 = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::into_value(Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y { partId: Some(purs_local_3.partId.as_ref().unwrap().clone()), instanceIndex: ((/* purust record: direct slot scalar */(((purs_local_3.instanceIndex) as i64))) as i32), label: Some(purs_local_3.label.as_ref().unwrap().clone()), x: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { ((__rr0.rect.x) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_x()).unwrap_int() } })) as i32), y: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { ((__rr0.rect.y) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_y()).unwrap_int() } })) as i32), w: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } })) as i32), h: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } })) as i32), origLength: ((/* purust record: direct slot scalar */(((purs_local_3.length) as i64))) as i32), origWidth: ((/* purust record: direct slot scalar */(((purs_local_3.width) as i64))) as i32), rotated: /* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { __rr0.rotated } else { (__rb0.__purust_borrow_rotated_slow()).unwrap_bool() } }), banding: (purs_local_3.banding), ..Default::default() });
-    {
-    let mut purs_local_7: (crate::UnknownType, i64, perceus_ptr::PerceusPtr<Purs_Cutlist_Types::GuillotineNode>) = Cutlist_Solver_buildGuillotineSubtree__unboxed(purs_local_0, /* purust record: direct slot scalar */(((purs_local_1.kerf) as i64)), /* purust record: direct scalar */({ let __rb0 = &(__purust_opt_purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodes_nextNodeId_parts_stock_tree_trim::borrow_from_value(__rb0) { ((__rr0.nextNodeId) as i64) } else { (__rb0.__purust_borrow_nextNodeId_slow()).unwrap_int() } }), &({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb) { purust_core::Record_h_w_x_y::into_value(__rr.rect) } else { __rb.__purust_dyn_get_slow("rect") } }), &purs_local_6);
-    {
-    let mut _base = __purust_opt_purs_local_5;
-    let (mut __purust_upd_freeNodes, mut __purust_upd_parts, mut __purust_upd_tree) = if let std::option::Option::Some(__rm) = purust_core::Record_freeNodes_nextNodeId_parts_stock_tree_trim::make_mut_in_value(&mut _base) { (__rm.freeNodes.take().unwrap(), __rm.parts.take().unwrap(), __rm.tree.take().unwrap()) } else { let __d0 = _base.__purust_dyn_get_slow("freeNodes"); _base.__purust_dyn_set_slow("freeNodes", purust_core::Value::Unit); let __d1 = _base.__purust_dyn_get_slow("parts"); _base.__purust_dyn_set_slow("parts", purust_core::Value::Unit); let __d2 = _base.__purust_dyn_get_slow("tree"); _base.__purust_dyn_set_slow("tree", purust_core::Value::Unit); (__d0, __d1, __d2) };
-    let _record_update_0 = (purs_local_7.1);
-    let _record_update_1 = Data_Semigroup_concatArray({
-    let __flt_arr = __purust_upd_freeNodes;
-    let mut __flt_pred = |__flt_arg: &crate::UnknownType| -> bool {
-        let purs_local_8 = __flt_arg;
-        !((/* purust record: direct scalar */({ let __rb0 = purs_local_8; if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.nodeId) as i64) } else { (__rb0.__purust_borrow_nodeId_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { ((__rr0.freeNodeId) as i64) } else { (__rb0.__purust_borrow_freeNodeId_slow()).unwrap_int() } })))
-    };
-    match purust_core::IntItemsRef::from(&__flt_arr) {
-        purust_core::IntItemsRef::Boxed(__s) => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__s.len()); for __flt_el in __s.iter() { if __flt_pred(__flt_el) { __o.push(__flt_el.clone()); } } crate::mk_array(__o) }
-        _ => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__flt_arr.array_len()); for __flt_el in __flt_arr.array_iter() { if __flt_pred(&__flt_el) { __o.push(__flt_el); } } crate::mk_array(__o) }
-    }
-}, (purs_local_7.0));
-    let _record_update_2 = /*pbx:Purs_Cutlist_Types::GuillotineNode*/purust_core::Value::box_shared(Cutlist_Solver_replaceEmptyLeaf(/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { ((__rr0.freeNodeId) as i64) } else { (__rb0.__purust_borrow_freeNodeId_slow()).unwrap_int() } }), (purs_local_7.2), (__purust_upd_tree).into_class_perceus::<Purs_Cutlist_Types::GuillotineNode>()));
-    let _record_update_3 = {
-    let mut purs_local_8_s1 = __purust_upd_parts;
-    {
-    let mut __purust_starr_own_purs_local_9: std::vec::Vec<crate::UnknownType> = purust_core::purust_array_into_boxed_vec(purs_local_8_s1);
-    let __purust_starr_vec_purs_local_9: &mut std::vec::Vec<crate::UnknownType> = &mut __purust_starr_own_purs_local_9;
-    {
-    { let __st_v: crate::UnknownType = purs_local_6; __purust_starr_vec_purs_local_9.push(__st_v); };
-    crate::mk_array(std::mem::take(&mut *__purust_starr_vec_purs_local_9))
-}
-}
-};
-    if let std::option::Option::Some(__rm) = purust_core::Record_freeNodes_nextNodeId_parts_stock_tree_trim::make_mut_in_value(&mut _base) {
-        __rm.nextNodeId = ((_record_update_0) as i32);
-        std::mem::forget(std::mem::replace(&mut __rm.freeNodes, std::option::Option::Some(_record_update_1)));
-        std::mem::forget(std::mem::replace(&mut __rm.tree, std::option::Option::Some(_record_update_2)));
-        std::mem::forget(std::mem::replace(&mut __rm.parts, std::option::Option::Some(_record_update_3)));
-    } else {
-        _base.__purust_dyn_set_slow("nextNodeId", crate::mk_int(_record_update_0));
-        _base.__purust_dyn_set_slow("freeNodes", _record_update_1);
-        _base.__purust_dyn_set_slow("tree", _record_update_2);
-        _base.__purust_dyn_set_slow("parts", _record_update_3);
-    }
-    _base
-}
-}
-}; (purs_local_4.clone()).array_update_at_opt(__ua_i, __ua_v) }
-    } else {
-        std::option::Option::None
-    };
-    if (purs_local_6_s1).is_none() {
-        purs_local_4
-    } else if (purs_local_6_s1).is_some() {
-        let mut __purust_uf_purs_local_6_s1 = match purs_local_6_s1 { std::option::Option::Some(__uf) => __uf, _ => unreachable!() };
-        __purust_uf_purs_local_6_s1
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-}
-
 fn Cutlist_Solver_applyChoice__vborrow(mut purs_local_0: crate::SplitRule, purs_local_1: &crate::UnknownType, mut purs_local_2: crate::UnknownType, purs_local_3: &crate::UnknownType, mut purs_local_4: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_6_s1: std::option::Option<crate::UnknownType> = if let std::option::Option::Some(mut __purust_opt_purs_local_5) = (&purs_local_4).array_get_opt(({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb) { purust_core::Value::Int((__rr.sheetIdx) as i64) } else { __rb.__purust_dyn_get_slow("sheetIdx") } }).into_int()) {
         { let __ua_i: i64 = ({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb) { purust_core::Value::Int((__rr.sheetIdx) as i64) } else { __rb.__purust_dyn_get_slow("sheetIdx") } }).into_int(); let __ua_v = {
-    let mut purs_local_6 = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::into_value(Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y { partId: Some({ let __rb = purs_local_3; if let std::option::Option::Some(__rr) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.partId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("partId") } }), instanceIndex: ((/* purust record: direct scalar */({ let __rb0 = purs_local_3; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.instanceIndex) as i64) } else { (__rb0.__purust_borrow_instanceIndex_slow()).unwrap_int() } })) as i32), label: Some({ let __rb = purs_local_3; if let std::option::Option::Some(__rr) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.label.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("label") } }), x: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { ((__rr0.rect.x) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_x()).unwrap_int() } })) as i32), y: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { ((__rr0.rect.y) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_y()).unwrap_int() } })) as i32), w: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } })) as i32), h: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } })) as i32), origLength: ((/* purust record: direct scalar */({ let __rb0 = purs_local_3; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32), origWidth: ((/* purust record: direct scalar */({ let __rb0 = purs_local_3; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32), rotated: /* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { __rr0.rotated } else { (__rb0.__purust_borrow_rotated_slow()).unwrap_bool() } }), banding: { let __ub_v = { let __rb = purs_local_3; if let std::option::Option::Some(__rr) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { purust_core::Record_bottom_left_right_top::into_value(__rr.banding) } else { __rb.__purust_dyn_get_slow("banding") } }; if let std::option::Option::Some(__ub_r) = purust_core::Record_bottom_left_right_top::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_bottom_left_right_top() } }, ..Default::default() });
+    let mut purs_local_6 = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::into_value(Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y { partId: Some({ let __rb = purs_local_3; if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.partId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("partId") } }), instanceIndex: ((/* purust record: direct scalar */({ let __rb0 = purs_local_3; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.instanceIndex) as i64) } else { (__rb0.__purust_borrow_instanceIndex_slow()).unwrap_int() } })) as i32), label: Some({ let __rb = purs_local_3; if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.label.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("label") } }), x: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { ((__rr0.rect.x) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_x()).unwrap_int() } })) as i32), y: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { ((__rr0.rect.y) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_y()).unwrap_int() } })) as i32), w: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } })) as i32), h: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } })) as i32), origLength: ((/* purust record: direct scalar */({ let __rb0 = purs_local_3; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32), origWidth: ((/* purust record: direct scalar */({ let __rb0 = purs_local_3; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32), rotated: /* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { __rr0.rotated } else { (__rb0.__purust_borrow_rotated_slow()).unwrap_bool() } }), banding: { let __ub_v = { let __rb = purs_local_3; if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { purust_core::Record_bottom_left_right_top::into_value(__rr.banding) } else { __rb.__purust_dyn_get_slow("banding") } }; if let std::option::Option::Some(__ub_r) = purust_core::Record_bottom_left_right_top::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_bottom_left_right_top() } }, ..Default::default() });
     {
     let mut purs_local_7: (crate::UnknownType, i64, perceus_ptr::PerceusPtr<Purs_Cutlist_Types::GuillotineNode>) = Cutlist_Solver_buildGuillotineSubtree__unboxed(purs_local_0, /* purust record: direct scalar */({ let __rb0 = purs_local_1; if let std::option::Option::Some(__rr0) = purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::borrow_from_value(__rb0) { ((__rr0.kerf) as i64) } else { (__rb0.__purust_borrow_kerf_slow()).unwrap_int() } }), /* purust record: direct scalar */({ let __rb0 = &(__purust_opt_purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodes_nextNodeId_parts_stock_tree_trim::borrow_from_value(__rb0) { ((__rr0.nextNodeId) as i64) } else { (__rb0.__purust_borrow_nextNodeId_slow()).unwrap_int() } }), &({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb) { purust_core::Record_h_w_x_y::into_value(__rr.rect) } else { __rb.__purust_dyn_get_slow("rect") } }), &purs_local_6);
     {
@@ -6441,10 +3494,7 @@ fn Cutlist_Solver_applyChoice__vborrow(mut purs_local_0: crate::SplitRule, purs_
         let purs_local_8 = __flt_arg;
         !((/* purust record: direct scalar */({ let __rb0 = purs_local_8; if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.nodeId) as i64) } else { (__rb0.__purust_borrow_nodeId_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { ((__rr0.freeNodeId) as i64) } else { (__rb0.__purust_borrow_freeNodeId_slow()).unwrap_int() } })))
     };
-    match purust_core::IntItemsRef::from(&__flt_arr) {
-        purust_core::IntItemsRef::Boxed(__s) => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__s.len()); for __flt_el in __s.iter() { if __flt_pred(__flt_el) { __o.push(__flt_el.clone()); } } crate::mk_array(__o) }
-        _ => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__flt_arr.array_len()); for __flt_el in __flt_arr.array_iter() { if __flt_pred(&__flt_el) { __o.push(__flt_el); } } crate::mk_array(__o) }
-    }
+    purust_core::__purust_filter_any_ref(&__flt_arr, &mut __flt_pred)
 }, (purs_local_7.0));
     let _record_update_2 = /*pbx:Purs_Cutlist_Types::GuillotineNode*/purust_core::Value::box_shared(Cutlist_Solver_replaceEmptyLeaf(/* purust record: direct scalar */({ let __rb0 = &(purs_local_2); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { ((__rr0.freeNodeId) as i64) } else { (__rb0.__purust_borrow_freeNodeId_slow()).unwrap_int() } }), (purs_local_7.2), (__purust_upd_tree).into_class_perceus::<Purs_Cutlist_Types::GuillotineNode>()));
     let _record_update_3 = {
@@ -6499,71 +3549,32 @@ if (((purs_local_1).array_len() as i64) == 0) {
         {
     let mut purs_local_3_s1 = {
     let __aa_arr = (*purs_local_1).clone();
-    let mut __aa_res = false;
-    match purust_core::IntItemsRef::from(&__aa_arr) {
-        purust_core::IntItemsRef::Boxed(__aa_vals) => {
-            for __aa_el in __aa_vals.iter() {
-            let purs_local_3 = __aa_el;
-                if {
+    let mut __aa_fn = |__aa_arg: &crate::UnknownType| -> bool { let purs_local_3 = __aa_arg; {
     let mut purs_local_4 = if (/* purust record: direct scalar */({ let __rb0 = purs_local_3; if let std::option::Option::Some(__rr0) = purust_core::Record_remaining_stock::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.stock.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb1) { __rr1.isOffcut } else { (__rb1.__purust_borrow_isOffcut_slow()).unwrap_bool() } }) } else { (__rb0.__purust_borrow_stock_slow().__purust_borrow_isOffcut()).unwrap_bool() } }) && !(/* purust record: direct scalar */({ let __rb0 = purs_local_0; if let std::option::Option::Some(__rr0) = purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::borrow_from_value(__rb0) { __rr0.trimOffcuts } else { (__rb0.__purust_borrow_trimOffcuts_slow()).unwrap_bool() } }))) {
         0
     } else {
         /* purust record: direct scalar */({ let __rb0 = purs_local_0; if let std::option::Option::Some(__rr0) = purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::borrow_from_value(__rb0) { ((__rr0.trim) as i64) } else { (__rb0.__purust_borrow_trim_slow()).unwrap_int() } })
     };
-    ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }) <= (((/* purust record: direct scalar */({ let __rb0 = purs_local_3; if let std::option::Option::Some(__rr0) = purust_core::Record_remaining_stock::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.stock.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb1) { ((__rr1.length) as i64) } else { (__rb1.__purust_borrow_length_slow()).unwrap_int() } }) } else { (__rb0.__purust_borrow_stock_slow().__purust_borrow_length()).unwrap_int() } })) as i32).wrapping_sub(((((2) as i32).wrapping_mul((purs_local_4.clone()) as i32) as i64)) as i32) as i64)) && (/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }) <= (((/* purust record: direct scalar */({ let __rb0 = purs_local_3; if let std::option::Option::Some(__rr0) = purust_core::Record_remaining_stock::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.stock.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb1) { ((__rr1.width) as i64) } else { (__rb1.__purust_borrow_width_slow()).unwrap_int() } }) } else { (__rb0.__purust_borrow_stock_slow().__purust_borrow_width()).unwrap_int() } })) as i32).wrapping_sub(((((2) as i32).wrapping_mul((purs_local_4) as i32) as i64)) as i32) as i64)))
-} { __aa_res = true; break; }
-            }
-        }
-        _ => {
-            for __aa_el in __aa_arr.array_iter() {
-            let purs_local_3 = &__aa_el;
-                if {
-    let mut purs_local_4 = if (/* purust record: direct scalar */({ let __rb0 = purs_local_3; if let std::option::Option::Some(__rr0) = purust_core::Record_remaining_stock::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.stock.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb1) { __rr1.isOffcut } else { (__rb1.__purust_borrow_isOffcut_slow()).unwrap_bool() } }) } else { (__rb0.__purust_borrow_stock_slow().__purust_borrow_isOffcut()).unwrap_bool() } }) && !(/* purust record: direct scalar */({ let __rb0 = purs_local_0; if let std::option::Option::Some(__rr0) = purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::borrow_from_value(__rb0) { __rr0.trimOffcuts } else { (__rb0.__purust_borrow_trimOffcuts_slow()).unwrap_bool() } }))) {
-        0
-    } else {
-        /* purust record: direct scalar */({ let __rb0 = purs_local_0; if let std::option::Option::Some(__rr0) = purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::borrow_from_value(__rb0) { ((__rr0.trim) as i64) } else { (__rb0.__purust_borrow_trim_slow()).unwrap_int() } })
-    };
-    ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }) <= (((/* purust record: direct scalar */({ let __rb0 = purs_local_3; if let std::option::Option::Some(__rr0) = purust_core::Record_remaining_stock::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.stock.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb1) { ((__rr1.length) as i64) } else { (__rb1.__purust_borrow_length_slow()).unwrap_int() } }) } else { (__rb0.__purust_borrow_stock_slow().__purust_borrow_length()).unwrap_int() } })) as i32).wrapping_sub(((((2) as i32).wrapping_mul((purs_local_4.clone()) as i32) as i64)) as i32) as i64)) && (/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }) <= (((/* purust record: direct scalar */({ let __rb0 = purs_local_3; if let std::option::Option::Some(__rr0) = purust_core::Record_remaining_stock::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.stock.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb1) { ((__rr1.width) as i64) } else { (__rb1.__purust_borrow_width_slow()).unwrap_int() } }) } else { (__rb0.__purust_borrow_stock_slow().__purust_borrow_width()).unwrap_int() } })) as i32).wrapping_sub(((((2) as i32).wrapping_mul((purs_local_4) as i32) as i64)) as i32) as i64)))
-} { __aa_res = true; break; }
-            }
-        }
-    }
-    __aa_res
+    let mut purs_local_5 = (((/* purust record: direct scalar */({ let __rb0 = purs_local_3; if let std::option::Option::Some(__rr0) = purust_core::Record_remaining_stock::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.stock.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb1) { ((__rr1.length) as i64) } else { (__rb1.__purust_borrow_length_slow()).unwrap_int() } }) } else { (__rb0.__purust_borrow_stock_slow().__purust_borrow_length()).unwrap_int() } })) as i32).wrapping_sub(((((2) as i32).wrapping_mul((purs_local_4.clone()) as i32) as i64)) as i32) as i64);
+    let mut purs_local_6 = (((/* purust record: direct scalar */({ let __rb0 = purs_local_3; if let std::option::Option::Some(__rr0) = purust_core::Record_remaining_stock::borrow_from_value(__rb0) { ({ let __rb1 = __rr0.stock.as_ref().unwrap(); if let std::option::Option::Some(__rr1) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb1) { ((__rr1.width) as i64) } else { (__rb1.__purust_borrow_width_slow()).unwrap_int() } }) } else { (__rb0.__purust_borrow_stock_slow().__purust_borrow_width()).unwrap_int() } })) as i32).wrapping_sub(((((2) as i32).wrapping_mul((purs_local_4) as i32) as i64)) as i32) as i64);
+    (((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }) <= purs_local_5.clone()) && (/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }) <= purs_local_6.clone())) || ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }) <= purs_local_5) && (/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }) <= purs_local_6)))
+} };
+    purust_core::__purust_any_boxed(&__aa_arr, &mut __aa_fn)
 };
     if !({
     let __aa_arr = (*purs_local_1).clone();
-    let mut __aa_res = false;
-    match purust_core::IntItemsRef::from(&__aa_arr) {
-        purust_core::IntItemsRef::Boxed(__aa_vals) => {
-            for __aa_el in __aa_vals.iter() {
-            let purs_local_4_s1 = __aa_el;
-                if if { let __purust_rf_cow: std::borrow::Cow<'_, crate::UnknownType> = { let __rb = purs_local_4_s1; if let std::option::Option::Some(__rr) = purust_core::Record_remaining_stock::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.remaining.as_ref().unwrap()) } else { __rb.__purust_dyn_borrow_slow("remaining") } }; matches!(__purust_rf_cow.unwrap_class::<Purs_Data_Maybe::Maybe>(), Purs_Data_Maybe::Maybe::Nothing) } {
+    let mut __aa_fn = |__aa_arg: &crate::UnknownType| -> bool { let purs_local_4_s1 = __aa_arg; if { let __purust_rf_cow: std::borrow::Cow<'_, crate::UnknownType> = { let __rb = purs_local_4_s1; if let std::option::Option::Some(__rr) = purust_core::Record_remaining_stock::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.remaining.as_ref().unwrap()) } else { __rb.__purust_dyn_borrow_slow("remaining") } }; matches!(__purust_rf_cow.unwrap_class::<Purs_Data_Maybe::Maybe>(), Purs_Data_Maybe::Maybe::Nothing) } {
         true
     } else if { let __purust_rf_cow: std::borrow::Cow<'_, crate::UnknownType> = { let __rb = purs_local_4_s1; if let std::option::Option::Some(__rr) = purust_core::Record_remaining_stock::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.remaining.as_ref().unwrap()) } else { __rb.__purust_dyn_borrow_slow("remaining") } }; matches!(__purust_rf_cow.unwrap_class::<Purs_Data_Maybe::Maybe>(), Purs_Data_Maybe::Maybe::Just(..)) } {
         (({ let __purust_rf_cow: std::borrow::Cow<'_, crate::UnknownType> = { let __rb = purs_local_4_s1; if let std::option::Option::Some(__rr) = purust_core::Record_remaining_stock::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.remaining.as_ref().unwrap()) } else { __rb.__purust_dyn_borrow_slow("remaining") } }; { match __purust_rf_cow.unwrap_class::<Purs_Data_Maybe::Maybe>() { Purs_Data_Maybe::Maybe::Just(ref f, ..) => f.clone(), _ => unreachable!() } } }).into_int() > 0)
     } else {
         unimplemented!() /* Unsupported Expr: Fail */
-    } { __aa_res = true; break; }
-            }
-        }
-        _ => {
-            for __aa_el in __aa_arr.array_iter() {
-            let purs_local_4_s1 = &__aa_el;
-                if if { let __purust_rf_cow: std::borrow::Cow<'_, crate::UnknownType> = { let __rb = purs_local_4_s1; if let std::option::Option::Some(__rr) = purust_core::Record_remaining_stock::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.remaining.as_ref().unwrap()) } else { __rb.__purust_dyn_borrow_slow("remaining") } }; matches!(__purust_rf_cow.unwrap_class::<Purs_Data_Maybe::Maybe>(), Purs_Data_Maybe::Maybe::Nothing) } {
-        true
-    } else if { let __purust_rf_cow: std::borrow::Cow<'_, crate::UnknownType> = { let __rb = purs_local_4_s1; if let std::option::Option::Some(__rr) = purust_core::Record_remaining_stock::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.remaining.as_ref().unwrap()) } else { __rb.__purust_dyn_borrow_slow("remaining") } }; matches!(__purust_rf_cow.unwrap_class::<Purs_Data_Maybe::Maybe>(), Purs_Data_Maybe::Maybe::Just(..)) } {
-        (({ let __purust_rf_cow: std::borrow::Cow<'_, crate::UnknownType> = { let __rb = purs_local_4_s1; if let std::option::Option::Some(__rr) = purust_core::Record_remaining_stock::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.remaining.as_ref().unwrap()) } else { __rb.__purust_dyn_borrow_slow("remaining") } }; { match __purust_rf_cow.unwrap_class::<Purs_Data_Maybe::Maybe>() { Purs_Data_Maybe::Maybe::Just(ref f, ..) => f.clone(), _ => unreachable!() } } }).into_int() > 0)
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    } { __aa_res = true; break; }
-            }
-        }
-    }
-    __aa_res
+    } };
+    purust_core::__purust_any_boxed(&__aa_arr, &mut __aa_fn)
 }) {
         purust_core::PursString::from_static_ref_ascii("Stock sheet quantity exhausted")
     } else {
-        if (purs_local_3_s1 && !(/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { __rr0.canRotate } else { (__rb0.__purust_borrow_canRotate_slow()).unwrap_bool() } }))) {
+        if (purs_local_3_s1 && !({ let __rb = purs_local_2; if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.grain == (Purs_Cutlist_Types::GrainDirection::GrainFree as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("grain").unwrap_class::<Purs_Cutlist_Types::GrainDirection>(), Purs_Cutlist_Types::GrainDirection::GrainFree) } })) {
         purust_core::PursString::from_static_ref_ascii("Exceeds sheet length along locked grain direction")
     } else {
         purust_core::PursString::from_static_ref_ascii("Larger than usable area of all available stock sheets")
@@ -6576,80 +3587,6 @@ if (((purs_local_1).array_len() as i64) == 0) {
 #[inline]
 pub fn Cutlist_Solver_diagnoseUnplaced(mut purs_local_0: crate::UnknownType, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> purust_core::PursString {
     Cutlist_Solver_diagnoseUnplaced__vborrow(&purs_local_0, &purs_local_1, &purs_local_2)
-}
-
-#[inline]
-fn Cutlist_Solver_scoreFit__flatrec(mut purs_local_0: crate::FitHeuristic, mut purs_local_1: crate::SplitRule, purs_local_2: &purust_core::Record_h_w_x_y, mut purs_local_3: i64, mut purs_local_4: i64) -> f64 {
-{
-    let mut purs_local_5 = (((/* purust record: direct slot scalar */(((purs_local_2.w) as i64))) as i32).wrapping_sub((purs_local_3.clone()) as i32) as i64);
-    let mut purs_local_6 = (((/* purust record: direct slot scalar */(((purs_local_2.h) as i64))) as i32).wrapping_sub((purs_local_4.clone()) as i32) as i64);
-    let mut purs_local_7 = ((Data_Int_toNumber(/* purust record: direct slot scalar */(((purs_local_2.w) as i64))) * Data_Int_toNumber(/* purust record: direct slot scalar */(((purs_local_2.h) as i64)))) - (Data_Int_toNumber(purs_local_3) * Data_Int_toNumber(purs_local_4)));
-    (if matches!((purs_local_0.clone()), crate::FitHeuristic::BestAreaFit) {
-        purs_local_7
-    } else if matches!((purs_local_0.clone()), crate::FitHeuristic::BestShortSideFit) {
-        ((Data_Int_toNumber({
-    let mut purs_local_8 = match (purs_local_5.clone()).cmp(&(purs_local_6.clone())) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_8.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_5.clone()
-    } else if matches!((purs_local_8.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        purs_local_5.clone()
-    } else if matches!((purs_local_8), Purs_Data_Ordering::Ordering::GT) {
-        purs_local_6.clone()
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}) * 1000000.0) + Data_Int_toNumber({
-    let mut purs_local_8_s1 = match (purs_local_5.clone()).cmp(&(purs_local_6.clone())) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_8_s1.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_6.clone()
-    } else if matches!((purs_local_8_s1.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        purs_local_5.clone()
-    } else if matches!((purs_local_8_s1), Purs_Data_Ordering::Ordering::GT) {
-        purs_local_5.clone()
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}))
-    } else if matches!((purs_local_0.clone()), crate::FitHeuristic::BestLongSideFit) {
-        ((Data_Int_toNumber({
-    let mut purs_local_8_s2 = match (purs_local_5.clone()).cmp(&(purs_local_6.clone())) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_8_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_6.clone()
-    } else if matches!((purs_local_8_s2.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        purs_local_5.clone()
-    } else if matches!((purs_local_8_s2), Purs_Data_Ordering::Ordering::GT) {
-        purs_local_5.clone()
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}) * 1000000.0) + Data_Int_toNumber({
-    let mut purs_local_8_s3 = match (purs_local_5.clone()).cmp(&(purs_local_6.clone())) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_8_s3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_5.clone()
-    } else if matches!((purs_local_8_s3.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        purs_local_5.clone()
-    } else if matches!((purs_local_8_s3), Purs_Data_Ordering::Ordering::GT) {
-        purs_local_6.clone()
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}))
-    } else if matches!((purs_local_0), crate::FitHeuristic::TopLeftFit) {
-        ((Data_Int_toNumber(/* purust record: direct slot scalar */(((purs_local_2.y) as i64))) * 1000000.0) + Data_Int_toNumber(/* purust record: direct slot scalar */(((purs_local_2.x) as i64))))
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    } + if matches!((purs_local_1.clone()), crate::SplitRule::SplitHorizontalFirst) {
-        if (purs_local_6 == 0) {
-        -500.0
-    } else {
-        0.0
-    }
-    } else if (matches!((purs_local_1), crate::SplitRule::SplitVerticalFirst) && (purs_local_5 == 0)) {
-        -500.0
-    } else {
-        0.0
-    })
-}
 }
 
 fn Cutlist_Solver_scoreFit__vborrow(mut purs_local_0: crate::FitHeuristic, mut purs_local_1: crate::SplitRule, purs_local_2: &crate::UnknownType, mut purs_local_3: i64, mut purs_local_4: i64) -> f64 {
@@ -6735,288 +3672,94 @@ fn Cutlist_Solver_findBestOpenPlacement__unboxed(mut purs_local_0: crate::Unknow
     let mut __fl_acc: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = Purs_Data_Maybe::Maybe::__purust_ctor_Nothing();
     let __fl_arr = {
     let mut __map_arr = purs_local_1;
-    match &mut __map_arr {
-        purust_core::Value::EmptyArray => purust_core::Value::EmptyArray,
-        purust_core::Value::Array(__map_rc) => if let std::option::Option::Some(__map_vec) = perceus_ptr::PerceusPtr::get_mut(__map_rc) {
-            for (__map_i, __map_slot) in __map_vec.iter_mut().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = std::mem::replace(__map_slot, purust_core::Value::Unit);
-                std::mem::forget(std::mem::replace(__map_slot, /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1))));
-            }
-            __map_arr
-        } else {
-            {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_rc.len());
-            for (__map_i, __map_ref) in __map_rc.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = __map_ref.clone();
-                __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-            }
-                crate::mk_array(__map_out)
-            }
-        },
-        _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-        for (__map_i, __map_el) in __map_arr.array_iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = __map_el;
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                crate::mk_array(__map_out)
-            })
-        }
-    }
+    let mut __map_fn = |__map_i: usize, __map_arg: crate::UnknownType| -> crate::UnknownType {
+        let mut __purust_arr_el0: i64 = __map_i as i64;
+        let mut __purust_arr_el1 = __map_arg;
+        /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1))
+    };
+    purust_core::__purust_map_boxed_cow_idx(__map_arr, &mut __map_fn)
 };
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+        for __fl_el in __fl_cow.iter() {
             let mut purs_local_3: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = __fl_acc;
-                let purs_local_4: &Purs_Data_Tuple::Tuple = (__fl_el).unwrap_class::<Purs_Data_Tuple::Tuple>();
-                __fl_acc = {
+            let purs_local_4: &Purs_Data_Tuple::Tuple = (__fl_el).unwrap_class::<Purs_Data_Tuple::Tuple>();
+            __fl_acc = {
     let mut purs_local_5 = { match purs_local_4 { Purs_Data_Tuple::Tuple::Tuple(ref f, ..) => f.clone(), _ => unreachable!() } };
-    (Data_Foldable_foldlArray({
-    let mut purs_local_6 = purust_core::Record_ph_pw_rotated::into_value(Record_ph_pw_rotated { pw: ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32), ph: ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32), rotated: false, ..Default::default() });
+    (Data_Foldable_foldlArray({ let __af = ({
+    let mut __fr_purs_local_6: purust_core::Record_ph_pw_rotated = Record_ph_pw_rotated { pw: ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32), ph: ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32), rotated: false, ..Default::default() };
     {
-    let mut purs_local_7 = if ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { __rr0.canRotate } else { (__rb0.__purust_borrow_canRotate_slow()).unwrap_bool() } }) || !(({ match purs_local_4 { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf_1, ..) => { let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = __rf_1; if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_freeNodes_nextNodeId_parts_stock_tree_trim::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.stock.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("stock") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Bool(__rr.hasGrain) } else { __rb.__purust_dyn_get_slow("hasGrain") } } }, _ => unreachable!() } }).into_bool())) && !((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })))) {
-        purust_core::mk_flat_records::<purust_core::Record_ph_pw_rotated>(vec![{ let __ub_v = purs_local_6; if let std::option::Option::Some(__ub_r) = purust_core::Record_ph_pw_rotated::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_ph_pw_rotated() } }, Record_ph_pw_rotated { pw: ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32), ph: ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32), rotated: true, ..Default::default() }])
+    let mut __fr_purs_local_7: purust_core::Record_ph_pw_rotated = Record_ph_pw_rotated { pw: ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32), ph: ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32), rotated: true, ..Default::default() };
+    {
+    let mut purs_local_8 = if (!(({ match purs_local_4 { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf_1, ..) => { let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = __rf_1; if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_freeNodes_nextNodeId_parts_stock_tree_trim::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.stock.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("stock") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Bool(__rr.hasGrain) } else { __rb.__purust_dyn_get_slow("hasGrain") } } }, _ => unreachable!() } }).into_bool()) || { let __rb = purs_local_2; if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.grain == (Purs_Cutlist_Types::GrainDirection::GrainFree as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("grain").unwrap_class::<Purs_Cutlist_Types::GrainDirection>(), Purs_Cutlist_Types::GrainDirection::GrainFree) } }) {
+        if !((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) {
+        purust_core::mk_flat_records::<purust_core::Record_ph_pw_rotated>(vec![__fr_purs_local_6, __fr_purs_local_7])
     } else {
-        purust_core::mk_flat_records::<purust_core::Record_ph_pw_rotated>(vec![{ let __ub_v = purs_local_6; if let std::option::Option::Some(__ub_r) = purust_core::Record_ph_pw_rotated::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_ph_pw_rotated() } }])
+        purust_core::mk_flat_records::<purust_core::Record_ph_pw_rotated>(vec![__fr_purs_local_6])
+    }
+    } else {
+        if { let __rb = purs_local_2; if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.grain == (Purs_Cutlist_Types::GrainDirection::GrainLength as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("grain").unwrap_class::<Purs_Cutlist_Types::GrainDirection>(), Purs_Cutlist_Types::GrainDirection::GrainLength) } } {
+        purust_core::mk_flat_records::<purust_core::Record_ph_pw_rotated>(vec![__fr_purs_local_6])
+    } else if { let __rb = purs_local_2; if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.grain == (Purs_Cutlist_Types::GrainDirection::GrainWidth as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("grain").unwrap_class::<Purs_Cutlist_Types::GrainDirection>(), Purs_Cutlist_Types::GrainDirection::GrainWidth) } } {
+        purust_core::mk_flat_records::<purust_core::Record_ph_pw_rotated>(vec![__fr_purs_local_7])
+    } else if { let __rb = purs_local_2; if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.grain == (Purs_Cutlist_Types::GrainDirection::GrainFree as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("grain").unwrap_class::<Purs_Cutlist_Types::GrainDirection>(), Purs_Cutlist_Types::GrainDirection::GrainFree) } } {
+        if !((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) {
+        purust_core::mk_flat_records::<purust_core::Record_ph_pw_rotated>(vec![__fr_purs_local_6, __fr_purs_local_7])
+    } else {
+        purust_core::mk_flat_records::<purust_core::Record_ph_pw_rotated>(vec![__fr_purs_local_6])
+    }
+    } else {
+        unimplemented!() /* Unsupported Expr: Fail */
+    }
     };
     {
     let mut purs_local_0 = purs_local_0.clone();
-    purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
-    let mut purs_local_8 = (_a0).into_class_perceus::<Purs_Data_Maybe::Maybe>();
-    let mut purs_local_9 = _a1;
-    /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared({
-    let mut __fl_acc: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = purs_local_8;
-    let __fl_arr = purs_local_7.clone();
-        if let std::option::Option::Some(__fl_flat) = __fl_arr.borrow_flat_records::<purust_core::Record_ph_pw_rotated>() {
-            for __fr_fl_purs_local_11 in __fl_flat.iter() {
-            let mut purs_local_10: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = __fl_acc;
-                __fl_acc = if ((/* purust record: direct slot scalar */(((__fr_fl_purs_local_11.pw) as i64)) <= /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) && (/* purust record: direct slot scalar */(((__fr_fl_purs_local_11.ph) as i64)) <= /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } }))) {
+    purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>, mut _a1: crate::UnknownType| -> perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> {
+    let mut purs_local_9 = _a0;
+    let mut purs_local_10 = _a1;
+    {
+    let mut __fl_acc: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = purs_local_9;
+    let __fl_arr = purs_local_8.clone();
         {
-    let mut purs_local_12 = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::into_value(Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx { sheetIdx: (((purs_local_5).unwrap_int()) as i32), freeNodeId: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.nodeId) as i64) } else { (__rb0.__purust_borrow_nodeId_slow()).unwrap_int() } })) as i32), rect: { let __ub_v = { let __rb = &(purs_local_9); if let std::option::Option::Some(__rr) = purust_core::Record_nodeId_rect::borrow_from_value(__rb) { purust_core::Record_h_w_x_y::into_value(__rr.rect) } else { __rb.__purust_dyn_get_slow("rect") } }; if let std::option::Option::Some(__ub_r) = purust_core::Record_h_w_x_y::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_h_w_x_y() } }, pw: ((/* purust record: direct slot scalar */(((__fr_fl_purs_local_11.pw) as i64))) as i32), ph: ((/* purust record: direct slot scalar */(((__fr_fl_purs_local_11.ph) as i64))) as i32), rotated: /* purust record: direct slot scalar */(__fr_fl_purs_local_11.rotated), score: ((Cutlist_Solver_scoreFit__vborrow(/* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::FitHeuristic::__purust_from_u8(__rr.fitHeuristic) } else { *(__rb.__purust_borrow_fitHeuristic_slow()).unwrap_class::<crate::FitHeuristic>() } }), /* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::SplitRule::__purust_from_u8(__rr.splitRule) } else { *(__rb.__purust_borrow_splitRule_slow()).unwrap_class::<crate::SplitRule>() } }), &({ let __rb = &(purs_local_9); if let std::option::Option::Some(__rr) = purust_core::Record_nodeId_rect::borrow_from_value(__rb) { purust_core::Record_h_w_x_y::into_value(__rr.rect) } else { __rb.__purust_dyn_get_slow("rect") } }), /* purust record: direct slot scalar */(((__fr_fl_purs_local_11.pw) as i64)), /* purust record: direct slot scalar */(((__fr_fl_purs_local_11.ph) as i64))) + (if (/* purust record: direct slot scalar */(((__fr_fl_purs_local_11.pw) as i64)) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
+            let mut purs_local_11: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = __fl_acc;
+            let purs_local_12 = __fl_el;
+                __fl_acc = if ((/* purust record: direct scalar */({ let __rb0 = purs_local_12; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } }) <= /* purust record: direct scalar */({ let __rb0 = &(purs_local_10); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) && (/* purust record: direct scalar */({ let __rb0 = purs_local_12; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } }) <= /* purust record: direct scalar */({ let __rb0 = &(purs_local_10); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } }))) {
+        {
+    let mut purs_local_13 = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::into_value(Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx { sheetIdx: (((purs_local_5).unwrap_int()) as i32), freeNodeId: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_10); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.nodeId) as i64) } else { (__rb0.__purust_borrow_nodeId_slow()).unwrap_int() } })) as i32), rect: { let __ub_v = { let __rb = &(purs_local_10); if let std::option::Option::Some(__rr) = purust_core::Record_nodeId_rect::borrow_from_value(__rb) { purust_core::Record_h_w_x_y::into_value(__rr.rect) } else { __rb.__purust_dyn_get_slow("rect") } }; if let std::option::Option::Some(__ub_r) = purust_core::Record_h_w_x_y::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_h_w_x_y() } }, pw: ((/* purust record: direct scalar */({ let __rb0 = purs_local_12; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } })) as i32), ph: ((/* purust record: direct scalar */({ let __rb0 = purs_local_12; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } })) as i32), rotated: /* purust record: direct scalar */({ let __rb0 = purs_local_12; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { __rr0.rotated } else { (__rb0.__purust_borrow_rotated_slow()).unwrap_bool() } }), score: ((Cutlist_Solver_scoreFit__vborrow(/* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::FitHeuristic::__purust_from_u8(__rr.fitHeuristic) } else { *(__rb.__purust_borrow_fitHeuristic_slow()).unwrap_class::<crate::FitHeuristic>() } }), /* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::SplitRule::__purust_from_u8(__rr.splitRule) } else { *(__rb.__purust_borrow_splitRule_slow()).unwrap_class::<crate::SplitRule>() } }), &({ let __rb = &(purs_local_10); if let std::option::Option::Some(__rr) = purust_core::Record_nodeId_rect::borrow_from_value(__rb) { purust_core::Record_h_w_x_y::into_value(__rr.rect) } else { __rb.__purust_dyn_get_slow("rect") } }), /* purust record: direct scalar */({ let __rb0 = purs_local_12; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } }), /* purust record: direct scalar */({ let __rb0 = purs_local_12; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } })) + (if (/* purust record: direct scalar */({ let __rb0 = purs_local_12; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_10); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) {
         -1000.0
     } else {
         0.0
-    } + if (/* purust record: direct slot scalar */(((__fr_fl_purs_local_11.ph) as i64)) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } })) {
+    } + if (/* purust record: direct scalar */({ let __rb0 = purs_local_12; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_10); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } })) {
         -1000.0
     } else {
         0.0
     })) + (Data_Int_toNumber((purs_local_5).unwrap_int()) * 0.001)), ..Default::default() });
-    if matches!((purs_local_10).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
-        { let __ct_v_0 = purs_local_12; let mut _reused = purs_local_10; if let std::option::Option::Some(_slot) = purust_core::arc_get_mut_fast(&mut _reused) { if let Purs_Data_Maybe::Maybe::Just(__ct_sf_0) = _slot { std::mem::replace(__ct_sf_0, __ct_v_0).drop_fast(); } else { *_slot = Purs_Data_Maybe::Maybe::Just(__ct_v_0); } _reused } else { purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__ct_v_0)) } }
-    } else if matches!((purs_local_10).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        if (/* purust record: direct scalar */({ let __rb0 = &(purs_local_12); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { __rr0.score } else { (__rb0.__purust_borrow_score_slow()).unwrap_number() } }) < ({ match (purs_local_10).as_ref() { Purs_Data_Maybe::Maybe::Just(ref __rf, ..) => { let __rb = __rf; if let std::option::Option::Some(__rr) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb) { purust_core::Value::Number(__rr.score) } else { __rb.__purust_dyn_get_slow("score") } }, _ => unreachable!() } }).into_number()) {
-        purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(purs_local_12))
+    if matches!((purs_local_11).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
+        { let __ct_v_0 = purs_local_13; let mut _reused = purs_local_11; if let std::option::Option::Some(_slot) = purust_core::arc_get_mut_fast(&mut _reused) { if let Purs_Data_Maybe::Maybe::Just(__ct_sf_0) = _slot { std::mem::replace(__ct_sf_0, __ct_v_0).drop_fast(); } else { *_slot = Purs_Data_Maybe::Maybe::Just(__ct_v_0); } _reused } else { purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__ct_v_0)) } }
+    } else if matches!((purs_local_11).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
+        if (/* purust record: direct scalar */({ let __rb0 = &(purs_local_13); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { __rr0.score } else { (__rb0.__purust_borrow_score_slow()).unwrap_number() } }) < ({ match (purs_local_11).as_ref() { Purs_Data_Maybe::Maybe::Just(ref __rf, ..) => { let __rb = __rf; if let std::option::Option::Some(__rr) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb) { purust_core::Value::Number(__rr.score) } else { __rb.__purust_dyn_get_slow("score") } }, _ => unreachable!() } }).into_number()) {
+        purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(purs_local_13))
     } else {
-        purs_local_10
+        purs_local_11
     }
     } else {
         unimplemented!() /* Unsupported Expr: Fail */
     }
 }
     } else {
-        purs_local_10
-    };
-            }
-        } else if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_10: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = __fl_acc;
-            let purs_local_11 = __fl_el;
-                __fl_acc = if ((/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } }) <= /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) && (/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } }) <= /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } }))) {
-        {
-    let mut purs_local_12 = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::into_value(Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx { sheetIdx: (((purs_local_5).unwrap_int()) as i32), freeNodeId: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.nodeId) as i64) } else { (__rb0.__purust_borrow_nodeId_slow()).unwrap_int() } })) as i32), rect: { let __ub_v = { let __rb = &(purs_local_9); if let std::option::Option::Some(__rr) = purust_core::Record_nodeId_rect::borrow_from_value(__rb) { purust_core::Record_h_w_x_y::into_value(__rr.rect) } else { __rb.__purust_dyn_get_slow("rect") } }; if let std::option::Option::Some(__ub_r) = purust_core::Record_h_w_x_y::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_h_w_x_y() } }, pw: ((/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } })) as i32), ph: ((/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } })) as i32), rotated: /* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { __rr0.rotated } else { (__rb0.__purust_borrow_rotated_slow()).unwrap_bool() } }), score: ((Cutlist_Solver_scoreFit__vborrow(/* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::FitHeuristic::__purust_from_u8(__rr.fitHeuristic) } else { *(__rb.__purust_borrow_fitHeuristic_slow()).unwrap_class::<crate::FitHeuristic>() } }), /* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::SplitRule::__purust_from_u8(__rr.splitRule) } else { *(__rb.__purust_borrow_splitRule_slow()).unwrap_class::<crate::SplitRule>() } }), &({ let __rb = &(purs_local_9); if let std::option::Option::Some(__rr) = purust_core::Record_nodeId_rect::borrow_from_value(__rb) { purust_core::Record_h_w_x_y::into_value(__rr.rect) } else { __rb.__purust_dyn_get_slow("rect") } }), /* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } }), /* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } })) + (if (/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) {
-        -1000.0
-    } else {
-        0.0
-    } + if (/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } })) {
-        -1000.0
-    } else {
-        0.0
-    })) + (Data_Int_toNumber((purs_local_5).unwrap_int()) * 0.001)), ..Default::default() });
-    if matches!((purs_local_10).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
-        { let __ct_v_0 = purs_local_12; let mut _reused = purs_local_10; if let std::option::Option::Some(_slot) = purust_core::arc_get_mut_fast(&mut _reused) { if let Purs_Data_Maybe::Maybe::Just(__ct_sf_0) = _slot { std::mem::replace(__ct_sf_0, __ct_v_0).drop_fast(); } else { *_slot = Purs_Data_Maybe::Maybe::Just(__ct_v_0); } _reused } else { purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__ct_v_0)) } }
-    } else if matches!((purs_local_10).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        if (/* purust record: direct scalar */({ let __rb0 = &(purs_local_12); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { __rr0.score } else { (__rb0.__purust_borrow_score_slow()).unwrap_number() } }) < ({ match (purs_local_10).as_ref() { Purs_Data_Maybe::Maybe::Just(ref __rf, ..) => { let __rb = __rf; if let std::option::Option::Some(__rr) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb) { purust_core::Value::Number(__rr.score) } else { __rb.__purust_dyn_get_slow("score") } }, _ => unreachable!() } }).into_number()) {
-        purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(purs_local_12))
-    } else {
-        purs_local_10
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-    } else {
-        purs_local_10
-    };
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_10: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_11 = &__fl_el_owned;
-                __fl_acc = if ((/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } }) <= /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) && (/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } }) <= /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } }))) {
-        {
-    let mut purs_local_12 = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::into_value(Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx { sheetIdx: (((purs_local_5).unwrap_int()) as i32), freeNodeId: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.nodeId) as i64) } else { (__rb0.__purust_borrow_nodeId_slow()).unwrap_int() } })) as i32), rect: { let __ub_v = { let __rb = &(purs_local_9); if let std::option::Option::Some(__rr) = purust_core::Record_nodeId_rect::borrow_from_value(__rb) { purust_core::Record_h_w_x_y::into_value(__rr.rect) } else { __rb.__purust_dyn_get_slow("rect") } }; if let std::option::Option::Some(__ub_r) = purust_core::Record_h_w_x_y::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_h_w_x_y() } }, pw: ((/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } })) as i32), ph: ((/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } })) as i32), rotated: /* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { __rr0.rotated } else { (__rb0.__purust_borrow_rotated_slow()).unwrap_bool() } }), score: ((Cutlist_Solver_scoreFit__vborrow(/* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::FitHeuristic::__purust_from_u8(__rr.fitHeuristic) } else { *(__rb.__purust_borrow_fitHeuristic_slow()).unwrap_class::<crate::FitHeuristic>() } }), /* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::SplitRule::__purust_from_u8(__rr.splitRule) } else { *(__rb.__purust_borrow_splitRule_slow()).unwrap_class::<crate::SplitRule>() } }), &({ let __rb = &(purs_local_9); if let std::option::Option::Some(__rr) = purust_core::Record_nodeId_rect::borrow_from_value(__rb) { purust_core::Record_h_w_x_y::into_value(__rr.rect) } else { __rb.__purust_dyn_get_slow("rect") } }), /* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } }), /* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } })) + (if (/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) {
-        -1000.0
-    } else {
-        0.0
-    } + if (/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } })) {
-        -1000.0
-    } else {
-        0.0
-    })) + (Data_Int_toNumber((purs_local_5).unwrap_int()) * 0.001)), ..Default::default() });
-    if matches!((purs_local_10).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
-        { let __ct_v_0 = purs_local_12; let mut _reused = purs_local_10; if let std::option::Option::Some(_slot) = purust_core::arc_get_mut_fast(&mut _reused) { if let Purs_Data_Maybe::Maybe::Just(__ct_sf_0) = _slot { std::mem::replace(__ct_sf_0, __ct_v_0).drop_fast(); } else { *_slot = Purs_Data_Maybe::Maybe::Just(__ct_v_0); } _reused } else { purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__ct_v_0)) } }
-    } else if matches!((purs_local_10).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        if (/* purust record: direct scalar */({ let __rb0 = &(purs_local_12); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { __rr0.score } else { (__rb0.__purust_borrow_score_slow()).unwrap_number() } }) < ({ match (purs_local_10).as_ref() { Purs_Data_Maybe::Maybe::Just(ref __rf, ..) => { let __rb = __rf; if let std::option::Option::Some(__rr) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb) { purust_core::Value::Number(__rr.score) } else { __rb.__purust_dyn_get_slow("score") } }, _ => unreachable!() } }).into_number()) {
-        purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(purs_local_12))
-    } else {
-        purs_local_10
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-    } else {
-        purs_local_10
+        purs_local_11
     };
             }
         }
     __fl_acc
-})
+}
 }))
 }
 }
-}, /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(purs_local_3), { match purs_local_4 { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf, ..) => { let __rb = __rf; if let std::option::Option::Some(__rr) = purust_core::Record_freeNodes_nextNodeId_parts_stock_tree_trim::borrow_from_value(__rb) { __rr.freeNodes.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("freeNodes") } }, _ => unreachable!() } })).into_class_perceus::<Purs_Data_Maybe::Maybe>()
+}
+}); if let std::option::Option::Some(__orig) = __af.try_unwrap_orig::<purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType>>() { __orig } else { let _f = __af.clone(); purust_core::Func2::adapted(__af, move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType { /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(_f((_a0).into_class_perceus::<Purs_Data_Maybe::Maybe>(), _a1)) }) } }, /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(purs_local_3), { match purs_local_4 { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf, ..) => { let __rb = __rf; if let std::option::Option::Some(__rr) = purust_core::Record_freeNodes_nextNodeId_parts_stock_tree_trim::borrow_from_value(__rb) { __rr.freeNodes.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("freeNodes") } }, _ => unreachable!() } })).into_class_perceus::<Purs_Data_Maybe::Maybe>()
 };
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_3: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = __fl_acc;
-                let __fl_adt_owned = (__fl_el).unwrap_class_perceus::<Purs_Data_Tuple::Tuple>();
-                let purs_local_4: &Purs_Data_Tuple::Tuple = __fl_adt_owned.as_ref();
-                __fl_acc = {
-    let mut purs_local_5 = { match purs_local_4 { Purs_Data_Tuple::Tuple::Tuple(ref f, ..) => f.clone(), _ => unreachable!() } };
-    (Data_Foldable_foldlArray({
-    let mut purs_local_6 = purust_core::Record_ph_pw_rotated::into_value(Record_ph_pw_rotated { pw: ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32), ph: ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32), rotated: false, ..Default::default() });
-    {
-    let mut purs_local_7 = if ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { __rr0.canRotate } else { (__rb0.__purust_borrow_canRotate_slow()).unwrap_bool() } }) || !(({ match purs_local_4 { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf_1, ..) => { let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = __rf_1; if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_freeNodes_nextNodeId_parts_stock_tree_trim::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.stock.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("stock") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Bool(__rr.hasGrain) } else { __rb.__purust_dyn_get_slow("hasGrain") } } }, _ => unreachable!() } }).into_bool())) && !((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })))) {
-        purust_core::mk_flat_records::<purust_core::Record_ph_pw_rotated>(vec![{ let __ub_v = purs_local_6; if let std::option::Option::Some(__ub_r) = purust_core::Record_ph_pw_rotated::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_ph_pw_rotated() } }, Record_ph_pw_rotated { pw: ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32), ph: ((/* purust record: direct scalar */({ let __rb0 = purs_local_2; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32), rotated: true, ..Default::default() }])
-    } else {
-        purust_core::mk_flat_records::<purust_core::Record_ph_pw_rotated>(vec![{ let __ub_v = purs_local_6; if let std::option::Option::Some(__ub_r) = purust_core::Record_ph_pw_rotated::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_ph_pw_rotated() } }])
-    };
-    {
-    let mut purs_local_0 = purs_local_0.clone();
-    purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
-    let mut purs_local_8 = (_a0).into_class_perceus::<Purs_Data_Maybe::Maybe>();
-    let mut purs_local_9 = _a1;
-    /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared({
-    let mut __fl_acc: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = purs_local_8;
-    let __fl_arr = purs_local_7.clone();
-        if let std::option::Option::Some(__fl_flat) = __fl_arr.borrow_flat_records::<purust_core::Record_ph_pw_rotated>() {
-            for __fr_fl_purs_local_11 in __fl_flat.iter() {
-            let mut purs_local_10: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = __fl_acc;
-                __fl_acc = if ((/* purust record: direct slot scalar */(((__fr_fl_purs_local_11.pw) as i64)) <= /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) && (/* purust record: direct slot scalar */(((__fr_fl_purs_local_11.ph) as i64)) <= /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } }))) {
-        {
-    let mut purs_local_12 = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::into_value(Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx { sheetIdx: (((purs_local_5).unwrap_int()) as i32), freeNodeId: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.nodeId) as i64) } else { (__rb0.__purust_borrow_nodeId_slow()).unwrap_int() } })) as i32), rect: { let __ub_v = { let __rb = &(purs_local_9); if let std::option::Option::Some(__rr) = purust_core::Record_nodeId_rect::borrow_from_value(__rb) { purust_core::Record_h_w_x_y::into_value(__rr.rect) } else { __rb.__purust_dyn_get_slow("rect") } }; if let std::option::Option::Some(__ub_r) = purust_core::Record_h_w_x_y::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_h_w_x_y() } }, pw: ((/* purust record: direct slot scalar */(((__fr_fl_purs_local_11.pw) as i64))) as i32), ph: ((/* purust record: direct slot scalar */(((__fr_fl_purs_local_11.ph) as i64))) as i32), rotated: /* purust record: direct slot scalar */(__fr_fl_purs_local_11.rotated), score: ((Cutlist_Solver_scoreFit__vborrow(/* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::FitHeuristic::__purust_from_u8(__rr.fitHeuristic) } else { *(__rb.__purust_borrow_fitHeuristic_slow()).unwrap_class::<crate::FitHeuristic>() } }), /* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::SplitRule::__purust_from_u8(__rr.splitRule) } else { *(__rb.__purust_borrow_splitRule_slow()).unwrap_class::<crate::SplitRule>() } }), &({ let __rb = &(purs_local_9); if let std::option::Option::Some(__rr) = purust_core::Record_nodeId_rect::borrow_from_value(__rb) { purust_core::Record_h_w_x_y::into_value(__rr.rect) } else { __rb.__purust_dyn_get_slow("rect") } }), /* purust record: direct slot scalar */(((__fr_fl_purs_local_11.pw) as i64)), /* purust record: direct slot scalar */(((__fr_fl_purs_local_11.ph) as i64))) + (if (/* purust record: direct slot scalar */(((__fr_fl_purs_local_11.pw) as i64)) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) {
-        -1000.0
-    } else {
-        0.0
-    } + if (/* purust record: direct slot scalar */(((__fr_fl_purs_local_11.ph) as i64)) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } })) {
-        -1000.0
-    } else {
-        0.0
-    })) + (Data_Int_toNumber((purs_local_5).unwrap_int()) * 0.001)), ..Default::default() });
-    if matches!((purs_local_10).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
-        { let __ct_v_0 = purs_local_12; let mut _reused = purs_local_10; if let std::option::Option::Some(_slot) = purust_core::arc_get_mut_fast(&mut _reused) { if let Purs_Data_Maybe::Maybe::Just(__ct_sf_0) = _slot { std::mem::replace(__ct_sf_0, __ct_v_0).drop_fast(); } else { *_slot = Purs_Data_Maybe::Maybe::Just(__ct_v_0); } _reused } else { purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__ct_v_0)) } }
-    } else if matches!((purs_local_10).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        if (/* purust record: direct scalar */({ let __rb0 = &(purs_local_12); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { __rr0.score } else { (__rb0.__purust_borrow_score_slow()).unwrap_number() } }) < ({ match (purs_local_10).as_ref() { Purs_Data_Maybe::Maybe::Just(ref __rf, ..) => { let __rb = __rf; if let std::option::Option::Some(__rr) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb) { purust_core::Value::Number(__rr.score) } else { __rb.__purust_dyn_get_slow("score") } }, _ => unreachable!() } }).into_number()) {
-        purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(purs_local_12))
-    } else {
-        purs_local_10
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-    } else {
-        purs_local_10
-    };
-            }
-        } else if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_10: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = __fl_acc;
-            let purs_local_11 = __fl_el;
-                __fl_acc = if ((/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } }) <= /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) && (/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } }) <= /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } }))) {
-        {
-    let mut purs_local_12 = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::into_value(Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx { sheetIdx: (((purs_local_5).unwrap_int()) as i32), freeNodeId: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.nodeId) as i64) } else { (__rb0.__purust_borrow_nodeId_slow()).unwrap_int() } })) as i32), rect: { let __ub_v = { let __rb = &(purs_local_9); if let std::option::Option::Some(__rr) = purust_core::Record_nodeId_rect::borrow_from_value(__rb) { purust_core::Record_h_w_x_y::into_value(__rr.rect) } else { __rb.__purust_dyn_get_slow("rect") } }; if let std::option::Option::Some(__ub_r) = purust_core::Record_h_w_x_y::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_h_w_x_y() } }, pw: ((/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } })) as i32), ph: ((/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } })) as i32), rotated: /* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { __rr0.rotated } else { (__rb0.__purust_borrow_rotated_slow()).unwrap_bool() } }), score: ((Cutlist_Solver_scoreFit__vborrow(/* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::FitHeuristic::__purust_from_u8(__rr.fitHeuristic) } else { *(__rb.__purust_borrow_fitHeuristic_slow()).unwrap_class::<crate::FitHeuristic>() } }), /* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::SplitRule::__purust_from_u8(__rr.splitRule) } else { *(__rb.__purust_borrow_splitRule_slow()).unwrap_class::<crate::SplitRule>() } }), &({ let __rb = &(purs_local_9); if let std::option::Option::Some(__rr) = purust_core::Record_nodeId_rect::borrow_from_value(__rb) { purust_core::Record_h_w_x_y::into_value(__rr.rect) } else { __rb.__purust_dyn_get_slow("rect") } }), /* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } }), /* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } })) + (if (/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) {
-        -1000.0
-    } else {
-        0.0
-    } + if (/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } })) {
-        -1000.0
-    } else {
-        0.0
-    })) + (Data_Int_toNumber((purs_local_5).unwrap_int()) * 0.001)), ..Default::default() });
-    if matches!((purs_local_10).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
-        { let __ct_v_0 = purs_local_12; let mut _reused = purs_local_10; if let std::option::Option::Some(_slot) = purust_core::arc_get_mut_fast(&mut _reused) { if let Purs_Data_Maybe::Maybe::Just(__ct_sf_0) = _slot { std::mem::replace(__ct_sf_0, __ct_v_0).drop_fast(); } else { *_slot = Purs_Data_Maybe::Maybe::Just(__ct_v_0); } _reused } else { purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__ct_v_0)) } }
-    } else if matches!((purs_local_10).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        if (/* purust record: direct scalar */({ let __rb0 = &(purs_local_12); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { __rr0.score } else { (__rb0.__purust_borrow_score_slow()).unwrap_number() } }) < ({ match (purs_local_10).as_ref() { Purs_Data_Maybe::Maybe::Just(ref __rf, ..) => { let __rb = __rf; if let std::option::Option::Some(__rr) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb) { purust_core::Value::Number(__rr.score) } else { __rb.__purust_dyn_get_slow("score") } }, _ => unreachable!() } }).into_number()) {
-        purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(purs_local_12))
-    } else {
-        purs_local_10
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-    } else {
-        purs_local_10
-    };
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_10: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_11 = &__fl_el_owned;
-                __fl_acc = if ((/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } }) <= /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) && (/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } }) <= /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } }))) {
-        {
-    let mut purs_local_12 = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::into_value(Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx { sheetIdx: (((purs_local_5).unwrap_int()) as i32), freeNodeId: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.nodeId) as i64) } else { (__rb0.__purust_borrow_nodeId_slow()).unwrap_int() } })) as i32), rect: { let __ub_v = { let __rb = &(purs_local_9); if let std::option::Option::Some(__rr) = purust_core::Record_nodeId_rect::borrow_from_value(__rb) { purust_core::Record_h_w_x_y::into_value(__rr.rect) } else { __rb.__purust_dyn_get_slow("rect") } }; if let std::option::Option::Some(__ub_r) = purust_core::Record_h_w_x_y::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_h_w_x_y() } }, pw: ((/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } })) as i32), ph: ((/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } })) as i32), rotated: /* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { __rr0.rotated } else { (__rb0.__purust_borrow_rotated_slow()).unwrap_bool() } }), score: ((Cutlist_Solver_scoreFit__vborrow(/* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::FitHeuristic::__purust_from_u8(__rr.fitHeuristic) } else { *(__rb.__purust_borrow_fitHeuristic_slow()).unwrap_class::<crate::FitHeuristic>() } }), /* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::SplitRule::__purust_from_u8(__rr.splitRule) } else { *(__rb.__purust_borrow_splitRule_slow()).unwrap_class::<crate::SplitRule>() } }), &({ let __rb = &(purs_local_9); if let std::option::Option::Some(__rr) = purust_core::Record_nodeId_rect::borrow_from_value(__rb) { purust_core::Record_h_w_x_y::into_value(__rr.rect) } else { __rb.__purust_dyn_get_slow("rect") } }), /* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } }), /* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } })) + (if (/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.w) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_w()).unwrap_int() } })) {
-        -1000.0
-    } else {
-        0.0
-    } + if (/* purust record: direct scalar */({ let __rb0 = purs_local_11; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_9); if let std::option::Option::Some(__rr0) = purust_core::Record_nodeId_rect::borrow_from_value(__rb0) { ((__rr0.rect.h) as i64) } else { (__rb0.__purust_borrow_rect_slow().__purust_borrow_h()).unwrap_int() } })) {
-        -1000.0
-    } else {
-        0.0
-    })) + (Data_Int_toNumber((purs_local_5).unwrap_int()) * 0.001)), ..Default::default() });
-    if matches!((purs_local_10).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
-        { let __ct_v_0 = purs_local_12; let mut _reused = purs_local_10; if let std::option::Option::Some(_slot) = purust_core::arc_get_mut_fast(&mut _reused) { if let Purs_Data_Maybe::Maybe::Just(__ct_sf_0) = _slot { std::mem::replace(__ct_sf_0, __ct_v_0).drop_fast(); } else { *_slot = Purs_Data_Maybe::Maybe::Just(__ct_v_0); } _reused } else { purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__ct_v_0)) } }
-    } else if matches!((purs_local_10).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        if (/* purust record: direct scalar */({ let __rb0 = &(purs_local_12); if let std::option::Option::Some(__rr0) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb0) { __rr0.score } else { (__rb0.__purust_borrow_score_slow()).unwrap_number() } }) < ({ match (purs_local_10).as_ref() { Purs_Data_Maybe::Maybe::Just(ref __rf, ..) => { let __rb = __rf; if let std::option::Option::Some(__rr) = purust_core::Record_freeNodeId_ph_pw_rect_rotated_score_sheetIdx::borrow_from_value(__rb) { purust_core::Value::Number(__rr.score) } else { __rb.__purust_dyn_get_slow("score") } }, _ => unreachable!() } }).into_number()) {
-        purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(purs_local_12))
-    } else {
-        purs_local_10
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-    } else {
-        purs_local_10
-    };
-            }
-        }
-    __fl_acc
-})
-}))
-}
-}
-}, /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(purs_local_3), { match purs_local_4 { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf, ..) => { let __rb = __rf; if let std::option::Option::Some(__rr) = purust_core::Record_freeNodes_nextNodeId_parts_stock_tree_trim::borrow_from_value(__rb) { __rr.freeNodes.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("freeNodes") } }, _ => unreachable!() } })).into_class_perceus::<Purs_Data_Maybe::Maybe>()
-};
-            }
         }
     __fl_acc
 }; match purust_core::arc_try_unwrap_fast(__ub_m) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__ub_v)) => std::option::Option::Some(__ub_v), std::result::Result::Ok(Purs_Data_Maybe::Maybe::Nothing) => std::option::Option::None, std::result::Result::Err(__ub_r) => match __ub_r.as_ref() { Purs_Data_Maybe::Maybe::Just(__ub_v) => std::option::Option::Some(__ub_v.clone()), Purs_Data_Maybe::Maybe::Nothing => std::option::Option::None } } }
@@ -7047,7 +3790,37 @@ fn Cutlist_Solver_canFitTracker__aborrow<'__pa>(mut purs_local_0: crate::Unknown
     let mut purs_local_4 = (((({ match purs_local_2 { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf_1, ..) => { let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = __rf_1; if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_remaining_stock::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.stock.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("stock") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Int((__rr.length) as i64) } else { __rb.__purust_dyn_get_slow("length") } } }, _ => unreachable!() } }).into_int()) as i32).wrapping_sub(((((2) as i32).wrapping_mul((purs_local_3.clone()) as i32) as i64)) as i32) as i64);
     ((purs_local_4.clone() > 0) && {
     let mut purs_local_5 = (((({ match purs_local_2 { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf_1, ..) => { let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = __rf_1; if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_remaining_stock::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.stock.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("stock") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Int((__rr.width) as i64) } else { __rb.__purust_dyn_get_slow("width") } } }, _ => unreachable!() } }).into_int()) as i32).wrapping_sub(((((2) as i32).wrapping_mul((purs_local_3) as i32) as i64)) as i32) as i64);
-    ((purs_local_5.clone() > 0) && (((/* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }) <= purs_local_4.clone()) && (/* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }) <= purs_local_5.clone())) || ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { __rr0.canRotate } else { (__rb0.__purust_borrow_canRotate_slow()).unwrap_bool() } }) || !(({ match purs_local_2 { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf_1, ..) => { let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = __rf_1; if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_remaining_stock::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.stock.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("stock") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Bool(__rr.hasGrain) } else { __rb.__purust_dyn_get_slow("hasGrain") } } }, _ => unreachable!() } }).into_bool())) && ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }) <= purs_local_4) && (/* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }) <= purs_local_5)))))
+    ((purs_local_5.clone() > 0) && {
+    let mut __fr_purs_local_6: purust_core::Record_ph_pw_rotated = Record_ph_pw_rotated { pw: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32), ph: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32), rotated: false, ..Default::default() };
+    {
+    let mut __fr_purs_local_7: purust_core::Record_ph_pw_rotated = Record_ph_pw_rotated { pw: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } })) as i32), ph: ((/* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } })) as i32), rotated: true, ..Default::default() };
+    {
+    let __aa_arr = if (!(({ match purs_local_2 { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf_1, ..) => { let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = __rf_1; if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_remaining_stock::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.stock.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("stock") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Bool(__rr.hasGrain) } else { __rb.__purust_dyn_get_slow("hasGrain") } } }, _ => unreachable!() } }).into_bool()) || { let __rb = &(purs_local_1); if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.grain == (Purs_Cutlist_Types::GrainDirection::GrainFree as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("grain").unwrap_class::<Purs_Cutlist_Types::GrainDirection>(), Purs_Cutlist_Types::GrainDirection::GrainFree) } }) {
+        if !((/* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) {
+        purust_core::mk_flat_records::<purust_core::Record_ph_pw_rotated>(vec![__fr_purs_local_6, __fr_purs_local_7])
+    } else {
+        purust_core::mk_flat_records::<purust_core::Record_ph_pw_rotated>(vec![__fr_purs_local_6])
+    }
+    } else {
+        if { let __rb = &(purs_local_1); if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.grain == (Purs_Cutlist_Types::GrainDirection::GrainLength as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("grain").unwrap_class::<Purs_Cutlist_Types::GrainDirection>(), Purs_Cutlist_Types::GrainDirection::GrainLength) } } {
+        purust_core::mk_flat_records::<purust_core::Record_ph_pw_rotated>(vec![__fr_purs_local_6])
+    } else if { let __rb = &(purs_local_1); if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.grain == (Purs_Cutlist_Types::GrainDirection::GrainWidth as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("grain").unwrap_class::<Purs_Cutlist_Types::GrainDirection>(), Purs_Cutlist_Types::GrainDirection::GrainWidth) } } {
+        purust_core::mk_flat_records::<purust_core::Record_ph_pw_rotated>(vec![__fr_purs_local_7])
+    } else if { let __rb = &(purs_local_1); if let std::option::Option::Some(__rr) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb) { __rr.grain == (Purs_Cutlist_Types::GrainDirection::GrainFree as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("grain").unwrap_class::<Purs_Cutlist_Types::GrainDirection>(), Purs_Cutlist_Types::GrainDirection::GrainFree) } } {
+        if !((/* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }) == /* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_instanceIndex_label_length_partId_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }))) {
+        purust_core::mk_flat_records::<purust_core::Record_ph_pw_rotated>(vec![__fr_purs_local_6, __fr_purs_local_7])
+    } else {
+        purust_core::mk_flat_records::<purust_core::Record_ph_pw_rotated>(vec![__fr_purs_local_6])
+    }
+    } else {
+        unimplemented!() /* Unsupported Expr: Fail */
+    }
+    };
+    let mut __aa_fn = |__aa_arg: &crate::UnknownType| -> bool { let purs_local_8 = __aa_arg; ((/* purust record: direct scalar */({ let __rb0 = purs_local_8; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.pw) as i64) } else { (__rb0.__purust_borrow_pw_slow()).unwrap_int() } }) <= purs_local_4.clone()) && (/* purust record: direct scalar */({ let __rb0 = purs_local_8; if let std::option::Option::Some(__rr0) = purust_core::Record_ph_pw_rotated::borrow_from_value(__rb0) { ((__rr0.ph) as i64) } else { (__rb0.__purust_borrow_ph_slow()).unwrap_int() } }) <= purs_local_5.clone())) };
+    purust_core::__purust_any_boxed(&__aa_arr, &mut __aa_fn)
+}
+}
+})
 })
 })
 }
@@ -7105,38 +3878,12 @@ fn Cutlist_Solver_openNewSheetForPart__unboxed(purs_local_0: &crate::UnknownType
     let mut __fl_acc: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = Purs_Data_Maybe::Maybe::__purust_ctor_Nothing();
     let __fl_arr = {
     let mut __map_arr = purs_local_1.clone();
-    match &mut __map_arr {
-        purust_core::Value::EmptyArray => purust_core::Value::EmptyArray,
-        purust_core::Value::Array(__map_rc) => if let std::option::Option::Some(__map_vec) = perceus_ptr::PerceusPtr::get_mut(__map_rc) {
-            for (__map_i, __map_slot) in __map_vec.iter_mut().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = std::mem::replace(__map_slot, purust_core::Value::Unit);
-                std::mem::forget(std::mem::replace(__map_slot, /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1))));
-            }
-            __map_arr
-        } else {
-            {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_rc.len());
-            for (__map_i, __map_ref) in __map_rc.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = __map_ref.clone();
-                __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-            }
-                crate::mk_array(__map_out)
-            }
-        },
-        _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-        for (__map_i, __map_el) in __map_arr.array_iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = __map_el;
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                crate::mk_array(__map_out)
-            })
-        }
-    }
+    let mut __map_fn = |__map_i: usize, __map_arg: crate::UnknownType| -> crate::UnknownType {
+        let mut __purust_arr_el0: i64 = __map_i as i64;
+        let mut __purust_arr_el1 = __map_arg;
+        /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1))
+    };
+    purust_core::__purust_map_boxed_cow_idx(__map_arr, &mut __map_fn)
 };
     for __fl_el in __fl_arr.array_iter() {
         if { let mut __purust_arr_el = __fl_el.clone(); Cutlist_Solver_canFitTracker__aborrow((*purs_local_0).clone(), (*purs_local_2).clone(), (__purust_arr_el).unwrap_class::<Purs_Data_Tuple::Tuple>()) } {
@@ -7246,226 +3993,6 @@ pub fn Cutlist_Solver_openNewSheetForPart(mut purs_local_0: crate::UnknownType, 
     Cutlist_Solver_openNewSheetForPart__vborrow(&purs_local_0, purs_local_1, &purs_local_2)
 }
 
-#[inline]
-fn Cutlist_Solver_placeOnePart__flatrec(mut purs_local_0: crate::UnknownType, purs_local_1: &purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts, purs_local_2: &purust_core::Record_openSheets_trackers_unplaced, mut purs_local_3: crate::UnknownType) -> crate::UnknownType {
-{
-    let mut purs_local_4: std::option::Option<crate::UnknownType> = Cutlist_Solver_findBestOpenPlacement__unboxed(purs_local_0.clone(), purs_local_2.openSheets.as_ref().unwrap().clone(), &purs_local_3);
-    if (purs_local_4).is_some() {
-        let mut __purust_uf_purs_local_4 = match purs_local_4 { std::option::Option::Some(__uf) => __uf, _ => unreachable!() };
-        { let __cr_upd_0 = Cutlist_Solver_applyChoice__vborrow(/* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::SplitRule::__purust_from_u8(__rr.splitRule) } else { *(__rb.__purust_borrow_splitRule_slow()).unwrap_class::<crate::SplitRule>() } }), &(purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::into_value((*(purs_local_1)).clone())), __purust_uf_purs_local_4, &purs_local_3, purs_local_2.openSheets.as_ref().unwrap().clone()); let mut __cr_out = (*(purs_local_2)).clone(); __cr_out.openSheets = std::option::Option::Some(__cr_upd_0); purust_core::Record_openSheets_trackers_unplaced::into_value(__cr_out) }
-    } else if (purs_local_4).is_none() {
-        {
-    let mut __fr___purust_ch_purs_local_5_p0: purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts = (*(purs_local_1)).clone();
-    {
-    let mut __purust_ch_purs_local_5_p1 = purs_local_2.trackers.as_ref().unwrap().clone();
-    let mut __purust_ch_purs_local_5_p2 = purs_local_3.clone();
-    let mut __purust_ch_purs_local_5_purs_local_3 = {
-    let mut __fl_acc: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = Purs_Data_Maybe::Maybe::__purust_ctor_Nothing();
-    let __fl_arr = {
-    let mut __map_arr = __purust_ch_purs_local_5_p1.clone();
-    match &mut __map_arr {
-        purust_core::Value::EmptyArray => purust_core::Value::EmptyArray,
-        purust_core::Value::Array(__map_rc) => if let std::option::Option::Some(__map_vec) = perceus_ptr::PerceusPtr::get_mut(__map_rc) {
-            for (__map_i, __map_slot) in __map_vec.iter_mut().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = std::mem::replace(__map_slot, purust_core::Value::Unit);
-                std::mem::forget(std::mem::replace(__map_slot, /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1))));
-            }
-            __map_arr
-        } else {
-            {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_rc.len());
-            for (__map_i, __map_ref) in __map_rc.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = __map_ref.clone();
-                __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-            }
-                crate::mk_array(__map_out)
-            }
-        },
-        _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-        for (__map_i, __map_el) in __map_arr.array_iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = __map_el;
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                crate::mk_array(__map_out)
-            })
-        }
-    }
-};
-    for __fl_el in __fl_arr.array_iter() {
-        if { let mut __purust_arr_el = __fl_el.clone(); Cutlist_Solver_canFitTracker__aborrow(purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::into_value((*((&__fr___purust_ch_purs_local_5_p0))).clone()), __purust_ch_purs_local_5_p2.clone(), (__purust_arr_el).unwrap_class::<Purs_Data_Tuple::Tuple>()) } {
-            let mut __fls_p0: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = __fl_acc;
-            let mut __fls_p1 = (__fl_el).into_class_perceus::<Purs_Data_Tuple::Tuple>();
-            __fl_acc = if matches!((__fls_p0).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
-        { let __ct_v_0 = /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(__fls_p1); let mut _reused = __fls_p0; if let std::option::Option::Some(_slot) = purust_core::arc_get_mut_fast(&mut _reused) { if let Purs_Data_Maybe::Maybe::Just(__ct_sf_0) = _slot { std::mem::replace(__ct_sf_0, __ct_v_0).drop_fast(); } else { *_slot = Purs_Data_Maybe::Maybe::Just(__ct_v_0); } _reused } else { purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__ct_v_0)) } }
-    } else if matches!((__fls_p0).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        if (({ match (__fls_p0).as_ref() { Purs_Data_Maybe::Maybe::Just(ref __bf, ..) => { match (__bf).unwrap_class::<Purs_Data_Tuple::Tuple>() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf, ..) => (__rf).get_stock(), _ => unreachable!() } }, _ => unreachable!() } }).get_isOffcut()).into_bool() {
-        if !(({ match (__fls_p1).as_ref() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf_1, ..) => { let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = __rf_1; if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_remaining_stock::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.stock.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("stock") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Bool(__rr.isOffcut) } else { __rb.__purust_dyn_get_slow("isOffcut") } } }, _ => unreachable!() } }).into_bool()) {
-        __fls_p0
-    } else if ({ match (__fls_p1).as_ref() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf_1, ..) => { let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = __rf_1; if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_remaining_stock::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.stock.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("stock") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Bool(__rr.isOffcut) } else { __rb.__purust_dyn_get_slow("isOffcut") } } }, _ => unreachable!() } }).into_bool() {
-        if ((Data_Int_toNumber(({ match (__fls_p1).as_ref() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf_1, ..) => { let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = __rf_1; if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_remaining_stock::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.stock.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("stock") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Int((__rr.length) as i64) } else { __rb.__purust_dyn_get_slow("length") } } }, _ => unreachable!() } }).into_int()) * Data_Int_toNumber(({ match (__fls_p1).as_ref() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf_1, ..) => { let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = __rf_1; if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_remaining_stock::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.stock.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("stock") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Int((__rr.width) as i64) } else { __rb.__purust_dyn_get_slow("width") } } }, _ => unreachable!() } }).into_int())) < (Data_Int_toNumber((({ match (__fls_p0).as_ref() { Purs_Data_Maybe::Maybe::Just(ref __bf, ..) => { match (__bf).unwrap_class::<Purs_Data_Tuple::Tuple>() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf, ..) => (__rf).get_stock(), _ => unreachable!() } }, _ => unreachable!() } }).get_length()).into_int()) * Data_Int_toNumber((({ match (__fls_p0).as_ref() { Purs_Data_Maybe::Maybe::Just(ref __bf, ..) => { match (__bf).unwrap_class::<Purs_Data_Tuple::Tuple>() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf, ..) => (__rf).get_stock(), _ => unreachable!() } }, _ => unreachable!() } }).get_width()).into_int()))) {
-        purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(__fls_p1)))
-    } else {
-        __fls_p0
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else if ({ match (__fls_p1).as_ref() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf_1, ..) => { let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = __rf_1; if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_remaining_stock::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.stock.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("stock") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Bool(__rr.isOffcut) } else { __rb.__purust_dyn_get_slow("isOffcut") } } }, _ => unreachable!() } }).into_bool() {
-        purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(__fls_p1)))
-    } else {
-        {
-    let mut __fls_0r1d_purs_local_2 = (Data_Int_toNumber((({ match (__fls_p0).as_ref() { Purs_Data_Maybe::Maybe::Just(ref __bf, ..) => { match (__bf).unwrap_class::<Purs_Data_Tuple::Tuple>() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf, ..) => (__rf).get_stock(), _ => unreachable!() } }, _ => unreachable!() } }).get_length()).into_int()) * Data_Int_toNumber((({ match (__fls_p0).as_ref() { Purs_Data_Maybe::Maybe::Just(ref __bf, ..) => { match (__bf).unwrap_class::<Purs_Data_Tuple::Tuple>() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf, ..) => (__rf).get_stock(), _ => unreachable!() } }, _ => unreachable!() } }).get_width()).into_int()));
-    let mut __fls_0r1db_purs_local_3 = (Data_Int_toNumber(({ match (__fls_p1).as_ref() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf_1, ..) => { let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = __rf_1; if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_remaining_stock::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.stock.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("stock") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Int((__rr.length) as i64) } else { __rb.__purust_dyn_get_slow("length") } } }, _ => unreachable!() } }).into_int()) * Data_Int_toNumber(({ match (__fls_p1).as_ref() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf_1, ..) => { let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = __rf_1; if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_remaining_stock::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.stock.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("stock") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Int((__rr.width) as i64) } else { __rb.__purust_dyn_get_slow("width") } } }, _ => unreachable!() } }).into_int()));
-    if (({ match (__fls_p1).as_ref() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf_1, ..) => { let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = __rf_1; if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_remaining_stock::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.stock.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("stock") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Number(__rr.cost) } else { __rb.__purust_dyn_get_slow("cost") } } }, _ => unreachable!() } }).into_number() < (({ match (__fls_p0).as_ref() { Purs_Data_Maybe::Maybe::Just(ref __bf, ..) => { match (__bf).unwrap_class::<Purs_Data_Tuple::Tuple>() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf, ..) => (__rf).get_stock(), _ => unreachable!() } }, _ => unreachable!() } }).get_cost()).into_number()) {
-        purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(__fls_p1)))
-    } else {
-        if ((({ match (__fls_p0).as_ref() { Purs_Data_Maybe::Maybe::Just(ref __bf, ..) => { match (__bf).unwrap_class::<Purs_Data_Tuple::Tuple>() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf, ..) => (__rf).get_stock(), _ => unreachable!() } }, _ => unreachable!() } }).get_cost()).into_number() < ({ match (__fls_p1).as_ref() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf_1, ..) => { let __purust_br_cow_0: std::borrow::Cow<'_, crate::UnknownType> = { let __purust_br_rb_0 = __rf_1; if let std::option::Option::Some(__purust_br_rr_0) = purust_core::Record_remaining_stock::borrow_from_value(__purust_br_rb_0) { std::borrow::Cow::Borrowed(__purust_br_rr_0.stock.as_ref().unwrap()) } else { __purust_br_rb_0.__purust_dyn_borrow_slow("stock") } }; { let __rb = __purust_br_cow_0.as_ref(); if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { purust_core::Value::Number(__rr.cost) } else { __rb.__purust_dyn_get_slow("cost") } } }, _ => unreachable!() } }).into_number()) {
-        __fls_p0
-    } else {
-        if (__fls_0r1db_purs_local_3 > __fls_0r1d_purs_local_2) {
-        purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(__fls_p1)))
-    } else {
-        __fls_p0
-    }
-    }
-    }
-}
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    };
-        }
-    }
-    __fl_acc
-};
-    if matches!((__purust_ch_purs_local_5_purs_local_3).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
-        { let __cr_upd_0 = {
-    let mut purs_local_6 = purs_local_2.unplaced.as_ref().unwrap().clone();
-    let mut purs_local_7 = purust_core::Record_part_reason::into_value(Record_part_reason { part: Some(purs_local_3.clone()), reason: Some(purust_core::Value::SharedString(Cutlist_Solver_diagnoseUnplaced__vborrow(&(purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::into_value((*(purs_local_1)).clone())), &(purs_local_2.trackers.as_ref().unwrap().clone()), &purs_local_3))), ..Default::default() });
-    {
-    let mut __purust_starr_own_purs_local_8: std::vec::Vec<crate::UnknownType> = purust_core::purust_array_into_boxed_vec(purs_local_6);
-    let __purust_starr_vec_purs_local_8: &mut std::vec::Vec<crate::UnknownType> = &mut __purust_starr_own_purs_local_8;
-    {
-    { let __st_v: crate::UnknownType = purs_local_7; __purust_starr_vec_purs_local_8.push(__st_v); };
-    crate::mk_array(std::mem::take(&mut *__purust_starr_vec_purs_local_8))
-}
-}
-}; let mut __cr_out = (*(purs_local_2)).clone(); __cr_out.unplaced = std::option::Option::Some(__cr_upd_0); purust_core::Record_openSheets_trackers_unplaced::into_value(__cr_out) }
-    } else if matches!((__purust_ch_purs_local_5_purs_local_3).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        let mut __purust_uf___purust_ch_purs_local_5_purs_local_3 = match purust_core::arc_try_unwrap_fast(__purust_ch_purs_local_5_purs_local_3) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__uf)) => __uf, std::result::Result::Err(__rc) => match __rc.as_ref() { Purs_Data_Maybe::Maybe::Just(ref __uf) => __uf.clone(), _ => unreachable!() }, _ => unreachable!() };
-        {
-    let mut __purust_ch_purs_local_5_purs_local_4 = if ((({ match (__purust_uf___purust_ch_purs_local_5_purs_local_3).unwrap_class::<Purs_Data_Tuple::Tuple>() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf, ..) => (__rf).get_stock(), _ => unreachable!() } }).get_isOffcut()).into_bool() && !(/* purust record: direct slot scalar */((&__fr___purust_ch_purs_local_5_p0).trimOffcuts))) {
-        0
-    } else {
-        /* purust record: direct slot scalar */((((&__fr___purust_ch_purs_local_5_p0).trim) as i64))
-    };
-    {
-    let mut __fr___purust_ch_purs_local_5_purs_local_5: purust_core::Record_h_w_x_y = Record_h_w_x_y { x: ((__purust_ch_purs_local_5_purs_local_4.clone()) as i32), y: ((__purust_ch_purs_local_5_purs_local_4.clone()) as i32), w: ((((((({ match (__purust_uf___purust_ch_purs_local_5_purs_local_3).unwrap_class::<Purs_Data_Tuple::Tuple>() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf, ..) => (__rf).get_stock(), _ => unreachable!() } }).get_length()).into_int()) as i32).wrapping_sub(((((2) as i32).wrapping_mul((__purust_ch_purs_local_5_purs_local_4.clone()) as i32) as i64)) as i32) as i64)) as i32), h: ((((((({ match (__purust_uf___purust_ch_purs_local_5_purs_local_3).unwrap_class::<Purs_Data_Tuple::Tuple>() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf, ..) => (__rf).get_stock(), _ => unreachable!() } }).get_width()).into_int()) as i32).wrapping_sub(((((2) as i32).wrapping_mul((__purust_ch_purs_local_5_purs_local_4.clone()) as i32) as i64)) as i32) as i64)) as i32), ..Default::default() };
-    {
-    let __purust_dr_val___cb_f_0 = purust_core::Record_newSheet_updatedTrackers::into_value(Record_newSheet_updatedTrackers { newSheet: Some(purust_core::Record_freeNodes_nextNodeId_parts_stock_tree_trim::into_value(Record_freeNodes_nextNodeId_parts_stock_tree_trim { stock: Some({ match (__purust_uf___purust_ch_purs_local_5_purs_local_3).unwrap_class::<Purs_Data_Tuple::Tuple>() { Purs_Data_Tuple::Tuple::Tuple(_, ref __rf, ..) => (__rf).get_stock(), _ => unreachable!() } }), trim: ((__purust_ch_purs_local_5_purs_local_4) as i32), nextNodeId: ((1) as i32), freeNodes: Some(purust_core::mk_flat_records::<purust_core::Record_nodeId_rect>(vec![Record_nodeId_rect { nodeId: ((0) as i32), rect: (*((&__fr___purust_ch_purs_local_5_purs_local_5))).clone(), ..Default::default() }])), tree: Some(/*pbx:Purs_Cutlist_Types::GuillotineNode*/purust_core::Value::box_shared(purust_core::adt_new(Purs_Cutlist_Types::GuillotineNode::EmptyLeaf(0, purust_core::Record_h_w_x_y::into_value(__fr___purust_ch_purs_local_5_purs_local_5))))), parts: Some(purust_core::empty_array()), ..Default::default() })), updatedTrackers: Some({
-    let mut __purust_ch_purs_local_5_purs_local_7: std::option::Option<crate::UnknownType> = if let std::option::Option::Some(mut __purust_opt___purust_ch_purs_local_5_purs_local_6) = (&__purust_ch_purs_local_5_p1).array_get_opt(({ match (__purust_uf___purust_ch_purs_local_5_purs_local_3).unwrap_class::<Purs_Data_Tuple::Tuple>() { Purs_Data_Tuple::Tuple::Tuple(ref f, ..) => f.clone(), _ => unreachable!() } }).into_int()) {
-        { let __ua_i: i64 = ({ match (__purust_uf___purust_ch_purs_local_5_purs_local_3).unwrap_class::<Purs_Data_Tuple::Tuple>() { Purs_Data_Tuple::Tuple::Tuple(ref f, ..) => f.clone(), _ => unreachable!() } }).into_int(); let __ua_v = {
-    let mut _base = __purust_opt___purust_ch_purs_local_5_purs_local_6;
-    let mut __purust_upd_remaining = if let std::option::Option::Some(__rm) = purust_core::Record_remaining_stock::make_mut_in_value(&mut _base) { __rm.remaining.take().unwrap() } else { let __d0 = _base.__purust_dyn_get_slow("remaining"); _base.__purust_dyn_set_slow("remaining", purust_core::Value::Unit); __d0 };
-    let _record_update_0 = /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared({
-    let mut __purust_upd_remaining: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = (__purust_upd_remaining).into_class_perceus::<Purs_Data_Maybe::Maybe>();
-    if matches!((__purust_upd_remaining).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        { let mut __purust_upd_remaining = __purust_upd_remaining; let _taken = purust_core::arc_get_mut_fast(&mut __purust_upd_remaining).and_then(|node| node.__purust_take()); match _taken { std::option::Option::Some(Purs_Data_Maybe::Maybe::Just(mut _owned___purust_upd_remaining_0)) => { let _rebuilt = Purs_Data_Maybe::Maybe::Just(crate::mk_int(((((_owned___purust_upd_remaining_0).into_int()) as i32).wrapping_sub((1) as i32) as i64))); std::mem::forget(std::mem::replace(purust_core::arc_get_mut_fast(&mut __purust_upd_remaining).unwrap(), _rebuilt)); __purust_upd_remaining }, std::option::Option::None => { let __ct_v_0 = ((({ match (__purust_upd_remaining).as_ref() { Purs_Data_Maybe::Maybe::Just(ref f, ..) => f.unwrap_int(), _ => unreachable!() } }) as i32).wrapping_sub((1) as i32) as i64); let mut _reused = __purust_upd_remaining; if let std::option::Option::Some(_slot) = purust_core::arc_get_mut_fast(&mut _reused) { if let Purs_Data_Maybe::Maybe::Just(__ct_sf_0) = _slot { if let purust_core::Value::Int(ref mut __sn) = *__ct_sf_0 { *__sn = __ct_v_0; } else { std::mem::replace(__ct_sf_0, crate::mk_int(__ct_v_0)).drop_fast(); } } else { *_slot = Purs_Data_Maybe::Maybe::Just(crate::mk_int(__ct_v_0)); } _reused } else { purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(crate::mk_int(__ct_v_0))) } }, _ => unreachable!() } }
-    } else {
-        Purs_Data_Maybe::Maybe::__purust_ctor_Nothing()
-    }
-});
-    if let std::option::Option::Some(__rm) = purust_core::Record_remaining_stock::make_mut_in_value(&mut _base) {
-        std::mem::forget(std::mem::replace(&mut __rm.remaining, std::option::Option::Some(_record_update_0)));
-    } else {
-        _base.__purust_dyn_set_slow("remaining", _record_update_0);
-    }
-    _base
-}; (__purust_ch_purs_local_5_p1.clone()).array_update_at_opt(__ua_i, __ua_v) }
-    } else {
-        std::option::Option::None
-    };
-    if (__purust_ch_purs_local_5_purs_local_7).is_none() {
-        __purust_ch_purs_local_5_p1
-    } else if (__purust_ch_purs_local_5_purs_local_7).is_some() {
-        let mut __purust_uf___purust_ch_purs_local_5_purs_local_7 = match __purust_ch_purs_local_5_purs_local_7 { std::option::Option::Some(__uf) => __uf, _ => unreachable!() };
-        __purust_uf___purust_ch_purs_local_5_purs_local_7
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}), ..Default::default() });
-    if let std::option::Option::Some(__purust_dr___cb_f_0) = purust_core::Record_newSheet_updatedTrackers::borrow_from_value(&__purust_dr_val___cb_f_0) {
-        {
-    let mut purs_local_6_s1 = purust_core::purust_array_snoc(purs_local_2.openSheets.as_ref().unwrap().clone(), __purust_dr___cb_f_0.newSheet.as_ref().unwrap().clone());
-    {
-    let mut purs_local_7_s1: std::option::Option<crate::UnknownType> = Cutlist_Solver_findBestOpenPlacement__unboxed(purs_local_0.clone(), purs_local_6_s1.clone(), &purs_local_3);
-    if (purs_local_7_s1).is_some() {
-        let mut __purust_uf_purs_local_7_s1 = match purs_local_7_s1 { std::option::Option::Some(__uf) => __uf, _ => unreachable!() };
-        { let __cr_upd_0 = Cutlist_Solver_applyChoice__vborrow(/* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::SplitRule::__purust_from_u8(__rr.splitRule) } else { *(__rb.__purust_borrow_splitRule_slow()).unwrap_class::<crate::SplitRule>() } }), &(purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::into_value((*(purs_local_1)).clone())), __purust_uf_purs_local_7_s1, &purs_local_3, purs_local_6_s1); let __cr_upd_1 = __purust_dr___cb_f_0.updatedTrackers.as_ref().unwrap().clone(); let mut __cr_out = (*(purs_local_2)).clone(); __cr_out.openSheets = std::option::Option::Some(__cr_upd_0); __cr_out.trackers = std::option::Option::Some(__cr_upd_1); purust_core::Record_openSheets_trackers_unplaced::into_value(__cr_out) }
-    } else if (purs_local_7_s1).is_none() {
-        { let __cr_upd_0 = {
-    let mut purs_local_8_s1 = purs_local_2.unplaced.as_ref().unwrap().clone();
-    {
-    let mut __purust_starr_own_purs_local_9_s1: std::vec::Vec<crate::UnknownType> = purust_core::purust_array_into_boxed_vec(purs_local_8_s1);
-    let __purust_starr_vec_purs_local_9_s1: &mut std::vec::Vec<crate::UnknownType> = &mut __purust_starr_own_purs_local_9_s1;
-    {
-    { let __st_v: crate::UnknownType = purust_core::Record_part_reason::into_value(Record_part_reason { part: Some(purs_local_3), reason: Some(purust_core::Value::SharedString(purust_core::PursString::from_static_ref_ascii("Does not fit usable sheet bounds"))), ..Default::default() }); __purust_starr_vec_purs_local_9_s1.push(__st_v); };
-    crate::mk_array(std::mem::take(&mut *__purust_starr_vec_purs_local_9_s1))
-}
-}
-}; let mut __cr_out = (*(purs_local_2)).clone(); __cr_out.unplaced = std::option::Option::Some(__cr_upd_0); purust_core::Record_openSheets_trackers_unplaced::into_value(__cr_out) }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-}
-    } else {
-        let __purust_dr_slow___cb_f_0 = __purust_dr_val___cb_f_0.__purust_materialize_Record_newSheet_updatedTrackers();
-        let __purust_dr___cb_f_0: &Record_newSheet_updatedTrackers = &*__purust_dr_slow___cb_f_0;
-        {
-    let mut purs_local_6_s1 = purust_core::purust_array_snoc(purs_local_2.openSheets.as_ref().unwrap().clone(), __purust_dr___cb_f_0.newSheet.as_ref().unwrap().clone());
-    {
-    let mut purs_local_7_s1: std::option::Option<crate::UnknownType> = Cutlist_Solver_findBestOpenPlacement__unboxed(purs_local_0.clone(), purs_local_6_s1.clone(), &purs_local_3);
-    if (purs_local_7_s1).is_some() {
-        let mut __purust_uf_purs_local_7_s1 = match purs_local_7_s1 { std::option::Option::Some(__uf) => __uf, _ => unreachable!() };
-        { let __cr_upd_0 = Cutlist_Solver_applyChoice__vborrow(/* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::SplitRule::__purust_from_u8(__rr.splitRule) } else { *(__rb.__purust_borrow_splitRule_slow()).unwrap_class::<crate::SplitRule>() } }), &(purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::into_value((*(purs_local_1)).clone())), __purust_uf_purs_local_7_s1, &purs_local_3, purs_local_6_s1); let __cr_upd_1 = __purust_dr___cb_f_0.updatedTrackers.as_ref().unwrap().clone(); let mut __cr_out = (*(purs_local_2)).clone(); __cr_out.openSheets = std::option::Option::Some(__cr_upd_0); __cr_out.trackers = std::option::Option::Some(__cr_upd_1); purust_core::Record_openSheets_trackers_unplaced::into_value(__cr_out) }
-    } else if (purs_local_7_s1).is_none() {
-        { let __cr_upd_0 = {
-    let mut purs_local_8_s1 = purs_local_2.unplaced.as_ref().unwrap().clone();
-    {
-    let mut __purust_starr_own_purs_local_9_s1: std::vec::Vec<crate::UnknownType> = purust_core::purust_array_into_boxed_vec(purs_local_8_s1);
-    let __purust_starr_vec_purs_local_9_s1: &mut std::vec::Vec<crate::UnknownType> = &mut __purust_starr_own_purs_local_9_s1;
-    {
-    { let __st_v: crate::UnknownType = purust_core::Record_part_reason::into_value(Record_part_reason { part: Some(purs_local_3), reason: Some(purust_core::Value::SharedString(purust_core::PursString::from_static_ref_ascii("Does not fit usable sheet bounds"))), ..Default::default() }); __purust_starr_vec_purs_local_9_s1.push(__st_v); };
-    crate::mk_array(std::mem::take(&mut *__purust_starr_vec_purs_local_9_s1))
-}
-}
-}; let mut __cr_out = (*(purs_local_2)).clone(); __cr_out.unplaced = std::option::Option::Some(__cr_upd_0); purust_core::Record_openSheets_trackers_unplaced::into_value(__cr_out) }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-}
-    }
-}
-}
-}
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-}
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-}
-
 fn Cutlist_Solver_placeOnePart__vborrow(purs_local_0: &crate::UnknownType, purs_local_1: &crate::UnknownType, mut purs_local_2: crate::UnknownType, purs_local_3: &crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_4: std::option::Option<crate::UnknownType> = Cutlist_Solver_findBestOpenPlacement__unboxed((*purs_local_0).clone(), { let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_openSheets_trackers_unplaced::borrow_from_value(__rb) { __rr.openSheets.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("openSheets") } }, purs_local_3);
@@ -7494,38 +4021,12 @@ fn Cutlist_Solver_placeOnePart__vborrow(purs_local_0: &crate::UnknownType, purs_
     let mut __fl_acc: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = Purs_Data_Maybe::Maybe::__purust_ctor_Nothing();
     let __fl_arr = {
     let mut __map_arr = __purust_ch_purs_local_5_p1.clone();
-    match &mut __map_arr {
-        purust_core::Value::EmptyArray => purust_core::Value::EmptyArray,
-        purust_core::Value::Array(__map_rc) => if let std::option::Option::Some(__map_vec) = perceus_ptr::PerceusPtr::get_mut(__map_rc) {
-            for (__map_i, __map_slot) in __map_vec.iter_mut().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = std::mem::replace(__map_slot, purust_core::Value::Unit);
-                std::mem::forget(std::mem::replace(__map_slot, /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1))));
-            }
-            __map_arr
-        } else {
-            {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_rc.len());
-            for (__map_i, __map_ref) in __map_rc.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = __map_ref.clone();
-                __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-            }
-                crate::mk_array(__map_out)
-            }
-        },
-        _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-        for (__map_i, __map_el) in __map_arr.array_iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = __map_el;
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                crate::mk_array(__map_out)
-            })
-        }
-    }
+    let mut __map_fn = |__map_i: usize, __map_arg: crate::UnknownType| -> crate::UnknownType {
+        let mut __purust_arr_el0: i64 = __map_i as i64;
+        let mut __purust_arr_el1 = __map_arg;
+        /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1))
+    };
+    purust_core::__purust_map_boxed_cow_idx(__map_arr, &mut __map_fn)
 };
     for __fl_el in __fl_arr.array_iter() {
         if { let mut __purust_arr_el = __fl_el.clone(); Cutlist_Solver_canFitTracker__aborrow(__purust_ch_purs_local_5_p0.clone(), __purust_ch_purs_local_5_p2.clone(), (__purust_arr_el).unwrap_class::<Purs_Data_Tuple::Tuple>()) } {
@@ -7640,8 +4141,9 @@ fn Cutlist_Solver_placeOnePart__vborrow(purs_local_0: &crate::UnknownType, purs_
         unimplemented!() /* Unsupported Expr: Fail */
     }
 }), ..Default::default() });
-    if let std::option::Option::Some(__purust_dr___cb_f_0) = purust_core::Record_newSheet_updatedTrackers::borrow_from_value(&__purust_dr_val___cb_f_0) {
-        {
+    let mut __purust_dr_slow___cb_f_0: std::option::Option<Box<Record_newSheet_updatedTrackers>> = std::option::Option::None;
+    let __purust_dr___cb_f_0: &Record_newSheet_updatedTrackers = if let std::option::Option::Some(__r) = purust_core::Record_newSheet_updatedTrackers::borrow_from_value(&__purust_dr_val___cb_f_0) { __r } else { __purust_dr_slow___cb_f_0 = std::option::Option::Some(__purust_dr_val___cb_f_0.clone().__purust_materialize_Record_newSheet_updatedTrackers()); __purust_dr_slow___cb_f_0.as_deref().unwrap() };
+    {
     let mut purs_local_6_s1 = purust_core::purust_array_snoc({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_openSheets_trackers_unplaced::borrow_from_value(__rb) { __rr.openSheets.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("openSheets") } }, __purust_dr___cb_f_0.newSheet.as_ref().unwrap().clone());
     {
     let mut purs_local_7_s1: std::option::Option<crate::UnknownType> = Cutlist_Solver_findBestOpenPlacement__unboxed((*purs_local_0).clone(), purs_local_6_s1.clone(), purs_local_3);
@@ -7687,56 +4189,6 @@ fn Cutlist_Solver_placeOnePart__vborrow(purs_local_0: &crate::UnknownType, purs_
     }
 }
 }
-    } else {
-        let __purust_dr_slow___cb_f_0 = __purust_dr_val___cb_f_0.__purust_materialize_Record_newSheet_updatedTrackers();
-        let __purust_dr___cb_f_0: &Record_newSheet_updatedTrackers = &*__purust_dr_slow___cb_f_0;
-        {
-    let mut purs_local_6_s1 = purust_core::purust_array_snoc({ let __rb = &(purs_local_2); if let std::option::Option::Some(__rr) = purust_core::Record_openSheets_trackers_unplaced::borrow_from_value(__rb) { __rr.openSheets.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("openSheets") } }, __purust_dr___cb_f_0.newSheet.as_ref().unwrap().clone());
-    {
-    let mut purs_local_7_s1: std::option::Option<crate::UnknownType> = Cutlist_Solver_findBestOpenPlacement__unboxed((*purs_local_0).clone(), purs_local_6_s1.clone(), purs_local_3);
-    if (purs_local_7_s1).is_some() {
-        let mut __purust_uf_purs_local_7_s1 = match purs_local_7_s1 { std::option::Option::Some(__uf) => __uf, _ => unreachable!() };
-        {
-    let mut _base = purs_local_2;
-    let _record_update_0 = Cutlist_Solver_applyChoice__vborrow(/* purust record: direct enum */({ let __rb = purs_local_0; if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::SplitRule::__purust_from_u8(__rr.splitRule) } else { *(__rb.__purust_borrow_splitRule_slow()).unwrap_class::<crate::SplitRule>() } }), purs_local_1, __purust_uf_purs_local_7_s1, purs_local_3, purs_local_6_s1);
-    let _record_update_1 = __purust_dr___cb_f_0.updatedTrackers.as_ref().unwrap().clone();
-    if let std::option::Option::Some(__rm) = purust_core::Record_openSheets_trackers_unplaced::make_mut_in_value(&mut _base) {
-        __rm.openSheets = std::option::Option::Some(_record_update_0);
-        __rm.trackers = std::option::Option::Some(_record_update_1);
-    } else {
-        _base.__purust_dyn_set_slow("openSheets", _record_update_0);
-        _base.__purust_dyn_set_slow("trackers", _record_update_1);
-    }
-    _base
-}
-    } else if (purs_local_7_s1).is_none() {
-        {
-    let mut _base = purs_local_2;
-    let mut __purust_upd_unplaced = if let std::option::Option::Some(__rm) = purust_core::Record_openSheets_trackers_unplaced::make_mut_in_value(&mut _base) { __rm.unplaced.take().unwrap() } else { let __d0 = _base.__purust_dyn_get_slow("unplaced"); _base.__purust_dyn_set_slow("unplaced", purust_core::Value::Unit); __d0 };
-    let _record_update_0 = {
-    let mut purs_local_8_s1 = __purust_upd_unplaced;
-    {
-    let mut __purust_starr_own_purs_local_9_s1: std::vec::Vec<crate::UnknownType> = purust_core::purust_array_into_boxed_vec(purs_local_8_s1);
-    let __purust_starr_vec_purs_local_9_s1: &mut std::vec::Vec<crate::UnknownType> = &mut __purust_starr_own_purs_local_9_s1;
-    {
-    { let __st_v: crate::UnknownType = purust_core::Record_part_reason::into_value(Record_part_reason { part: Some((*purs_local_3).clone()), reason: Some(purust_core::Value::SharedString(purust_core::PursString::from_static_ref_ascii("Does not fit usable sheet bounds"))), ..Default::default() }); __purust_starr_vec_purs_local_9_s1.push(__st_v); };
-    crate::mk_array(std::mem::take(&mut *__purust_starr_vec_purs_local_9_s1))
-}
-}
-};
-    if let std::option::Option::Some(__rm) = purust_core::Record_openSheets_trackers_unplaced::make_mut_in_value(&mut _base) {
-        std::mem::forget(std::mem::replace(&mut __rm.unplaced, std::option::Option::Some(_record_update_0)));
-    } else {
-        _base.__purust_dyn_set_slow("unplaced", _record_update_0);
-    }
-    _base
-}
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-}
-    }
 }
 }
 }
@@ -7758,157 +4210,6 @@ pub fn Cutlist_Solver_placeOnePart(mut purs_local_0: crate::UnknownType, mut pur
     Cutlist_Solver_placeOnePart__vborrow(&purs_local_0, &purs_local_1, purs_local_2, &purs_local_3)
 }
 
-#[inline]
-fn Cutlist_Solver_solveWithStrategy__flatrec(mut purs_local_0: crate::UnknownType, purs_local_1: &purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts, mut purs_local_2: crate::UnknownType, mut purs_local_3: crate::UnknownType) -> purust_core::Record_metrics_settings_sheets_strategy_unplaced {
-{
-    let __purust_dr_val_purs_local_4_s1 = Data_Foldable_foldlArray({
-        let mut eval_arg_0 = purs_local_0.clone();
-        let mut eval_arg_1 = purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::into_value((*(purs_local_1)).clone());
-    purust_core::Func2::Shared(std::sync::Arc::new(move |mut eta_0: crate::UnknownType, mut eta_1: crate::UnknownType| -> crate::UnknownType {
-    let mut eval_arg_0 = eval_arg_0.clone();
-    let mut eval_arg_1 = eval_arg_1.clone();
-    Cutlist_Solver_placeOnePart(eval_arg_0, eval_arg_1, eta_0, eta_1)
-}))
-}, purust_core::Record_openSheets_trackers_unplaced::into_value(Record_openSheets_trackers_unplaced { openSheets: Some(purust_core::empty_array()), trackers: Some({
-    let mut __map_arr = purs_local_2;
-    let mut __map_fn = |__map_arg: crate::UnknownType| -> crate::UnknownType {
-        let mut purs_local_4 = __map_arg;
-        purust_core::Record_remaining_stock::into_value(Record_remaining_stock { stock: Some(purs_local_4.clone()), remaining: Some({ let mut __purust_dm = purs_local_4; match purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::try_unique_mut_in_value(&mut __purust_dm) { std::option::Option::Some(std::result::Result::Ok(__rm)) => std::mem::replace(&mut __rm.qty, std::option::Option::Some(purust_core::Value::Unit)).unwrap(), std::option::Option::Some(std::result::Result::Err(__rr)) => __rr.qty.as_ref().unwrap().clone(), std::option::Option::None => __purust_dm.__purust_dyn_get_slow("qty") } }), ..Default::default() })
-    };
-    match &mut __map_arr {
-        purust_core::Value::EmptyArray => purust_core::Value::EmptyArray,
-        purust_core::Value::Array(__map_rc) => if let std::option::Option::Some(__map_vec) = perceus_ptr::PerceusPtr::get_mut(__map_rc) {
-            for __map_slot in __map_vec.iter_mut() {
-            let __map_old = std::mem::replace(__map_slot, purust_core::Value::Unit);
-            std::mem::forget(std::mem::replace(__map_slot, __map_fn(__map_old)));
-            }
-            __map_arr
-        } else {
-            {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_rc.len());
-            for __map_ref in __map_rc.iter() { __map_out.push(__map_fn(__map_ref.clone())); }
-                crate::mk_array(__map_out)
-            }
-        },
-        _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-    for __map_el in __map_arr.array_iter() { __map_out.push(__map_fn(__map_el)); }
-                crate::mk_array(__map_out)
-            })
-        }
-    }
-}), unplaced: Some(purust_core::empty_array()), ..Default::default() }), Cutlist_Solver_expandAndSortParts__vborrow(/* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::SortOrder::__purust_from_u8(__rr.sortOrder) } else { *(__rb.__purust_borrow_sortOrder_slow()).unwrap_class::<crate::SortOrder>() } }), &purs_local_3));
-    if let std::option::Option::Some(__purust_dr_purs_local_4_s1) = purust_core::Record_openSheets_trackers_unplaced::borrow_from_value(&__purust_dr_val_purs_local_4_s1) {
-        {
-    let mut purs_local_5 = {
-    let mut __map_arr = __purust_dr_purs_local_4_s1.openSheets.as_ref().unwrap().clone();
-    match &mut __map_arr {
-        purust_core::Value::EmptyArray => purust_core::Value::EmptyArray,
-        purust_core::Value::Array(__map_rc) => if let std::option::Option::Some(__map_vec) = perceus_ptr::PerceusPtr::get_mut(__map_rc) {
-            for (__map_i, __map_slot) in __map_vec.iter_mut().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = std::mem::replace(__map_slot, purust_core::Value::Unit);
-                std::mem::forget(std::mem::replace(__map_slot, Cutlist_Solver_finalizeSheet__vborrow(&(purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::into_value((*(purs_local_1)).clone())), __purust_arr_el0, &__purust_arr_el1)));
-            }
-            __map_arr
-        } else {
-            {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_rc.len());
-            for (__map_i, __map_ref) in __map_rc.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = __map_ref.clone();
-                __map_out.push(Cutlist_Solver_finalizeSheet__vborrow(&(purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::into_value((*(purs_local_1)).clone())), __purust_arr_el0, &__purust_arr_el1));
-            }
-                crate::mk_array(__map_out)
-            }
-        },
-        _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-        for (__map_i, __map_el) in __map_arr.array_iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = __map_el;
-            __map_out.push(Cutlist_Solver_finalizeSheet__vborrow(&(purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::into_value((*(purs_local_1)).clone())), __purust_arr_el0, &__purust_arr_el1));
-        }
-                crate::mk_array(__map_out)
-            })
-        }
-    }
-};
-    {
-    let mut purs_local_6 = Cutlist_Solver_groupUnplaced__vborrow(&(__purust_dr_purs_local_4_s1.unplaced.as_ref().unwrap().clone()));
-    {
-    let mut _base = purs_local_0;
-    let mut __purust_upd_name = match purust_core::Record_fitHeuristic_name_sortOrder_splitRule::try_unique_mut_in_value(&mut _base) { std::option::Option::Some(std::result::Result::Ok(__rm)) => { __rm.name.take().unwrap() }, std::option::Option::Some(std::result::Result::Err(__rr)) => { __rr.name.as_ref().unwrap().clone() }, std::option::Option::None => { let __d0 = _base.get_name(); __d0 } };
-    drop(_base);
-    let _lit_v_0 = Some(/*pbx:Purs_Cutlist_Types::StrategyId*/purust_core::Value::box_shared(purust_core::adt_new(Purs_Cutlist_Types::StrategyId::StrategyId((__purust_upd_name).into_purs_string()))));
-    let _lit_v_1 = (*(purs_local_1)).clone();
-    let _lit_v_2 = Some(purs_local_5.clone());
-    let _lit_v_3 = Some(purs_local_6.clone());
-    let _lit_v_4 = Some(Cutlist_Solver_computeMetrics__vborrow(&purs_local_3, &purs_local_5, &purs_local_6));
-    Record_metrics_settings_sheets_strategy_unplaced { strategy: _lit_v_0, settings: _lit_v_1, sheets: _lit_v_2, unplaced: _lit_v_3, metrics: _lit_v_4, ..Default::default() }
-}
-}
-}
-    } else {
-        let __purust_dr_slow_purs_local_4_s1 = __purust_dr_val_purs_local_4_s1.__purust_materialize_Record_openSheets_trackers_unplaced();
-        let __purust_dr_purs_local_4_s1: &Record_openSheets_trackers_unplaced = &*__purust_dr_slow_purs_local_4_s1;
-        {
-    let mut purs_local_5 = {
-    let mut __map_arr = __purust_dr_purs_local_4_s1.openSheets.as_ref().unwrap().clone();
-    match &mut __map_arr {
-        purust_core::Value::EmptyArray => purust_core::Value::EmptyArray,
-        purust_core::Value::Array(__map_rc) => if let std::option::Option::Some(__map_vec) = perceus_ptr::PerceusPtr::get_mut(__map_rc) {
-            for (__map_i, __map_slot) in __map_vec.iter_mut().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = std::mem::replace(__map_slot, purust_core::Value::Unit);
-                std::mem::forget(std::mem::replace(__map_slot, Cutlist_Solver_finalizeSheet__vborrow(&(purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::into_value((*(purs_local_1)).clone())), __purust_arr_el0, &__purust_arr_el1)));
-            }
-            __map_arr
-        } else {
-            {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_rc.len());
-            for (__map_i, __map_ref) in __map_rc.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = __map_ref.clone();
-                __map_out.push(Cutlist_Solver_finalizeSheet__vborrow(&(purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::into_value((*(purs_local_1)).clone())), __purust_arr_el0, &__purust_arr_el1));
-            }
-                crate::mk_array(__map_out)
-            }
-        },
-        _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-        for (__map_i, __map_el) in __map_arr.array_iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = __map_el;
-            __map_out.push(Cutlist_Solver_finalizeSheet__vborrow(&(purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::into_value((*(purs_local_1)).clone())), __purust_arr_el0, &__purust_arr_el1));
-        }
-                crate::mk_array(__map_out)
-            })
-        }
-    }
-};
-    {
-    let mut purs_local_6 = Cutlist_Solver_groupUnplaced__vborrow(&(__purust_dr_purs_local_4_s1.unplaced.as_ref().unwrap().clone()));
-    {
-    let mut _base = purs_local_0;
-    let mut __purust_upd_name = match purust_core::Record_fitHeuristic_name_sortOrder_splitRule::try_unique_mut_in_value(&mut _base) { std::option::Option::Some(std::result::Result::Ok(__rm)) => { __rm.name.take().unwrap() }, std::option::Option::Some(std::result::Result::Err(__rr)) => { __rr.name.as_ref().unwrap().clone() }, std::option::Option::None => { let __d0 = _base.get_name(); __d0 } };
-    drop(_base);
-    let _lit_v_0 = Some(/*pbx:Purs_Cutlist_Types::StrategyId*/purust_core::Value::box_shared(purust_core::adt_new(Purs_Cutlist_Types::StrategyId::StrategyId((__purust_upd_name).into_purs_string()))));
-    let _lit_v_1 = (*(purs_local_1)).clone();
-    let _lit_v_2 = Some(purs_local_5.clone());
-    let _lit_v_3 = Some(purs_local_6.clone());
-    let _lit_v_4 = Some(Cutlist_Solver_computeMetrics__vborrow(&purs_local_3, &purs_local_5, &purs_local_6));
-    Record_metrics_settings_sheets_strategy_unplaced { strategy: _lit_v_0, settings: _lit_v_1, sheets: _lit_v_2, unplaced: _lit_v_3, metrics: _lit_v_4, ..Default::default() }
-}
-}
-}
-    }
-}
-}
-
 fn Cutlist_Solver_solveWithStrategy__vborrow(purs_local_0: &crate::UnknownType, purs_local_1: &crate::UnknownType, mut purs_local_2: crate::UnknownType, purs_local_3: &crate::UnknownType) -> crate::UnknownType {
 {
     let __purust_dr_val_purs_local_4_s1 = Data_Foldable_foldlArray({
@@ -7925,32 +4226,11 @@ fn Cutlist_Solver_solveWithStrategy__vborrow(purs_local_0: &crate::UnknownType, 
         let mut purs_local_4 = __map_arg;
         purust_core::Record_remaining_stock::into_value(Record_remaining_stock { stock: Some(purs_local_4.clone()), remaining: Some({ let mut __purust_dm = purs_local_4; match purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::try_unique_mut_in_value(&mut __purust_dm) { std::option::Option::Some(std::result::Result::Ok(__rm)) => std::mem::replace(&mut __rm.qty, std::option::Option::Some(purust_core::Value::Unit)).unwrap(), std::option::Option::Some(std::result::Result::Err(__rr)) => __rr.qty.as_ref().unwrap().clone(), std::option::Option::None => __purust_dm.__purust_dyn_get_slow("qty") } }), ..Default::default() })
     };
-    match &mut __map_arr {
-        purust_core::Value::EmptyArray => purust_core::Value::EmptyArray,
-        purust_core::Value::Array(__map_rc) => if let std::option::Option::Some(__map_vec) = perceus_ptr::PerceusPtr::get_mut(__map_rc) {
-            for __map_slot in __map_vec.iter_mut() {
-            let __map_old = std::mem::replace(__map_slot, purust_core::Value::Unit);
-            std::mem::forget(std::mem::replace(__map_slot, __map_fn(__map_old)));
-            }
-            __map_arr
-        } else {
-            {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_rc.len());
-            for __map_ref in __map_rc.iter() { __map_out.push(__map_fn(__map_ref.clone())); }
-                crate::mk_array(__map_out)
-            }
-        },
-        _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-    for __map_el in __map_arr.array_iter() { __map_out.push(__map_fn(__map_el)); }
-                crate::mk_array(__map_out)
-            })
-        }
-    }
+    purust_core::__purust_map_boxed_cow(__map_arr, &mut __map_fn)
 }), unplaced: Some(purust_core::empty_array()), ..Default::default() }), Cutlist_Solver_expandAndSortParts__vborrow(/* purust record: direct enum */({ let __rb = purs_local_0; if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { crate::SortOrder::__purust_from_u8(__rr.sortOrder) } else { *(__rb.__purust_borrow_sortOrder_slow()).unwrap_class::<crate::SortOrder>() } }), purs_local_3));
-    if let std::option::Option::Some(__purust_dr_purs_local_4_s1) = purust_core::Record_openSheets_trackers_unplaced::borrow_from_value(&__purust_dr_val_purs_local_4_s1) {
-        {
+    let mut __purust_dr_slow_purs_local_4_s1: std::option::Option<Box<Record_openSheets_trackers_unplaced>> = std::option::Option::None;
+    let __purust_dr_purs_local_4_s1: &Record_openSheets_trackers_unplaced = if let std::option::Option::Some(__r) = purust_core::Record_openSheets_trackers_unplaced::borrow_from_value(&__purust_dr_val_purs_local_4_s1) { __r } else { __purust_dr_slow_purs_local_4_s1 = std::option::Option::Some(__purust_dr_val_purs_local_4_s1.clone().__purust_materialize_Record_openSheets_trackers_unplaced()); __purust_dr_slow_purs_local_4_s1.as_deref().unwrap() };
+    {
     let mut purs_local_5 = {
     let mut __map_arr = __purust_dr_purs_local_4_s1.openSheets.as_ref().unwrap().clone();
     match &mut __map_arr {
@@ -7974,193 +4254,25 @@ fn Cutlist_Solver_solveWithStrategy__vborrow(purs_local_0: &crate::UnknownType, 
             }
         },
         _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
+            let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
         for (__map_i, __map_el) in __map_arr.array_iter().enumerate() {
             let mut __purust_arr_el0: i64 = __map_i as i64;
             let mut __purust_arr_el1 = __map_el;
             __map_out.push(Cutlist_Solver_finalizeSheet__vborrow(purs_local_1, __purust_arr_el0, &__purust_arr_el1));
         }
-                crate::mk_array(__map_out)
-            })
+            crate::mk_array(__map_out)
         }
     }
 };
     let mut purs_local_6 = Cutlist_Solver_groupUnplaced__vborrow(&(__purust_dr_purs_local_4_s1.unplaced.as_ref().unwrap().clone()));
     purust_core::Record_metrics_settings_sheets_strategy_unplaced::into_value(Record_metrics_settings_sheets_strategy_unplaced { strategy: Some(/*pbx:Purs_Cutlist_Types::StrategyId*/purust_core::Value::box_shared(purust_core::adt_new(Purs_Cutlist_Types::StrategyId::StrategyId(({ let __rb = purs_local_0; if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { __rr.name.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("name") } }).into_purs_string())))), settings: { let __ub_v = (*purs_local_1).clone(); if let std::option::Option::Some(__ub_r) = purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts() } }, sheets: Some(purs_local_5.clone()), unplaced: Some(purs_local_6.clone()), metrics: Some(Cutlist_Solver_computeMetrics__vborrow(purs_local_3, &purs_local_5, &purs_local_6)), ..Default::default() })
 }
-    } else {
-        let __purust_dr_slow_purs_local_4_s1 = __purust_dr_val_purs_local_4_s1.__purust_materialize_Record_openSheets_trackers_unplaced();
-        let __purust_dr_purs_local_4_s1: &Record_openSheets_trackers_unplaced = &*__purust_dr_slow_purs_local_4_s1;
-        {
-    let mut purs_local_5 = {
-    let mut __map_arr = __purust_dr_purs_local_4_s1.openSheets.as_ref().unwrap().clone();
-    match &mut __map_arr {
-        purust_core::Value::EmptyArray => purust_core::Value::EmptyArray,
-        purust_core::Value::Array(__map_rc) => if let std::option::Option::Some(__map_vec) = perceus_ptr::PerceusPtr::get_mut(__map_rc) {
-            for (__map_i, __map_slot) in __map_vec.iter_mut().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = std::mem::replace(__map_slot, purust_core::Value::Unit);
-                std::mem::forget(std::mem::replace(__map_slot, Cutlist_Solver_finalizeSheet__vborrow(purs_local_1, __purust_arr_el0, &__purust_arr_el1)));
-            }
-            __map_arr
-        } else {
-            {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_rc.len());
-            for (__map_i, __map_ref) in __map_rc.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = __map_ref.clone();
-                __map_out.push(Cutlist_Solver_finalizeSheet__vborrow(purs_local_1, __purust_arr_el0, &__purust_arr_el1));
-            }
-                crate::mk_array(__map_out)
-            }
-        },
-        _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-        for (__map_i, __map_el) in __map_arr.array_iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = __map_el;
-            __map_out.push(Cutlist_Solver_finalizeSheet__vborrow(purs_local_1, __purust_arr_el0, &__purust_arr_el1));
-        }
-                crate::mk_array(__map_out)
-            })
-        }
-    }
-};
-    let mut purs_local_6 = Cutlist_Solver_groupUnplaced__vborrow(&(__purust_dr_purs_local_4_s1.unplaced.as_ref().unwrap().clone()));
-    purust_core::Record_metrics_settings_sheets_strategy_unplaced::into_value(Record_metrics_settings_sheets_strategy_unplaced { strategy: Some(/*pbx:Purs_Cutlist_Types::StrategyId*/purust_core::Value::box_shared(purust_core::adt_new(Purs_Cutlist_Types::StrategyId::StrategyId(({ let __rb = purs_local_0; if let std::option::Option::Some(__rr) = purust_core::Record_fitHeuristic_name_sortOrder_splitRule::borrow_from_value(__rb) { __rr.name.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("name") } }).into_purs_string())))), settings: { let __ub_v = (*purs_local_1).clone(); if let std::option::Option::Some(__ub_r) = purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts() } }, sheets: Some(purs_local_5.clone()), unplaced: Some(purs_local_6.clone()), metrics: Some(Cutlist_Solver_computeMetrics__vborrow(purs_local_3, &purs_local_5, &purs_local_6)), ..Default::default() })
-}
-    }
 }
 }
 
 #[inline]
 pub fn Cutlist_Solver_solveWithStrategy(mut purs_local_0: crate::UnknownType, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType, mut purs_local_3: crate::UnknownType) -> crate::UnknownType {
     Cutlist_Solver_solveWithStrategy__vborrow(&purs_local_0, &purs_local_1, purs_local_2, &purs_local_3)
-}
-
-#[inline]
-fn Cutlist_Solver_solve__flatrec(purs_local_0: &purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> crate::UnknownType {
-{
-    let mut __fr_purs_local_3: purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts = Cutlist_Solver_sanitizeSettings__flatrec(purs_local_0);
-    {
-    let mut purs_local_4_s1 = {
-    let __flt_arr = purs_local_1;
-    let mut __flt_pred = |__flt_arg: &crate::UnknownType| -> bool {
-        let purs_local_4 = __flt_arg;
-        ((/* purust record: direct scalar */({ let __rb0 = purs_local_4; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }) > 0) && ((/* purust record: direct scalar */({ let __rb0 = purs_local_4; if let std::option::Option::Some(__rr0) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.width) as i64) } else { (__rb0.__purust_borrow_width_slow()).unwrap_int() } }) > 0) && if { let __purust_rf_cow: std::borrow::Cow<'_, crate::UnknownType> = { let __rb = purs_local_4; if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.qty.as_ref().unwrap()) } else { __rb.__purust_dyn_borrow_slow("qty") } }; matches!(__purust_rf_cow.unwrap_class::<Purs_Data_Maybe::Maybe>(), Purs_Data_Maybe::Maybe::Nothing) } {
-        true
-    } else if { let __purust_rf_cow: std::borrow::Cow<'_, crate::UnknownType> = { let __rb = purs_local_4; if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.qty.as_ref().unwrap()) } else { __rb.__purust_dyn_borrow_slow("qty") } }; matches!(__purust_rf_cow.unwrap_class::<Purs_Data_Maybe::Maybe>(), Purs_Data_Maybe::Maybe::Just(..)) } {
-        (({ let __purust_rf_cow: std::borrow::Cow<'_, crate::UnknownType> = { let __rb = purs_local_4; if let std::option::Option::Some(__rr) = purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::borrow_from_value(__rb) { std::borrow::Cow::Borrowed(__rr.qty.as_ref().unwrap()) } else { __rb.__purust_dyn_borrow_slow("qty") } }; { match __purust_rf_cow.unwrap_class::<Purs_Data_Maybe::Maybe>() { Purs_Data_Maybe::Maybe::Just(ref f, ..) => f.clone(), _ => unreachable!() } } }).into_int() > 0)
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }))
-    };
-    match purust_core::IntItemsRef::from(&__flt_arr) {
-        purust_core::IntItemsRef::Boxed(__s) => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__s.len()); for __flt_el in __s.iter() { if __flt_pred(__flt_el) { __o.push(__flt_el.clone()); } } crate::mk_array(__o) }
-        _ => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__flt_arr.array_len()); for __flt_el in __flt_arr.array_iter() { if __flt_pred(&__flt_el) { __o.push(__flt_el); } } crate::mk_array(__o) }
-    }
-};
-    let mut purs_local_5_s4 = ((Data_Array_unconsImpl()).call_func3(purust_core::Value::Func1(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType {
-    drop(_a0);
-    /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(Purs_Data_Maybe::Maybe::__purust_ctor_Nothing())
-} as fn(crate::UnknownType) -> crate::UnknownType)), purust_core::Value::Func2(purust_core::Func2::Static(|mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
-    let mut purs_local_5_s1 = _a0;
-    let mut purs_local_6 = _a1;
-    /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(purust_core::Record_head_tail::into_value(Record_head_tail { head: Some(purs_local_5_s1), tail: Some(purs_local_6), ..Default::default() }))))
-} as fn(crate::UnknownType, crate::UnknownType) -> crate::UnknownType)), {
-    let mut __map_arr = if ({
-    let mut __fl_acc: i64 = 0;
-    let __fl_arr = purs_local_2.clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
-            let mut purs_local_5_s3: i64 = __fl_acc;
-            let purs_local_6_s1 = __fl_el;
-                __fl_acc = {
-    let mut purs_local_7 = match (0).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::LT) {
-        (((purs_local_5_s3) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } })) as i32) as i64)
-    } else if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        (((purs_local_5_s3) as i32).wrapping_add((0) as i32) as i64)
-    } else if matches!((purs_local_7), Purs_Data_Ordering::Ordering::GT) {
-        (((purs_local_5_s3) as i32).wrapping_add((0) as i32) as i64)
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-};
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_5_s3: i64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_6_s1 = &__fl_el_owned;
-                __fl_acc = {
-    let mut purs_local_7 = match (0).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::LT) {
-        (((purs_local_5_s3) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } })) as i32) as i64)
-    } else if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        (((purs_local_5_s3) as i32).wrapping_add((0) as i32) as i64)
-    } else if matches!((purs_local_7), Purs_Data_Ordering::Ordering::GT) {
-        (((purs_local_5_s3) as i32).wrapping_add((0) as i32) as i64)
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-};
-            }
-        }
-    __fl_acc
-} > 180) {
-        Cutlist_Solver_fastPortfolio()
-    } else {
-        Cutlist_Solver_fullPortfolio()
-    };
-    match &mut __map_arr {
-        purust_core::Value::EmptyArray => purust_core::Value::EmptyArray,
-        purust_core::Value::Array(__map_rc) => if let std::option::Option::Some(__map_vec) = perceus_ptr::PerceusPtr::get_mut(__map_rc) {
-            for __map_slot in __map_vec.iter_mut() {
-                let mut purs_local_5_s2 = std::mem::replace(__map_slot, purust_core::Value::Unit);
-                std::mem::forget(std::mem::replace(__map_slot, purust_core::Record_metrics_settings_sheets_strategy_unplaced::into_value(Cutlist_Solver_solveWithStrategy__flatrec(purs_local_5_s2, (&__fr_purs_local_3), purs_local_4_s1.clone(), purs_local_2.clone()))));
-            }
-            __map_arr
-        } else {
-            {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_rc.len());
-            for __map_ref in __map_rc.iter() {
-                let mut purs_local_5_s2 = __map_ref.clone();
-                __map_out.push(purust_core::Record_metrics_settings_sheets_strategy_unplaced::into_value(Cutlist_Solver_solveWithStrategy__flatrec(purs_local_5_s2, (&__fr_purs_local_3), purs_local_4_s1.clone(), purs_local_2.clone())));
-            }
-                crate::mk_array(__map_out)
-            }
-        },
-        _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-        for __map_el in __map_arr.array_iter() {
-            let mut purs_local_5_s2 = __map_el;
-            __map_out.push(purust_core::Record_metrics_settings_sheets_strategy_unplaced::into_value(Cutlist_Solver_solveWithStrategy__flatrec(purs_local_5_s2, (&__fr_purs_local_3), purs_local_4_s1.clone(), purs_local_2.clone())));
-        }
-                crate::mk_array(__map_out)
-            })
-        }
-    }
-})).into_class_perceus::<Purs_Data_Maybe::Maybe>();
-    if matches!((purs_local_5_s4).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
-        purust_core::Record_metrics_settings_sheets_strategy_unplaced::into_value(Record_metrics_settings_sheets_strategy_unplaced { strategy: Some(/*pbx:Purs_Cutlist_Types::StrategyId*/purust_core::Value::box_shared({ static __PURUST_CONST_CTOR: std::sync::OnceLock<perceus_ptr::PerceusPtr<Purs_Cutlist_Types::StrategyId>> = std::sync::OnceLock::new(); __PURUST_CONST_CTOR.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::adt_new(Purs_Cutlist_Types::StrategyId::StrategyId(const { purust_core::PursString::from_static_inline_ascii("None") }))  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() })), settings: __fr_purs_local_3, sheets: Some(purust_core::empty_array()), unplaced: Some(purust_core::empty_array()), metrics: Some({ static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::into_value(Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2 { sheetsUsed: ((0) as i32), freshSheetsUsed: ((0) as i32), offcutsUsed: ((0) as i32), totalPartsRequested: ((0) as i32), totalPartsPlaced: ((0) as i32), totalPartsUnplaced: ((0) as i32), totalGrossAreaMm2: 0.0, totalUsedAreaMm2: 0.0, totalWasteAreaMm2: 0.0, totalReusableOffcutAreaMm2: 0.0, overallEfficiencyPct: 0.0, totalCutCount: ((0) as i32), totalCutLengthMm: 0.0, totalEdgeBandingMm: 0.0, totalCost: 0.0, ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }), ..Default::default() })
-    } else if matches!((purs_local_5_s4).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        let mut __purust_uf_purs_local_5_s4 = match purust_core::arc_try_unwrap_fast(purs_local_5_s4) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__uf)) => __uf, std::result::Result::Err(__rc) => match __rc.as_ref() { Purs_Data_Maybe::Maybe::Just(ref __uf) => __uf.clone(), _ => unreachable!() }, _ => unreachable!() };
-        Data_Foldable_foldlArray({
-        let mut eval_arg_0 = purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::into_value(__fr_purs_local_3);
-    purust_core::Func2::Shared(std::sync::Arc::new(move |mut eta_0: crate::UnknownType, mut eta_1: crate::UnknownType| -> crate::UnknownType {
-    let mut eval_arg_0 = eval_arg_0.clone();
-    Cutlist_Solver_pickBetter(eval_arg_0, eta_0, eta_1)
-}))
-}, { let __rb = &(__purust_uf_purs_local_5_s4); if let std::option::Option::Some(__rr) = purust_core::Record_head_tail::borrow_from_value(__rb) { __rr.head.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("head") } }, { let mut __purust_dm = __purust_uf_purs_local_5_s4; match purust_core::Record_head_tail::try_unique_mut_in_value(&mut __purust_dm) { std::option::Option::Some(std::result::Result::Ok(__rm)) => std::mem::replace(&mut __rm.tail, std::option::Option::Some(purust_core::Value::Unit)).unwrap(), std::option::Option::Some(std::result::Result::Err(__rr)) => __rr.tail.as_ref().unwrap().clone(), std::option::Option::None => __purust_dm.__purust_dyn_get_slow("tail") } })
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-}
 }
 
 pub fn Cutlist_Solver_solve(mut purs_local_0: crate::UnknownType, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> crate::UnknownType {
@@ -8179,10 +4291,7 @@ pub fn Cutlist_Solver_solve(mut purs_local_0: crate::UnknownType, mut purs_local
         unimplemented!() /* Unsupported Expr: Fail */
     }))
     };
-    match purust_core::IntItemsRef::from(&__flt_arr) {
-        purust_core::IntItemsRef::Boxed(__s) => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__s.len()); for __flt_el in __s.iter() { if __flt_pred(__flt_el) { __o.push(__flt_el.clone()); } } crate::mk_array(__o) }
-        _ => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__flt_arr.array_len()); for __flt_el in __flt_arr.array_iter() { if __flt_pred(&__flt_el) { __o.push(__flt_el); } } crate::mk_array(__o) }
-    }
+    purust_core::__purust_filter_any_ref(&__flt_arr, &mut __flt_pred)
 };
     let mut purs_local_5_s4 = ((Data_Array_unconsImpl()).call_func3(purust_core::Value::Func1(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType {
     drop(_a0);
@@ -8195,32 +4304,15 @@ pub fn Cutlist_Solver_solve(mut purs_local_0: crate::UnknownType, mut purs_local
     let mut __map_arr = if ({
     let mut __fl_acc: i64 = 0;
     let __fl_arr = purs_local_2.clone();
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        {
+            let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+            for __fl_el in __fl_cow.iter() {
             let mut purs_local_5_s3: i64 = __fl_acc;
             let purs_local_6_s1 = __fl_el;
                 __fl_acc = {
-    let mut purs_local_7 = match (0).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
+    let mut purs_local_7 = match (0).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
     if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::LT) {
-        (((purs_local_5_s3) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } })) as i32) as i64)
-    } else if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        (((purs_local_5_s3) as i32).wrapping_add((0) as i32) as i64)
-    } else if matches!((purs_local_7), Purs_Data_Ordering::Ordering::GT) {
-        (((purs_local_5_s3) as i32).wrapping_add((0) as i32) as i64)
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-};
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_5_s3: i64 = __fl_acc;
-            let __fl_el_owned = __fl_el;
-            let purs_local_6_s1 = &__fl_el_owned;
-                __fl_acc = {
-    let mut purs_local_7 = match (0).cmp(&(/* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } }))) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::LT) {
-        (((purs_local_5_s3) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_canRotate_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } })) as i32) as i64)
+        (((purs_local_5_s3) as i32).wrapping_add((/* purust record: direct scalar */({ let __rb0 = purs_local_6_s1; if let std::option::Option::Some(__rr0) = purust_core::Record_banding_grain_id_label_length_qty_width::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } })) as i32) as i64)
     } else if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::EQ) {
         (((purs_local_5_s3) as i32).wrapping_add((0) as i32) as i64)
     } else if matches!((purs_local_7), Purs_Data_Ordering::Ordering::GT) {
@@ -8237,35 +4329,11 @@ pub fn Cutlist_Solver_solve(mut purs_local_0: crate::UnknownType, mut purs_local
     } else {
         Cutlist_Solver_fullPortfolio()
     };
-    match &mut __map_arr {
-        purust_core::Value::EmptyArray => purust_core::Value::EmptyArray,
-        purust_core::Value::Array(__map_rc) => if let std::option::Option::Some(__map_vec) = perceus_ptr::PerceusPtr::get_mut(__map_rc) {
-            for __map_slot in __map_vec.iter_mut() {
-                let mut purs_local_5_s2 = std::mem::replace(__map_slot, purust_core::Value::Unit);
-                std::mem::forget(std::mem::replace(__map_slot, purust_core::Record_metrics_settings_sheets_strategy_unplaced::into_value(Cutlist_Solver_solveWithStrategy__flatrec(purs_local_5_s2, (&__fr_purs_local_3), purs_local_4_s1.clone(), purs_local_2.clone()))));
-            }
-            __map_arr
-        } else {
-            {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_rc.len());
-            for __map_ref in __map_rc.iter() {
-                let mut purs_local_5_s2 = __map_ref.clone();
-                __map_out.push(purust_core::Record_metrics_settings_sheets_strategy_unplaced::into_value(Cutlist_Solver_solveWithStrategy__flatrec(purs_local_5_s2, (&__fr_purs_local_3), purs_local_4_s1.clone(), purs_local_2.clone())));
-            }
-                crate::mk_array(__map_out)
-            }
-        },
-        _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-        for __map_el in __map_arr.array_iter() {
-            let mut purs_local_5_s2 = __map_el;
-            __map_out.push(purust_core::Record_metrics_settings_sheets_strategy_unplaced::into_value(Cutlist_Solver_solveWithStrategy__flatrec(purs_local_5_s2, (&__fr_purs_local_3), purs_local_4_s1.clone(), purs_local_2.clone())));
-        }
-                crate::mk_array(__map_out)
-            })
-        }
-    }
+    let mut __map_fn = |__map_arg: crate::UnknownType| -> crate::UnknownType {
+        let mut purs_local_5_s2 = __map_arg;
+        purust_core::Record_metrics_settings_sheets_strategy_unplaced::into_value(Cutlist_Solver_solveWithStrategy__flatrec(purs_local_5_s2, (&__fr_purs_local_3), purs_local_4_s1.clone(), purs_local_2.clone()))
+    };
+    purust_core::__purust_map_boxed_cow(__map_arr, &mut __map_fn)
 })).into_class_perceus::<Purs_Data_Maybe::Maybe>();
     if matches!((purs_local_5_s4).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
         purust_core::Record_metrics_settings_sheets_strategy_unplaced::into_value(Record_metrics_settings_sheets_strategy_unplaced { strategy: Some(/*pbx:Purs_Cutlist_Types::StrategyId*/purust_core::Value::box_shared({ static __PURUST_CONST_CTOR: std::sync::OnceLock<perceus_ptr::PerceusPtr<Purs_Cutlist_Types::StrategyId>> = std::sync::OnceLock::new(); __PURUST_CONST_CTOR.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::adt_new(Purs_Cutlist_Types::StrategyId::StrategyId(const { purust_core::PursString::from_static_inline_ascii("None") }))  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() })), settings: __fr_purs_local_3, sheets: Some(purust_core::empty_array()), unplaced: Some(purust_core::empty_array()), metrics: Some({ static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2::into_value(Record_freshSheetsUsed_offcutsUsed_overallEfficiencyPct_sheetsUsed_totalCost_totalCutCount_totalCutLengthMm_totalEdgeBandingMm_totalGrossAreaMm2_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_totalReusableOffcutAreaMm2_totalUsedAreaMm2_totalWasteAreaMm2 { sheetsUsed: ((0) as i32), freshSheetsUsed: ((0) as i32), offcutsUsed: ((0) as i32), totalPartsRequested: ((0) as i32), totalPartsPlaced: ((0) as i32), totalPartsUnplaced: ((0) as i32), totalGrossAreaMm2: 0.0, totalUsedAreaMm2: 0.0, totalWasteAreaMm2: 0.0, totalReusableOffcutAreaMm2: 0.0, overallEfficiencyPct: 0.0, totalCutCount: ((0) as i32), totalCutLengthMm: 0.0, totalEdgeBandingMm: 0.0, totalCost: 0.0, ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }), ..Default::default() })

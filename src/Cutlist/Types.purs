@@ -5,6 +5,7 @@ module Cutlist.Types
   ( Dim
   , UnitSystem(..)
   , CutOrientation(..)
+  , GrainDirection(..)
   , EdgeBanding
   , noBanding
   , allBanding
@@ -58,6 +59,23 @@ instance showCutOrientation :: Show CutOrientation where
   show Horizontal = "Horizontal"
   show Vertical = "Vertical"
 
+-- | Explicit wood-grain orientation for a part on a grained stock sheet
+-- | (where stock sheet grain runs along the sheet's `length` / horizontal X axis):
+-- | - `GrainFree`: 90-degree rotation allowed (grain-agnostic)
+-- | - `GrainLength`: part grain runs along `length` (placed unrotated on grained sheets)
+-- | - `GrainWidth`: part grain runs along `width` (placed rotated 90 deg on grained sheets)
+data GrainDirection
+  = GrainFree
+  | GrainLength
+  | GrainWidth
+
+derive instance eqGrainDirection :: Eq GrainDirection
+
+instance showGrainDirection :: Show GrainDirection where
+  show GrainFree = "free"
+  show GrainLength = "length"
+  show GrainWidth = "width"
+
 -- | Edge banding flags relative to the part's unrotated orientation
 -- | (`top`/`bottom` run along `length`; `left`/`right` run along `width`).
 type EdgeBanding =
@@ -97,14 +115,14 @@ type StockSheet =
   }
 
 -- | A desired finished part.
--- | Convention: `length` aligns with sheet grain when `canRotate == false` and sheet `hasGrain == true`.
+-- | `grain` specifies whether the part may rotate freely or locks its grain along `length` or `width`.
 type PartSpec =
   { id :: String
   , label :: String
   , length :: Dim
   , width :: Dim
   , qty :: Int
-  , canRotate :: Boolean
+  , grain :: GrainDirection
   , banding :: EdgeBanding
   }
 

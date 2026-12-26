@@ -223,7 +223,6 @@ purust_core::adt_new(crate::HeytingAlgebra { ff: (Purs_Type_Proxy::Proxy::Proxy)
 }).clone()
 }
 
-#[inline]
 pub fn Data_HeytingAlgebra_heytingAlgebraRecord(mut purs_local_0: crate::UnknownType, mut purs_local_1: perceus_ptr::PerceusPtr<crate::HeytingAlgebraRecord>) -> perceus_ptr::PerceusPtr<crate::HeytingAlgebra> {
 purust_core::adt_new(crate::HeytingAlgebra { ff: ((purs_local_1).ffRecord).invoke(Purs_Type_Proxy::Proxy::Proxy, Purs_Type_Proxy::Proxy::Proxy), tt: ((purs_local_1).ttRecord).invoke(Purs_Type_Proxy::Proxy::Proxy, Purs_Type_Proxy::Proxy::Proxy), implies: {
         let _fn_eval = ((purs_local_1).impliesRecord.clone());

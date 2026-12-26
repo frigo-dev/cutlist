@@ -73,7 +73,6 @@ purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2
 })) })
 }
 
-#[inline]
 pub fn Data_Functor_App_monoidApp(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Control_Applicative::Applicative>, mut purs_local_2: perceus_ptr::PerceusPtr<Purs_Data_Monoid::Monoid>) -> perceus_ptr::PerceusPtr<Purs_Data_Monoid::Monoid> {
 {
     let mut purs_local_1 = ((purs_local_0).Apply0).invoke(purust_core::Value::Unit);
@@ -120,7 +119,6 @@ purust_core::adt_new(Purs_Data_Eq::Eq1 { eq1: purust_core::Func3::Shared(std::sy
 })) })
 }
 
-#[inline]
 pub fn Data_Functor_App_ordApp(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord1>, mut purs_local_2: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>) -> perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord> {
 {
     let mut purs_local_1 = ((purs_local_0).Eq10).invoke(purust_core::Value::Unit);
@@ -148,7 +146,6 @@ pub fn Data_Functor_App_ordApp(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Da
 }
 }
 
-#[inline]
 pub fn Data_Functor_App_ord1App(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord1>) -> perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord1> {
 {
     let mut purs_local_1 = ((purs_local_0).Eq10).invoke(purust_core::Value::Unit);

@@ -78,14 +78,6 @@ pub struct MonadRec {
 impl purust_core::PurustFreeze for MonadRec { fn freeze_immortal(&self) { purust_core::PurustFreeze::freeze_immortal(&self.Monad0); purust_core::PurustFreeze::freeze_immortal(&self.tailRecM); } }
 purust_core::purust_impl_perceus_adt!(MonadRec);
 
-fn Control_Monad_Rec_Class___purust_rebuild_Done(a0: crate::UnknownType, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Step>) -> perceus_ptr::PerceusPtr<crate::Step> {
-let payload = crate::Step::Done(a0);
-if let std::option::Option::Some(slot) = purust_core::arc_get_mut_fast(&mut __purust_cell) { *slot = payload; __purust_cell } else { purust_core::adt_new(payload) }
-}
-fn Control_Monad_Rec_Class___purust_rebuild_Loop(a0: crate::UnknownType, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Step>) -> perceus_ptr::PerceusPtr<crate::Step> {
-let payload = crate::Step::Loop(a0);
-if let std::option::Option::Some(slot) = purust_core::arc_get_mut_fast(&mut __purust_cell) { *slot = payload; __purust_cell } else { purust_core::adt_new(payload) }
-}
 #[inline]
 pub fn Control_Monad_Rec_Class_tailRecM(mut a0: perceus_ptr::PerceusPtr<crate::MonadRec>, mut a1: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut a2: crate::UnknownType) -> crate::UnknownType {
     let __purust_arg_0: purust_core::Func1<crate::UnknownType, crate::UnknownType> = a1;
@@ -123,7 +115,6 @@ purust_core::adt_new(Purs_Data_Bifunctor::Bifunctor { bimap: purust_core::Func3:
 }).clone()
 }
 
-#[inline]
 pub fn Control_Monad_Rec_Class_tailRec(mut a0: purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<crate::Step>>, mut a1: crate::UnknownType) -> crate::UnknownType {
     let mut __purust_arg_0: crate::UnknownType = a1;
     let purs_local_0 = a0;
@@ -509,7 +500,6 @@ pub fn Control_Monad_Rec_Class_tailRecM2(mut purs_local_0: perceus_ptr::PerceusP
 })), purust_core::Record_a_b::into_value(Record_a_b { a: Some(purs_local_2), b: Some(purs_local_3), ..Default::default() }))
 }
 
-#[inline]
 pub fn Control_Monad_Rec_Class_tailRecM3(mut purs_local_0: perceus_ptr::PerceusPtr<crate::MonadRec>, mut purs_local_1: purust_core::Func3<crate::UnknownType, crate::UnknownType, crate::UnknownType, crate::UnknownType>, mut purs_local_2: crate::UnknownType, mut purs_local_3: crate::UnknownType, mut purs_local_4: crate::UnknownType) -> crate::UnknownType {
 ((purs_local_0).tailRecM).invoke(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType| -> crate::UnknownType {
     let mut purs_local_5 = _a0;
@@ -517,7 +507,6 @@ pub fn Control_Monad_Rec_Class_tailRecM3(mut purs_local_0: perceus_ptr::PerceusP
 })), purust_core::Record_a_b_c::into_value(Record_a_b_c { a: Some(purs_local_2), b: Some(purs_local_3), c: Some(purs_local_4), ..Default::default() }))
 }
 
-#[inline]
 pub fn Control_Monad_Rec_Class_tailRec2(mut purs_local_0: purust_core::Func2<crate::UnknownType, crate::UnknownType, perceus_ptr::PerceusPtr<crate::Step>>, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> crate::UnknownType {
 {
     #[inline]
@@ -547,7 +536,6 @@ pub fn Control_Monad_Rec_Class_tailRec2(mut purs_local_0: purust_core::Func2<cra
 }
 }
 
-#[inline]
 pub fn Control_Monad_Rec_Class_tailRec3(mut purs_local_0: purust_core::Func3<crate::UnknownType, crate::UnknownType, crate::UnknownType, perceus_ptr::PerceusPtr<crate::Step>>, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType, mut purs_local_3: crate::UnknownType) -> crate::UnknownType {
 {
     #[inline]
@@ -591,7 +579,6 @@ pub fn Control_Monad_Rec_Class_forever(mut purs_local_0: perceus_ptr::PerceusPtr
 }
 }
 
-#[inline]
 pub fn Control_Monad_Rec_Class_whileJust(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Monoid::Monoid>, mut purs_local_3: perceus_ptr::PerceusPtr<crate::MonadRec>, mut purs_local_5: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_1 = ((purs_local_0).Semigroup0).invoke(purust_core::Value::Unit);
@@ -617,7 +604,6 @@ pub fn Control_Monad_Rec_Class_whileJust(mut purs_local_0: perceus_ptr::PerceusP
 }
 }
 
-#[inline]
 pub fn Control_Monad_Rec_Class_untilJust(mut purs_local_0: perceus_ptr::PerceusPtr<crate::MonadRec>, mut purs_local_2: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_1 = ((((((((purs_local_0).Monad0).invoke(purust_core::Value::Unit)).Applicative0.clone()).invoke(purust_core::Value::Unit)).Apply0.clone()).invoke(purust_core::Value::Unit)).Functor0.clone()).invoke(purust_core::Value::Unit);
@@ -646,16 +632,6 @@ purust_core::adt_new(crate::Step::Loop(purust_core::Record_a_b::into_value(Recor
 #[inline]
 pub fn Control_Monad_Rec_Class_loop3(mut purs_local_0: crate::UnknownType, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> perceus_ptr::PerceusPtr<crate::Step> {
 purust_core::adt_new(crate::Step::Loop(purust_core::Record_a_b_c::into_value(Record_a_b_c { a: Some(purs_local_0), b: Some(purs_local_1), c: Some(purs_local_2), ..Default::default() })))
-}
-
-#[inline]
-fn Control_Monad_Rec_Class_loop2__purust_reuse(mut purs_local_0: crate::UnknownType, mut purs_local_1: crate::UnknownType, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Step>) -> perceus_ptr::PerceusPtr<crate::Step> {
-Control_Monad_Rec_Class___purust_rebuild_Loop(purust_core::Record_a_b::into_value(Record_a_b { a: Some(purs_local_0), b: Some(purs_local_1), ..Default::default() }), __purust_cell)
-}
-
-#[inline]
-fn Control_Monad_Rec_Class_loop3__purust_reuse(mut purs_local_0: crate::UnknownType, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Step>) -> perceus_ptr::PerceusPtr<crate::Step> {
-Control_Monad_Rec_Class___purust_rebuild_Loop(purust_core::Record_a_b_c::into_value(Record_a_b_c { a: Some(purs_local_0), b: Some(purs_local_1), c: Some(purs_local_2), ..Default::default() }), __purust_cell)
 }
 
 

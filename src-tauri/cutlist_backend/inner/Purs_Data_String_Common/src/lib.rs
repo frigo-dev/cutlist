@@ -19,13 +19,8 @@ use Purs_Type_Proxy::*;
 
 
 #[inline]
-pub fn Data_String_Common_null__sborrow_ascii<const __PURUST_ASCII_0: bool>(mut purs_local_0: &str) -> bool {
-(purs_local_0 == "")
-}
-
-#[inline]
 pub fn Data_String_Common_null__sborrow(mut purs_local_0: &str) -> bool {
-    if purs_local_0.is_ascii() { Data_String_Common_null__sborrow_ascii::<true>(purs_local_0) } else { Data_String_Common_null__sborrow_ascii::<false>(purs_local_0) }
+(purs_local_0 == "")
 }
 
 #[inline]

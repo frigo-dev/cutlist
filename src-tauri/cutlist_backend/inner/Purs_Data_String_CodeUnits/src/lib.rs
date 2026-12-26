@@ -58,20 +58,12 @@ use Purs_Unsafe_Coerce::*;
 fn Data_String_CodeUnits_stripPrefix__unboxed<const __PURUST_ASCII_0: bool>(mut purs_local_0: &str, mut purs_local_1: purust_core::PursString) -> std::option::Option<purust_core::PursString> {
 {
     let __purust_dr_val_purs_local_2 = Data_String_CodeUnits_splitAt((if __PURUST_ASCII_0 { purs_local_0.len() as i64 } else { purust_core::str_cu_length(purs_local_0) }), purs_local_1);
-    if let std::option::Option::Some(__purust_dr_purs_local_2) = purust_core::Record_after_before::borrow_from_value(&__purust_dr_val_purs_local_2) {
-        if (__purust_dr_purs_local_2.before.as_ref().unwrap().unwrap_string_ref() == purs_local_0) {
+    let mut __purust_dr_slow_purs_local_2: std::option::Option<Box<Record_after_before>> = std::option::Option::None;
+    let __purust_dr_purs_local_2: &Record_after_before = if let std::option::Option::Some(__r) = purust_core::Record_after_before::borrow_from_value(&__purust_dr_val_purs_local_2) { __r } else { __purust_dr_slow_purs_local_2 = std::option::Option::Some(__purust_dr_val_purs_local_2.clone().__purust_materialize_Record_after_before()); __purust_dr_slow_purs_local_2.as_deref().unwrap() };
+    if (__purust_dr_purs_local_2.before.as_ref().unwrap().unwrap_string_ref() == purs_local_0) {
         std::option::Option::Some((__purust_dr_purs_local_2.after.as_ref().unwrap().clone()).into_purs_string())
     } else {
         std::option::Option::None
-    }
-    } else {
-        let __purust_dr_slow_purs_local_2 = __purust_dr_val_purs_local_2.__purust_materialize_Record_after_before();
-        let __purust_dr_purs_local_2: &Record_after_before = &*__purust_dr_slow_purs_local_2;
-        if (__purust_dr_purs_local_2.before.as_ref().unwrap().unwrap_string_ref() == purs_local_0) {
-        std::option::Option::Some((__purust_dr_purs_local_2.after.as_ref().unwrap().clone()).into_purs_string())
-    } else {
-        std::option::Option::None
-    }
     }
 }
 }
@@ -91,29 +83,19 @@ pub fn Data_String_CodeUnits_stripPrefix(mut purs_local_0: purust_core::PursStri
     Data_String_CodeUnits_stripPrefix__sborrow(purs_local_0.as_str(), purs_local_1)
 }
 
-#[inline]
 fn Data_String_CodeUnits_stripSuffix__unboxed<const __PURUST_ASCII_0: bool>(mut purs_local_0: &str, mut purs_local_1: purust_core::PursString) -> std::option::Option<purust_core::PursString> {
 {
     let __purust_dr_val_purs_local_2 = Data_String_CodeUnits_splitAt(((((purs_local_1).cu_len()) as i32).wrapping_sub(((if __PURUST_ASCII_0 { purs_local_0.len() as i64 } else { purust_core::str_cu_length(purs_local_0) })) as i32) as i64), purs_local_1);
-    if let std::option::Option::Some(__purust_dr_purs_local_2) = purust_core::Record_after_before::borrow_from_value(&__purust_dr_val_purs_local_2) {
-        if (__purust_dr_purs_local_2.after.as_ref().unwrap().unwrap_string_ref() == purs_local_0) {
+    let mut __purust_dr_slow_purs_local_2: std::option::Option<Box<Record_after_before>> = std::option::Option::None;
+    let __purust_dr_purs_local_2: &Record_after_before = if let std::option::Option::Some(__r) = purust_core::Record_after_before::borrow_from_value(&__purust_dr_val_purs_local_2) { __r } else { __purust_dr_slow_purs_local_2 = std::option::Option::Some(__purust_dr_val_purs_local_2.clone().__purust_materialize_Record_after_before()); __purust_dr_slow_purs_local_2.as_deref().unwrap() };
+    if (__purust_dr_purs_local_2.after.as_ref().unwrap().unwrap_string_ref() == purs_local_0) {
         std::option::Option::Some((__purust_dr_purs_local_2.before.as_ref().unwrap().clone()).into_purs_string())
     } else {
         std::option::Option::None
-    }
-    } else {
-        let __purust_dr_slow_purs_local_2 = __purust_dr_val_purs_local_2.__purust_materialize_Record_after_before();
-        let __purust_dr_purs_local_2: &Record_after_before = &*__purust_dr_slow_purs_local_2;
-        if (__purust_dr_purs_local_2.after.as_ref().unwrap().unwrap_string_ref() == purs_local_0) {
-        std::option::Option::Some((__purust_dr_purs_local_2.before.as_ref().unwrap().clone()).into_purs_string())
-    } else {
-        std::option::Option::None
-    }
     }
 }
 }
 
-#[inline]
 pub fn Data_String_CodeUnits_stripSuffix__sborrow(mut purs_local_0: &str, mut purs_local_1: purust_core::PursString) -> perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> {
     { match (if purs_local_0.is_ascii() { Data_String_CodeUnits_stripSuffix__unboxed::<true>(purs_local_0, purs_local_1) } else { Data_String_CodeUnits_stripSuffix__unboxed::<false>(purs_local_0, purs_local_1) }) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(purust_core::Value::SharedString(__ub_v))), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
 }
@@ -129,7 +111,7 @@ pub fn Data_String_CodeUnits_stripSuffix(mut purs_local_0: purust_core::PursStri
 }
 
 #[inline]
-pub fn Data_String_CodeUnits_startsWith__sborrow_ascii<const __PURUST_ASCII_0: bool>(mut purs_local_0: &str, mut purs_local_1: purust_core::PursString) -> bool {
+fn Data_String_CodeUnits_startsWith__sborrow_ascii<const __PURUST_ASCII_0: bool>(mut purs_local_0: &str, mut purs_local_1: purust_core::PursString) -> bool {
 {
     let mut __purust_ch_purs_local_2_p0: &str = purs_local_0;
     {
@@ -155,7 +137,7 @@ pub fn Data_String_CodeUnits_startsWith(mut purs_local_0: purust_core::PursStrin
 }
 
 #[inline]
-pub fn Data_String_CodeUnits_endsWith__sborrow_ascii<const __PURUST_ASCII_0: bool>(mut purs_local_0: &str, mut purs_local_1: purust_core::PursString) -> bool {
+fn Data_String_CodeUnits_endsWith__sborrow_ascii<const __PURUST_ASCII_0: bool>(mut purs_local_0: &str, mut purs_local_1: purust_core::PursString) -> bool {
 {
     let mut __purust_ch_purs_local_2_p0: &str = purs_local_0;
     {
@@ -198,7 +180,7 @@ pub fn Data_String_CodeUnits_indexOf(mut a0: purust_core::PursString, mut a1: pu
 }
 
 #[inline]
-pub fn Data_String_CodeUnits_contains__sborrow_ascii(mut purs_local_0: &str, mut purs_local_2: &str, __purust_ascii_0: bool, __purust_ascii_1: bool) -> bool {
+fn Data_String_CodeUnits_contains__sborrow_ascii(mut purs_local_0: &str, mut purs_local_2: &str, __purust_ascii_0: bool, __purust_ascii_1: bool) -> bool {
 {
     if let std::option::Option::Some(__purust_opt_raw) = purust_core::purust_str_index_of_ascii_opt(purs_local_0, purs_local_2, __purust_ascii_1) {
         let mut __purust_opt_purs_local_3: i64 = __purust_opt_raw;

@@ -22,8 +22,11 @@ use Purs_Cutlist_Desktop_Disk::*;
 use Purs_Cutlist_Engine::*;
 use Purs_Cutlist_Export::*;
 use Purs_Cutlist_Format::*;
+use Purs_Cutlist_Pdf::*;
 use Purs_Cutlist_Render::*;
+use Purs_Cutlist_Render1D::*;
 use Purs_Cutlist_Solver::*;
+use Purs_Cutlist_Solver1D::*;
 use Purs_Cutlist_Types::*;
 use Purs_Data_Array::*;
 use Purs_Data_Array_NonEmpty_Internal::*;
@@ -79,6 +82,7 @@ use Purs_Data_Semigroup_Foldable::*;
 use Purs_Data_Semigroup_Traversable::*;
 use Purs_Data_Semiring::*;
 use Purs_Data_Show::*;
+use Purs_Data_String_CodePoints::*;
 use Purs_Data_String_CodeUnits::*;
 use Purs_Data_String_Common::*;
 use Purs_Data_String_Pattern::*;
@@ -196,11 +200,11 @@ pub fn Octo_Gen_WorkerRust___octo_pub_1(mut purs_local_0: std::sync::Arc<Vec<u8>
     } else {
         let mut purs_local_11 = (__purust_eff_val).into_purs_string();
         {
-    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_5.clone());
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_5.clone());
     if purust_core::fast_exn::has_pending() {
         purust_core::Value::Unit
     } else {
-        let mut purs_local_12 = (__purust_eff_val).into_int();
+        let mut purs_local_12 = (__purust_eff_val).into_purs_string();
         {
     let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_5.clone());
     if purust_core::fast_exn::has_pending() {
@@ -208,12 +212,20 @@ pub fn Octo_Gen_WorkerRust___octo_pub_1(mut purs_local_0: std::sync::Arc<Vec<u8>
     } else {
         let mut purs_local_13 = (__purust_eff_val).into_int();
         {
-    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_5);
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_5.clone());
     if purust_core::fast_exn::has_pending() {
         purust_core::Value::Unit
     } else {
         let mut purs_local_14 = (__purust_eff_val).into_int();
-        purust_core::Record_banding_canRotate_id_label_length_qty_width::into_value(Record_banding_canRotate_id_label_length_qty_width { banding: { let __ub_v = purs_local_8_s1; if let std::option::Option::Some(__ub_r) = purust_core::Record_bottom_left_right_top::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_bottom_left_right_top() } }, canRotate: purs_local_9_s1, id: Some(purust_core::Value::SharedString(purs_local_10_s1)), label: Some(purust_core::Value::SharedString(purs_local_11)), length: ((purs_local_12) as i32), qty: ((purs_local_13) as i32), width: ((purs_local_14) as i32), ..Default::default() })
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_5);
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_15 = (__purust_eff_val).into_int();
+        purust_core::Record_banding_canRotate_grain_id_label_length_qty_width::into_value(Record_banding_canRotate_grain_id_label_length_qty_width { banding: { let __ub_v = purs_local_8_s1; if let std::option::Option::Some(__ub_r) = purust_core::Record_bottom_left_right_top::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_bottom_left_right_top() } }, canRotate: purs_local_9_s1, grain: Some(purust_core::Value::SharedString(purs_local_10_s1)), id: Some(purust_core::Value::SharedString(purs_local_11)), label: Some(purust_core::Value::SharedString(purs_local_12)), length: ((purs_local_13) as i32), qty: ((purs_local_14) as i32), width: ((purs_local_15) as i32), ..Default::default() })
+    }
+}
     }
 }
     }
@@ -357,7 +369,7 @@ pub fn Octo_Gen_WorkerRust___octo_pub_1(mut purs_local_0: std::sync::Arc<Vec<u8>
     if purust_core::fast_exn::has_pending() {
         purust_core::Value::Unit
     } else {
-        let mut purs_local_15 = (__purust_eff_val).into_bool();
+        let mut purs_local_15_s1 = (__purust_eff_val).into_bool();
         {
     let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_10_s4.clone());
     if purust_core::fast_exn::has_pending() {
@@ -382,7 +394,7 @@ pub fn Octo_Gen_WorkerRust___octo_pub_1(mut purs_local_0: std::sync::Arc<Vec<u8>
         purust_core::Value::Unit
     } else {
         let mut purs_local_19 = (__purust_eff_val).into_int();
-        purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::into_value(Record_cost_hasGrain_id_isOffcut_label_length_qty_width { cost: purs_local_12_s2, hasGrain: purs_local_13_s1, id: Some(purust_core::Value::SharedString(purs_local_14_s1)), isOffcut: purs_local_15, label: Some(purust_core::Value::SharedString(purs_local_16)), length: ((purs_local_17) as i32), qty: Some(crate::mk_int(purs_local_18)), width: ((purs_local_19) as i32), ..Default::default() })
+        purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::into_value(Record_cost_hasGrain_id_isOffcut_label_length_qty_width { cost: purs_local_12_s2, hasGrain: purs_local_13_s1, id: Some(purust_core::Value::SharedString(purs_local_14_s1)), isOffcut: purs_local_15_s1, label: Some(purust_core::Value::SharedString(purs_local_16)), length: ((purs_local_17) as i32), qty: Some(crate::mk_int(purs_local_18)), width: ((purs_local_19) as i32), ..Default::default() })
     }
 }
     }
@@ -597,13 +609,13 @@ pub fn Octo_Gen_WorkerRust___octo_pub_1(mut purs_local_0: std::sync::Arc<Vec<u8>
         purust_core::Value::Unit
     } else {
         Octo_Wire_writeArray__eff(purs_local_10_s6.clone(), purust_core::Func2::Static(|mut _a0: std::sync::Arc<Purs_Octo_Runtime::Writer>, mut _a1: crate::UnknownType| -> crate::UnknownType {
-    let mut purs_local_15_s1 = _a0;
+    let mut purs_local_15_s2 = _a0;
     let mut purs_local_16_s1 = _a1;
     {
     purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
     _u.drop_fast();
-// FREEVARS: purs_local_15_s1, purs_local_16_s1
-    let mut purs_local_15_s1 = purs_local_15_s1.clone();
+// FREEVARS: purs_local_15_s2, purs_local_16_s1
+    let mut purs_local_15_s2 = purs_local_15_s2.clone();
     let mut purs_local_16_s1 = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::clone_if_value(&purs_local_16_s1).unwrap_or_else(|| purs_local_16_s1.clone());
         {
     ({
@@ -616,71 +628,71 @@ pub fn Octo_Gen_WorkerRust___octo_pub_1(mut purs_local_0: std::sync::Arc<Vec<u8>
     ({
     ({
     ({
-    (Octo_Runtime_writeString__eff(purs_local_15_s1.clone(), ({ let __rb = &(purs_local_16_s1); if let std::option::Option::Some(__rr) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb) { __rr.fenceText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("fenceText") } }).into_purs_string())).drop_fast();
+    (Octo_Runtime_writeString__eff(purs_local_15_s2.clone(), ({ let __rb = &(purs_local_16_s1); if let std::option::Option::Some(__rr) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb) { __rr.fenceText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("fenceText") } }).into_purs_string())).drop_fast();
     if purust_core::fast_exn::has_pending() {
         purust_core::Value::Unit
     } else {
-        Octo_Runtime_writeString__eff(purs_local_15_s1.clone(), ({ let __rb = &(purs_local_16_s1); if let std::option::Option::Some(__rr) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb) { __rr.highlightOverlay.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("highlightOverlay") } }).into_purs_string())
+        Octo_Runtime_writeString__eff(purs_local_15_s2.clone(), ({ let __rb = &(purs_local_16_s1); if let std::option::Option::Some(__rr) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb) { __rr.highlightOverlay.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("highlightOverlay") } }).into_purs_string())
     }
 }).drop_fast();
     if purust_core::fast_exn::has_pending() {
         purust_core::Value::Unit
     } else {
-        Octo_Runtime_writeI32__eff(purs_local_15_s1.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_16_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb0) { ((__rr0.index) as i64) } else { (__rb0.__purust_borrow_index_slow()).unwrap_int() } }))
+        Octo_Runtime_writeI32__eff(purs_local_15_s2.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_16_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb0) { ((__rr0.index) as i64) } else { (__rb0.__purust_borrow_index_slow()).unwrap_int() } }))
     }
 }).drop_fast();
     if purust_core::fast_exn::has_pending() {
         purust_core::Value::Unit
     } else {
-        Octo_Runtime_writeBool__eff(purs_local_15_s1.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_16_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb0) { __rr0.isTrim } else { (__rb0.__purust_borrow_isTrim_slow()).unwrap_bool() } }))
+        Octo_Runtime_writeBool__eff(purs_local_15_s2.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_16_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb0) { __rr0.isTrim } else { (__rb0.__purust_borrow_isTrim_slow()).unwrap_bool() } }))
     }
 }).drop_fast();
     if purust_core::fast_exn::has_pending() {
         purust_core::Value::Unit
     } else {
-        Octo_Runtime_writeI32__eff(purs_local_15_s1.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_16_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb0) { ((__rr0.measureFromEdge) as i64) } else { (__rb0.__purust_borrow_measureFromEdge_slow()).unwrap_int() } }))
+        Octo_Runtime_writeI32__eff(purs_local_15_s2.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_16_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb0) { ((__rr0.measureFromEdge) as i64) } else { (__rb0.__purust_borrow_measureFromEdge_slow()).unwrap_int() } }))
     }
 }).drop_fast();
     if purust_core::fast_exn::has_pending() {
         purust_core::Value::Unit
     } else {
-        Octo_Runtime_writeString__eff(purs_local_15_s1.clone(), ({ let __rb = &(purs_local_16_s1); if let std::option::Option::Some(__rr) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb) { __rr.orientation.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("orientation") } }).into_purs_string())
+        Octo_Runtime_writeString__eff(purs_local_15_s2.clone(), ({ let __rb = &(purs_local_16_s1); if let std::option::Option::Some(__rr) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb) { __rr.orientation.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("orientation") } }).into_purs_string())
     }
 }).drop_fast();
     if purust_core::fast_exn::has_pending() {
         purust_core::Value::Unit
     } else {
-        Octo_Runtime_writeI32__eff(purs_local_15_s1.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_16_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb0) { ((__rr0.position) as i64) } else { (__rb0.__purust_borrow_position_slow()).unwrap_int() } }))
+        Octo_Runtime_writeI32__eff(purs_local_15_s2.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_16_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb0) { ((__rr0.position) as i64) } else { (__rb0.__purust_borrow_position_slow()).unwrap_int() } }))
     }
 }).drop_fast();
     if purust_core::fast_exn::has_pending() {
         purust_core::Value::Unit
     } else {
-        Octo_Runtime_writeString__eff(purs_local_15_s1.clone(), ({ let __rb = &(purs_local_16_s1); if let std::option::Option::Some(__rr) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb) { __rr.positionText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("positionText") } }).into_purs_string())
+        Octo_Runtime_writeString__eff(purs_local_15_s2.clone(), ({ let __rb = &(purs_local_16_s1); if let std::option::Option::Some(__rr) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb) { __rr.positionText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("positionText") } }).into_purs_string())
     }
 }).drop_fast();
     if purust_core::fast_exn::has_pending() {
         purust_core::Value::Unit
     } else {
-        Octo_Runtime_writeString__eff(purs_local_15_s1.clone(), ({ let __rb = &(purs_local_16_s1); if let std::option::Option::Some(__rr) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb) { __rr.regionText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("regionText") } }).into_purs_string())
+        Octo_Runtime_writeString__eff(purs_local_15_s2.clone(), ({ let __rb = &(purs_local_16_s1); if let std::option::Option::Some(__rr) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb) { __rr.regionText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("regionText") } }).into_purs_string())
     }
 }).drop_fast();
     if purust_core::fast_exn::has_pending() {
         purust_core::Value::Unit
     } else {
-        Octo_Runtime_writeI32__eff(purs_local_15_s1.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_16_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb0) { ((__rr0.seqNum) as i64) } else { (__rb0.__purust_borrow_seqNum_slow()).unwrap_int() } }))
+        Octo_Runtime_writeI32__eff(purs_local_15_s2.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_16_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb0) { ((__rr0.seqNum) as i64) } else { (__rb0.__purust_borrow_seqNum_slow()).unwrap_int() } }))
     }
 }).drop_fast();
     if purust_core::fast_exn::has_pending() {
         purust_core::Value::Unit
     } else {
-        Octo_Runtime_writeI32__eff(purs_local_15_s1.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_16_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb0) { ((__rr0.span) as i64) } else { (__rb0.__purust_borrow_span_slow()).unwrap_int() } }))
+        Octo_Runtime_writeI32__eff(purs_local_15_s2.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_16_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::borrow_from_value(__rb0) { ((__rr0.span) as i64) } else { (__rb0.__purust_borrow_span_slow()).unwrap_int() } }))
     }
 }).drop_fast();
     if purust_core::fast_exn::has_pending() {
         purust_core::Value::Unit
     } else {
-        Octo_Runtime_writeString__eff(purs_local_15_s1, ({ let mut __purust_dm = purs_local_16_s1; match purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::try_unique_mut_in_value(&mut __purust_dm) { std::option::Option::Some(std::result::Result::Ok(__rm)) => std::mem::replace(&mut __rm.spanText, std::option::Option::Some(purust_core::Value::Unit)).unwrap(), std::option::Option::Some(std::result::Result::Err(__rr)) => __rr.spanText.as_ref().unwrap().clone(), std::option::Option::None => __purust_dm.__purust_dyn_get_slow("spanText") } }).into_purs_string())
+        Octo_Runtime_writeString__eff(purs_local_15_s2, ({ let mut __purust_dm = purs_local_16_s1; match purust_core::Record_fenceText_highlightOverlay_index_isTrim_measureFromEdge_orientation_position_positionText_regionText_seqNum_span_spanText::try_unique_mut_in_value(&mut __purust_dm) { std::option::Option::Some(std::result::Result::Ok(__rm)) => std::mem::replace(&mut __rm.spanText, std::option::Option::Some(purust_core::Value::Unit)).unwrap(), std::option::Option::Some(std::result::Result::Err(__rr)) => __rr.spanText.as_ref().unwrap().clone(), std::option::Option::None => __purust_dm.__purust_dyn_get_slow("spanText") } }).into_purs_string())
     }
 }
     })))
@@ -1053,6 +1065,1280 @@ pub fn Octo_Gen_WorkerRust___octo_pub_2(mut purs_local_0: std::sync::Arc<Vec<u8>
     let mut purs_local_2 = purs_local_2.clone();
     let mut purs_local_3 = purs_local_3.clone();
         {
+    let __purust_eff_val = (&(purs_local_2)).call_effect_ref();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_4 = (__purust_eff_val).into_class_shared::<Purs_Octo_Runtime::Reader>();
+        {
+    let __purust_eff_val = Octo_Wire_readArray__eff(purs_local_4.clone(), purust_core::Func1::Static(|mut _a0: std::sync::Arc<Purs_Octo_Runtime::Reader>| -> crate::UnknownType {
+    let mut purs_local_5 = _a0;
+    {
+    purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
+    _u.drop_fast();
+// FREEVARS: purs_local_5
+    let mut purs_local_5 = purs_local_5.clone();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_5.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_7 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_5.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_8 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_5.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_9 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_5);
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_10 = (__purust_eff_val).into_int();
+        purust_core::Record_id_label_length_qty::into_value(Record_id_label_length_qty { id: Some(purust_core::Value::SharedString(purs_local_7)), label: Some(purust_core::Value::SharedString(purs_local_8)), length: ((purs_local_9) as i32), qty: ((purs_local_10) as i32), ..Default::default() })
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    })))
+}
+} as fn(std::sync::Arc<Purs_Octo_Runtime::Reader>) -> crate::UnknownType));
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_5_s1 = __purust_eff_val;
+        {
+    let __purust_eff_val = {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_6_s1 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_7_s1 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_8_s1 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_9_s1 = (__purust_eff_val).into_bool();
+        purust_core::Record_kerf_minOffcutDim_trim_trimOffcuts::into_value(Record_kerf_minOffcutDim_trim_trimOffcuts { kerf: ((purs_local_6_s1) as i32), minOffcutDim: ((purs_local_7_s1) as i32), trim: ((purs_local_8_s1) as i32), trimOffcuts: purs_local_9_s1, ..Default::default() })
+    }
+}
+    }
+}
+    }
+};
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_7_s2 = __purust_eff_val;
+        {
+    let __purust_eff_val = Octo_Wire_readArray__eff(purs_local_4.clone(), purust_core::Func1::Static(|mut _a0: std::sync::Arc<Purs_Octo_Runtime::Reader>| -> crate::UnknownType {
+    let mut purs_local_8_s2 = _a0;
+    {
+    purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
+    _u.drop_fast();
+// FREEVARS: purs_local_8_s2
+    let mut purs_local_8_s2 = purs_local_8_s2.clone();
+        {
+    let __purust_eff_val = Octo_Runtime_readF64__eff(purs_local_8_s2.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_10_s1 = (__purust_eff_val).into_number();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_8_s2.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_11 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_8_s2.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_12 = (__purust_eff_val).into_bool();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_8_s2.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_13 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_8_s2.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_14 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_8_s2);
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_15 = (__purust_eff_val).into_int();
+        purust_core::Record_cost_id_isOffcut_label_length_qty::into_value(Record_cost_id_isOffcut_label_length_qty { cost: purs_local_10_s1, id: Some(purust_core::Value::SharedString(purs_local_11)), isOffcut: purs_local_12, label: Some(purust_core::Value::SharedString(purs_local_13)), length: ((purs_local_14) as i32), qty: ((purs_local_15) as i32), ..Default::default() })
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    })))
+}
+} as fn(std::sync::Arc<Purs_Octo_Runtime::Reader>) -> crate::UnknownType));
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_8_s3 = __purust_eff_val;
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_9_s3 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_4);
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_10_s2 = (__purust_eff_val).into_purs_string();
+        purust_core::Record_parts_settings_stocks_trimPrefix_unit::into_value(Record_parts_settings_stocks_trimPrefix_unit { parts: Some(purs_local_5_s1), settings: { let __ub_v = purs_local_7_s2; if let std::option::Option::Some(__ub_r) = purust_core::Record_kerf_minOffcutDim_trim_trimOffcuts::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_kerf_minOffcutDim_trim_trimOffcuts() } }, stocks: Some(purs_local_8_s3), trimPrefix: Some(purust_core::Value::SharedString(purs_local_9_s3)), unit: Some(purust_core::Value::SharedString(purs_local_10_s2)), ..Default::default() })
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+};
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_6_s2 = __purust_eff_val;
+        {
+    let mut purs_local_7_s3: (crate::UnknownType, crate::UnknownType, purust_core::PursString, crate::UnknownType) = Cutlist_Engine_computePlan1DJs__xunboxed(purs_local_6_s2);
+    {
+    let __purust_eff_val = (&(Octo_Runtime_newWriter())).call_effect_ref();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_8_s4 = (__purust_eff_val).into_class_shared::<Purs_Octo_Runtime::Writer>();
+        {
+    let __purust_eff_val = {
+    ({
+    ({
+    ({
+    (Octo_Wire_writeArray__eff(purs_local_8_s4.clone(), purust_core::Func2::Static(|mut _a0: std::sync::Arc<Purs_Octo_Runtime::Writer>, mut _a1: crate::UnknownType| -> crate::UnknownType {
+    let mut purs_local_9_s4 = _a0;
+    let mut purs_local_10_s3 = _a1;
+    {
+    purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
+    _u.drop_fast();
+// FREEVARS: purs_local_10_s3, purs_local_9_s4
+    let mut purs_local_10_s3 = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::clone_if_value(&purs_local_10_s3).unwrap_or_else(|| purs_local_10_s3.clone());
+    let mut purs_local_9_s4 = purs_local_9_s4.clone();
+        {
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    (Octo_Runtime_writeI32__eff(purs_local_9_s4.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_10_s3); if let std::option::Option::Some(__rr0) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb0) { ((__rr0.barIndex) as i64) } else { (__rb0.__purust_borrow_barIndex_slow()).unwrap_int() } }))).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeF64__eff(purs_local_9_s4.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_10_s3); if let std::option::Option::Some(__rr0) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb0) { __rr0.cost } else { (__rb0.__purust_borrow_cost_slow()).unwrap_number() } }))
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_9_s4.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_10_s3); if let std::option::Option::Some(__rr0) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb0) { ((__rr0.cutCount) as i64) } else { (__rb0.__purust_borrow_cutCount_slow()).unwrap_int() } }))
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Wire_writeArray__eff(purs_local_9_s4.clone(), purust_core::Func2::Static(|mut _a0: std::sync::Arc<Purs_Octo_Runtime::Writer>, mut _a1: crate::UnknownType| -> crate::UnknownType {
+    let mut purs_local_14_s1 = _a0;
+    let mut purs_local_15_s1 = _a1;
+    {
+    purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
+    _u.drop_fast();
+// FREEVARS: purs_local_14_s1, purs_local_15_s1
+    let mut purs_local_14_s1 = purs_local_14_s1.clone();
+    let mut purs_local_15_s1 = purust_core::Record_index_isTrim_label_measure_measureText_position_positionText_seqNum::clone_if_value(&purs_local_15_s1).unwrap_or_else(|| purs_local_15_s1.clone());
+        {
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    (Octo_Runtime_writeI32__eff(purs_local_14_s1.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_15_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_index_isTrim_label_measure_measureText_position_positionText_seqNum::borrow_from_value(__rb0) { ((__rr0.index) as i64) } else { (__rb0.__purust_borrow_index_slow()).unwrap_int() } }))).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeBool__eff(purs_local_14_s1.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_15_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_index_isTrim_label_measure_measureText_position_positionText_seqNum::borrow_from_value(__rb0) { __rr0.isTrim } else { (__rb0.__purust_borrow_isTrim_slow()).unwrap_bool() } }))
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_14_s1.clone(), ({ let __rb = &(purs_local_15_s1); if let std::option::Option::Some(__rr) = purust_core::Record_index_isTrim_label_measure_measureText_position_positionText_seqNum::borrow_from_value(__rb) { __rr.label.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("label") } }).into_purs_string())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_14_s1.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_15_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_index_isTrim_label_measure_measureText_position_positionText_seqNum::borrow_from_value(__rb0) { ((__rr0.measure) as i64) } else { (__rb0.__purust_borrow_measure_slow()).unwrap_int() } }))
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_14_s1.clone(), ({ let __rb = &(purs_local_15_s1); if let std::option::Option::Some(__rr) = purust_core::Record_index_isTrim_label_measure_measureText_position_positionText_seqNum::borrow_from_value(__rb) { __rr.measureText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("measureText") } }).into_purs_string())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_14_s1.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_15_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_index_isTrim_label_measure_measureText_position_positionText_seqNum::borrow_from_value(__rb0) { ((__rr0.position) as i64) } else { (__rb0.__purust_borrow_position_slow()).unwrap_int() } }))
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_14_s1.clone(), ({ let __rb = &(purs_local_15_s1); if let std::option::Option::Some(__rr) = purust_core::Record_index_isTrim_label_measure_measureText_position_positionText_seqNum::borrow_from_value(__rb) { __rr.positionText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("positionText") } }).into_purs_string())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_14_s1, /* purust record: direct scalar */({ let __rb0 = &(purs_local_15_s1); if let std::option::Option::Some(__rr0) = purust_core::Record_index_isTrim_label_measure_measureText_position_positionText_seqNum::borrow_from_value(__rb0) { ((__rr0.seqNum) as i64) } else { (__rb0.__purust_borrow_seqNum_slow()).unwrap_int() } }))
+    }
+}
+    })))
+}
+} as fn(std::sync::Arc<Purs_Octo_Runtime::Writer>, crate::UnknownType) -> crate::UnknownType), { let __rb = &(purs_local_10_s3); if let std::option::Option::Some(__rr) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb) { __rr.cuts.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("cuts") } })
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_9_s4.clone(), ({ let __rb = &(purs_local_10_s3); if let std::option::Option::Some(__rr) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb) { __rr.dimText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("dimText") } }).into_purs_string())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeF64__eff(purs_local_9_s4.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_10_s3); if let std::option::Option::Some(__rr0) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb0) { __rr0.efficiencyPct } else { (__rb0.__purust_borrow_efficiencyPct_slow()).unwrap_number() } }))
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_9_s4.clone(), ({ let __rb = &(purs_local_10_s3); if let std::option::Option::Some(__rr) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb) { __rr.efficiencyText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("efficiencyText") } }).into_purs_string())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeBool__eff(purs_local_9_s4.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_10_s3); if let std::option::Option::Some(__rr0) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb0) { __rr0.isOffcut } else { (__rb0.__purust_borrow_isOffcut_slow()).unwrap_bool() } }))
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_9_s4.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_10_s3); if let std::option::Option::Some(__rr0) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb0) { ((__rr0.leftover) as i64) } else { (__rb0.__purust_borrow_leftover_slow()).unwrap_int() } }))
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_9_s4.clone(), ({ let __rb = &(purs_local_10_s3); if let std::option::Option::Some(__rr) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb) { __rr.leftoverText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("leftoverText") } }).into_purs_string())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_9_s4.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_10_s3); if let std::option::Option::Some(__rr0) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }))
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_9_s4.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_10_s3); if let std::option::Option::Some(__rr0) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb0) { ((__rr0.partCount) as i64) } else { (__rb0.__purust_borrow_partCount_slow()).unwrap_int() } }))
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Wire_writeArray__eff(purs_local_9_s4.clone(), purust_core::Func2::Static(|mut _a0: std::sync::Arc<Purs_Octo_Runtime::Writer>, mut _a1: crate::UnknownType| -> crate::UnknownType {
+    let mut purs_local_23_s1 = _a0;
+    let mut purs_local_24_s7 = _a1;
+    {
+    purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
+    _u.drop_fast();
+// FREEVARS: purs_local_23_s1, purs_local_24_s7
+    let mut purs_local_23_s1 = purs_local_23_s1.clone();
+    let mut purs_local_24_s7 = purust_core::Record_dimText_instanceIndex_label_length_partId_start::clone_if_value(&purs_local_24_s7).unwrap_or_else(|| purs_local_24_s7.clone());
+        {
+    ({
+    ({
+    ({
+    ({
+    (Octo_Runtime_writeString__eff(purs_local_23_s1.clone(), ({ let __rb = &(purs_local_24_s7); if let std::option::Option::Some(__rr) = purust_core::Record_dimText_instanceIndex_label_length_partId_start::borrow_from_value(__rb) { __rr.dimText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("dimText") } }).into_purs_string())).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_23_s1.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_24_s7); if let std::option::Option::Some(__rr0) = purust_core::Record_dimText_instanceIndex_label_length_partId_start::borrow_from_value(__rb0) { ((__rr0.instanceIndex) as i64) } else { (__rb0.__purust_borrow_instanceIndex_slow()).unwrap_int() } }))
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_23_s1.clone(), ({ let __rb = &(purs_local_24_s7); if let std::option::Option::Some(__rr) = purust_core::Record_dimText_instanceIndex_label_length_partId_start::borrow_from_value(__rb) { __rr.label.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("label") } }).into_purs_string())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_23_s1.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_24_s7); if let std::option::Option::Some(__rr0) = purust_core::Record_dimText_instanceIndex_label_length_partId_start::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }))
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_23_s1.clone(), ({ let __rb = &(purs_local_24_s7); if let std::option::Option::Some(__rr) = purust_core::Record_dimText_instanceIndex_label_length_partId_start::borrow_from_value(__rb) { __rr.partId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("partId") } }).into_purs_string())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_23_s1, /* purust record: direct scalar */({ let __rb0 = &(purs_local_24_s7); if let std::option::Option::Some(__rr0) = purust_core::Record_dimText_instanceIndex_label_length_partId_start::borrow_from_value(__rb0) { ((__rr0.start) as i64) } else { (__rb0.__purust_borrow_start_slow()).unwrap_int() } }))
+    }
+}
+    })))
+}
+} as fn(std::sync::Arc<Purs_Octo_Runtime::Writer>, crate::UnknownType) -> crate::UnknownType), { let __rb = &(purs_local_10_s3); if let std::option::Option::Some(__rr) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb) { __rr.parts.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("parts") } })
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeBool__eff(purs_local_9_s4.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_10_s3); if let std::option::Option::Some(__rr0) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb0) { __rr0.reusable } else { (__rb0.__purust_borrow_reusable_slow()).unwrap_bool() } }))
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_9_s4.clone(), ({ let __rb = &(purs_local_10_s3); if let std::option::Option::Some(__rr) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb) { __rr.stockId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("stockId") } }).into_purs_string())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_9_s4.clone(), ({ let __rb = &(purs_local_10_s3); if let std::option::Option::Some(__rr) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb) { __rr.stockLabel.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("stockLabel") } }).into_purs_string())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_9_s4.clone(), ({ let __rb = &(purs_local_10_s3); if let std::option::Option::Some(__rr) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb) { __rr.svg.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("svg") } }).into_purs_string())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_9_s4, /* purust record: direct scalar */({ let __rb0 = &(purs_local_10_s3); if let std::option::Option::Some(__rr0) = purust_core::Record_barIndex_cost_cutCount_cuts_dimText_efficiencyPct_efficiencyText_isOffcut_leftover_leftoverText_length_partCount_parts_reusable_stockId_stockLabel_svg_trim::borrow_from_value(__rb0) { ((__rr0.trim) as i64) } else { (__rb0.__purust_borrow_trim_slow()).unwrap_int() } }))
+    }
+}
+    })))
+}
+} as fn(std::sync::Arc<Purs_Octo_Runtime::Writer>, crate::UnknownType) -> crate::UnknownType), (purs_local_7_s3.0).clone())).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        {
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    ({
+    (Octo_Runtime_writeI32__eff(purs_local_8_s4.clone(), /* purust record: borrowed unboxed scalar */((&(purs_local_7_s3.1)).__purust_borrow_barsUsed()).unwrap_int())).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeF64__eff(purs_local_8_s4.clone(), /* purust record: borrowed unboxed scalar */((&(purs_local_7_s3.1)).__purust_borrow_efficiencyPct()).unwrap_number())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_8_s4.clone(), ({ let __rb = &((purs_local_7_s3.1).clone()); if let std::option::Option::Some(__rr) = purust_core::Record_barsUsed_efficiencyPct_efficiencyText_freshBarsUsed_offcutsUsed_reusableOffcutText_totalCost_totalCostText_totalCutCount_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_usedLengthText_wasteLengthText::borrow_from_value(__rb) { __rr.efficiencyText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("efficiencyText") } }).into_purs_string())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_8_s4.clone(), /* purust record: borrowed unboxed scalar */((&(purs_local_7_s3.1)).__purust_borrow_freshBarsUsed()).unwrap_int())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_8_s4.clone(), /* purust record: borrowed unboxed scalar */((&(purs_local_7_s3.1)).__purust_borrow_offcutsUsed()).unwrap_int())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_8_s4.clone(), ({ let __rb = &((purs_local_7_s3.1).clone()); if let std::option::Option::Some(__rr) = purust_core::Record_barsUsed_efficiencyPct_efficiencyText_freshBarsUsed_offcutsUsed_reusableOffcutText_totalCost_totalCostText_totalCutCount_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_usedLengthText_wasteLengthText::borrow_from_value(__rb) { __rr.reusableOffcutText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("reusableOffcutText") } }).into_purs_string())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeF64__eff(purs_local_8_s4.clone(), /* purust record: borrowed unboxed scalar */((&(purs_local_7_s3.1)).__purust_borrow_totalCost()).unwrap_number())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_8_s4.clone(), ({ let __rb = &((purs_local_7_s3.1).clone()); if let std::option::Option::Some(__rr) = purust_core::Record_barsUsed_efficiencyPct_efficiencyText_freshBarsUsed_offcutsUsed_reusableOffcutText_totalCost_totalCostText_totalCutCount_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_usedLengthText_wasteLengthText::borrow_from_value(__rb) { __rr.totalCostText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("totalCostText") } }).into_purs_string())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_8_s4.clone(), /* purust record: borrowed unboxed scalar */((&(purs_local_7_s3.1)).__purust_borrow_totalCutCount()).unwrap_int())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_8_s4.clone(), /* purust record: borrowed unboxed scalar */((&(purs_local_7_s3.1)).__purust_borrow_totalPartsPlaced()).unwrap_int())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_8_s4.clone(), /* purust record: borrowed unboxed scalar */((&(purs_local_7_s3.1)).__purust_borrow_totalPartsRequested()).unwrap_int())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_8_s4.clone(), /* purust record: borrowed unboxed scalar */((&(purs_local_7_s3.1)).__purust_borrow_totalPartsUnplaced()).unwrap_int())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_8_s4.clone(), ({ let __rb = &((purs_local_7_s3.1).clone()); if let std::option::Option::Some(__rr) = purust_core::Record_barsUsed_efficiencyPct_efficiencyText_freshBarsUsed_offcutsUsed_reusableOffcutText_totalCost_totalCostText_totalCutCount_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_usedLengthText_wasteLengthText::borrow_from_value(__rb) { __rr.usedLengthText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("usedLengthText") } }).into_purs_string())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_8_s4.clone(), ({ let __rb = &((purs_local_7_s3.1).clone()); if let std::option::Option::Some(__rr) = purust_core::Record_barsUsed_efficiencyPct_efficiencyText_freshBarsUsed_offcutsUsed_reusableOffcutText_totalCost_totalCostText_totalCutCount_totalPartsPlaced_totalPartsRequested_totalPartsUnplaced_usedLengthText_wasteLengthText::borrow_from_value(__rb) { __rr.wasteLengthText.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("wasteLengthText") } }).into_purs_string())
+    }
+}
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_8_s4.clone(), (purs_local_7_s3.2).clone())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Wire_writeArray__eff(purs_local_8_s4.clone(), purust_core::Func2::Static(|mut _a0: std::sync::Arc<Purs_Octo_Runtime::Writer>, mut _a1: crate::UnknownType| -> crate::UnknownType {
+    let mut purs_local_10_s17 = _a0;
+    let mut purs_local_11_s2 = _a1;
+    {
+    purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
+    _u.drop_fast();
+// FREEVARS: purs_local_10_s17, purs_local_11_s2
+    let mut purs_local_10_s17 = purs_local_10_s17.clone();
+    let mut purs_local_11_s2 = purust_core::Record_label_length_partId_qty_reason::clone_if_value(&purs_local_11_s2).unwrap_or_else(|| purs_local_11_s2.clone());
+        {
+    ({
+    ({
+    ({
+    (Octo_Runtime_writeString__eff(purs_local_10_s17.clone(), ({ let __rb = &(purs_local_11_s2); if let std::option::Option::Some(__rr) = purust_core::Record_label_length_partId_qty_reason::borrow_from_value(__rb) { __rr.label.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("label") } }).into_purs_string())).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_10_s17.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_11_s2); if let std::option::Option::Some(__rr0) = purust_core::Record_label_length_partId_qty_reason::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }))
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_10_s17.clone(), ({ let __rb = &(purs_local_11_s2); if let std::option::Option::Some(__rr) = purust_core::Record_label_length_partId_qty_reason::borrow_from_value(__rb) { __rr.partId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("partId") } }).into_purs_string())
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeI32__eff(purs_local_10_s17.clone(), /* purust record: direct scalar */({ let __rb0 = &(purs_local_11_s2); if let std::option::Option::Some(__rr0) = purust_core::Record_label_length_partId_qty_reason::borrow_from_value(__rb0) { ((__rr0.qty) as i64) } else { (__rb0.__purust_borrow_qty_slow()).unwrap_int() } }))
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        Octo_Runtime_writeString__eff(purs_local_10_s17, ({ let mut __purust_dm = purs_local_11_s2; match purust_core::Record_label_length_partId_qty_reason::try_unique_mut_in_value(&mut __purust_dm) { std::option::Option::Some(std::result::Result::Ok(__rm)) => std::mem::replace(&mut __rm.reason, std::option::Option::Some(purust_core::Value::Unit)).unwrap(), std::option::Option::Some(std::result::Result::Err(__rr)) => __rr.reason.as_ref().unwrap().clone(), std::option::Option::None => __purust_dm.__purust_dyn_get_slow("reason") } }).into_purs_string())
+    }
+}
+    })))
+}
+} as fn(std::sync::Arc<Purs_Octo_Runtime::Writer>, crate::UnknownType) -> crate::UnknownType), (purs_local_7_s3.3))
+    }
+}).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        {
+    let __purust_eff_val = Octo_Runtime_finishWriter__eff(purs_local_8_s4);
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_10_s18 = (__purust_eff_val).into_bytes();
+        Octo_Runtime_replyOk__eff(purs_local_1, purs_local_10_s18)
+    }
+}
+    }
+};
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_9_s9 = (__purust_eff_val).into_unit();
+        (&((purs_local_3).invoke(purust_core::adt_new(Purs_Data_Either::Either::Right(crate::mk_unit(purs_local_9_s9)))))).call_effect_ref()
+    }
+}
+    }
+}
+}
+    }
+}
+    }
+}
+    }
+}
+    })))
+}
+}))))
+}
+}
+
+pub fn Octo_Gen_WorkerRust___octo_pub_3(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
+{
+    let mut purs_local_2 = Octo_Runtime_newReader(purs_local_0);
+    purust_core::adt_new(Purs_Octo::On::On(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
+    let mut purs_local_3 = _a0;
+    {
+    let mut purs_local_1 = purs_local_1.clone();
+    let mut purs_local_2 = purs_local_2.clone();
+    purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
+    _u.drop_fast();
+// FREEVARS: purs_local_1, purs_local_2, purs_local_3
+    let mut purs_local_1 = purs_local_1.clone();
+    let mut purs_local_2 = purs_local_2.clone();
+    let mut purs_local_3 = purs_local_3.clone();
+        {
+    let __purust_eff_val = (&(purs_local_2)).call_effect_ref();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_4 = (__purust_eff_val).into_class_shared::<Purs_Octo_Runtime::Reader>();
+        {
+    let __purust_eff_val = Octo_Wire_readArray__eff(purs_local_4.clone(), purust_core::Func1::Static(|mut _a0: std::sync::Arc<Purs_Octo_Runtime::Reader>| -> crate::UnknownType {
+    let mut purs_local_5 = _a0;
+    {
+    purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
+    _u.drop_fast();
+// FREEVARS: purs_local_5
+    let mut purs_local_5 = purs_local_5.clone();
+        {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_5.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_7 = (__purust_eff_val).into_bool();
+        {
+    let __purust_eff_val = {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_5.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_8 = (__purust_eff_val).into_bool();
+        {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_5.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_9 = (__purust_eff_val).into_bool();
+        {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_5.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_10 = (__purust_eff_val).into_bool();
+        purust_core::Record_bottom_left_right_top::into_value(Record_bottom_left_right_top { bottom: purs_local_7, left: purs_local_8, right: purs_local_9, top: purs_local_10, ..Default::default() })
+    }
+}
+    }
+}
+    }
+};
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_8_s1 = __purust_eff_val;
+        {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_5.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_9_s1 = (__purust_eff_val).into_bool();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_5.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_10_s1 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_5.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_11 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_5.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_12 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_5.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_13 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_5.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_14 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_5);
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_15 = (__purust_eff_val).into_int();
+        purust_core::Record_banding_canRotate_grain_id_label_length_qty_width::into_value(Record_banding_canRotate_grain_id_label_length_qty_width { banding: { let __ub_v = purs_local_8_s1; if let std::option::Option::Some(__ub_r) = purust_core::Record_bottom_left_right_top::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_bottom_left_right_top() } }, canRotate: purs_local_9_s1, grain: Some(purust_core::Value::SharedString(purs_local_10_s1)), id: Some(purust_core::Value::SharedString(purs_local_11)), label: Some(purust_core::Value::SharedString(purs_local_12)), length: ((purs_local_13) as i32), qty: ((purs_local_14) as i32), width: ((purs_local_15) as i32), ..Default::default() })
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    })))
+}
+} as fn(std::sync::Arc<Purs_Octo_Runtime::Reader>) -> crate::UnknownType));
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_5_s1 = __purust_eff_val;
+        {
+    let __purust_eff_val = {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_6_s1 = (__purust_eff_val).into_bool();
+        {
+    let __purust_eff_val = {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_7_s1 = (__purust_eff_val).into_bool();
+        {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_8_s2 = (__purust_eff_val).into_bool();
+        {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_9_s2 = (__purust_eff_val).into_bool();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_10_s2 = (__purust_eff_val).into_purs_string();
+        purust_core::Record_showBanding_showCuts_showGrain_showOffcuts_trimPrefix::into_value(Record_showBanding_showCuts_showGrain_showOffcuts_trimPrefix { showBanding: purs_local_6_s1, showCuts: purs_local_7_s1, showGrain: purs_local_8_s2, showOffcuts: purs_local_9_s2, trimPrefix: Some(purust_core::Value::SharedString(purs_local_10_s2)), ..Default::default() })
+    }
+}
+    }
+}
+    }
+}
+    }
+};
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_7_s2 = __purust_eff_val;
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_8_s3 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_9_s3 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_10_s3 = (__purust_eff_val).into_bool();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_11_s1 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_12_s1 = (__purust_eff_val).into_bool();
+        purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::into_value(Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts { kerf: ((purs_local_8_s3) as i32), minOffcutDim: ((purs_local_9_s3) as i32), prioritizeCutSimplicity: purs_local_10_s3, trim: ((purs_local_11_s1) as i32), trimOffcuts: purs_local_12_s1, ..Default::default() })
+    }
+}
+    }
+}
+    }
+}
+    }
+};
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_9_s4 = __purust_eff_val;
+        {
+    let __purust_eff_val = Octo_Wire_readArray__eff(purs_local_4.clone(), purust_core::Func1::Static(|mut _a0: std::sync::Arc<Purs_Octo_Runtime::Reader>| -> crate::UnknownType {
+    let mut purs_local_10_s4 = _a0;
+    {
+    purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
+    _u.drop_fast();
+// FREEVARS: purs_local_10_s4
+    let mut purs_local_10_s4 = purs_local_10_s4.clone();
+        {
+    let __purust_eff_val = Octo_Runtime_readF64__eff(purs_local_10_s4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_12_s2 = (__purust_eff_val).into_number();
+        {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_10_s4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_13_s1 = (__purust_eff_val).into_bool();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_10_s4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_14_s1 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_10_s4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_15_s1 = (__purust_eff_val).into_bool();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_10_s4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_16 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_10_s4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_17 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_10_s4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_18 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_10_s4);
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_19 = (__purust_eff_val).into_int();
+        purust_core::Record_cost_hasGrain_id_isOffcut_label_length_qty_width::into_value(Record_cost_hasGrain_id_isOffcut_label_length_qty_width { cost: purs_local_12_s2, hasGrain: purs_local_13_s1, id: Some(purust_core::Value::SharedString(purs_local_14_s1)), isOffcut: purs_local_15_s1, label: Some(purust_core::Value::SharedString(purs_local_16)), length: ((purs_local_17) as i32), qty: Some(crate::mk_int(purs_local_18)), width: ((purs_local_19) as i32), ..Default::default() })
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    })))
+}
+} as fn(std::sync::Arc<Purs_Octo_Runtime::Reader>) -> crate::UnknownType));
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_10_s5 = __purust_eff_val;
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_11_s3 = (__purust_eff_val).into_purs_string();
+        purust_core::Record_parts_render_settings_stocks_unit::into_value(Record_parts_render_settings_stocks_unit { parts: Some(purs_local_5_s1), render: Some(purs_local_7_s2), settings: { let __ub_v = purs_local_9_s4; if let std::option::Option::Some(__ub_r) = purust_core::Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_kerf_minOffcutDim_prioritizeCutSimplicity_trim_trimOffcuts() } }, stocks: Some(purs_local_10_s5), unit: Some(purust_core::Value::SharedString(purs_local_11_s3)), ..Default::default() })
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+};
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_6_s2 = __purust_eff_val;
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_7_s3 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_4);
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_8_s4 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = (&(Octo_Runtime_newWriter())).call_effect_ref();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_9_s5 = (__purust_eff_val).into_class_shared::<Purs_Octo_Runtime::Writer>();
+        {
+    let __purust_eff_val = {
+    (Octo_Runtime_writeString__eff(purs_local_9_s5.clone(), Cutlist_Engine_exportPdf2DJs__sborrow(purs_local_6_s2, purs_local_7_s3.as_str(), purs_local_8_s4.as_str()))).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        {
+    let __purust_eff_val = Octo_Runtime_finishWriter__eff(purs_local_9_s5);
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_11_s4 = (__purust_eff_val).into_bytes();
+        Octo_Runtime_replyOk__eff(purs_local_1, purs_local_11_s4)
+    }
+}
+    }
+};
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_10_s7 = (__purust_eff_val).into_unit();
+        (&((purs_local_3).invoke(purust_core::adt_new(Purs_Data_Either::Either::Right(crate::mk_unit(purs_local_10_s7)))))).call_effect_ref()
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    })))
+}
+}))))
+}
+}
+
+pub fn Octo_Gen_WorkerRust___octo_pub_4(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
+{
+    let mut purs_local_2 = Octo_Runtime_newReader(purs_local_0);
+    purust_core::adt_new(Purs_Octo::On::On(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
+    let mut purs_local_3 = _a0;
+    {
+    let mut purs_local_1 = purs_local_1.clone();
+    let mut purs_local_2 = purs_local_2.clone();
+    purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
+    _u.drop_fast();
+// FREEVARS: purs_local_1, purs_local_2, purs_local_3
+    let mut purs_local_1 = purs_local_1.clone();
+    let mut purs_local_2 = purs_local_2.clone();
+    let mut purs_local_3 = purs_local_3.clone();
+        {
+    let __purust_eff_val = (&(purs_local_2)).call_effect_ref();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_4 = (__purust_eff_val).into_class_shared::<Purs_Octo_Runtime::Reader>();
+        {
+    let __purust_eff_val = Octo_Wire_readArray__eff(purs_local_4.clone(), purust_core::Func1::Static(|mut _a0: std::sync::Arc<Purs_Octo_Runtime::Reader>| -> crate::UnknownType {
+    let mut purs_local_5 = _a0;
+    {
+    purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
+    _u.drop_fast();
+// FREEVARS: purs_local_5
+    let mut purs_local_5 = purs_local_5.clone();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_5.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_7 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_5.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_8 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_5.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_9 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_5);
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_10 = (__purust_eff_val).into_int();
+        purust_core::Record_id_label_length_qty::into_value(Record_id_label_length_qty { id: Some(purust_core::Value::SharedString(purs_local_7)), label: Some(purust_core::Value::SharedString(purs_local_8)), length: ((purs_local_9) as i32), qty: ((purs_local_10) as i32), ..Default::default() })
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    })))
+}
+} as fn(std::sync::Arc<Purs_Octo_Runtime::Reader>) -> crate::UnknownType));
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_5_s1 = __purust_eff_val;
+        {
+    let __purust_eff_val = {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_6_s1 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_7_s1 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_8_s1 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_9_s1 = (__purust_eff_val).into_bool();
+        purust_core::Record_kerf_minOffcutDim_trim_trimOffcuts::into_value(Record_kerf_minOffcutDim_trim_trimOffcuts { kerf: ((purs_local_6_s1) as i32), minOffcutDim: ((purs_local_7_s1) as i32), trim: ((purs_local_8_s1) as i32), trimOffcuts: purs_local_9_s1, ..Default::default() })
+    }
+}
+    }
+}
+    }
+};
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_7_s2 = __purust_eff_val;
+        {
+    let __purust_eff_val = Octo_Wire_readArray__eff(purs_local_4.clone(), purust_core::Func1::Static(|mut _a0: std::sync::Arc<Purs_Octo_Runtime::Reader>| -> crate::UnknownType {
+    let mut purs_local_8_s2 = _a0;
+    {
+    purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
+    _u.drop_fast();
+// FREEVARS: purs_local_8_s2
+    let mut purs_local_8_s2 = purs_local_8_s2.clone();
+        {
+    let __purust_eff_val = Octo_Runtime_readF64__eff(purs_local_8_s2.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_10_s1 = (__purust_eff_val).into_number();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_8_s2.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_11 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readBool__eff(purs_local_8_s2.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_12 = (__purust_eff_val).into_bool();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_8_s2.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_13 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_8_s2.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_14 = (__purust_eff_val).into_int();
+        {
+    let __purust_eff_val = Octo_Runtime_readI32__eff(purs_local_8_s2);
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_15 = (__purust_eff_val).into_int();
+        purust_core::Record_cost_id_isOffcut_label_length_qty::into_value(Record_cost_id_isOffcut_label_length_qty { cost: purs_local_10_s1, id: Some(purust_core::Value::SharedString(purs_local_11)), isOffcut: purs_local_12, label: Some(purust_core::Value::SharedString(purs_local_13)), length: ((purs_local_14) as i32), qty: ((purs_local_15) as i32), ..Default::default() })
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    })))
+}
+} as fn(std::sync::Arc<Purs_Octo_Runtime::Reader>) -> crate::UnknownType));
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_8_s3 = __purust_eff_val;
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_9_s3 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_10_s2 = (__purust_eff_val).into_purs_string();
+        purust_core::Record_parts_settings_stocks_trimPrefix_unit::into_value(Record_parts_settings_stocks_trimPrefix_unit { parts: Some(purs_local_5_s1), settings: { let __ub_v = purs_local_7_s2; if let std::option::Option::Some(__ub_r) = purust_core::Record_kerf_minOffcutDim_trim_trimOffcuts::borrow_from_value(&__ub_v) { (*__ub_r).clone() } else { *__ub_v.__purust_materialize_Record_kerf_minOffcutDim_trim_trimOffcuts() } }, stocks: Some(purs_local_8_s3), trimPrefix: Some(purust_core::Value::SharedString(purs_local_9_s3)), unit: Some(purust_core::Value::SharedString(purs_local_10_s2)), ..Default::default() })
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+};
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_6_s2 = __purust_eff_val;
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_4.clone());
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_7_s3 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = Octo_Runtime_readString__eff(purs_local_4);
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_8_s4 = (__purust_eff_val).into_purs_string();
+        {
+    let __purust_eff_val = (&(Octo_Runtime_newWriter())).call_effect_ref();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_9_s4 = (__purust_eff_val).into_class_shared::<Purs_Octo_Runtime::Writer>();
+        {
+    let __purust_eff_val = {
+    (Octo_Runtime_writeString__eff(purs_local_9_s4.clone(), Cutlist_Engine_exportPdf1DJs__sborrow(purs_local_6_s2, purs_local_7_s3.as_str(), purs_local_8_s4.as_str()))).drop_fast();
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        {
+    let __purust_eff_val = Octo_Runtime_finishWriter__eff(purs_local_9_s4);
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_11_s1 = (__purust_eff_val).into_bytes();
+        Octo_Runtime_replyOk__eff(purs_local_1, purs_local_11_s1)
+    }
+}
+    }
+};
+    if purust_core::fast_exn::has_pending() {
+        purust_core::Value::Unit
+    } else {
+        let mut purs_local_10_s4 = (__purust_eff_val).into_unit();
+        (&((purs_local_3).invoke(purust_core::adt_new(Purs_Data_Either::Either::Right(crate::mk_unit(purs_local_10_s4)))))).call_effect_ref()
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    }
+}
+    })))
+}
+}))))
+}
+}
+
+pub fn Octo_Gen_WorkerRust___octo_pub_5(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
+{
+    let mut purs_local_2 = Octo_Runtime_newReader(purs_local_0);
+    purust_core::adt_new(Purs_Octo::On::On(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
+    let mut purs_local_3 = _a0;
+    {
+    let mut purs_local_1 = purs_local_1.clone();
+    let mut purs_local_2 = purs_local_2.clone();
+    purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
+    _u.drop_fast();
+// FREEVARS: purs_local_1, purs_local_2, purs_local_3
+    let mut purs_local_1 = purs_local_1.clone();
+    let mut purs_local_2 = purs_local_2.clone();
+    let mut purs_local_3 = purs_local_3.clone();
+        {
     ((&(purs_local_2)).call_effect_ref()).drop_fast();
     if purust_core::fast_exn::has_pending() {
         purust_core::Value::Unit
@@ -1138,7 +2424,7 @@ pub fn Octo_Gen_WorkerRust___octo_pub_2(mut purs_local_0: std::sync::Arc<Vec<u8>
 }
 }
 
-pub fn Octo_Gen_WorkerRust___octo_pub_3(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
+pub fn Octo_Gen_WorkerRust___octo_pub_6(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
 {
     let mut purs_local_2 = Octo_Runtime_newReader(purs_local_0);
     purust_core::adt_new(Purs_Octo::On::On(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
@@ -1247,7 +2533,7 @@ pub fn Octo_Gen_WorkerRust___octo_pub_3(mut purs_local_0: std::sync::Arc<Vec<u8>
 }
 }
 
-pub fn Octo_Gen_WorkerRust___octo_pub_4(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
+pub fn Octo_Gen_WorkerRust___octo_pub_7(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
 {
     let mut purs_local_2 = Octo_Runtime_newReader(purs_local_0);
     purust_core::adt_new(Purs_Octo::On::On(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
@@ -1377,8 +2663,7 @@ pub fn Octo_Gen_WorkerRust___octo_pub_4(mut purs_local_0: std::sync::Arc<Vec<u8>
 }
 }
 
-#[inline]
-pub fn Octo_Gen_WorkerRust___octo_pub_5(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
+pub fn Octo_Gen_WorkerRust___octo_pub_8(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
 {
     let mut purs_local_2 = Octo_Runtime_newReader(purs_local_0);
     purust_core::adt_new(Purs_Octo::On::On(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
@@ -1449,7 +2734,7 @@ pub fn Octo_Gen_WorkerRust___octo_pub_5(mut purs_local_0: std::sync::Arc<Vec<u8>
 }
 }
 
-pub fn Octo_Gen_WorkerRust___octo_pub_6(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
+pub fn Octo_Gen_WorkerRust___octo_pub_9(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
 {
     let mut purs_local_2 = Octo_Runtime_newReader(purs_local_0);
     purust_core::adt_new(Purs_Octo::On::On(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
@@ -1549,7 +2834,7 @@ pub fn Octo_Gen_WorkerRust___octo_pub_6(mut purs_local_0: std::sync::Arc<Vec<u8>
 }
 }
 
-pub fn Octo_Gen_WorkerRust___octo_pub_7(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
+pub fn Octo_Gen_WorkerRust___octo_pub_10(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
 {
     let mut purs_local_2 = Octo_Runtime_newReader(purs_local_0);
     purust_core::adt_new(Purs_Octo::On::On(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
@@ -1658,7 +2943,7 @@ pub fn Octo_Gen_WorkerRust___octo_pub_7(mut purs_local_0: std::sync::Arc<Vec<u8>
 }
 }
 
-pub fn Octo_Gen_WorkerRust___octo_pub_8(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
+pub fn Octo_Gen_WorkerRust___octo_pub_11(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
 {
     let mut purs_local_2 = Octo_Runtime_newReader(purs_local_0);
     purust_core::adt_new(Purs_Octo::On::On(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
@@ -1788,8 +3073,7 @@ pub fn Octo_Gen_WorkerRust___octo_pub_8(mut purs_local_0: std::sync::Arc<Vec<u8>
 }
 }
 
-#[inline]
-pub fn Octo_Gen_WorkerRust___octo_pub_9(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
+pub fn Octo_Gen_WorkerRust___octo_pub_12(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
 {
     let mut purs_local_2 = Octo_Runtime_newReader(purs_local_0);
     purust_core::adt_new(Purs_Octo::On::On(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
@@ -1860,8 +3144,7 @@ pub fn Octo_Gen_WorkerRust___octo_pub_9(mut purs_local_0: std::sync::Arc<Vec<u8>
 }
 }
 
-#[inline]
-pub fn Octo_Gen_WorkerRust___octo_pub_10(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
+pub fn Octo_Gen_WorkerRust___octo_pub_13(mut purs_local_0: std::sync::Arc<Vec<u8>>, mut purs_local_1: std::sync::Arc<Purs_Octo_Runtime::Responder>) -> perceus_ptr::PerceusPtr<Purs_Octo::On> {
 {
     let mut purs_local_2 = Octo_Runtime_newReader(purs_local_0);
     purust_core::adt_new(Purs_Octo::On::On(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
@@ -1947,8 +3230,14 @@ if (purs_local_0.clone() == 1) {
         Octo_Gen_WorkerRust___octo_pub_8(purs_local_1, purs_local_2)
     } else if (purs_local_0.clone() == 9) {
         Octo_Gen_WorkerRust___octo_pub_9(purs_local_1, purs_local_2)
-    } else if (purs_local_0 == 10) {
+    } else if (purs_local_0.clone() == 10) {
         Octo_Gen_WorkerRust___octo_pub_10(purs_local_1, purs_local_2)
+    } else if (purs_local_0.clone() == 11) {
+        Octo_Gen_WorkerRust___octo_pub_11(purs_local_1, purs_local_2)
+    } else if (purs_local_0.clone() == 12) {
+        Octo_Gen_WorkerRust___octo_pub_12(purs_local_1, purs_local_2)
+    } else if (purs_local_0 == 13) {
+        Octo_Gen_WorkerRust___octo_pub_13(purs_local_1, purs_local_2)
     } else {
         purust_core::adt_new(Purs_Octo::On::On(purust_core::Func1::Static(|mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
     let mut purs_local_3 = _a0;

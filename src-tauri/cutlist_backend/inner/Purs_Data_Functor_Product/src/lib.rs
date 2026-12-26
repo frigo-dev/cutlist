@@ -73,7 +73,6 @@ pub fn Data_Functor_Product_Product(mut purs_local_0: perceus_ptr::PerceusPtr<Pu
     { let (__ub_0, __ub_1) = Data_Functor_Product_Product__unboxed(purs_local_0); purust_core::adt_new(Purs_Data_Tuple::Tuple::Tuple(__ub_0, __ub_1)) }
 }
 
-#[inline]
 pub fn Data_Functor_Product_eq1Product(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq1>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq1>) -> perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq1> {
 purust_core::adt_new(Purs_Data_Eq::Eq1 { eq1: purust_core::Func3::Shared(std::sync::Arc::new(move |mut _a0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>, mut _a1: crate::UnknownType, mut _a2: crate::UnknownType| -> bool {
     let mut purs_local_2 = _a0;
@@ -83,7 +82,6 @@ purust_core::adt_new(Purs_Data_Eq::Eq1 { eq1: purust_core::Func3::Shared(std::sy
 })) })
 }
 
-#[inline]
 pub fn Data_Functor_Product_eqProduct(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq1>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq1>, mut purs_local_2: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>) -> perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq> {
 purust_core::adt_new(Purs_Data_Eq::Eq { eq: purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> bool {
     let mut purs_local_3 = (_a0).into_class_perceus::<Purs_Data_Tuple::Tuple>();
@@ -92,7 +90,6 @@ purust_core::adt_new(Purs_Data_Eq::Eq { eq: purust_core::Func2::Shared(std::sync
 })) })
 }
 
-#[inline]
 pub fn Data_Functor_Product_ord1Product(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord1>, mut purs_local_2: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord1>) -> perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord1> {
 {
     let mut purs_local_1 = ((purs_local_0).Eq10).invoke(purust_core::Value::Unit);
@@ -122,7 +119,6 @@ pub fn Data_Functor_Product_ord1Product(mut purs_local_0: perceus_ptr::PerceusPt
 }
 }
 
-#[inline]
 pub fn Data_Functor_Product_ordProduct(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord1>, mut purs_local_2: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord1>, mut purs_local_4: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>) -> perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord> {
 {
     let mut purs_local_1 = ((purs_local_0).Eq10).invoke(purust_core::Value::Unit);
@@ -151,7 +147,6 @@ pub fn Data_Functor_Product_ordProduct(mut purs_local_0: perceus_ptr::PerceusPtr
 }
 }
 
-#[inline]
 pub fn Data_Functor_Product_showProduct(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Show::Show>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Show::Show>) -> perceus_ptr::PerceusPtr<Purs_Data_Show::Show> {
 purust_core::adt_new(Purs_Data_Show::Show { show: purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType| -> purust_core::PursString {
     let mut purs_local_2 = (_a0).into_class_perceus::<Purs_Data_Tuple::Tuple>();
@@ -170,7 +165,6 @@ purust_core::adt_new(Purs_Data_Show::Show { show: purust_core::Func1::Shared(std
 })) })
 }
 
-#[inline]
 pub fn Data_Functor_Product_functorProduct(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Functor::Functor>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Functor::Functor>) -> perceus_ptr::PerceusPtr<Purs_Data_Functor::Functor> {
 purust_core::adt_new(Purs_Data_Functor::Functor { map: purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut _a1: crate::UnknownType| -> crate::UnknownType {
     let mut purs_local_2 = _a0;
@@ -326,7 +320,6 @@ pub fn Data_Functor_Product_bindProduct(mut purs_local_0: perceus_ptr::PerceusPt
 }
 }
 
-#[inline]
 pub fn Data_Functor_Product_monadProduct(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Control_Monad::Monad>, mut purs_local_3: perceus_ptr::PerceusPtr<Purs_Control_Monad::Monad>) -> perceus_ptr::PerceusPtr<Purs_Control_Monad::Monad> {
 {
     let mut purs_local_1 = {
@@ -355,7 +348,6 @@ pub fn Data_Functor_Product_monadProduct(mut purs_local_0: perceus_ptr::PerceusP
 }
 }
 
-#[inline]
 pub fn Data_Functor_Product_bihoistProduct(mut purs_local_0: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut purs_local_1: purust_core::Func1<crate::UnknownType, crate::UnknownType>) -> purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Tuple::Tuple>, perceus_ptr::PerceusPtr<Purs_Data_Tuple::Tuple>> {
 purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: perceus_ptr::PerceusPtr<Purs_Data_Tuple::Tuple>| -> perceus_ptr::PerceusPtr<Purs_Data_Tuple::Tuple> {
     let mut purs_local_2 = _a0;

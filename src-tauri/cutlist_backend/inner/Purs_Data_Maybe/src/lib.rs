@@ -59,10 +59,17 @@ purust_core::purust_impl_perceus_adt!(Maybe);
 
 
 
-fn Data_Maybe___purust_rebuild_Just(a0: crate::UnknownType, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Maybe>) -> perceus_ptr::PerceusPtr<crate::Maybe> {
-let payload = crate::Maybe::Just(a0);
-if let std::option::Option::Some(slot) = purust_core::arc_get_mut_fast(&mut __purust_cell) { *slot = payload; __purust_cell } else { purust_core::adt_new(payload) }
+fn Data_Maybe_maybe_prime__ho(mut purs_local_0: &dyn Fn(()) -> crate::UnknownType, mut purs_local_1: &dyn Fn(crate::UnknownType) -> crate::UnknownType, mut purs_local_2: perceus_ptr::PerceusPtr<crate::Maybe>) -> crate::UnknownType {
+if matches!((purs_local_2).as_ref(), crate::Maybe::Nothing) {
+        (purs_local_0)(Data_Unit_unit())
+    } else if matches!((purs_local_2).as_ref(), crate::Maybe::Just(..)) {
+        let mut __purust_uf_purs_local_2 = match purust_core::arc_try_unwrap_fast(purs_local_2) { std::result::Result::Ok(crate::Maybe::Just(__uf)) => __uf, std::result::Result::Err(__rc) => match __rc.as_ref() { crate::Maybe::Just(ref __uf) => __uf.clone(), _ => unreachable!() }, _ => unreachable!() };
+        (purs_local_1)(__purust_uf_purs_local_2)
+    } else {
+        unimplemented!() /* Unsupported Expr: Fail */
+    }
 }
+
 pub fn Data_Maybe_Nothing() -> perceus_ptr::PerceusPtr<crate::Maybe> {
 crate::Maybe::__purust_ctor_Nothing()
 }
@@ -239,7 +246,6 @@ purust_core::adt_new(Purs_Data_Functor_Invariant::Invariant { imap: purust_core:
 }).clone()
 }
 
-#[inline]
 pub fn Data_Maybe_semigroupMaybe(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup>) -> perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup> {
 purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
     let mut purs_local_1 = (_a0).into_class_perceus::<crate::Maybe>();
@@ -256,7 +262,6 @@ purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2
 })) })
 }
 
-#[inline]
 pub fn Data_Maybe_monoidMaybe(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup>) -> perceus_ptr::PerceusPtr<Purs_Data_Monoid::Monoid> {
 {
     let mut purs_local_1_s1 = purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
@@ -343,7 +348,6 @@ purust_core::adt_new(Purs_Data_Eq::Eq1 { eq1: purust_core::Func3::Static(|mut _a
 }).clone()
 }
 
-#[inline]
 pub fn Data_Maybe_ordMaybe(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>) -> perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord> {
 {
     let mut purs_local_1 = ((purs_local_0).Eq0).invoke(purust_core::Value::Unit);
@@ -421,7 +425,6 @@ purust_core::adt_new(Purs_Data_Ord::Ord1 { compare1: purust_core::Func3::Static(
 }).clone()
 }
 
-#[inline]
 pub fn Data_Maybe_boundedMaybe(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Bounded::Bounded>) -> perceus_ptr::PerceusPtr<Purs_Data_Bounded::Bounded> {
 {
     let mut purs_local_1 = ((purs_local_0).Ord0).invoke(purust_core::Value::Unit);
@@ -469,7 +472,6 @@ pub fn Data_Maybe_boundedMaybe(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Da
 }
 }
 
-#[inline]
 pub fn Data_Maybe_showMaybe(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Show::Show>) -> perceus_ptr::PerceusPtr<Purs_Data_Show::Show> {
 purust_core::adt_new(Purs_Data_Show::Show { show: purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType| -> purust_core::PursString {
     let mut purs_local_1 = (_a0).into_class_perceus::<crate::Maybe>();
@@ -572,10 +574,7 @@ pub fn Data_Maybe_fromMaybe(mut purs_local_0: crate::UnknownType, mut purs_local
 pub fn Data_Maybe_fromMaybe_prime(mut a0: purust_core::Func1<(), crate::UnknownType>, mut a1: perceus_ptr::PerceusPtr<crate::Maybe>) -> crate::UnknownType {
     let mut __purust_arg_0: perceus_ptr::PerceusPtr<crate::Maybe> = a1;
     let purs_local_0 = a0;
-Data_Maybe_maybe_prime__aborrow(purs_local_0, purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType {
-    let mut purs_local_1 = _a0;
-    purs_local_1
-} as fn(crate::UnknownType) -> crate::UnknownType), __purust_arg_0.as_ref())
+{ let __ho_arg_0 = { let __ho_f = purs_local_0; move |mut __ho_a_0_0: ()| -> crate::UnknownType { (__ho_f).invoke(__ho_a_0_0) } }; let __ho_arg_1 = |mut purs_local_1: crate::UnknownType| -> crate::UnknownType { purs_local_1 }; let __ho_arg_2 = __purust_arg_0; Data_Maybe_maybe_prime__ho(&__ho_arg_0, &__ho_arg_1, __ho_arg_2) }
 }
 
 #[inline]

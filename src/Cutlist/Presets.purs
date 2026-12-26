@@ -9,6 +9,7 @@ module Cutlist.Presets
 
 import Cutlist.Types
   ( CutSettings
+  , GrainDirection(..)
   , PartSpec
   , StockSheet
   , UnitSystem(..)
@@ -59,10 +60,10 @@ bookshelfPreset =
         }
       ]
   , parts:
-      [ { id: "side", label: "Side Panel", length: mmToDim 1600.0, width: mmToDim 300.0, qty: 2, canRotate: false, banding: { top: true, bottom: false, left: false, right: false } }
-      , { id: "shelf", label: "Shelf", length: mmToDim 764.0, width: mmToDim 285.0, qty: 5, canRotate: false, banding: { top: true, bottom: false, left: false, right: false } }
-      , { id: "topbot", label: "Top / Bottom", length: mmToDim 764.0, width: mmToDim 300.0, qty: 2, canRotate: false, banding: { top: true, bottom: false, left: false, right: false } }
-      , { id: "plinth", label: "Plinth", length: mmToDim 764.0, width: mmToDim 80.0, qty: 2, canRotate: false, banding: noBanding }
+      [ { id: "side", label: "Side Panel", length: mmToDim 1600.0, width: mmToDim 300.0, qty: 2, grain: GrainLength, banding: { top: true, bottom: false, left: false, right: false } }
+      , { id: "shelf", label: "Shelf", length: mmToDim 764.0, width: mmToDim 285.0, qty: 5, grain: GrainLength, banding: { top: true, bottom: false, left: false, right: false } }
+      , { id: "topbot", label: "Top / Bottom", length: mmToDim 764.0, width: mmToDim 300.0, qty: 2, grain: GrainLength, banding: { top: true, bottom: false, left: false, right: false } }
+      , { id: "plinth", label: "Plinth", length: mmToDim 764.0, width: mmToDim 80.0, qty: 2, grain: GrainLength, banding: noBanding }
       ]
   }
 
@@ -96,11 +97,11 @@ kitchenCabinetPreset =
         }
       ]
   , parts:
-      [ { id: "side", label: "Cabinet Side", length: mmToDim 720.0, width: mmToDim 560.0, qty: 6, canRotate: true, banding: { top: true, bottom: false, left: false, right: false } }
-      , { id: "bot", label: "Bottom Panel", length: mmToDim 564.0, width: mmToDim 560.0, qty: 3, canRotate: true, banding: { top: true, bottom: false, left: false, right: false } }
-      , { id: "rail", label: "Top Stretcher", length: mmToDim 564.0, width: mmToDim 100.0, qty: 6, canRotate: true, banding: noBanding }
-      , { id: "shelf", label: "Interior Shelf", length: mmToDim 562.0, width: mmToDim 520.0, qty: 3, canRotate: true, banding: { top: true, bottom: false, left: false, right: false } }
-      , { id: "door", label: "Door Front", length: mmToDim 716.0, width: mmToDim 297.0, qty: 6, canRotate: true, banding: allBanding }
+      [ { id: "side", label: "Cabinet Side", length: mmToDim 720.0, width: mmToDim 560.0, qty: 6, grain: GrainFree, banding: { top: true, bottom: false, left: false, right: false } }
+      , { id: "bot", label: "Bottom Panel", length: mmToDim 564.0, width: mmToDim 560.0, qty: 3, grain: GrainFree, banding: { top: true, bottom: false, left: false, right: false } }
+      , { id: "rail", label: "Top Stretcher", length: mmToDim 564.0, width: mmToDim 100.0, qty: 6, grain: GrainFree, banding: noBanding }
+      , { id: "shelf", label: "Interior Shelf", length: mmToDim 562.0, width: mmToDim 520.0, qty: 3, grain: GrainFree, banding: { top: true, bottom: false, left: false, right: false } }
+      , { id: "door", label: "Door Front", length: mmToDim 716.0, width: mmToDim 297.0, qty: 6, grain: GrainFree, banding: allBanding }
       ]
   }
 
@@ -125,11 +126,11 @@ workshopStoragePreset =
         }
       ]
   , parts:
-      [ { id: "side", label: "Carcass Side", length: mmToDim 863.6, width: mmToDim 584.2, qty: 2, canRotate: false, banding: { top: true, bottom: false, left: false, right: false } } -- 34 x 23
-      , { id: "top", label: "Top / Bottom", length: mmToDim 1181.1, width: mmToDim 584.2, qty: 2, canRotate: false, banding: { top: true, bottom: false, left: false, right: false } } -- 46.5 x 23
-      , { id: "div", label: "Center Divider", length: mmToDim 825.5, width: mmToDim 565.15, qty: 1, canRotate: false, banding: { top: true, bottom: false, left: false, right: false } } -- 32.5 x 22.25
-      , { id: "dside", label: "Drawer Side", length: mmToDim 533.4, width: mmToDim 152.4, qty: 8, canRotate: true, banding: noBanding } -- 21 x 6
-      , { id: "dfb", label: "Drawer Front/Back", length: mmToDim 527.05, width: mmToDim 152.4, qty: 8, canRotate: true, banding: noBanding } -- 20.75 x 6
-      , { id: "dface", label: "Drawer Face", length: mmToDim 584.2, width: mmToDim 196.85, qty: 4, canRotate: false, banding: allBanding } -- 23 x 7.75
+      [ { id: "side", label: "Carcass Side", length: mmToDim 863.6, width: mmToDim 584.2, qty: 2, grain: GrainLength, banding: { top: true, bottom: false, left: false, right: false } } -- 34 x 23
+      , { id: "top", label: "Top / Bottom", length: mmToDim 1181.1, width: mmToDim 584.2, qty: 2, grain: GrainLength, banding: { top: true, bottom: false, left: false, right: false } } -- 46.5 x 23
+      , { id: "div", label: "Center Divider", length: mmToDim 825.5, width: mmToDim 565.15, qty: 1, grain: GrainLength, banding: { top: true, bottom: false, left: false, right: false } } -- 32.5 x 22.25
+      , { id: "dside", label: "Drawer Side", length: mmToDim 533.4, width: mmToDim 152.4, qty: 8, grain: GrainFree, banding: noBanding } -- 21 x 6
+      , { id: "dfb", label: "Drawer Front/Back", length: mmToDim 527.05, width: mmToDim 152.4, qty: 8, grain: GrainFree, banding: noBanding } -- 20.75 x 6
+      , { id: "dface", label: "Drawer Face", length: mmToDim 584.2, width: mmToDim 196.85, qty: 4, grain: GrainLength, banding: allBanding } -- 23 x 7.75
       ]
   }

@@ -19,6 +19,7 @@ import Cutlist.Types
   , CutSettings
   , CutStep
   , Dim
+  , GrainDirection(..)
   , GuillotineNode(..)
   , Offcut
   , PartSpec
@@ -71,7 +72,7 @@ type PartInstance =
   , label :: String
   , length :: Dim
   , width :: Dim
-  , canRotate :: Boolean
+  , grain :: GrainDirection
   , banding ::
       { top :: Boolean
       , bottom :: Boolean
@@ -247,7 +248,7 @@ expandAndSortParts order specs =
         , label: p.label
         , length: p.length
         , width: p.width
-        , canRotate: p.canRotate
+        , grain: p.grain
         , banding: p.banding
         }
 
@@ -308,8 +309,7 @@ findBestOpenPlacement cfg sheets part =
   checkSheet :: Maybe PlacementChoice -> Tuple Int OpenSheet -> Maybe PlacementChoice
   checkSheet bestSoFar (Tuple sheetIdx sheet) =
     let
-      allowRot = part.canRotate || not sheet.stock.hasGrain
-      orientations = candidateOrientations part allowRot
+      orientations = candidateOrientations part sheet.stock.hasGrain
     in
       foldl (checkFreeNode sheetIdx orientations) bestSoFar sheet.freeNodes
 
@@ -355,14 +355,17 @@ findBestOpenPlacement cfg sheets part =
       bestSoFar
 
 candidateOrientations :: PartInstance -> Boolean -> Array { pw :: Dim, ph :: Dim, rotated :: Boolean }
-candidateOrientations part allowRot =
+candidateOrientations part sheetHasGrain =
   let
     normal = { pw: part.length, ph: part.width, rotated: false }
+    rot = { pw: part.width, ph: part.length, rotated: true }
   in
-    if allowRot && part.length /= part.width then
-      [ normal, { pw: part.width, ph: part.length, rotated: true } ]
-    else
-      [ normal ]
+    if not sheetHasGrain || part.grain == GrainFree then
+      if part.length /= part.width then [ normal, rot ] else [ normal ]
+    else case part.grain of
+      GrainLength -> [ normal ]
+      GrainWidth -> [ rot ]
+      GrainFree -> if part.length /= part.width then [ normal, rot ] else [ normal ]
 
 scoreFit :: FitHeuristic -> SplitRule -> Rect -> Dim -> Dim -> Number
 scoreFit heuristic splitRule rect pw ph =
@@ -430,11 +433,10 @@ canFitTracker settings part (Tuple _ tr) =
     t = effectiveTrim settings tr.stock
     uw = tr.stock.length - 2 * t
     uh = tr.stock.width - 2 * t
-    allowRot = part.canRotate || not tr.stock.hasGrain
-    fitsNormal = part.length <= uw && part.width <= uh
-    fitsRot = allowRot && part.width <= uw && part.length <= uh
+    orientations = candidateOrientations part tr.stock.hasGrain
+    fitsAny = Array.any (\o -> o.pw <= uw && o.ph <= uh) orientations
   in
-    hasQty && uw > 0 && uh > 0 && (fitsNormal || fitsRot)
+    hasQty && uw > 0 && uh > 0 && fitsAny
 
 -- | Prioritize existing offcuts first (smallest fitting offcut), then cheapest/largest usable fresh sheet.
 pickBestTracker :: Maybe (Tuple Int StockTracker) -> Tuple Int StockTracker -> Maybe (Tuple Int StockTracker)
@@ -474,17 +476,17 @@ diagnoseUnplaced settings trackers part =
       anyHasQty = Array.any (\tr -> case tr.remaining of
         Nothing -> true
         Just n -> n > 0) trackers
-      fitsIfRotated = Array.any (\tr ->
+      fitsIfUnconstrained = Array.any (\tr ->
         let
           t = effectiveTrim settings tr.stock
           uw = tr.stock.length - 2 * t
           uh = tr.stock.width - 2 * t
         in
-          part.width <= uw && part.length <= uh) trackers
+          (part.length <= uw && part.width <= uh) || (part.width <= uw && part.length <= uh)) trackers
     in
       if not anyHasQty then
         "Stock sheet quantity exhausted"
-      else if fitsIfRotated && not part.canRotate then
+      else if fitsIfUnconstrained && part.grain /= GrainFree then
         "Exceeds sheet length along locked grain direction"
       else
         "Larger than usable area of all available stock sheets"

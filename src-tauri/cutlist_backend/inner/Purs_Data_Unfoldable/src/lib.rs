@@ -176,7 +176,6 @@ pub fn Data_Unfoldable_none(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Unf
 } as fn(crate::UnknownType) -> perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>), crate::mk_unit(Data_Unit_unit()))
 }
 
-#[inline]
 pub fn Data_Unfoldable_fromMaybe(mut a0: perceus_ptr::PerceusPtr<crate::Unfoldable>, mut a1: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>) -> crate::UnknownType {
     let __purust_arg_0: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = a1;
     let purs_local_0 = a0;

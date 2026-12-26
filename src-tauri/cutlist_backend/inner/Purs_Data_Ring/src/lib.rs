@@ -134,7 +134,6 @@ purust_core::adt_new(crate::Ring { sub: purust_core::Func2::Static(|mut _a0: cra
 }).clone()
 }
 
-#[inline]
 pub fn Data_Ring_ringRecord(mut purs_local_0: crate::UnknownType, mut purs_local_1: perceus_ptr::PerceusPtr<crate::RingRecord>) -> perceus_ptr::PerceusPtr<crate::Ring> {
 {
     let mut purs_local_2 = ((purs_local_1).SemiringRecord0).invoke(purust_core::Value::Unit);
@@ -183,7 +182,6 @@ purust_core::adt_new(crate::RingRecord { subRecord: purust_core::Func3::Static(|
 }).clone()
 }
 
-#[inline]
 pub fn Data_Ring_ringRecordCons(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Symbol::IsSymbol>, mut purs_local_1: crate::UnknownType, mut purs_local_2: perceus_ptr::PerceusPtr<crate::RingRecord>, mut purs_local_4: perceus_ptr::PerceusPtr<crate::Ring>) -> perceus_ptr::PerceusPtr<crate::RingRecord> {
 {
     let mut purs_local_3 = {

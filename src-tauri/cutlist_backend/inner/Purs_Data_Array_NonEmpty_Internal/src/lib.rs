@@ -164,36 +164,12 @@ purust_core::adt_new(Purs_Data_Semigroup_Foldable::Foldable1 { foldr1: purust_co
             }
         },
         _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-            match purust_core::IntItemsRef::from(&__map_arr) {
-                purust_core::IntItemsRef::Ints32(__map_ints) => {
-        for &__map_el32 in __map_ints.iter() { let __map_el: i64 = __map_el32 as i64;
-            let mut __purust_arr_el = crate::mk_int(__map_el);
-            __map_out.push((purs_local_1_s2).invoke(__purust_arr_el));
-        }
-                }
-                purust_core::IntItemsRef::Ints(__map_ints) => {
-        for &__map_el in __map_ints.iter() {
-            let mut __purust_arr_el = crate::mk_int(__map_el);
-            __map_out.push((purs_local_1_s2).invoke(__purust_arr_el));
-        }
-                }
-                purust_core::IntItemsRef::Numbers(__map_nums) => {
-        for &__map_el in __map_nums.iter() {
-            let mut __purust_arr_el = crate::mk_number(__map_el);
-            __map_out.push((purs_local_1_s2).invoke(__purust_arr_el));
-        }
-                }
-                _ => {
+            let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
         for __map_el in __map_arr.array_iter() {
             let mut __purust_arr_el = __map_el;
             __map_out.push((purs_local_1_s2).invoke(__purust_arr_el));
         }
-                }
-            }
-                crate::mk_array(__map_out)
-            })
+            crate::mk_array(__map_out)
         }
     }
 })
@@ -265,7 +241,6 @@ Data_Eq_eq1Array()
 }).clone()
 }
 
-#[inline]
 pub fn Data_Array_NonEmpty_Internal_ordNonEmptyArray(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>) -> perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord> {
 {
     let mut purs_local_1 = Data_Eq_eqArray(((purs_local_0).Eq0).invoke(purust_core::Value::Unit));

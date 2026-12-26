@@ -41,7 +41,6 @@ pub fn Control_Extend_extend(mut a0: perceus_ptr::PerceusPtr<crate::Extend>, mut
 ((purs_local_0).extend.clone()).invoke(__purust_arg_0, __purust_arg_1)
 }
 
-#[inline]
 pub fn Control_Extend_extendFn(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup>) -> perceus_ptr::PerceusPtr<crate::Extend> {
 purust_core::adt_new(crate::Extend { extend: purust_core::Func2::Shared(std::sync::Arc::new({ let _f = (purust_core::Func3::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<purust_core::Func1<crate::UnknownType, crate::UnknownType>, crate::UnknownType>, mut _a1: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut _a2: crate::UnknownType| -> crate::UnknownType {
     let mut purs_local_1 = _a0;

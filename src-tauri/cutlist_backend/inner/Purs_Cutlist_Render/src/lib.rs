@@ -102,61 +102,6 @@ use Purs_Unsafe_Coerce::*;
 
 
 #[inline]
-fn Cutlist_Render_defaultRenderOptions__flatrec(mut purs_local_0: Purs_Cutlist_Types::UnitSystem) -> purust_core::Record_highlightCutIndex_showBanding_showCuts_showGrain_showOffcuts_trimPrefix_unit {
-Record_highlightCutIndex_showBanding_showCuts_showGrain_showOffcuts_trimPrefix_unit { unit: ((purs_local_0) as u8), showCuts: true, showOffcuts: true, showBanding: true, showGrain: true, highlightCutIndex: ((0) as i32), trimPrefix: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("T") })), ..Default::default() }
-}
-
-#[inline]
-pub fn Cutlist_Render_defaultRenderOptions(mut purs_local_0: Purs_Cutlist_Types::UnitSystem) -> crate::UnknownType {
-purust_core::Record_highlightCutIndex_showBanding_showCuts_showGrain_showOffcuts_trimPrefix_unit::into_value(Record_highlightCutIndex_showBanding_showCuts_showGrain_showOffcuts_trimPrefix_unit { unit: ((purs_local_0) as u8), showCuts: true, showOffcuts: true, showBanding: true, showGrain: true, highlightCutIndex: ((0) as i32), trimPrefix: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("T") })), ..Default::default() })
-}
-
-pub fn Cutlist_Render_palette() -> crate::UnknownType {
-static __PURUST_MODULE_VALUE: purust_core::module_values::Cell<crate::UnknownType> = purust_core::module_values::Cell::new();
-let slot = &__PURUST_MODULE_VALUE;
-slot.get_or_init("Cutlist_Render_palette", || {
-crate::mk_array(vec![{ static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#DCE8F5") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#3A6EA5") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#153252") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#F6E2C8") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#B56E27") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#54300B") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#D9EFE2") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#2E7D54") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#13422A") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#F3DCEF") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#9A4A8A") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#4C1D43") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#FBF0C4") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#AD861A") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#523D06") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#D9F0F0") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#267B82") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#103D40") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#FADBD6") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#B84A39") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#571E15") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#E5E0F7") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#6252A8") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#2B2252") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#E7EED5") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#638028") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#2E3D10") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#EBDCD2") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#8C5D42") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#422717") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }])
-}).clone()
-}
-
-#[inline]
-pub fn Cutlist_Render_swatchForPart__sborrow_ascii<const __PURUST_ASCII_0: bool>(mut purs_local_0: &str) -> crate::UnknownType {
-{
-    let mut purs_local_1_s1 = {
-    let mut __fl_acc: i64 = 7;
-    let __ch_s: &str = purs_local_0;
-    for __ch_el in __ch_s.chars() {
-            let mut purs_local_1: i64 = __fl_acc;
-        let mut purs_local_2 = __ch_el;
-        __fl_acc = Data_Int_rem(((((((purs_local_1) as i32).wrapping_mul((31) as i32) as i64)) as i32).wrapping_add(((purust_core::purust_char_to_code_unit(purs_local_2) as i64)) as i32) as i64), 997);
-    }
-    __fl_acc
-};
-    {
-    let __purust_arr_a = Cutlist_Render_palette(); if let std::option::Option::Some(mut __purust_opt_purs_local_2_s1) = (&__purust_arr_a).array_get_opt(Data_Int_rem(if (purs_local_1_s1.clone() < 0) {
-        ((purs_local_1_s1 as i32).wrapping_neg() as i64)
-    } else {
-        purs_local_1_s1
-    }, ((Cutlist_Render_palette()).array_len() as i64))) {
-        __purust_opt_purs_local_2_s1
-    } else {
-        { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#DCE8F5") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#3A6EA5") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#153252") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }
-    }
-}
-}
-}
-
-#[inline]
-pub fn Cutlist_Render_swatchForPart__sborrow(mut purs_local_0: &str) -> crate::UnknownType {
-    if purs_local_0.is_ascii() { Cutlist_Render_swatchForPart__sborrow_ascii::<true>(purs_local_0) } else { Cutlist_Render_swatchForPart__sborrow_ascii::<false>(purs_local_0) }
-}
-
-#[inline]
-pub fn Cutlist_Render_swatchForPart(mut purs_local_0: purust_core::PursString) -> crate::UnknownType {
-    Cutlist_Render_swatchForPart__sborrow(purs_local_0.as_str())
-}
-
-#[inline]
 fn Cutlist_Render_num__into(mut purs_local_0: f64, __purust_out: &mut String) {
 {
     let mut purs_local_1 = Data_Int_unsafeClamp(Data_Number_round((purs_local_0 * 10.0)));
@@ -184,35 +129,7 @@ purust_core::purust_show_int_into(&mut *__purust_out, purs_local_3);
 }
 }
 
-#[inline]
-pub fn Cutlist_Render_num(mut purs_local_0: f64) -> purust_core::PursString {
-{
-    let mut purs_local_1 = Data_Int_unsafeClamp(Data_Number_round((purs_local_0 * 10.0)));
-    let mut purs_local_2 = { let _div_l: i64 = purs_local_1.clone(); let _div_r: i64 = 10; _div_l.checked_div_euclid(_div_r).unwrap_or(0_i64) };
-    let mut purs_local_3 = Data_Int_rem(if (purs_local_1.clone() < 0) {
-        ((purs_local_1 as i32).wrapping_neg() as i64)
-    } else {
-        purs_local_1
-    }, 10);
-    if (purs_local_3.clone() == 0) {
-        Data_Show_showIntImpl(purs_local_2)
-    } else {
-        {
-    let __sp_0: i64 = purs_local_2;
-    let __sp_2: i64 = purs_local_3;
-    let mut __sb_buf = String::with_capacity(12 + ".".len() + 12);
-    let __sb: &mut String = &mut __sb_buf;
-    purust_core::purust_show_int_into(&mut *__sb, __sp_0);
-    __sb.push_str(".");
-    purust_core::purust_show_int_into(&mut *__sb, __sp_2);
-    purust_core::PursString::from_std_string(__sb_buf)
-}
-    }
-}
-}
-
-#[inline(always)]
-fn Cutlist_Render_renderCutHighlighted__ho<__F1: Fn(i64) -> f64 + Clone + Send + Sync + 'static, __F2: Fn(i64) -> f64 + Clone + Send + Sync + 'static, __F3: Fn(i64) -> f64 + Clone + Send + Sync + 'static, __F4: Fn(i64) -> f64 + Clone + Send + Sync + 'static>(mut purs_local_0: crate::UnknownType, mut purs_local_1: __F1, mut purs_local_2: __F2, mut purs_local_3: __F3, mut purs_local_4: __F4, mut purs_local_5: crate::UnknownType) -> purust_core::PursString {
+fn Cutlist_Render_renderCutHighlighted__ho(mut purs_local_0: crate::UnknownType, mut purs_local_1: &dyn Fn(i64) -> f64, mut purs_local_2: &dyn Fn(i64) -> f64, mut purs_local_3: &dyn Fn(i64) -> f64, mut purs_local_4: &dyn Fn(i64) -> f64, mut purs_local_5: crate::UnknownType) -> purust_core::PursString {
 {
     let mut purs_local_6: (f64, f64, f64, f64) = if { let __rb = &(purs_local_5); if let std::option::Option::Some(__rr) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb) { __rr.orientation == (Purs_Cutlist_Types::CutOrientation::Horizontal as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("orientation").unwrap_class::<Purs_Cutlist_Types::CutOrientation>(), Purs_Cutlist_Types::CutOrientation::Horizontal) } } {
         ((purs_local_1)(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.start) as i64) } else { (__rb0.__purust_borrow_start_slow()).unwrap_int() } })), (purs_local_1)(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.end) as i64) } else { (__rb0.__purust_borrow_end_slow()).unwrap_int() } })), (purs_local_2)(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.position) as i64) } else { (__rb0.__purust_borrow_position_slow()).unwrap_int() } })), (purs_local_2)(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.position) as i64) } else { (__rb0.__purust_borrow_position_slow()).unwrap_int() } })))
@@ -251,70 +168,6 @@ fn Cutlist_Render_renderCutHighlighted__ho<__F1: Fn(i64) -> f64 + Clone + Send +
     Cutlist_Render_num__into((purs_local_3)(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.region.w) as i64) } else { (__rb0.__purust_borrow_region_slow().__purust_borrow_w()).unwrap_int() } })), &mut *__sb);
     __sb.push_str("\" height=\"");
     Cutlist_Render_num__into((purs_local_4)(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.region.h) as i64) } else { (__rb0.__purust_borrow_region_slow().__purust_borrow_h()).unwrap_int() } })), &mut *__sb);
-    __sb.push_str("\" fill=\"#DC2626\" fill-opacity=\"0.08\" stroke=\"#DC2626\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" /><line x1=\"");
-    Cutlist_Render_num__into((purs_local_6.0), &mut *__sb);
-    __sb.push_str("\" y1=\"");
-    Cutlist_Render_num__into((purs_local_6.2), &mut *__sb);
-    __sb.push_str("\" x2=\"");
-    Cutlist_Render_num__into((purs_local_6.1), &mut *__sb);
-    __sb.push_str("\" y2=\"");
-    Cutlist_Render_num__into((purs_local_6.3), &mut *__sb);
-    __sb.push_str("\" stroke=\"#DC2626\" stroke-width=\"3.2\" stroke-opacity=\"1\" stroke-dasharray=\"6 3\" /><circle cx=\"");
-    Cutlist_Render_num__into(purs_local_7.clone(), &mut *__sb);
-    __sb.push_str("\" cy=\"");
-    Cutlist_Render_num__into(purs_local_8.clone(), &mut *__sb);
-    __sb.push_str("\" r=\"11\" fill=\"#DC2626\" /><text x=\"");
-    Cutlist_Render_num__into(purs_local_7.clone(), &mut *__sb);
-    __sb.push_str("\" y=\"");
-    Cutlist_Render_num__into((purs_local_8.clone() + 3.5), &mut *__sb);
-    __sb.push_str("\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"system-ui, sans-serif\" fill=\"#FFFFFF\">");
-    __sb.push_str(__sp_27.as_str());
-    __sb.push_str("</text></g>");
-    purust_core::PursString::from_std_string(__sb_buf)
-}
-}
-}
-}
-
-pub fn Cutlist_Render_renderCutHighlighted(mut purs_local_0: crate::UnknownType, mut purs_local_1: purust_core::Func1<i64, f64>, mut purs_local_2: purust_core::Func1<i64, f64>, mut purs_local_3: purust_core::Func1<i64, f64>, mut purs_local_4: purust_core::Func1<i64, f64>, mut purs_local_5: crate::UnknownType) -> purust_core::PursString {
-{
-    let mut purs_local_6: (f64, f64, f64, f64) = if { let __rb = &(purs_local_5); if let std::option::Option::Some(__rr) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb) { __rr.orientation == (Purs_Cutlist_Types::CutOrientation::Horizontal as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("orientation").unwrap_class::<Purs_Cutlist_Types::CutOrientation>(), Purs_Cutlist_Types::CutOrientation::Horizontal) } } {
-        ((purs_local_1).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.start) as i64) } else { (__rb0.__purust_borrow_start_slow()).unwrap_int() } })), (purs_local_1).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.end) as i64) } else { (__rb0.__purust_borrow_end_slow()).unwrap_int() } })), (purs_local_2).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.position) as i64) } else { (__rb0.__purust_borrow_position_slow()).unwrap_int() } })), (purs_local_2).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.position) as i64) } else { (__rb0.__purust_borrow_position_slow()).unwrap_int() } })))
-    } else if { let __rb = &(purs_local_5); if let std::option::Option::Some(__rr) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb) { __rr.orientation == (Purs_Cutlist_Types::CutOrientation::Vertical as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("orientation").unwrap_class::<Purs_Cutlist_Types::CutOrientation>(), Purs_Cutlist_Types::CutOrientation::Vertical) } } {
-        ((purs_local_1).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.position) as i64) } else { (__rb0.__purust_borrow_position_slow()).unwrap_int() } })), (purs_local_1).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.position) as i64) } else { (__rb0.__purust_borrow_position_slow()).unwrap_int() } })), (purs_local_2).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.start) as i64) } else { (__rb0.__purust_borrow_start_slow()).unwrap_int() } })), (purs_local_2).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.end) as i64) } else { (__rb0.__purust_borrow_end_slow()).unwrap_int() } })))
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    };
-    {
-    let mut purs_local_7 = (((purs_local_6.0) + (purs_local_6.1)) / 2.0);
-    let mut purs_local_8 = (((purs_local_6.2) + (purs_local_6.3)) / 2.0);
-    {
-    let __sp_1: i64 = /* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.index) as i64) } else { (__rb0.__purust_borrow_index_slow()).unwrap_int() } });
-    let __sp_27: purust_core::PursString = Cutlist_Format_escapeXml(if /* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { __rr0.isTrim } else { (__rb0.__purust_borrow_isTrim_slow()).unwrap_bool() } }) {
-        {
-    let __sp_0: purust_core::PursString = ({ let mut __purust_dm = purs_local_0; match purust_core::Record_highlightCutIndex_showBanding_showCuts_showGrain_showOffcuts_trimPrefix_unit::try_unique_mut_in_value(&mut __purust_dm) { std::option::Option::Some(std::result::Result::Ok(__rm)) => std::mem::replace(&mut __rm.trimPrefix, std::option::Option::Some(purust_core::Value::Unit)).unwrap(), std::option::Option::Some(std::result::Result::Err(__rr)) => __rr.trimPrefix.as_ref().unwrap().clone(), std::option::Option::None => __purust_dm.__purust_dyn_get_slow("trimPrefix") } }).into_purs_string();
-    let __sp_1: i64 = /* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.seqNum) as i64) } else { (__rb0.__purust_borrow_seqNum_slow()).unwrap_int() } });
-    let mut __sb_buf = String::with_capacity(__sp_0.len() + 12);
-    let __sb: &mut String = &mut __sb_buf;
-    __sb.push_str(__sp_0.as_str());
-    purust_core::purust_show_int_into(&mut *__sb, __sp_1);
-    purust_core::PursString::from_std_string(__sb_buf)
-}
-    } else {
-        Data_Show_showIntImpl(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.seqNum) as i64) } else { (__rb0.__purust_borrow_seqNum_slow()).unwrap_int() } }))
-    });
-    let mut __sb_buf = String::with_capacity("<g class=\"cut-line cut-highlighted\" data-cut-index=\"".len() + 12 + "\"><rect x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" width=\"".len() + 32 + "\" height=\"".len() + 32 + "\" fill=\"#DC2626\" fill-opacity=\"0.08\" stroke=\"#DC2626\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" /><line x1=\"".len() + 32 + "\" y1=\"".len() + 32 + "\" x2=\"".len() + 32 + "\" y2=\"".len() + 32 + "\" stroke=\"#DC2626\" stroke-width=\"3.2\" stroke-opacity=\"1\" stroke-dasharray=\"6 3\" /><circle cx=\"".len() + 32 + "\" cy=\"".len() + 32 + "\" r=\"11\" fill=\"#DC2626\" /><text x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"system-ui, sans-serif\" fill=\"#FFFFFF\">".len() + __sp_27.len() + "</text></g>".len());
-    let __sb: &mut String = &mut __sb_buf;
-    __sb.push_str("<g class=\"cut-line cut-highlighted\" data-cut-index=\"");
-    purust_core::purust_show_int_into(&mut *__sb, __sp_1);
-    __sb.push_str("\"><rect x=\"");
-    Cutlist_Render_num__into((purs_local_1).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.region.x) as i64) } else { (__rb0.__purust_borrow_region_slow().__purust_borrow_x()).unwrap_int() } })), &mut *__sb);
-    __sb.push_str("\" y=\"");
-    Cutlist_Render_num__into((purs_local_2).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.region.y) as i64) } else { (__rb0.__purust_borrow_region_slow().__purust_borrow_y()).unwrap_int() } })), &mut *__sb);
-    __sb.push_str("\" width=\"");
-    Cutlist_Render_num__into((purs_local_3).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.region.w) as i64) } else { (__rb0.__purust_borrow_region_slow().__purust_borrow_w()).unwrap_int() } })), &mut *__sb);
-    __sb.push_str("\" height=\"");
-    Cutlist_Render_num__into((purs_local_4).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.region.h) as i64) } else { (__rb0.__purust_borrow_region_slow().__purust_borrow_h()).unwrap_int() } })), &mut *__sb);
     __sb.push_str("\" fill=\"#DC2626\" fill-opacity=\"0.08\" stroke=\"#DC2626\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" /><line x1=\"");
     Cutlist_Render_num__into((purs_local_6.0), &mut *__sb);
     __sb.push_str("\" y1=\"");
@@ -562,93 +415,140 @@ __purust_out.push_str("</text></g>");
 }
 }
 
-fn Cutlist_Render_renderDimensionCallouts__flatrec(mut purs_local_0: Purs_Cutlist_Types::UnitSystem, purs_local_1: &purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width, mut purs_local_2: f64, mut purs_local_3: f64, mut purs_local_4: f64, mut purs_local_5: f64) -> purust_core::PursString {
+#[inline]
+pub fn Cutlist_Render_defaultRenderOptions(mut purs_local_0: Purs_Cutlist_Types::UnitSystem) -> crate::UnknownType {
+purust_core::Record_highlightCutIndex_showBanding_showCuts_showGrain_showOffcuts_trimPrefix_unit::into_value(Record_highlightCutIndex_showBanding_showCuts_showGrain_showOffcuts_trimPrefix_unit { unit: ((purs_local_0) as u8), showCuts: true, showOffcuts: true, showBanding: true, showGrain: true, highlightCutIndex: ((0) as i32), trimPrefix: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("T") })), ..Default::default() })
+}
+
+pub fn Cutlist_Render_palette() -> crate::UnknownType {
+static __PURUST_MODULE_VALUE: purust_core::module_values::Cell<crate::UnknownType> = purust_core::module_values::Cell::new();
+let slot = &__PURUST_MODULE_VALUE;
+slot.get_or_init("Cutlist_Render_palette", || {
+crate::mk_array(vec![{ static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#DCE8F5") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#3A6EA5") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#153252") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#F6E2C8") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#B56E27") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#54300B") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#D9EFE2") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#2E7D54") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#13422A") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#F3DCEF") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#9A4A8A") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#4C1D43") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#FBF0C4") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#AD861A") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#523D06") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#D9F0F0") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#267B82") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#103D40") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#FADBD6") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#B84A39") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#571E15") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#E5E0F7") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#6252A8") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#2B2252") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#E7EED5") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#638028") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#2E3D10") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }, { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#EBDCD2") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#8C5D42") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#422717") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }])
+}).clone()
+}
+
+fn Cutlist_Render_swatchForPart__sborrow_ascii<const __PURUST_ASCII_0: bool>(mut purs_local_0: &str) -> crate::UnknownType {
 {
-    let mut purs_local_6 = (purs_local_3.clone() - 16.0);
-    let mut purs_local_7 = (purs_local_2.clone() - 18.0);
+    let mut purs_local_1_s1 = {
+    let mut __fl_acc: i64 = 7;
+    let __ch_s: &str = purs_local_0;
+    for __ch_el in __ch_s.chars() {
+            let mut purs_local_1: i64 = __fl_acc;
+        let mut purs_local_2 = __ch_el;
+        __fl_acc = Data_Int_rem(((((((purs_local_1) as i32).wrapping_mul((31) as i32) as i64)) as i32).wrapping_add(((purust_core::purust_char_to_code_unit(purs_local_2) as i64)) as i32) as i64), 997);
+    }
+    __fl_acc
+};
     {
-    let __sp_33: purust_core::PursString = Cutlist_Format_escapeXml({
-    let __sp_0: purust_core::PursString = Cutlist_Format_formatDimBare(purs_local_0.clone(), /* purust record: direct slot scalar */(((purs_local_1.length) as i64)));
-    let __sp_1: &str = if /* purust record: direct slot scalar */(purs_local_1.hasGrain) { "  \u{2192}" } else { "" };
-    let mut __sb_buf = String::with_capacity(__sp_0.len() + __sp_1.len());
+    let __purust_arr_a = Cutlist_Render_palette(); if let std::option::Option::Some(mut __purust_opt_purs_local_2_s1) = (&__purust_arr_a).array_get_opt(Data_Int_rem(if (purs_local_1_s1.clone() < 0) {
+        ((purs_local_1_s1 as i32).wrapping_neg() as i64)
+    } else {
+        purs_local_1_s1
+    }, ((Cutlist_Render_palette()).array_len() as i64))) {
+        __purust_opt_purs_local_2_s1
+    } else {
+        { static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_fill_stroke_text::into_value(Record_fill_stroke_text { fill: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#DCE8F5") })), stroke: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#3A6EA5") })), text: Some(purust_core::Value::SharedString(const { purust_core::PursString::from_static_inline_ascii("#153252") })), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }
+    }
+}
+}
+}
+
+pub fn Cutlist_Render_swatchForPart__sborrow(mut purs_local_0: &str) -> crate::UnknownType {
+    if purs_local_0.is_ascii() { Cutlist_Render_swatchForPart__sborrow_ascii::<true>(purs_local_0) } else { Cutlist_Render_swatchForPart__sborrow_ascii::<false>(purs_local_0) }
+}
+
+#[inline]
+pub fn Cutlist_Render_swatchForPart(mut purs_local_0: purust_core::PursString) -> crate::UnknownType {
+    Cutlist_Render_swatchForPart__sborrow(purs_local_0.as_str())
+}
+
+pub fn Cutlist_Render_num(mut purs_local_0: f64) -> purust_core::PursString {
+{
+    let mut purs_local_1 = Data_Int_unsafeClamp(Data_Number_round((purs_local_0 * 10.0)));
+    let mut purs_local_2 = { let _div_l: i64 = purs_local_1.clone(); let _div_r: i64 = 10; _div_l.checked_div_euclid(_div_r).unwrap_or(0_i64) };
+    let mut purs_local_3 = Data_Int_rem(if (purs_local_1.clone() < 0) {
+        ((purs_local_1 as i32).wrapping_neg() as i64)
+    } else {
+        purs_local_1
+    }, 10);
+    if (purs_local_3.clone() == 0) {
+        Data_Show_showIntImpl(purs_local_2)
+    } else {
+        {
+    let __sp_0: i64 = purs_local_2;
+    let __sp_2: i64 = purs_local_3;
+    let mut __sb_buf = String::with_capacity(12 + ".".len() + 12);
+    let __sb: &mut String = &mut __sb_buf;
+    purust_core::purust_show_int_into(&mut *__sb, __sp_0);
+    __sb.push_str(".");
+    purust_core::purust_show_int_into(&mut *__sb, __sp_2);
+    purust_core::PursString::from_std_string(__sb_buf)
+}
+    }
+}
+}
+
+pub fn Cutlist_Render_renderCutHighlighted(mut purs_local_0: crate::UnknownType, mut purs_local_1: purust_core::Func1<i64, f64>, mut purs_local_2: purust_core::Func1<i64, f64>, mut purs_local_3: purust_core::Func1<i64, f64>, mut purs_local_4: purust_core::Func1<i64, f64>, mut purs_local_5: crate::UnknownType) -> purust_core::PursString {
+{
+    let mut purs_local_6: (f64, f64, f64, f64) = if { let __rb = &(purs_local_5); if let std::option::Option::Some(__rr) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb) { __rr.orientation == (Purs_Cutlist_Types::CutOrientation::Horizontal as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("orientation").unwrap_class::<Purs_Cutlist_Types::CutOrientation>(), Purs_Cutlist_Types::CutOrientation::Horizontal) } } {
+        ((purs_local_1).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.start) as i64) } else { (__rb0.__purust_borrow_start_slow()).unwrap_int() } })), (purs_local_1).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.end) as i64) } else { (__rb0.__purust_borrow_end_slow()).unwrap_int() } })), (purs_local_2).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.position) as i64) } else { (__rb0.__purust_borrow_position_slow()).unwrap_int() } })), (purs_local_2).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.position) as i64) } else { (__rb0.__purust_borrow_position_slow()).unwrap_int() } })))
+    } else if { let __rb = &(purs_local_5); if let std::option::Option::Some(__rr) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb) { __rr.orientation == (Purs_Cutlist_Types::CutOrientation::Vertical as u8) } else { matches!(__rb.__purust_dyn_borrow_slow("orientation").unwrap_class::<Purs_Cutlist_Types::CutOrientation>(), Purs_Cutlist_Types::CutOrientation::Vertical) } } {
+        ((purs_local_1).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.position) as i64) } else { (__rb0.__purust_borrow_position_slow()).unwrap_int() } })), (purs_local_1).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.position) as i64) } else { (__rb0.__purust_borrow_position_slow()).unwrap_int() } })), (purs_local_2).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.start) as i64) } else { (__rb0.__purust_borrow_start_slow()).unwrap_int() } })), (purs_local_2).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.end) as i64) } else { (__rb0.__purust_borrow_end_slow()).unwrap_int() } })))
+    } else {
+        unimplemented!() /* Unsupported Expr: Fail */
+    };
+    {
+    let mut purs_local_7 = (((purs_local_6.0) + (purs_local_6.1)) / 2.0);
+    let mut purs_local_8 = (((purs_local_6.2) + (purs_local_6.3)) / 2.0);
+    {
+    let __sp_1: i64 = /* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.index) as i64) } else { (__rb0.__purust_borrow_index_slow()).unwrap_int() } });
+    let __sp_27: purust_core::PursString = Cutlist_Format_escapeXml(if /* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { __rr0.isTrim } else { (__rb0.__purust_borrow_isTrim_slow()).unwrap_bool() } }) {
+        {
+    let __sp_0: purust_core::PursString = ({ let mut __purust_dm = purs_local_0; match purust_core::Record_highlightCutIndex_showBanding_showCuts_showGrain_showOffcuts_trimPrefix_unit::try_unique_mut_in_value(&mut __purust_dm) { std::option::Option::Some(std::result::Result::Ok(__rm)) => std::mem::replace(&mut __rm.trimPrefix, std::option::Option::Some(purust_core::Value::Unit)).unwrap(), std::option::Option::Some(std::result::Result::Err(__rr)) => __rr.trimPrefix.as_ref().unwrap().clone(), std::option::Option::None => __purust_dm.__purust_dyn_get_slow("trimPrefix") } }).into_purs_string();
+    let __sp_1: i64 = /* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.seqNum) as i64) } else { (__rb0.__purust_borrow_seqNum_slow()).unwrap_int() } });
+    let mut __sb_buf = String::with_capacity(__sp_0.len() + 12);
     let __sb: &mut String = &mut __sb_buf;
     __sb.push_str(__sp_0.as_str());
-    __sb.push_str(__sp_1);
+    purust_core::purust_show_int_into(&mut *__sb, __sp_1);
     purust_core::PursString::from_std_string(__sb_buf)
-});
-    let __sp_67: purust_core::PursString = Cutlist_Format_escapeXml(Cutlist_Format_formatDimBare(purs_local_0, /* purust record: direct slot scalar */(((purs_local_1.width) as i64))));
-    let mut __sb_buf = String::with_capacity("<g class=\"sheet-dimensions\" stroke=\"#57534E\" fill=\"#292524\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" font-size=\"11.5\"><line x1=\"".len() + 32 + "\" y1=\"".len() + 32 + "\" x2=\"".len() + 32 + "\" y2=\"".len() + 32 + "\" stroke-width=\"1\" /><line x1=\"".len() + 32 + "\" y1=\"".len() + 32 + "\" x2=\"".len() + 32 + "\" y2=\"".len() + 32 + "\" stroke-width=\"1\" /><line x1=\"".len() + 32 + "\" y1=\"".len() + 32 + "\" x2=\"".len() + 32 + "\" y2=\"".len() + 32 + "\" stroke-width=\"1\" /><rect x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" width=\"88\" height=\"16\" fill=\"#FAF8F4\" stroke=\"none\" /><text x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" text-anchor=\"middle\" stroke=\"none\">".len() + __sp_33.len() + "</text><line x1=\"".len() + 32 + "\" y1=\"".len() + 32 + "\" x2=\"".len() + 32 + "\" y2=\"".len() + 32 + "\" stroke-width=\"1\" /><line x1=\"".len() + 32 + "\" y1=\"".len() + 32 + "\" x2=\"".len() + 32 + "\" y2=\"".len() + 32 + "\" stroke-width=\"1\" /><line x1=\"".len() + 32 + "\" y1=\"".len() + 32 + "\" x2=\"".len() + 32 + "\" y2=\"".len() + 32 + "\" stroke-width=\"1\" /><text x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" text-anchor=\"middle\" stroke=\"none\" transform=\"rotate(-90 ".len() + 32 + " ".len() + 32 + ")\">".len() + __sp_67.len() + "</text></g>".len());
+}
+    } else {
+        Data_Show_showIntImpl(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.seqNum) as i64) } else { (__rb0.__purust_borrow_seqNum_slow()).unwrap_int() } }))
+    });
+    let mut __sb_buf = String::with_capacity("<g class=\"cut-line cut-highlighted\" data-cut-index=\"".len() + 12 + "\"><rect x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" width=\"".len() + 32 + "\" height=\"".len() + 32 + "\" fill=\"#DC2626\" fill-opacity=\"0.08\" stroke=\"#DC2626\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" /><line x1=\"".len() + 32 + "\" y1=\"".len() + 32 + "\" x2=\"".len() + 32 + "\" y2=\"".len() + 32 + "\" stroke=\"#DC2626\" stroke-width=\"3.2\" stroke-opacity=\"1\" stroke-dasharray=\"6 3\" /><circle cx=\"".len() + 32 + "\" cy=\"".len() + 32 + "\" r=\"11\" fill=\"#DC2626\" /><text x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"system-ui, sans-serif\" fill=\"#FFFFFF\">".len() + __sp_27.len() + "</text></g>".len());
     let __sb: &mut String = &mut __sb_buf;
-    __sb.push_str("<g class=\"sheet-dimensions\" stroke=\"#57534E\" fill=\"#292524\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" font-size=\"11.5\"><line x1=\"");
-    Cutlist_Render_num__into(purs_local_2.clone(), &mut *__sb);
-    __sb.push_str("\" y1=\"");
-    Cutlist_Render_num__into(purs_local_6.clone(), &mut *__sb);
-    __sb.push_str("\" x2=\"");
-    Cutlist_Render_num__into((purs_local_2.clone() + purs_local_4.clone()), &mut *__sb);
-    __sb.push_str("\" y2=\"");
-    Cutlist_Render_num__into(purs_local_6.clone(), &mut *__sb);
-    __sb.push_str("\" stroke-width=\"1\" /><line x1=\"");
-    Cutlist_Render_num__into(purs_local_2.clone(), &mut *__sb);
-    __sb.push_str("\" y1=\"");
-    Cutlist_Render_num__into((purs_local_6.clone() - 4.0), &mut *__sb);
-    __sb.push_str("\" x2=\"");
-    Cutlist_Render_num__into(purs_local_2.clone(), &mut *__sb);
-    __sb.push_str("\" y2=\"");
-    Cutlist_Render_num__into((purs_local_6.clone() + 4.0), &mut *__sb);
-    __sb.push_str("\" stroke-width=\"1\" /><line x1=\"");
-    Cutlist_Render_num__into((purs_local_2.clone() + purs_local_4.clone()), &mut *__sb);
-    __sb.push_str("\" y1=\"");
-    Cutlist_Render_num__into((purs_local_6.clone() - 4.0), &mut *__sb);
-    __sb.push_str("\" x2=\"");
-    Cutlist_Render_num__into((purs_local_2.clone() + purs_local_4.clone()), &mut *__sb);
-    __sb.push_str("\" y2=\"");
-    Cutlist_Render_num__into((purs_local_6.clone() + 4.0), &mut *__sb);
-    __sb.push_str("\" stroke-width=\"1\" /><rect x=\"");
-    Cutlist_Render_num__into(((purs_local_2.clone() + (purs_local_4.clone() / 2.0)) - 44.0), &mut *__sb);
+    __sb.push_str("<g class=\"cut-line cut-highlighted\" data-cut-index=\"");
+    purust_core::purust_show_int_into(&mut *__sb, __sp_1);
+    __sb.push_str("\"><rect x=\"");
+    Cutlist_Render_num__into((purs_local_1).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.region.x) as i64) } else { (__rb0.__purust_borrow_region_slow().__purust_borrow_x()).unwrap_int() } })), &mut *__sb);
     __sb.push_str("\" y=\"");
-    Cutlist_Render_num__into((purs_local_6.clone() - 9.0), &mut *__sb);
-    __sb.push_str("\" width=\"88\" height=\"16\" fill=\"#FAF8F4\" stroke=\"none\" /><text x=\"");
-    Cutlist_Render_num__into((purs_local_2.clone() + (purs_local_4.clone() / 2.0)), &mut *__sb);
-    __sb.push_str("\" y=\"");
-    Cutlist_Render_num__into((purs_local_6.clone() + 3.5), &mut *__sb);
-    __sb.push_str("\" text-anchor=\"middle\" stroke=\"none\">");
-    __sb.push_str(__sp_33.as_str());
-    __sb.push_str("</text><line x1=\"");
+    Cutlist_Render_num__into((purs_local_2).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.region.y) as i64) } else { (__rb0.__purust_borrow_region_slow().__purust_borrow_y()).unwrap_int() } })), &mut *__sb);
+    __sb.push_str("\" width=\"");
+    Cutlist_Render_num__into((purs_local_3).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.region.w) as i64) } else { (__rb0.__purust_borrow_region_slow().__purust_borrow_w()).unwrap_int() } })), &mut *__sb);
+    __sb.push_str("\" height=\"");
+    Cutlist_Render_num__into((purs_local_4).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_5); if let std::option::Option::Some(__rr0) = purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::borrow_from_value(__rb0) { ((__rr0.region.h) as i64) } else { (__rb0.__purust_borrow_region_slow().__purust_borrow_h()).unwrap_int() } })), &mut *__sb);
+    __sb.push_str("\" fill=\"#DC2626\" fill-opacity=\"0.08\" stroke=\"#DC2626\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" /><line x1=\"");
+    Cutlist_Render_num__into((purs_local_6.0), &mut *__sb);
+    __sb.push_str("\" y1=\"");
+    Cutlist_Render_num__into((purs_local_6.2), &mut *__sb);
+    __sb.push_str("\" x2=\"");
+    Cutlist_Render_num__into((purs_local_6.1), &mut *__sb);
+    __sb.push_str("\" y2=\"");
+    Cutlist_Render_num__into((purs_local_6.3), &mut *__sb);
+    __sb.push_str("\" stroke=\"#DC2626\" stroke-width=\"3.2\" stroke-opacity=\"1\" stroke-dasharray=\"6 3\" /><circle cx=\"");
     Cutlist_Render_num__into(purs_local_7.clone(), &mut *__sb);
-    __sb.push_str("\" y1=\"");
-    Cutlist_Render_num__into(purs_local_3.clone(), &mut *__sb);
-    __sb.push_str("\" x2=\"");
+    __sb.push_str("\" cy=\"");
+    Cutlist_Render_num__into(purs_local_8.clone(), &mut *__sb);
+    __sb.push_str("\" r=\"11\" fill=\"#DC2626\" /><text x=\"");
     Cutlist_Render_num__into(purs_local_7.clone(), &mut *__sb);
-    __sb.push_str("\" y2=\"");
-    Cutlist_Render_num__into((purs_local_3.clone() + purs_local_5.clone()), &mut *__sb);
-    __sb.push_str("\" stroke-width=\"1\" /><line x1=\"");
-    Cutlist_Render_num__into((purs_local_7.clone() - 4.0), &mut *__sb);
-    __sb.push_str("\" y1=\"");
-    Cutlist_Render_num__into(purs_local_3.clone(), &mut *__sb);
-    __sb.push_str("\" x2=\"");
-    Cutlist_Render_num__into((purs_local_7.clone() + 4.0), &mut *__sb);
-    __sb.push_str("\" y2=\"");
-    Cutlist_Render_num__into(purs_local_3.clone(), &mut *__sb);
-    __sb.push_str("\" stroke-width=\"1\" /><line x1=\"");
-    Cutlist_Render_num__into((purs_local_7.clone() - 4.0), &mut *__sb);
-    __sb.push_str("\" y1=\"");
-    Cutlist_Render_num__into((purs_local_3.clone() + purs_local_5.clone()), &mut *__sb);
-    __sb.push_str("\" x2=\"");
-    Cutlist_Render_num__into((purs_local_7.clone() + 4.0), &mut *__sb);
-    __sb.push_str("\" y2=\"");
-    Cutlist_Render_num__into((purs_local_3.clone() + purs_local_5.clone()), &mut *__sb);
-    __sb.push_str("\" stroke-width=\"1\" /><text x=\"");
-    Cutlist_Render_num__into((purs_local_7.clone() - 6.0), &mut *__sb);
     __sb.push_str("\" y=\"");
-    Cutlist_Render_num__into((purs_local_3.clone() + (purs_local_5.clone() / 2.0)), &mut *__sb);
-    __sb.push_str("\" text-anchor=\"middle\" stroke=\"none\" transform=\"rotate(-90 ");
-    Cutlist_Render_num__into((purs_local_7.clone() - 6.0), &mut *__sb);
-    __sb.push_str(" ");
-    Cutlist_Render_num__into((purs_local_3.clone() + (purs_local_5.clone() / 2.0)), &mut *__sb);
-    __sb.push_str(")\">");
-    __sb.push_str(__sp_67.as_str());
+    Cutlist_Render_num__into((purs_local_8.clone() + 3.5), &mut *__sb);
+    __sb.push_str("\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"system-ui, sans-serif\" fill=\"#FFFFFF\">");
+    __sb.push_str(__sp_27.as_str());
     __sb.push_str("</text></g>");
     purust_core::PursString::from_std_string(__sb_buf)
+}
 }
 }
 }
@@ -739,385 +639,6 @@ pub fn Cutlist_Render_renderDimensionCallouts(mut purs_local_0: Purs_Cutlist_Typ
     __sb.push_str(")\">");
     __sb.push_str(__sp_67.as_str());
     __sb.push_str("</text></g>");
-    purust_core::PursString::from_std_string(__sb_buf)
-}
-}
-}
-
-fn Cutlist_Render_renderBandingStripes__into(mut purs_local_0: f64, mut purs_local_1: f64, mut purs_local_2: f64, mut purs_local_3: f64, mut purs_local_4: crate::UnknownType, __purust_out: &mut String) {
-{
-    let mut purs_local_5 = (purs_local_2.clone() / 5.0);
-{
-    let mut purs_local_6 = (purs_local_3.clone() / 5.0);
-{
-    let mut purs_local_7 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, purs_local_5.clone(), purs_local_6.clone());
-{
-    let mut purs_local_8 = if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_5
-    } else if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        purs_local_5
-    } else if matches!((purs_local_7), Purs_Data_Ordering::Ordering::GT) {
-        purs_local_6
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    };
-{
-    let mut purs_local_9 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, 4.0, purs_local_8.clone());
-{
-    let mut purs_local_10 = if matches!((purs_local_9.clone()), Purs_Data_Ordering::Ordering::LT) {
-        4.0
-    } else if matches!((purs_local_9.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        4.0
-    } else if matches!((purs_local_9), Purs_Data_Ordering::Ordering::GT) {
-        purs_local_8
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    };
-{
-{
-{
-if /* purust record: direct scalar */({ let __rb0 = &(purs_local_4); if let std::option::Option::Some(__rr0) = purust_core::Record_bottom_left_right_top::borrow_from_value(__rb0) { __rr0.top } else { (__rb0.__purust_borrow_top_slow()).unwrap_bool() } }) {
-{
-{
-{
-{
-{
-{
-{
-{
-{
-__purust_out.push_str("<rect x=\"");
-Cutlist_Render_num__into((purs_local_0.clone() + 1.0), &mut *__purust_out);
-}
-__purust_out.push_str("\" y=\"");
-}
-Cutlist_Render_num__into((purs_local_1.clone() + 1.0), &mut *__purust_out);
-}
-__purust_out.push_str("\" width=\"");
-}
-Cutlist_Render_num__into({
-    let mut purs_local_11 = (purs_local_2.clone() - 2.0);
-    let mut purs_local_12 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, 0.0, purs_local_11.clone());
-    if matches!((purs_local_12.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_11
-    } else if matches!((purs_local_12.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        0.0
-    } else if matches!((purs_local_12), Purs_Data_Ordering::Ordering::GT) {
-        0.0
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}, &mut *__purust_out);
-}
-__purust_out.push_str("\" height=\"");
-}
-Cutlist_Render_num__into(purs_local_10.clone(), &mut *__purust_out);
-}
-__purust_out.push_str("\" fill=\"");
-}
-__purust_out.push_str("#C84B31\" />");
-}
-} else {
-{}
-}
-if /* purust record: direct scalar */({ let __rb0 = &(purs_local_4); if let std::option::Option::Some(__rr0) = purust_core::Record_bottom_left_right_top::borrow_from_value(__rb0) { __rr0.bottom } else { (__rb0.__purust_borrow_bottom_slow()).unwrap_bool() } }) {
-{
-{
-{
-{
-{
-{
-{
-{
-{
-__purust_out.push_str("<rect x=\"");
-Cutlist_Render_num__into((purs_local_0.clone() + 1.0), &mut *__purust_out);
-}
-__purust_out.push_str("\" y=\"");
-}
-Cutlist_Render_num__into((((purs_local_1.clone() + purs_local_3.clone()) - purs_local_10.clone()) - 1.0), &mut *__purust_out);
-}
-__purust_out.push_str("\" width=\"");
-}
-Cutlist_Render_num__into({
-    let mut purs_local_11_s1 = (purs_local_2.clone() - 2.0);
-    let mut purs_local_12_s1 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, 0.0, purs_local_11_s1.clone());
-    if matches!((purs_local_12_s1.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_11_s1
-    } else if matches!((purs_local_12_s1.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        0.0
-    } else if matches!((purs_local_12_s1), Purs_Data_Ordering::Ordering::GT) {
-        0.0
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}, &mut *__purust_out);
-}
-__purust_out.push_str("\" height=\"");
-}
-Cutlist_Render_num__into(purs_local_10.clone(), &mut *__purust_out);
-}
-__purust_out.push_str("\" fill=\"");
-}
-__purust_out.push_str("#C84B31\" />");
-}
-} else {
-{}
-}
-}
-if /* purust record: direct scalar */({ let __rb0 = &(purs_local_4); if let std::option::Option::Some(__rr0) = purust_core::Record_bottom_left_right_top::borrow_from_value(__rb0) { __rr0.left } else { (__rb0.__purust_borrow_left_slow()).unwrap_bool() } }) {
-{
-{
-{
-{
-{
-{
-{
-{
-{
-__purust_out.push_str("<rect x=\"");
-Cutlist_Render_num__into((purs_local_0.clone() + 1.0), &mut *__purust_out);
-}
-__purust_out.push_str("\" y=\"");
-}
-Cutlist_Render_num__into((purs_local_1.clone() + 1.0), &mut *__purust_out);
-}
-__purust_out.push_str("\" width=\"");
-}
-Cutlist_Render_num__into(purs_local_10.clone(), &mut *__purust_out);
-}
-__purust_out.push_str("\" height=\"");
-}
-Cutlist_Render_num__into({
-    let mut purs_local_11_s2 = (purs_local_3.clone() - 2.0);
-    let mut purs_local_12_s2 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, 0.0, purs_local_11_s2.clone());
-    if matches!((purs_local_12_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_11_s2
-    } else if matches!((purs_local_12_s2.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        0.0
-    } else if matches!((purs_local_12_s2), Purs_Data_Ordering::Ordering::GT) {
-        0.0
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}, &mut *__purust_out);
-}
-__purust_out.push_str("\" fill=\"");
-}
-__purust_out.push_str("#C84B31\" />");
-}
-} else {
-{}
-}
-}
-if /* purust record: direct scalar */({ let __rb0 = &(purs_local_4); if let std::option::Option::Some(__rr0) = purust_core::Record_bottom_left_right_top::borrow_from_value(__rb0) { __rr0.right } else { (__rb0.__purust_borrow_right_slow()).unwrap_bool() } }) {
-{
-{
-{
-{
-{
-{
-{
-{
-{
-__purust_out.push_str("<rect x=\"");
-Cutlist_Render_num__into((((purs_local_0 + purs_local_2) - purs_local_10.clone()) - 1.0), &mut *__purust_out);
-}
-__purust_out.push_str("\" y=\"");
-}
-Cutlist_Render_num__into((purs_local_1 + 1.0), &mut *__purust_out);
-}
-__purust_out.push_str("\" width=\"");
-}
-Cutlist_Render_num__into(purs_local_10, &mut *__purust_out);
-}
-__purust_out.push_str("\" height=\"");
-}
-Cutlist_Render_num__into({
-    let mut purs_local_11_s3 = (purs_local_3 - 2.0);
-    let mut purs_local_12_s3 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, 0.0, purs_local_11_s3.clone());
-    if matches!((purs_local_12_s3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_11_s3
-    } else if matches!((purs_local_12_s3.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        0.0
-    } else if matches!((purs_local_12_s3), Purs_Data_Ordering::Ordering::GT) {
-        0.0
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}, &mut *__purust_out);
-}
-__purust_out.push_str("\" fill=\"");
-}
-__purust_out.push_str("#C84B31\" />");
-}
-} else {
-{}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-
-fn Cutlist_Render_renderBandingStripes__flatrec(mut purs_local_0: f64, mut purs_local_1: f64, mut purs_local_2: f64, mut purs_local_3: f64, purs_local_4: &purust_core::Record_bottom_left_right_top) -> purust_core::PursString {
-{
-    let mut purs_local_5 = (purs_local_2.clone() / 5.0);
-    let mut purs_local_6 = (purs_local_3.clone() / 5.0);
-    let mut purs_local_7 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, purs_local_5.clone(), purs_local_6.clone());
-    let mut purs_local_8 = if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_5
-    } else if matches!((purs_local_7.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        purs_local_5
-    } else if matches!((purs_local_7), Purs_Data_Ordering::Ordering::GT) {
-        purs_local_6
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    };
-    let mut purs_local_9 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, 4.0, purs_local_8.clone());
-    let mut purs_local_10 = if matches!((purs_local_9.clone()), Purs_Data_Ordering::Ordering::LT) {
-        4.0
-    } else if matches!((purs_local_9.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        4.0
-    } else if matches!((purs_local_9), Purs_Data_Ordering::Ordering::GT) {
-        purs_local_8
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    };
-    {
-    let __sp_0: purust_core::PursString = if /* purust record: direct slot scalar */(purs_local_4.top) {
-        {
-    let mut __sb_buf = String::with_capacity("<rect x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" width=\"".len() + 32 + "\" height=\"".len() + 32 + "\" fill=\"".len() + "#C84B31\" />".len());
-    let __sb: &mut String = &mut __sb_buf;
-    __sb.push_str("<rect x=\"");
-    Cutlist_Render_num__into((purs_local_0.clone() + 1.0), &mut *__sb);
-    __sb.push_str("\" y=\"");
-    Cutlist_Render_num__into((purs_local_1.clone() + 1.0), &mut *__sb);
-    __sb.push_str("\" width=\"");
-    Cutlist_Render_num__into({
-    let mut purs_local_11 = (purs_local_2.clone() - 2.0);
-    let mut purs_local_12 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, 0.0, purs_local_11.clone());
-    if matches!((purs_local_12.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_11
-    } else if matches!((purs_local_12.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        0.0
-    } else if matches!((purs_local_12), Purs_Data_Ordering::Ordering::GT) {
-        0.0
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}, &mut *__sb);
-    __sb.push_str("\" height=\"");
-    Cutlist_Render_num__into(purs_local_10.clone(), &mut *__sb);
-    __sb.push_str("\" fill=\"");
-    __sb.push_str("#C84B31\" />");
-    purust_core::PursString::from_std_string(__sb_buf)
-}
-    } else {
-        const { purust_core::PursString::from_static_inline_ascii("") }
-    };
-    let __sp_1: purust_core::PursString = if /* purust record: direct slot scalar */(purs_local_4.bottom) {
-        {
-    let mut __sb_buf = String::with_capacity("<rect x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" width=\"".len() + 32 + "\" height=\"".len() + 32 + "\" fill=\"".len() + "#C84B31\" />".len());
-    let __sb: &mut String = &mut __sb_buf;
-    __sb.push_str("<rect x=\"");
-    Cutlist_Render_num__into((purs_local_0.clone() + 1.0), &mut *__sb);
-    __sb.push_str("\" y=\"");
-    Cutlist_Render_num__into((((purs_local_1.clone() + purs_local_3.clone()) - purs_local_10.clone()) - 1.0), &mut *__sb);
-    __sb.push_str("\" width=\"");
-    Cutlist_Render_num__into({
-    let mut purs_local_11_s1 = (purs_local_2.clone() - 2.0);
-    let mut purs_local_12_s1 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, 0.0, purs_local_11_s1.clone());
-    if matches!((purs_local_12_s1.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_11_s1
-    } else if matches!((purs_local_12_s1.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        0.0
-    } else if matches!((purs_local_12_s1), Purs_Data_Ordering::Ordering::GT) {
-        0.0
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}, &mut *__sb);
-    __sb.push_str("\" height=\"");
-    Cutlist_Render_num__into(purs_local_10.clone(), &mut *__sb);
-    __sb.push_str("\" fill=\"");
-    __sb.push_str("#C84B31\" />");
-    purust_core::PursString::from_std_string(__sb_buf)
-}
-    } else {
-        const { purust_core::PursString::from_static_inline_ascii("") }
-    };
-    let __sp_2: purust_core::PursString = if /* purust record: direct slot scalar */(purs_local_4.left) {
-        {
-    let mut __sb_buf = String::with_capacity("<rect x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" width=\"".len() + 32 + "\" height=\"".len() + 32 + "\" fill=\"".len() + "#C84B31\" />".len());
-    let __sb: &mut String = &mut __sb_buf;
-    __sb.push_str("<rect x=\"");
-    Cutlist_Render_num__into((purs_local_0.clone() + 1.0), &mut *__sb);
-    __sb.push_str("\" y=\"");
-    Cutlist_Render_num__into((purs_local_1.clone() + 1.0), &mut *__sb);
-    __sb.push_str("\" width=\"");
-    Cutlist_Render_num__into(purs_local_10.clone(), &mut *__sb);
-    __sb.push_str("\" height=\"");
-    Cutlist_Render_num__into({
-    let mut purs_local_11_s2 = (purs_local_3.clone() - 2.0);
-    let mut purs_local_12_s2 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, 0.0, purs_local_11_s2.clone());
-    if matches!((purs_local_12_s2.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_11_s2
-    } else if matches!((purs_local_12_s2.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        0.0
-    } else if matches!((purs_local_12_s2), Purs_Data_Ordering::Ordering::GT) {
-        0.0
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}, &mut *__sb);
-    __sb.push_str("\" fill=\"");
-    __sb.push_str("#C84B31\" />");
-    purust_core::PursString::from_std_string(__sb_buf)
-}
-    } else {
-        const { purust_core::PursString::from_static_inline_ascii("") }
-    };
-    let __sp_3: purust_core::PursString = if /* purust record: direct slot scalar */(purs_local_4.right) {
-        {
-    let mut __sb_buf = String::with_capacity("<rect x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" width=\"".len() + 32 + "\" height=\"".len() + 32 + "\" fill=\"".len() + "#C84B31\" />".len());
-    let __sb: &mut String = &mut __sb_buf;
-    __sb.push_str("<rect x=\"");
-    Cutlist_Render_num__into((((purs_local_0.clone() + purs_local_2.clone()) - purs_local_10.clone()) - 1.0), &mut *__sb);
-    __sb.push_str("\" y=\"");
-    Cutlist_Render_num__into((purs_local_1.clone() + 1.0), &mut *__sb);
-    __sb.push_str("\" width=\"");
-    Cutlist_Render_num__into(purs_local_10.clone(), &mut *__sb);
-    __sb.push_str("\" height=\"");
-    Cutlist_Render_num__into({
-    let mut purs_local_11_s3 = (purs_local_3.clone() - 2.0);
-    let mut purs_local_12_s3 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, 0.0, purs_local_11_s3.clone());
-    if matches!((purs_local_12_s3.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_11_s3
-    } else if matches!((purs_local_12_s3.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        0.0
-    } else if matches!((purs_local_12_s3), Purs_Data_Ordering::Ordering::GT) {
-        0.0
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}, &mut *__sb);
-    __sb.push_str("\" fill=\"");
-    __sb.push_str("#C84B31\" />");
-    purust_core::PursString::from_std_string(__sb_buf)
-}
-    } else {
-        const { purust_core::PursString::from_static_inline_ascii("") }
-    };
-    let mut __sb_buf = String::with_capacity(__sp_0.len() + __sp_1.len() + __sp_2.len() + __sp_3.len());
-    let __sb: &mut String = &mut __sb_buf;
-    __sb.push_str(__sp_0.as_str());
-    __sb.push_str(__sp_1.as_str());
-    __sb.push_str(__sp_2.as_str());
-    __sb.push_str(__sp_3.as_str());
     purust_core::PursString::from_std_string(__sb_buf)
 }
 }
@@ -1301,509 +822,6 @@ if ((purs_local_1).cu_len() <= purs_local_0.clone()) {
 }
     }
     }
-}
-
-fn Cutlist_Render_renderPart__into(mut purs_local_0: crate::UnknownType, mut purs_local_1: bool, mut purs_local_2: purust_core::Func1<i64, f64>, mut purs_local_3: purust_core::Func1<i64, f64>, mut purs_local_4: purust_core::Func1<i64, f64>, mut purs_local_5: purust_core::Func1<i64, f64>, mut purs_local_6: crate::UnknownType, __purust_out: &mut String) {
-{
-    let mut purs_local_7 = (purs_local_2).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_6); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.x) as i64) } else { (__rb0.__purust_borrow_x_slow()).unwrap_int() } }));
-{
-    let mut purs_local_8 = (purs_local_3).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_6); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.y) as i64) } else { (__rb0.__purust_borrow_y_slow()).unwrap_int() } }));
-{
-    let mut purs_local_9 = (purs_local_4).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_6); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.w) as i64) } else { (__rb0.__purust_borrow_w_slow()).unwrap_int() } }));
-{
-    let mut purs_local_10 = (purs_local_5).invoke(/* purust record: direct scalar */({ let __rb0 = &(purs_local_6); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.h) as i64) } else { (__rb0.__purust_borrow_h_slow()).unwrap_int() } }));
-{
-    let mut purs_local_11 = Cutlist_Render_swatchForPart__sborrow((({ let __rb = &(purs_local_6); if let std::option::Option::Some(__rr) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb) { __rr.partId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("partId") } }).into_purs_string()).as_str());
-{
-    let mut purs_local_12 = {
-    let __sp_0: purust_core::PursString = Cutlist_Format_formatDimBare(/* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_highlightCutIndex_showBanding_showCuts_showGrain_showOffcuts_trimPrefix_unit::borrow_from_value(__rb) { Purs_Cutlist_Types::UnitSystem::__purust_from_u8(__rr.unit) } else { *(__rb.__purust_borrow_unit_slow()).unwrap_class::<Purs_Cutlist_Types::UnitSystem>() } }), /* purust record: direct scalar */({ let __rb0 = &(purs_local_6); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.w) as i64) } else { (__rb0.__purust_borrow_w_slow()).unwrap_int() } }));
-    let __sp_2: purust_core::PursString = Cutlist_Format_formatDimBare(/* purust record: direct enum */({ let __rb = &(purs_local_0); if let std::option::Option::Some(__rr) = purust_core::Record_highlightCutIndex_showBanding_showCuts_showGrain_showOffcuts_trimPrefix_unit::borrow_from_value(__rb) { Purs_Cutlist_Types::UnitSystem::__purust_from_u8(__rr.unit) } else { *(__rb.__purust_borrow_unit_slow()).unwrap_class::<Purs_Cutlist_Types::UnitSystem>() } }), /* purust record: direct scalar */({ let __rb0 = &(purs_local_6); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { ((__rr0.h) as i64) } else { (__rb0.__purust_borrow_h_slow()).unwrap_int() } }));
-    let __sp_3: &str = if /* purust record: direct scalar */({ let __rb0 = &(purs_local_6); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { __rr0.rotated } else { (__rb0.__purust_borrow_rotated_slow()).unwrap_bool() } }) { " \u{21bb}" } else { "" };
-    let mut __sb_buf = String::with_capacity(__sp_0.len() + " \u{d7} ".len() + __sp_2.len() + __sp_3.len());
-    let __sb: &mut String = &mut __sb_buf;
-    __sb.push_str(__sp_0.as_str());
-    __sb.push_str(" \u{d7} ");
-    __sb.push_str(__sp_2.as_str());
-    __sb.push_str(__sp_3);
-    purust_core::PursString::from_std_string(__sb_buf)
-};
-{
-    let mut purs_local_13 = ((purs_local_9.clone() >= 66.0) && (purs_local_10.clone() >= 34.0));
-{
-    let mut purs_local_14 = ((purs_local_9.clone() >= 42.0) && (purs_local_10.clone() >= 18.0));
-{
-    let mut purs_local_15 = if ((purs_local_9.clone() >= 120.0) && (purs_local_10.clone() >= 50.0)) {
-        12.0
-    } else {
-        if (purs_local_9.clone() >= 80.0) {
-        10.5
-    } else {
-        9.0
-    }
-    };
-{
-    let mut purs_local_16 = if ((purs_local_9.clone() >= 120.0) && (purs_local_10.clone() >= 50.0)) {
-        10.5
-    } else {
-        9.0
-    };
-{
-    let mut purs_local_17_s1 = Cutlist_Render_truncateText({
-    let mut purs_local_17 = Data_Int_unsafeClamp(Data_Number_floor(((purs_local_9.clone() - 10.0) / (purs_local_15.clone() * 0.6))));
-    let mut purs_local_18 = match (4).cmp(&(purs_local_17.clone())) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_18.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_17
-    } else if matches!((purs_local_18.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        4
-    } else if matches!((purs_local_18), Purs_Data_Ordering::Ordering::GT) {
-        4
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}, ({ let __rb = &(purs_local_6); if let std::option::Option::Some(__rr) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb) { __rr.label.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("label") } }).into_purs_string());
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-__purust_out.push_str("<g class=\"placed-part\" data-part-id=\"");
-{ let __si_s: purust_core::PursString = Cutlist_Format_escapeXml(({ let __rb = &(purs_local_6); if let std::option::Option::Some(__rr) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb) { __rr.partId.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("partId") } }).into_purs_string()); __purust_out.push_str(__si_s.as_str()); }
-}
-__purust_out.push_str("\"><title>");
-}
-{ let __si_s: purust_core::PursString = Cutlist_Format_escapeXml(({ let __rb = &(purs_local_6); if let std::option::Option::Some(__rr) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb) { __rr.label.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("label") } }).into_purs_string()); __purust_out.push_str(__si_s.as_str()); }
-}
-__purust_out.push_str(" (");
-}
-{ let __si_s: purust_core::PursString = Cutlist_Format_escapeXml(purs_local_12.clone()); __purust_out.push_str(__si_s.as_str()); }
-}
-__purust_out.push_str(")</title><rect x=\"");
-}
-Cutlist_Render_num__into(purs_local_7.clone(), &mut *__purust_out);
-}
-__purust_out.push_str("\" y=\"");
-}
-Cutlist_Render_num__into(purs_local_8.clone(), &mut *__purust_out);
-}
-__purust_out.push_str("\" width=\"");
-}
-Cutlist_Render_num__into(purs_local_9.clone(), &mut *__purust_out);
-}
-__purust_out.push_str("\" height=\"");
-}
-Cutlist_Render_num__into(purs_local_10.clone(), &mut *__purust_out);
-}
-__purust_out.push_str("\" fill=\"");
-}
-{ let __si_s: purust_core::PursString = ({ let __rb = &(purs_local_11); if let std::option::Option::Some(__rr) = purust_core::Record_fill_stroke_text::borrow_from_value(__rb) { __rr.fill.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("fill") } }).into_purs_string(); __purust_out.push_str(__si_s.as_str()); }
-}
-__purust_out.push_str("\" stroke=\"");
-}
-{ let __si_s: purust_core::PursString = ({ let __rb = &(purs_local_11); if let std::option::Option::Some(__rr) = purust_core::Record_fill_stroke_text::borrow_from_value(__rb) { __rr.stroke.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("stroke") } }).into_purs_string(); __purust_out.push_str(__si_s.as_str()); }
-}
-__purust_out.push_str("\" stroke-width=\"1.4\" />");
-}
-if /* purust record: direct scalar */({ let __rb0 = &(purs_local_0); if let std::option::Option::Some(__rr0) = purust_core::Record_highlightCutIndex_showBanding_showCuts_showGrain_showOffcuts_trimPrefix_unit::borrow_from_value(__rb0) { __rr0.showBanding } else { (__rb0.__purust_borrow_showBanding_slow()).unwrap_bool() } }) {
-Cutlist_Render_renderBandingStripes__into(purs_local_7.clone(), purs_local_8.clone(), purs_local_9.clone(), purs_local_10.clone(), if /* purust record: direct scalar */({ let __rb0 = &(purs_local_6); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { __rr0.rotated } else { (__rb0.__purust_borrow_rotated_slow()).unwrap_bool() } }) {
-        purust_core::Record_bottom_left_right_top::into_value(Record_bottom_left_right_top { top: /* purust record: direct scalar */({ let __rb0 = &(purs_local_6); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { __rr0.banding.left } else { (__rb0.__purust_borrow_banding_slow().__purust_borrow_left()).unwrap_bool() } }), right: /* purust record: direct scalar */({ let __rb0 = &(purs_local_6); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { __rr0.banding.top } else { (__rb0.__purust_borrow_banding_slow().__purust_borrow_top()).unwrap_bool() } }), bottom: /* purust record: direct scalar */({ let __rb0 = &(purs_local_6); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { __rr0.banding.right } else { (__rb0.__purust_borrow_banding_slow().__purust_borrow_right()).unwrap_bool() } }), left: /* purust record: direct scalar */({ let __rb0 = &(purs_local_6); if let std::option::Option::Some(__rr0) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb0) { __rr0.banding.bottom } else { (__rb0.__purust_borrow_banding_slow().__purust_borrow_bottom()).unwrap_bool() } }), ..Default::default() })
-    } else {
-        { let __rb = &(purs_local_6); if let std::option::Option::Some(__rr) = purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::borrow_from_value(__rb) { purust_core::Record_bottom_left_right_top::into_value(__rr.banding) } else { __rb.__purust_dyn_get_slow("banding") } }
-    }, &mut *__purust_out);
-} else {
-{}
-}
-}
-if (/* purust record: direct scalar */({ let __rb0 = &(purs_local_0); if let std::option::Option::Some(__rr0) = purust_core::Record_highlightCutIndex_showBanding_showCuts_showGrain_showOffcuts_trimPrefix_unit::borrow_from_value(__rb0) { __rr0.showGrain } else { (__rb0.__purust_borrow_showGrain_slow()).unwrap_bool() } }) && (purs_local_1 && ((purs_local_9.clone() >= 46.0) && (purs_local_10.clone() >= 26.0)))) {
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-__purust_out.push_str("<line x1=\"");
-Cutlist_Render_num__into((purs_local_7.clone() + 6.0), &mut *__purust_out);
-}
-__purust_out.push_str("\" y1=\"");
-}
-Cutlist_Render_num__into(((purs_local_8.clone() + purs_local_10.clone()) - 5.0), &mut *__purust_out);
-}
-__purust_out.push_str("\" x2=\"");
-}
-Cutlist_Render_num__into({
-    let mut purs_local_18_s1 = (purs_local_9.clone() - 10.0);
-    let mut purs_local_19 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, 22.0, purs_local_18_s1.clone());
-    if matches!((purs_local_19.clone()), Purs_Data_Ordering::Ordering::LT) {
-        (purs_local_7.clone() + 22.0)
-    } else if matches!((purs_local_19.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        (purs_local_7.clone() + 22.0)
-    } else if matches!((purs_local_19), Purs_Data_Ordering::Ordering::GT) {
-        (purs_local_7.clone() + purs_local_18_s1)
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}, &mut *__purust_out);
-}
-__purust_out.push_str("\" y2=\"");
-}
-Cutlist_Render_num__into(((purs_local_8.clone() + purs_local_10.clone()) - 5.0), &mut *__purust_out);
-}
-__purust_out.push_str("\" stroke=\"");
-}
-{ let __si_s: purust_core::PursString = ({ let __rb = &(purs_local_11); if let std::option::Option::Some(__rr) = purust_core::Record_fill_stroke_text::borrow_from_value(__rb) { __rr.stroke.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("stroke") } }).into_purs_string(); __purust_out.push_str(__si_s.as_str()); }
-}
-__purust_out.push_str("\" stroke-opacity=\"0.55\" stroke-width=\"1.1\" />");
-}
-} else {
-{}
-}
-}
-if purs_local_13.clone() {
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-{
-__purust_out.push_str("<text x=\"");
-Cutlist_Render_num__into((purs_local_7.clone() + (purs_local_9.clone() / 2.0)), &mut *__purust_out);
-}
-__purust_out.push_str("\" y=\"");
-}
-Cutlist_Render_num__into(((purs_local_8.clone() + (purs_local_10.clone() / 2.0)) - 2.5), &mut *__purust_out);
-}
-__purust_out.push_str("\" text-anchor=\"middle\" font-size=\"");
-}
-Cutlist_Render_num__into(purs_local_15, &mut *__purust_out);
-}
-__purust_out.push_str("\" font-weight=\"600\" font-family=\"system-ui, -apple-system, sans-serif\" fill=\"");
-}
-{ let __si_s: purust_core::PursString = ({ let __rb = &(purs_local_11); if let std::option::Option::Some(__rr) = purust_core::Record_fill_stroke_text::borrow_from_value(__rb) { __rr.text.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("text") } }).into_purs_string(); __purust_out.push_str(__si_s.as_str()); }
-}
-__purust_out.push_str("\">");
-}
-{ let __si_s: purust_core::PursString = Cutlist_Format_escapeXml(purs_local_17_s1); __purust_out.push_str(__si_s.as_str()); }
-}
-__purust_out.push_str("</text><text x=\"");
-}
-Cutlist_Render_num__into((purs_local_7 + (purs_local_9 / 2.0)), &mut *__purust_out);
-}
-__purust_out.push_str("\" y=\"");
-}
-Cutlist_Render_num__into((((purs_local_8 + (purs_local_10 / 2.0)) + purs_local_16.clone()) + 1.5), &mut *__purust_out);
-}
-__purust_out.push_str("\" text-anchor=\"middle\" font-size=\"");
-}
-Cutlist_Render_num__into(purs_local_16, &mut *__purust_out);
-}
-__purust_out.push_str("\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"");
-}
-{ let __si_s: purust_core::PursString = ({ let mut __purust_dm = purs_local_11; match purust_core::Record_fill_stroke_text::try_unique_mut_in_value(&mut __purust_dm) { std::option::Option::Some(std::result::Result::Ok(__rm)) => std::mem::replace(&mut __rm.text, std::option::Option::Some(purust_core::Value::Unit)).unwrap(), std::option::Option::Some(std::result::Result::Err(__rr)) => __rr.text.as_ref().unwrap().clone(), std::option::Option::None => __purust_dm.__purust_dyn_get_slow("text") } }).into_purs_string(); __purust_out.push_str(__si_s.as_str()); }
-}
-__purust_out.push_str("\" fill-opacity=\"0.82\">");
-}
-{ let __si_s: purust_core::PursString = Cutlist_Format_escapeXml(purs_local_12); __purust_out.push_str(__si_s.as_str()); }
-}
-__purust_out.push_str("</text>");
-}
-} else if !(purs_local_13) {
-if purs_local_14.clone() {
-{
-{
-{
-{
-{
-{
-{
-{
-__purust_out.push_str("<text x=\"");
-Cutlist_Render_num__into((purs_local_7 + (purs_local_9.clone() / 2.0)), &mut *__purust_out);
-}
-__purust_out.push_str("\" y=\"");
-}
-Cutlist_Render_num__into(((purs_local_8 + (purs_local_10 / 2.0)) + 3.0), &mut *__purust_out);
-}
-__purust_out.push_str("\" text-anchor=\"middle\" font-size=\"8.5\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"");
-}
-{ let __si_s: purust_core::PursString = ({ let mut __purust_dm = purs_local_11; match purust_core::Record_fill_stroke_text::try_unique_mut_in_value(&mut __purust_dm) { std::option::Option::Some(std::result::Result::Ok(__rm)) => std::mem::replace(&mut __rm.text, std::option::Option::Some(purust_core::Value::Unit)).unwrap(), std::option::Option::Some(std::result::Result::Err(__rr)) => __rr.text.as_ref().unwrap().clone(), std::option::Option::None => __purust_dm.__purust_dyn_get_slow("text") } }).into_purs_string(); __purust_out.push_str(__si_s.as_str()); }
-}
-__purust_out.push_str("\">");
-}
-{ let __si_s: purust_core::PursString = Cutlist_Format_escapeXml(Cutlist_Render_truncateText({
-    let mut purs_local_18_s2 = Data_Int_unsafeClamp(Data_Number_floor(((purs_local_9.clone() - 6.0) / 5.4)));
-    let mut purs_local_19_s1 = match (4).cmp(&(purs_local_18_s2.clone())) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_19_s1.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_18_s2
-    } else if matches!((purs_local_19_s1.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        4
-    } else if matches!((purs_local_19_s1), Purs_Data_Ordering::Ordering::GT) {
-        4
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}, if (purs_local_9 >= 55.0) {
-        purs_local_12
-    } else {
-        ({ let mut __purust_dm = purs_local_6; match purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y::try_unique_mut_in_value(&mut __purust_dm) { std::option::Option::Some(std::result::Result::Ok(__rm)) => std::mem::replace(&mut __rm.label, std::option::Option::Some(purust_core::Value::Unit)).unwrap(), std::option::Option::Some(std::result::Result::Err(__rr)) => __rr.label.as_ref().unwrap().clone(), std::option::Option::None => __purust_dm.__purust_dyn_get_slow("label") } }).into_purs_string()
-    })); __purust_out.push_str(__si_s.as_str()); }
-}
-__purust_out.push_str("</text>");
-}
-} else if !(purs_local_14) {
-{}
-} else {
-unimplemented!()
-}
-} else {
-unimplemented!()
-}
-}
-__purust_out.push_str("</g>");
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-
-fn Cutlist_Render_renderPart__flatrec(purs_local_0: &purust_core::Record_highlightCutIndex_showBanding_showCuts_showGrain_showOffcuts_trimPrefix_unit, mut purs_local_1: bool, mut purs_local_2: purust_core::Func1<i64, f64>, mut purs_local_3: purust_core::Func1<i64, f64>, mut purs_local_4: purust_core::Func1<i64, f64>, mut purs_local_5: purust_core::Func1<i64, f64>, purs_local_6: &purust_core::Record_banding_h_instanceIndex_label_origLength_origWidth_partId_rotated_w_x_y) -> purust_core::PursString {
-{
-    let mut purs_local_7 = (purs_local_2).invoke(/* purust record: direct slot scalar */(((purs_local_6.x) as i64)));
-    let mut purs_local_8 = (purs_local_3).invoke(/* purust record: direct slot scalar */(((purs_local_6.y) as i64)));
-    let mut purs_local_9 = (purs_local_4).invoke(/* purust record: direct slot scalar */(((purs_local_6.w) as i64)));
-    let mut purs_local_10 = (purs_local_5).invoke(/* purust record: direct slot scalar */(((purs_local_6.h) as i64)));
-    let mut purs_local_11 = Cutlist_Render_swatchForPart__sborrow(((purs_local_6.partId.as_ref().unwrap().clone()).into_purs_string()).as_str());
-    let mut purs_local_12 = {
-    let __sp_0: purust_core::PursString = Cutlist_Format_formatDimBare(/* purust record: direct slot enum */(Purs_Cutlist_Types::UnitSystem::__purust_from_u8(purs_local_0.unit)), /* purust record: direct slot scalar */(((purs_local_6.w) as i64)));
-    let __sp_2: purust_core::PursString = Cutlist_Format_formatDimBare(/* purust record: direct slot enum */(Purs_Cutlist_Types::UnitSystem::__purust_from_u8(purs_local_0.unit)), /* purust record: direct slot scalar */(((purs_local_6.h) as i64)));
-    let __sp_3: &str = if /* purust record: direct slot scalar */(purs_local_6.rotated) { " \u{21bb}" } else { "" };
-    let mut __sb_buf = String::with_capacity(__sp_0.len() + " \u{d7} ".len() + __sp_2.len() + __sp_3.len());
-    let __sb: &mut String = &mut __sb_buf;
-    __sb.push_str(__sp_0.as_str());
-    __sb.push_str(" \u{d7} ");
-    __sb.push_str(__sp_2.as_str());
-    __sb.push_str(__sp_3);
-    purust_core::PursString::from_std_string(__sb_buf)
-};
-    let mut purs_local_13 = ((purs_local_9.clone() >= 66.0) && (purs_local_10.clone() >= 34.0));
-    let mut purs_local_14 = ((purs_local_9.clone() >= 42.0) && (purs_local_10.clone() >= 18.0));
-    let mut purs_local_15 = if ((purs_local_9.clone() >= 120.0) && (purs_local_10.clone() >= 50.0)) {
-        12.0
-    } else {
-        if (purs_local_9.clone() >= 80.0) {
-        10.5
-    } else {
-        9.0
-    }
-    };
-    let mut purs_local_16 = if ((purs_local_9.clone() >= 120.0) && (purs_local_10.clone() >= 50.0)) {
-        10.5
-    } else {
-        9.0
-    };
-    let mut purs_local_17_s1 = Cutlist_Render_truncateText({
-    let mut purs_local_17 = Data_Int_unsafeClamp(Data_Number_floor(((purs_local_9.clone() - 10.0) / (purs_local_15.clone() * 0.6))));
-    let mut purs_local_18 = match (4).cmp(&(purs_local_17.clone())) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_18.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_17
-    } else if matches!((purs_local_18.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        4
-    } else if matches!((purs_local_18), Purs_Data_Ordering::Ordering::GT) {
-        4
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}, (purs_local_6.label.as_ref().unwrap().clone()).into_purs_string());
-    {
-    let __sp_1: purust_core::PursString = Cutlist_Format_escapeXml((purs_local_6.partId.as_ref().unwrap().clone()).into_purs_string());
-    let __sp_3: purust_core::PursString = Cutlist_Format_escapeXml((purs_local_6.label.as_ref().unwrap().clone()).into_purs_string());
-    let __sp_5: purust_core::PursString = Cutlist_Format_escapeXml(purs_local_12.clone());
-    let __sp_15: purust_core::PursString = ({ let __rb = &(purs_local_11); if let std::option::Option::Some(__rr) = purust_core::Record_fill_stroke_text::borrow_from_value(__rb) { __rr.fill.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("fill") } }).into_purs_string();
-    let __sp_17: purust_core::PursString = ({ let __rb = &(purs_local_11); if let std::option::Option::Some(__rr) = purust_core::Record_fill_stroke_text::borrow_from_value(__rb) { __rr.stroke.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("stroke") } }).into_purs_string();
-    let __sp_19: purust_core::PursString = if /* purust record: direct slot scalar */(purs_local_0.showBanding) {
-        Cutlist_Render_renderBandingStripes__flatrec(purs_local_7.clone(), purs_local_8.clone(), purs_local_9.clone(), purs_local_10.clone(), &(if /* purust record: direct slot scalar */(purs_local_6.rotated) {
-        Record_bottom_left_right_top { top: /* purust record: direct embedded scalar */(purs_local_6.banding.left), right: /* purust record: direct embedded scalar */(purs_local_6.banding.top), bottom: /* purust record: direct embedded scalar */(purs_local_6.banding.right), left: /* purust record: direct embedded scalar */(purs_local_6.banding.bottom), ..Default::default() }
-    } else {
-        (purs_local_6.banding)
-    }))
-    } else {
-        const { purust_core::PursString::from_static_inline_ascii("") }
-    };
-    let __sp_20: purust_core::PursString = if (/* purust record: direct slot scalar */(purs_local_0.showGrain) && (purs_local_1 && ((purs_local_9.clone() >= 46.0) && (purs_local_10.clone() >= 26.0)))) {
-        {
-    let __sp_9: purust_core::PursString = ({ let __rb = &(purs_local_11); if let std::option::Option::Some(__rr) = purust_core::Record_fill_stroke_text::borrow_from_value(__rb) { __rr.stroke.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("stroke") } }).into_purs_string();
-    let mut __sb_buf = String::with_capacity("<line x1=\"".len() + 32 + "\" y1=\"".len() + 32 + "\" x2=\"".len() + 32 + "\" y2=\"".len() + 32 + "\" stroke=\"".len() + __sp_9.len() + "\" stroke-opacity=\"0.55\" stroke-width=\"1.1\" />".len());
-    let __sb: &mut String = &mut __sb_buf;
-    __sb.push_str("<line x1=\"");
-    Cutlist_Render_num__into((purs_local_7.clone() + 6.0), &mut *__sb);
-    __sb.push_str("\" y1=\"");
-    Cutlist_Render_num__into(((purs_local_8.clone() + purs_local_10.clone()) - 5.0), &mut *__sb);
-    __sb.push_str("\" x2=\"");
-    Cutlist_Render_num__into({
-    let mut purs_local_18_s1 = (purs_local_9.clone() - 10.0);
-    let mut purs_local_19 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, 22.0, purs_local_18_s1.clone());
-    if matches!((purs_local_19.clone()), Purs_Data_Ordering::Ordering::LT) {
-        (purs_local_7.clone() + 22.0)
-    } else if matches!((purs_local_19.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        (purs_local_7.clone() + 22.0)
-    } else if matches!((purs_local_19), Purs_Data_Ordering::Ordering::GT) {
-        (purs_local_7.clone() + purs_local_18_s1)
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}, &mut *__sb);
-    __sb.push_str("\" y2=\"");
-    Cutlist_Render_num__into(((purs_local_8.clone() + purs_local_10.clone()) - 5.0), &mut *__sb);
-    __sb.push_str("\" stroke=\"");
-    __sb.push_str(__sp_9.as_str());
-    __sb.push_str("\" stroke-opacity=\"0.55\" stroke-width=\"1.1\" />");
-    purust_core::PursString::from_std_string(__sb_buf)
-}
-    } else {
-        const { purust_core::PursString::from_static_inline_ascii("") }
-    };
-    let __sp_21: purust_core::PursString = if purs_local_13.clone() {
-        {
-    let __sp_7: purust_core::PursString = ({ let __rb = &(purs_local_11); if let std::option::Option::Some(__rr) = purust_core::Record_fill_stroke_text::borrow_from_value(__rb) { __rr.text.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("text") } }).into_purs_string();
-    let __sp_9: purust_core::PursString = Cutlist_Format_escapeXml(purs_local_17_s1);
-    let __sp_17: purust_core::PursString = ({ let mut __purust_dm = purs_local_11; match purust_core::Record_fill_stroke_text::try_unique_mut_in_value(&mut __purust_dm) { std::option::Option::Some(std::result::Result::Ok(__rm)) => std::mem::replace(&mut __rm.text, std::option::Option::Some(purust_core::Value::Unit)).unwrap(), std::option::Option::Some(std::result::Result::Err(__rr)) => __rr.text.as_ref().unwrap().clone(), std::option::Option::None => __purust_dm.__purust_dyn_get_slow("text") } }).into_purs_string();
-    let __sp_19: purust_core::PursString = Cutlist_Format_escapeXml(purs_local_12);
-    let mut __sb_buf = String::with_capacity("<text x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" text-anchor=\"middle\" font-size=\"".len() + 32 + "\" font-weight=\"600\" font-family=\"system-ui, -apple-system, sans-serif\" fill=\"".len() + __sp_7.len() + "\">".len() + __sp_9.len() + "</text><text x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" text-anchor=\"middle\" font-size=\"".len() + 32 + "\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"".len() + __sp_17.len() + "\" fill-opacity=\"0.82\">".len() + __sp_19.len() + "</text>".len());
-    let __sb: &mut String = &mut __sb_buf;
-    __sb.push_str("<text x=\"");
-    Cutlist_Render_num__into((purs_local_7.clone() + (purs_local_9.clone() / 2.0)), &mut *__sb);
-    __sb.push_str("\" y=\"");
-    Cutlist_Render_num__into(((purs_local_8.clone() + (purs_local_10.clone() / 2.0)) - 2.5), &mut *__sb);
-    __sb.push_str("\" text-anchor=\"middle\" font-size=\"");
-    Cutlist_Render_num__into(purs_local_15.clone(), &mut *__sb);
-    __sb.push_str("\" font-weight=\"600\" font-family=\"system-ui, -apple-system, sans-serif\" fill=\"");
-    __sb.push_str(__sp_7.as_str());
-    __sb.push_str("\">");
-    __sb.push_str(__sp_9.as_str());
-    __sb.push_str("</text><text x=\"");
-    Cutlist_Render_num__into((purs_local_7.clone() + (purs_local_9.clone() / 2.0)), &mut *__sb);
-    __sb.push_str("\" y=\"");
-    Cutlist_Render_num__into((((purs_local_8.clone() + (purs_local_10.clone() / 2.0)) + purs_local_16.clone()) + 1.5), &mut *__sb);
-    __sb.push_str("\" text-anchor=\"middle\" font-size=\"");
-    Cutlist_Render_num__into(purs_local_16.clone(), &mut *__sb);
-    __sb.push_str("\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"");
-    __sb.push_str(__sp_17.as_str());
-    __sb.push_str("\" fill-opacity=\"0.82\">");
-    __sb.push_str(__sp_19.as_str());
-    __sb.push_str("</text>");
-    purust_core::PursString::from_std_string(__sb_buf)
-}
-    } else if !(purs_local_13) {
-        if purs_local_14.clone() {
-        {
-    let __sp_5: purust_core::PursString = ({ let mut __purust_dm = purs_local_11; match purust_core::Record_fill_stroke_text::try_unique_mut_in_value(&mut __purust_dm) { std::option::Option::Some(std::result::Result::Ok(__rm)) => std::mem::replace(&mut __rm.text, std::option::Option::Some(purust_core::Value::Unit)).unwrap(), std::option::Option::Some(std::result::Result::Err(__rr)) => __rr.text.as_ref().unwrap().clone(), std::option::Option::None => __purust_dm.__purust_dyn_get_slow("text") } }).into_purs_string();
-    let __sp_7: purust_core::PursString = Cutlist_Format_escapeXml(Cutlist_Render_truncateText({
-    let mut purs_local_18_s2 = Data_Int_unsafeClamp(Data_Number_floor(((purs_local_9.clone() - 6.0) / 5.4)));
-    let mut purs_local_19_s1 = match (4).cmp(&(purs_local_18_s2.clone())) { std::cmp::Ordering::Less => Purs_Data_Ordering::Ordering::LT, std::cmp::Ordering::Equal => Purs_Data_Ordering::Ordering::EQ, std::cmp::Ordering::Greater => Purs_Data_Ordering::Ordering::GT };
-    if matches!((purs_local_19_s1.clone()), Purs_Data_Ordering::Ordering::LT) {
-        purs_local_18_s2
-    } else if matches!((purs_local_19_s1.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        4
-    } else if matches!((purs_local_19_s1), Purs_Data_Ordering::Ordering::GT) {
-        4
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}, if (purs_local_9.clone() >= 55.0) {
-        purs_local_12
-    } else {
-        (purs_local_6.label.as_ref().unwrap().clone()).into_purs_string()
-    }));
-    let mut __sb_buf = String::with_capacity("<text x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" text-anchor=\"middle\" font-size=\"8.5\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"".len() + __sp_5.len() + "\">".len() + __sp_7.len() + "</text>".len());
-    let __sb: &mut String = &mut __sb_buf;
-    __sb.push_str("<text x=\"");
-    Cutlist_Render_num__into((purs_local_7.clone() + (purs_local_9.clone() / 2.0)), &mut *__sb);
-    __sb.push_str("\" y=\"");
-    Cutlist_Render_num__into(((purs_local_8.clone() + (purs_local_10.clone() / 2.0)) + 3.0), &mut *__sb);
-    __sb.push_str("\" text-anchor=\"middle\" font-size=\"8.5\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"");
-    __sb.push_str(__sp_5.as_str());
-    __sb.push_str("\">");
-    __sb.push_str(__sp_7.as_str());
-    __sb.push_str("</text>");
-    purust_core::PursString::from_std_string(__sb_buf)
-}
-    } else if !(purs_local_14) {
-        const { purust_core::PursString::from_static_inline_ascii("") }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    };
-    let mut __sb_buf = String::with_capacity("<g class=\"placed-part\" data-part-id=\"".len() + __sp_1.len() + "\"><title>".len() + __sp_3.len() + " (".len() + __sp_5.len() + ")</title><rect x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" width=\"".len() + 32 + "\" height=\"".len() + 32 + "\" fill=\"".len() + __sp_15.len() + "\" stroke=\"".len() + __sp_17.len() + "\" stroke-width=\"1.4\" />".len() + __sp_19.len() + __sp_20.len() + __sp_21.len() + "</g>".len());
-    let __sb: &mut String = &mut __sb_buf;
-    __sb.push_str("<g class=\"placed-part\" data-part-id=\"");
-    __sb.push_str(__sp_1.as_str());
-    __sb.push_str("\"><title>");
-    __sb.push_str(__sp_3.as_str());
-    __sb.push_str(" (");
-    __sb.push_str(__sp_5.as_str());
-    __sb.push_str(")</title><rect x=\"");
-    Cutlist_Render_num__into(purs_local_7.clone(), &mut *__sb);
-    __sb.push_str("\" y=\"");
-    Cutlist_Render_num__into(purs_local_8.clone(), &mut *__sb);
-    __sb.push_str("\" width=\"");
-    Cutlist_Render_num__into(purs_local_9.clone(), &mut *__sb);
-    __sb.push_str("\" height=\"");
-    Cutlist_Render_num__into(purs_local_10.clone(), &mut *__sb);
-    __sb.push_str("\" fill=\"");
-    __sb.push_str(__sp_15.as_str());
-    __sb.push_str("\" stroke=\"");
-    __sb.push_str(__sp_17.as_str());
-    __sb.push_str("\" stroke-width=\"1.4\" />");
-    __sb.push_str(__sp_19.as_str());
-    __sb.push_str(__sp_20.as_str());
-    __sb.push_str(__sp_21.as_str());
-    __sb.push_str("</g>");
-    purust_core::PursString::from_std_string(__sb_buf)
-}
-}
 }
 
 pub fn Cutlist_Render_renderPart(mut purs_local_0: crate::UnknownType, mut purs_local_1: bool, mut purs_local_2: purust_core::Func1<i64, f64>, mut purs_local_3: purust_core::Func1<i64, f64>, mut purs_local_4: purust_core::Func1<i64, f64>, mut purs_local_5: purust_core::Func1<i64, f64>, mut purs_local_6: crate::UnknownType) -> purust_core::PursString {
@@ -2369,7 +1387,7 @@ unimplemented!()        }
     } else {
         const { purust_core::PursString::from_static_inline_ascii("") }
     };
-    let __sp_35: purust_core::PursString = Cutlist_Render_renderCutHighlighted__ho(purs_local_0.clone(), { let mut purs_local_5 = purs_local_5.clone(); move |mut purs_local_13_s6: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (58.0 + (Data_Int_toNumber(purs_local_13_s6) * purs_local_5)) } }, { let mut purs_local_5 = purs_local_5.clone(); move |mut purs_local_13_s7: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (44.0 + (Data_Int_toNumber(purs_local_13_s7) * purs_local_5)) } }, { let mut purs_local_5 = purs_local_5.clone(); move |mut purs_local_13_s8: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (Data_Int_toNumber(purs_local_13_s8) * purs_local_5) } }, { let mut purs_local_5 = purs_local_5.clone(); move |mut purs_local_13_s9: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (Data_Int_toNumber(purs_local_13_s9) * purs_local_5) } }, ({ let __rb = &(purs_local_1); if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.cuts.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("cuts") } }).array_get((__purust_opt_purs_local_12_s1) as usize));
+    let __sp_35: purust_core::PursString = { let __ho_arg_0 = purs_local_0.clone(); let __ho_arg_1 = { let mut purs_local_5 = purs_local_5.clone(); move |mut purs_local_13_s6: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (58.0 + (Data_Int_toNumber(purs_local_13_s6) * purs_local_5)) } }; let __ho_arg_2 = { let mut purs_local_5 = purs_local_5.clone(); move |mut purs_local_13_s7: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (44.0 + (Data_Int_toNumber(purs_local_13_s7) * purs_local_5)) } }; let __ho_arg_3 = { let mut purs_local_5 = purs_local_5.clone(); move |mut purs_local_13_s8: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (Data_Int_toNumber(purs_local_13_s8) * purs_local_5) } }; let __ho_arg_4 = |mut purs_local_13_s9: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (Data_Int_toNumber(purs_local_13_s9) * purs_local_5) }; let __ho_arg_5 = ({ let __rb = &(purs_local_1); if let std::option::Option::Some(__rr) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb) { __rr.cuts.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("cuts") } }).array_get((__purust_opt_purs_local_12_s1) as usize); Cutlist_Render_renderCutHighlighted__ho(__ho_arg_0, &__ho_arg_1, &__ho_arg_2, &__ho_arg_3, &__ho_arg_4, __ho_arg_5) };
     let mut __sb_buf = String::with_capacity("<svg class=\"cutlist-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 ".len() + 32 + " ".len() + 32 + "\" data-sheet-index=\"".len() + 12 + "\"><defs><pattern id=\"".len() + purs_local_10.len() + "\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"10\" stroke=\"#D6D0C4\" stroke-width=\"1.2\" /></pattern><pattern id=\"".len() + purs_local_11.len() + "\" width=\"48\" height=\"14\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 7 Q12 5 24 7 T48 7\" fill=\"none\" stroke=\"#C9B99B\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /></pattern></defs><rect x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" width=\"".len() + 32 + "\" height=\"".len() + 32 + "\" fill=\"#EFECE4\" stroke=\"#2D2A26\" stroke-width=\"1.8\" rx=\"2\" /><rect x=\"".len() + 32 + "\" y=\"".len() + 32 + "\" width=\"".len() + 32 + "\" height=\"".len() + 32 + "\" fill=\"url(#".len() + purs_local_10.len() + ")\" />".len() + __sp_29.len() + __sp_30.len() + __sp_31.len() + 32 + __sp_33.len() + "<g class=\"cut-highlight-layer\">".len() + __sp_35.len() + "</g>".len() + 32 + "</svg>".len());
     let __sb: &mut String = &mut __sb_buf;
     __sb.push_str("<svg class=\"cutlist-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 ");
@@ -2862,24 +1880,6 @@ unimplemented!()        }
 }
 }
 
-#[inline]
-fn Cutlist_Render_renderCutHighlightOverlay__flatrec(mut purs_local_0: crate::UnknownType, purs_local_1: &purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width, purs_local_2: &purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start) -> purust_core::PursString {
-{
-    let mut purs_local_3 = Data_Int_toNumber(/* purust record: direct slot scalar */(((purs_local_1.length) as i64)));
-    let mut purs_local_4 = Data_Ord_ordNumberImpl(Purs_Data_Ordering::Ordering::LT, Purs_Data_Ordering::Ordering::EQ, Purs_Data_Ordering::Ordering::GT, 1.0, purs_local_3.clone());
-    let mut purs_local_5 = if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::LT) {
-        (920.0 / purs_local_3)
-    } else if matches!((purs_local_4.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        920.0
-    } else if matches!((purs_local_4), Purs_Data_Ordering::Ordering::GT) {
-        920.0
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    };
-    Cutlist_Render_renderCutHighlighted__ho(purs_local_0, { let mut purs_local_5 = purs_local_5.clone(); move |mut purs_local_6: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (58.0 + (Data_Int_toNumber(purs_local_6) * purs_local_5)) } }, { let mut purs_local_5 = purs_local_5.clone(); move |mut purs_local_6_s1: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (44.0 + (Data_Int_toNumber(purs_local_6_s1) * purs_local_5)) } }, { let mut purs_local_5 = purs_local_5.clone(); move |mut purs_local_6_s2: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (Data_Int_toNumber(purs_local_6_s2) * purs_local_5) } }, { move |mut purs_local_6_s3: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (Data_Int_toNumber(purs_local_6_s3) * purs_local_5) } }, purust_core::Record_end_index_isTrim_measureFromEdge_orientation_position_region_seqNum_span_start::into_value((*(purs_local_2)).clone()))
-}
-}
-
 pub fn Cutlist_Render_renderCutHighlightOverlay(mut purs_local_0: crate::UnknownType, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> purust_core::PursString {
 {
     let mut purs_local_3 = Data_Int_toNumber(/* purust record: direct scalar */({ let __rb0 = &(purs_local_1); if let std::option::Option::Some(__rr0) = purust_core::Record_cost_cutLength_cuts_efficiencyPct_grossArea_hasGrain_isOffcut_length_offcuts_parts_sheetIndex_stockId_stockLabel_tree_trim_usableArea_usedArea_width::borrow_from_value(__rb0) { ((__rr0.length) as i64) } else { (__rb0.__purust_borrow_length_slow()).unwrap_int() } }));
@@ -2893,7 +1893,7 @@ pub fn Cutlist_Render_renderCutHighlightOverlay(mut purs_local_0: crate::Unknown
     } else {
         unimplemented!() /* Unsupported Expr: Fail */
     };
-    Cutlist_Render_renderCutHighlighted__ho(purs_local_0, { let mut purs_local_5 = purs_local_5.clone(); move |mut purs_local_6: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (58.0 + (Data_Int_toNumber(purs_local_6) * purs_local_5)) } }, { let mut purs_local_5 = purs_local_5.clone(); move |mut purs_local_6_s1: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (44.0 + (Data_Int_toNumber(purs_local_6_s1) * purs_local_5)) } }, { let mut purs_local_5 = purs_local_5.clone(); move |mut purs_local_6_s2: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (Data_Int_toNumber(purs_local_6_s2) * purs_local_5) } }, { move |mut purs_local_6_s3: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (Data_Int_toNumber(purs_local_6_s3) * purs_local_5) } }, purs_local_2)
+    { let __ho_arg_0 = purs_local_0; let __ho_arg_1 = { let mut purs_local_5 = purs_local_5.clone(); move |mut purs_local_6: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (58.0 + (Data_Int_toNumber(purs_local_6) * purs_local_5)) } }; let __ho_arg_2 = { let mut purs_local_5 = purs_local_5.clone(); move |mut purs_local_6_s1: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (44.0 + (Data_Int_toNumber(purs_local_6_s1) * purs_local_5)) } }; let __ho_arg_3 = { let mut purs_local_5 = purs_local_5.clone(); move |mut purs_local_6_s2: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (Data_Int_toNumber(purs_local_6_s2) * purs_local_5) } }; let __ho_arg_4 = |mut purs_local_6_s3: i64| -> f64 { let mut purs_local_5 = purs_local_5.clone(); (Data_Int_toNumber(purs_local_6_s3) * purs_local_5) }; let __ho_arg_5 = purs_local_2; Cutlist_Render_renderCutHighlighted__ho(__ho_arg_0, &__ho_arg_1, &__ho_arg_2, &__ho_arg_3, &__ho_arg_4, __ho_arg_5) }
 }
 }
 

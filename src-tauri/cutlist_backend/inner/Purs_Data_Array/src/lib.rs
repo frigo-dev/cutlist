@@ -114,7 +114,6 @@ pub fn Data_Array_cons(mut purs_local_0: crate::UnknownType, mut purs_local_1: c
 Data_Semigroup_concatArray(crate::mk_array(vec![purs_local_0]), purs_local_1)
 }
 
-#[inline]
 fn Data_Array_uncons__unboxed(mut purs_local_0: crate::UnknownType) -> std::option::Option<crate::UnknownType> {
 { let __ub_m = ((Data_Array_unconsImpl()).call_func3(purust_core::Value::Func1(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType {
     drop(_a0);
@@ -136,7 +135,6 @@ pub fn Data_Array_uncons(mut purs_local_0: crate::UnknownType) -> perceus_ptr::P
     { match Data_Array_uncons__unboxed(purs_local_0) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__ub_v)), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
 }
 
-#[inline]
 fn Data_Array_findMap__unboxed(mut purs_local_0: purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>>, mut purs_local_1: crate::UnknownType) -> std::option::Option<crate::UnknownType> {
 { let __ub_m = ((Data_Array_findMapImpl()).call_func4(/*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(Purs_Data_Maybe::Maybe::__purust_ctor_Nothing()), purust_core::Value::mk_typed_func::<purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>, bool>>(purust_core::Value::Func1(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType { crate::mk_bool((purust_core::Func1::Static(Data_Maybe_isJust))((_a0).into_class_perceus::<Purs_Data_Maybe::Maybe>())) } as fn(crate::UnknownType) -> crate::UnknownType)), (purust_core::Func1::Static(Data_Maybe_isJust))), { let _f: purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>> = (purs_local_0); let __dyn_fn = if let std::option::Option::Some(__orig) = _f.try_unwrap_orig::<purust_core::Func1<crate::UnknownType, crate::UnknownType>>() { __orig } else { let _f_dyn = _f.clone(); purust_core::Func1::adapted(_f.clone(), move |mut _a0: crate::UnknownType| -> crate::UnknownType { /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(_f_dyn(_a0)) }) }; purust_core::Value::mk_typed_func::<purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>>>(purust_core::Value::Func1(__dyn_fn), _f) }, purs_local_1)).into_class_perceus::<Purs_Data_Maybe::Maybe>(); match purust_core::arc_try_unwrap_fast(__ub_m) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__ub_v)) => std::option::Option::Some(__ub_v), std::result::Result::Ok(Purs_Data_Maybe::Maybe::Nothing) => std::option::Option::None, std::result::Result::Err(__ub_r) => match __ub_r.as_ref() { Purs_Data_Maybe::Maybe::Just(__ub_v) => std::option::Option::Some(__ub_v.clone()), Purs_Data_Maybe::Maybe::Nothing => std::option::Option::None } } }
 }
@@ -170,10 +168,7 @@ pub fn Data_Array_intersperse(mut purs_local_0: crate::UnknownType, mut purs_loc
     let __st_c_0 = Purs_Data_Array_ST::purust_st_array(&purs_local_3);
     {
         let mut __st_g_0 = __st_c_0.lock();
-        if matches!(*__st_g_0, Purs_Data_Array_ST::PurustSTBuf::Empty) {
-            *__st_g_0 = Purs_Data_Array_ST::PurustSTBuf::Boxed(perceus_ptr::PerceusPtr::new(std::vec::Vec::new()));
-        }
-        if let std::option::Option::Some(mut __purust_starr_vec_purs_local_3) = match *__st_g_0 { Purs_Data_Array_ST::PurustSTBuf::Boxed(ref mut __rc) => std::option::Option::Some(perceus_ptr::PerceusPtr::make_mut(__rc)), _ => std::option::Option::None } {
+        if let std::option::Option::Some(mut __purust_starr_vec_purs_local_3) = __st_g_0.ensure_mut_boxed() {
             break '__purust_st_cblk_purs_local_3 {
                 if let std::option::Option::Some(__purust_bsl_purs_local_1) = (purs_local_1).boxed_array_slice_now() {
         for __purust_for_i in __purust_for_lo..__purust_for_hi {
@@ -345,88 +340,6 @@ pub fn Data_Array_takeEnd(mut purs_local_0: i64, mut purs_local_1: crate::Unknow
 }
 }
 
-#[inline(always)]
-fn Data_Array_groupBy__ho<__F0: Fn(crate::UnknownType, crate::UnknownType) -> bool + Clone + Send + Sync + 'static>(mut purs_local_0: __F0, mut purs_local_1: crate::UnknownType) -> crate::UnknownType {
-{
-    let mut __purust_starr_own_purs_local_2: std::vec::Vec<crate::UnknownType> = std::vec::Vec::new();
-    let __purust_starr_vec_purs_local_2: &mut std::vec::Vec<crate::UnknownType> = &mut __purust_starr_own_purs_local_2;
-    {
-    let mut purs_local_3_s1 = {
-    let mut purs_local_3 = Purs_Control_Monad_ST_Internal::Control_Monad_ST_Internal_new_now(crate::mk_int(0));
-    /*pbx:Purs_Data_Array_ST_Iterator::Iterator*/purust_core::Value::box_shared(purust_core::adt_new(Purs_Data_Array_ST_Iterator::Iterator::Iterator(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: i64| -> perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> {
-    let mut purs_local_4 = _a0;
-    match (&purs_local_1).array_get_opt(purs_local_4) { std::option::Option::Some(__v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__v)), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() }
-})), purs_local_3)))
-};
-    {
-    ({
-    let mut __purust_lref_purs_local_4_s1: crate::UnknownType = crate::mk_bool(false);
-    {
-    while ({
-    let mut purs_local_5 = __purust_lref_purs_local_4_s1.clone();
-    crate::mk_bool(!((purs_local_5).into_bool()))
-}).unwrap_bool() {
-        ({
-    let mut purs_local_5_s1 = { match (purs_local_3_s1).unwrap_class::<Purs_Data_Array_ST_Iterator::Iterator>() { Purs_Data_Array_ST_Iterator::Iterator::Iterator(_, ref f, ..) => f.clone(), _ => unreachable!() } };
-    {
-    let mut purs_local_6_s1 = {
-    let mut purs_local_6 = Purs_Control_Monad_ST_Internal::Control_Monad_ST_Internal_read_ref_now(&purs_local_5_s1);
-    {
-    let mut purs_local_7 = Purs_Control_Monad_ST_Internal::Control_Monad_ST_Internal_read_ref_now(&purs_local_5_s1);
-    {
-    (Purs_Control_Monad_ST_Internal::Control_Monad_ST_Internal_write_ref_now(crate::mk_int(((((purs_local_7).into_int()) as i32).wrapping_add((1) as i32) as i64)), &purs_local_5_s1)).drop_fast();
-    /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(({ match (purs_local_3_s1).unwrap_class::<Purs_Data_Array_ST_Iterator::Iterator>() { Purs_Data_Array_ST_Iterator::Iterator::Iterator(ref f, ..) => f.clone(), _ => unreachable!() } }).invoke((purs_local_6).into_int()))
-}
-}
-};
-    {
-    let mut purs_local_6_s1: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = (purs_local_6_s1).into_class_perceus::<Purs_Data_Maybe::Maybe>();
-    if matches!((purs_local_6_s1).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        let mut __purust_uf_purs_local_6_s1 = match purust_core::arc_try_unwrap_fast(purs_local_6_s1) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__uf)) => __uf, std::result::Result::Err(__rc) => match __rc.as_ref() { Purs_Data_Maybe::Maybe::Just(ref __uf) => __uf.clone(), _ => unreachable!() }, _ => unreachable!() };
-        {
-    let mut purs_local_7_s1 = Purs_Data_Array_ST::Data_Array_ST_new_now();
-    {
-    ({
-    (Purs_Data_Array_ST::Data_Array_ST_push_ref_now(__purust_uf_purs_local_6_s1.clone(), &purs_local_7_s1)).drop_fast();
-    {
-    (Data_Array_ST_Iterator_pushWhile__eff({
-        let _fn_eval = (purust_core::Func2::Shared(std::sync::Arc::new(purs_local_0.clone())));
-        let mut eval_arg_0 = __purust_uf_purs_local_6_s1;
-    purust_core::Func1::Shared(std::sync::Arc::new(move |mut eta_0: crate::UnknownType| -> bool {
-    let mut eval_arg_0 = eval_arg_0.clone();
-    (_fn_eval).invoke(eval_arg_0, eta_0)
-}))
-}, (purs_local_3_s1.clone()).into_class_perceus::<Purs_Data_Array_ST_Iterator::Iterator>(), purs_local_7_s1.clone())).drop_fast();
-    {
-    let mut purs_local_10 = Purs_Data_Array_ST::Data_Array_ST_unsafeFreeze_now(purs_local_7_s1);
-    { let __st_v: crate::UnknownType = purs_local_10; __purust_starr_vec_purs_local_2.push(__st_v); crate::mk_int(__purust_starr_vec_purs_local_2.len() as i64) }
-}
-}
-}).drop_fast();
-    crate::mk_unit(Data_Unit_unit())
-}
-}
-    } else if matches!((purs_local_6_s1).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
-        {
-    { __purust_lref_purs_local_4_s1 = crate::mk_bool(true); };
-    crate::mk_unit(Data_Unit_unit())
-}
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-}
-}).drop_fast();
-    }
-    crate::Value::Unit
-}
-}).drop_fast();
-    crate::mk_array(std::mem::take(&mut *__purust_starr_vec_purs_local_2))
-}
-}
-}
-}
-
 pub fn Data_Array_groupBy(mut purs_local_0: purust_core::Func2<crate::UnknownType, crate::UnknownType, bool>, mut purs_local_1: crate::UnknownType) -> crate::UnknownType {
 {
     let mut __purust_starr_own_purs_local_2: std::vec::Vec<crate::UnknownType> = std::vec::Vec::new();
@@ -508,7 +421,6 @@ pub fn Data_Array_groupBy(mut purs_local_0: purust_core::Func2<crate::UnknownTyp
 }
 }
 
-#[inline]
 fn Data_Array_deleteAt__unboxed(mut purs_local_0: i64, mut purs_local_1: crate::UnknownType) -> std::option::Option<crate::UnknownType> {
 { let __ub_m = ((Data_Array__deleteAt()).call_func4(purust_core::Value::mk_typed_func::<purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>>>(purust_core::Value::Func1(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType { /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared((purust_core::Func1::Static(Data_Maybe_Just))(_a0)) } as fn(crate::UnknownType) -> crate::UnknownType)), (purust_core::Func1::Static(Data_Maybe_Just))), /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(Purs_Data_Maybe::Maybe::__purust_ctor_Nothing()), crate::mk_int(purs_local_0), purs_local_1)).into_class_perceus::<Purs_Data_Maybe::Maybe>(); match purust_core::arc_try_unwrap_fast(__ub_m) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__ub_v)) => std::option::Option::Some(__ub_v), std::result::Result::Ok(Purs_Data_Maybe::Maybe::Nothing) => std::option::Option::None, std::result::Result::Err(__ub_r) => match __ub_r.as_ref() { Purs_Data_Maybe::Maybe::Just(__ub_v) => std::option::Option::Some(__ub_v.clone()), Purs_Data_Maybe::Maybe::Nothing => std::option::Option::None } } }
 }
@@ -523,7 +435,6 @@ pub fn Data_Array_deleteAt(mut purs_local_0: i64, mut purs_local_1: crate::Unkno
     { match Data_Array_deleteAt__unboxed(purs_local_0, purs_local_1) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__ub_v)), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
 }
 
-#[inline]
 fn Data_Array_findIndex__unboxed(mut purs_local_0: purust_core::Func1<crate::UnknownType, bool>, mut purs_local_1: crate::UnknownType) -> std::option::Option<i64> {
 {
     let __fi_pred = purs_local_0;
@@ -575,75 +486,6 @@ pub fn Data_Array_findIndex(mut purs_local_0: purust_core::Func1<crate::UnknownT
     { match Data_Array_findIndex__unboxed(purs_local_0, purs_local_1) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(crate::mk_int(__ub_v))), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
 }
 
-#[inline(always)]
-fn Data_Array_deleteBy__ho<__F0: Fn(crate::UnknownType, crate::UnknownType) -> bool + Clone + Send + Sync + 'static>(mut purs_local_0: __F0, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> crate::UnknownType {
-if (((purs_local_2).array_len() as i64) == 0) {
-        purust_core::empty_array()
-    } else {
-        {
-    if let std::option::Option::Some(__purust_opt_raw) = {
-    let __fi_pred = {
-        let _fn_eval = (purust_core::Func2::Shared(std::sync::Arc::new(purs_local_0)));
-        let mut eval_arg_0 = purs_local_1;
-    purust_core::Func1::Shared(std::sync::Arc::new(move |mut eta_0: crate::UnknownType| -> bool {
-    let mut eval_arg_0 = eval_arg_0.clone();
-    (_fn_eval).invoke(eval_arg_0, eta_0)
-}))
-};
-    let mut __fi_res: std::option::Option<i64> = std::option::Option::None;
-    match purust_core::IntItemsRef::from((&purs_local_2)) {
-        purust_core::IntItemsRef::Ints32(__fi_ints) => {
-            for (__fi_i, &__fi_el32) in __fi_ints.iter().enumerate() {
-                let __fi_el: i64 = __fi_el32 as i64;
-            let mut __fi_v_el = crate::mk_int(__fi_el);
-                if (__fi_pred).invoke(__fi_v_el) { __fi_res = std::option::Option::Some(__fi_i as i64); break; }
-            }
-        }
-        purust_core::IntItemsRef::Ints(__fi_ints) => {
-            for (__fi_i, &__fi_el) in __fi_ints.iter().enumerate() {
-            let mut __fi_v_el = crate::mk_int(__fi_el);
-                if (__fi_pred).invoke(__fi_v_el) { __fi_res = std::option::Option::Some(__fi_i as i64); break; }
-            }
-        }
-        purust_core::IntItemsRef::Numbers(__fi_nums) => {
-            for (__fi_i, &__fi_el) in __fi_nums.iter().enumerate() {
-            let mut __fi_v_el = crate::mk_number(__fi_el);
-                if (__fi_pred).invoke(__fi_v_el) { __fi_res = std::option::Option::Some(__fi_i as i64); break; }
-            }
-        }
-        purust_core::IntItemsRef::Boxed(__fi_vals) => {
-            for (__fi_i, __fi_el) in __fi_vals.iter().enumerate() {
-            let mut __fi_v_el = __fi_el.clone();
-                if (__fi_pred).invoke(__fi_v_el) { __fi_res = std::option::Option::Some(__fi_i as i64); break; }
-            }
-        }
-        _ => {
-            for (__fi_i, __fi_el) in ((&purs_local_2)).array_iter().enumerate() {
-            let mut __fi_v_el = __fi_el;
-                if (__fi_pred).invoke(__fi_v_el) { __fi_res = std::option::Option::Some(__fi_i as i64); break; }
-            }
-        }
-    }
-    __fi_res
-} {
-        let mut __purust_opt_purs_local_3: i64 = __purust_opt_raw;
-        {
-    let mut purs_local_4 = ((Data_Array__deleteAt()).call_func4(purust_core::Value::mk_typed_func::<purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>>>(purust_core::Value::Func1(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType { /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared((purust_core::Func1::Static(Data_Maybe_Just))(_a0)) } as fn(crate::UnknownType) -> crate::UnknownType)), (purust_core::Func1::Static(Data_Maybe_Just))), /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(Purs_Data_Maybe::Maybe::__purust_ctor_Nothing()), crate::mk_int(__purust_opt_purs_local_3), purs_local_2)).into_class_perceus::<Purs_Data_Maybe::Maybe>();
-    if matches!((purs_local_4).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        let mut __purust_uf_purs_local_4 = match purust_core::arc_try_unwrap_fast(purs_local_4) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__uf)) => __uf, std::result::Result::Err(__rc) => match __rc.as_ref() { Purs_Data_Maybe::Maybe::Just(ref __uf) => __uf.clone(), _ => unreachable!() }, _ => unreachable!() };
-        __purust_uf_purs_local_4
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-    } else {
-        purs_local_2
-    }
-}
-    }
-}
-
-#[inline]
 pub fn Data_Array_deleteBy(mut purs_local_0: purust_core::Func2<crate::UnknownType, crate::UnknownType, bool>, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> crate::UnknownType {
 if (((purs_local_2).array_len() as i64) == 0) {
         purust_core::empty_array()
@@ -887,7 +729,6 @@ pub fn Data_Array_concatMap(mut purs_local_0: purust_core::Func1<crate::UnknownT
 Control_Bind_arrayBind(purs_local_1, purs_local_0)
 }
 
-#[inline]
 pub fn Data_Array_updateAtIndices(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Foldable::Foldable>, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_3 = Purs_Data_Array_ST::Data_Array_ST_thaw_now(purs_local_2);
@@ -953,7 +794,6 @@ pub fn Data_Array_scanl(mut purs_local_0: purust_core::Func2<crate::UnknownType,
 (Data_Array_scanlImpl()).call_func3(purust_core::Value::Func2(purs_local_0), purs_local_1, purs_local_2)
 }
 
-#[inline]
 fn Data_Array_span__vborrow(mut purs_local_0: purust_core::Func1<crate::UnknownType, bool>, purs_local_1: &crate::UnknownType) -> crate::UnknownType {
 {
     #[inline]
@@ -1028,23 +868,6 @@ pub fn Data_Array_takeWhile(mut purs_local_0: purust_core::Func1<crate::UnknownT
 { let __rb = &(Data_Array_span__vborrow(purs_local_0, &purs_local_1)); if let std::option::Option::Some(__rr) = purust_core::Record_init_rest::borrow_from_value(__rb) { __rr.init.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("init") } }
 }
 
-#[inline(always)]
-fn Data_Array_sortBy__ho<__F0: Fn(crate::UnknownType, crate::UnknownType) -> Purs_Data_Ordering::Ordering + Clone + Send + Sync + 'static>(mut purs_local_0: __F0, mut purs_local_1: crate::UnknownType) -> crate::UnknownType {
-(Data_Array_sortByImpl()).call_func3({ let _f: purust_core::Func2<crate::UnknownType, crate::UnknownType, Purs_Data_Ordering::Ordering> = (purust_core::Func2::Shared(std::sync::Arc::new(purs_local_0))); let __dyn_fn = if let std::option::Option::Some(__orig) = _f.try_unwrap_orig::<purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType>>() { __orig } else { let _f_dyn = _f.clone(); purust_core::Func2::adapted(_f.clone(), move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType { (_f_dyn(_a0, _a1)).__purust_box() }) }; purust_core::Value::mk_typed_func::<purust_core::Func2<crate::UnknownType, crate::UnknownType, Purs_Data_Ordering::Ordering>>(purust_core::Value::Func2(__dyn_fn), _f) }, purust_core::Value::Func1(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType {
-    let mut purs_local_2 = (_a0).unwrap_class::<Purs_Data_Ordering::Ordering>().clone();
-    crate::mk_int(if matches!((purs_local_2.clone()), Purs_Data_Ordering::Ordering::GT) {
-        1
-    } else if matches!((purs_local_2.clone()), Purs_Data_Ordering::Ordering::EQ) {
-        0
-    } else if matches!((purs_local_2), Purs_Data_Ordering::Ordering::LT) {
-        -1
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    })
-} as fn(crate::UnknownType) -> crate::UnknownType)), purs_local_1)
-}
-
-#[inline]
 pub fn Data_Array_sortBy(mut purs_local_0: purust_core::Func2<crate::UnknownType, crate::UnknownType, Purs_Data_Ordering::Ordering>, mut purs_local_1: crate::UnknownType) -> crate::UnknownType {
 (Data_Array_sortByImpl()).call_func3({ let _f: purust_core::Func2<crate::UnknownType, crate::UnknownType, Purs_Data_Ordering::Ordering> = (purs_local_0); let __dyn_fn = if let std::option::Option::Some(__orig) = _f.try_unwrap_orig::<purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType>>() { __orig } else { let _f_dyn = _f.clone(); purust_core::Func2::adapted(_f.clone(), move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType { (_f_dyn(_a0, _a1)).__purust_box() }) }; purust_core::Value::mk_typed_func::<purust_core::Func2<crate::UnknownType, crate::UnknownType, Purs_Data_Ordering::Ordering>>(purust_core::Value::Func2(__dyn_fn), _f) }, purust_core::Value::Func1(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType {
     let mut purs_local_2 = (_a0).unwrap_class::<Purs_Data_Ordering::Ordering>().clone();
@@ -1058,98 +881,6 @@ pub fn Data_Array_sortBy(mut purs_local_0: purust_core::Func2<crate::UnknownType
         unimplemented!() /* Unsupported Expr: Fail */
     })
 } as fn(crate::UnknownType) -> crate::UnknownType)), purs_local_1)
-}
-
-#[inline(always)]
-fn Data_Array_groupAllBy__ho<__F0: Fn(crate::UnknownType, crate::UnknownType) -> Purs_Data_Ordering::Ordering + Clone + Send + Sync + 'static>(mut purs_local_0: __F0, mut purs_local_1: crate::UnknownType) -> crate::UnknownType {
-{
-    let mut purs_local_2 = {
-    let __sa_cmp = purust_core::Func2::Shared(std::sync::Arc::new(purs_local_0.clone()));
-    let mut __sa_out = (purs_local_1).unwrap_array().as_ref().clone();
-    __sa_out.sort_by(|__sa_l, __sa_r| match __sa_cmp(__sa_l.clone(), __sa_r.clone()) { Purs_Data_Ordering::Ordering::LT => std::cmp::Ordering::Less, Purs_Data_Ordering::Ordering::EQ => std::cmp::Ordering::Equal, Purs_Data_Ordering::Ordering::GT => std::cmp::Ordering::Greater });
-    crate::mk_array(__sa_out)
-};
-    {
-    let mut __purust_starr_own_purs_local_3: std::vec::Vec<crate::UnknownType> = std::vec::Vec::new();
-    let __purust_starr_vec_purs_local_3: &mut std::vec::Vec<crate::UnknownType> = &mut __purust_starr_own_purs_local_3;
-    {
-    let mut purs_local_4_s1 = {
-    let mut purs_local_4 = Purs_Control_Monad_ST_Internal::Control_Monad_ST_Internal_new_now(crate::mk_int(0));
-    /*pbx:Purs_Data_Array_ST_Iterator::Iterator*/purust_core::Value::box_shared(purust_core::adt_new(Purs_Data_Array_ST_Iterator::Iterator::Iterator(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: i64| -> perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> {
-    let mut purs_local_5 = _a0;
-    match (&purs_local_2).array_get_opt(purs_local_5) { std::option::Option::Some(__v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__v)), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() }
-})), purs_local_4)))
-};
-    {
-    ({
-    let mut __purust_lref_purs_local_5_s1: crate::UnknownType = crate::mk_bool(false);
-    {
-    while ({
-    let mut purs_local_6 = __purust_lref_purs_local_5_s1.clone();
-    crate::mk_bool(!((purs_local_6).into_bool()))
-}).unwrap_bool() {
-        ({
-    let mut purs_local_6_s1 = { match (purs_local_4_s1).unwrap_class::<Purs_Data_Array_ST_Iterator::Iterator>() { Purs_Data_Array_ST_Iterator::Iterator::Iterator(_, ref f, ..) => f.clone(), _ => unreachable!() } };
-    {
-    let mut purs_local_7_s1 = {
-    let mut purs_local_7 = Purs_Control_Monad_ST_Internal::Control_Monad_ST_Internal_read_ref_now(&purs_local_6_s1);
-    {
-    let mut purs_local_8 = Purs_Control_Monad_ST_Internal::Control_Monad_ST_Internal_read_ref_now(&purs_local_6_s1);
-    {
-    (Purs_Control_Monad_ST_Internal::Control_Monad_ST_Internal_write_ref_now(crate::mk_int(((((purs_local_8).into_int()) as i32).wrapping_add((1) as i32) as i64)), &purs_local_6_s1)).drop_fast();
-    /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(({ match (purs_local_4_s1).unwrap_class::<Purs_Data_Array_ST_Iterator::Iterator>() { Purs_Data_Array_ST_Iterator::Iterator::Iterator(ref f, ..) => f.clone(), _ => unreachable!() } }).invoke((purs_local_7).into_int()))
-}
-}
-};
-    {
-    let mut purs_local_7_s1: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = (purs_local_7_s1).into_class_perceus::<Purs_Data_Maybe::Maybe>();
-    if matches!((purs_local_7_s1).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        let mut __purust_uf_purs_local_7_s1 = match purust_core::arc_try_unwrap_fast(purs_local_7_s1) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__uf)) => __uf, std::result::Result::Err(__rc) => match __rc.as_ref() { Purs_Data_Maybe::Maybe::Just(ref __uf) => __uf.clone(), _ => unreachable!() }, _ => unreachable!() };
-        {
-    let mut purs_local_8_s1 = Purs_Data_Array_ST::Data_Array_ST_new_now();
-    {
-    ({
-    (Purs_Data_Array_ST::Data_Array_ST_push_ref_now(__purust_uf_purs_local_7_s1.clone(), &purs_local_8_s1)).drop_fast();
-    {
-    (Data_Array_ST_Iterator_pushWhile__eff({
-    let mut purs_local_10 = __purust_uf_purs_local_7_s1;
-    {
-    let mut purs_local_0 = purs_local_0.clone();
-    purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType| -> bool {
-    let mut purs_local_11 = _a0;
-    matches!(((purs_local_0)(purs_local_10.clone(), purs_local_11)), Purs_Data_Ordering::Ordering::EQ)
-}))
-}
-}, (purs_local_4_s1.clone()).into_class_perceus::<Purs_Data_Array_ST_Iterator::Iterator>(), purs_local_8_s1.clone())).drop_fast();
-    {
-    let mut purs_local_11_s1 = Purs_Data_Array_ST::Data_Array_ST_unsafeFreeze_now(purs_local_8_s1);
-    { let __st_v: crate::UnknownType = purs_local_11_s1; __purust_starr_vec_purs_local_3.push(__st_v); crate::mk_int(__purust_starr_vec_purs_local_3.len() as i64) }
-}
-}
-}).drop_fast();
-    crate::mk_unit(Data_Unit_unit())
-}
-}
-    } else if matches!((purs_local_7_s1).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
-        {
-    { __purust_lref_purs_local_5_s1 = crate::mk_bool(true); };
-    crate::mk_unit(Data_Unit_unit())
-}
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-}
-}).drop_fast();
-    }
-    crate::Value::Unit
-}
-}).drop_fast();
-    crate::mk_array(std::mem::take(&mut *__purust_starr_vec_purs_local_3))
-}
-}
-}
-}
 }
 
 pub fn Data_Array_groupAllBy(mut purs_local_0: purust_core::Func2<crate::UnknownType, crate::UnknownType, Purs_Data_Ordering::Ordering>, mut purs_local_1: crate::UnknownType) -> crate::UnknownType {
@@ -1243,7 +974,6 @@ pub fn Data_Array_groupAllBy(mut purs_local_0: purust_core::Func2<crate::Unknown
 }
 }
 
-#[inline]
 pub fn Data_Array_any(mut purs_local_0: purust_core::Func1<crate::UnknownType, bool>, mut purs_local_1: crate::UnknownType) -> bool {
 {
     let __aa_arr = purs_local_1;
@@ -1290,7 +1020,6 @@ pub fn Data_Array_singleton(mut purs_local_0: crate::UnknownType) -> crate::Unkn
 crate::mk_array(vec![purs_local_0])
 }
 
-#[inline]
 fn Data_Array_findLastIndex__unboxed(mut purs_local_0: purust_core::Func1<crate::UnknownType, bool>, mut purs_local_1: crate::UnknownType) -> std::option::Option<i64> {
 { let __ub_m = ((Data_Array_findLastIndexImpl()).call_func4(purust_core::Value::mk_typed_func::<purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>>>(purust_core::Value::Func1(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType { /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared((purust_core::Func1::Static(Data_Maybe_Just))(_a0)) } as fn(crate::UnknownType) -> crate::UnknownType)), (purust_core::Func1::Static(Data_Maybe_Just))), /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(Purs_Data_Maybe::Maybe::__purust_ctor_Nothing()), { let _f: purust_core::Func1<crate::UnknownType, bool> = (purs_local_0); let __dyn_fn = if let std::option::Option::Some(__orig) = _f.try_unwrap_orig::<purust_core::Func1<crate::UnknownType, crate::UnknownType>>() { __orig } else { let _f_dyn = _f.clone(); purust_core::Func1::adapted(_f.clone(), move |mut _a0: crate::UnknownType| -> crate::UnknownType { crate::mk_bool(_f_dyn(_a0)) }) }; purust_core::Value::mk_typed_func::<purust_core::Func1<crate::UnknownType, bool>>(purust_core::Value::Func1(__dyn_fn), _f) }, purs_local_1)).into_class_perceus::<Purs_Data_Maybe::Maybe>(); match purust_core::arc_try_unwrap_fast(__ub_m) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__ub_v)) => std::option::Option::Some((__ub_v).into_int()), std::result::Result::Ok(Purs_Data_Maybe::Maybe::Nothing) => std::option::Option::None, std::result::Result::Err(__ub_r) => match __ub_r.as_ref() { Purs_Data_Maybe::Maybe::Just(__ub_v) => std::option::Option::Some((__ub_v.clone()).into_int()), Purs_Data_Maybe::Maybe::Nothing => std::option::Option::None } } }
 }
@@ -1305,7 +1034,6 @@ pub fn Data_Array_findLastIndex(mut purs_local_0: purust_core::Func1<crate::Unkn
     { match Data_Array_findLastIndex__unboxed(purs_local_0, purs_local_1) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(crate::mk_int(__ub_v))), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
 }
 
-#[inline]
 fn Data_Array_insertAt__unboxed(mut purs_local_0: i64, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> std::option::Option<crate::UnknownType> {
 { let __ub_m = ((Data_Array__insertAt()).call_func5(purust_core::Value::mk_typed_func::<purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>>>(purust_core::Value::Func1(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType { /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared((purust_core::Func1::Static(Data_Maybe_Just))(_a0)) } as fn(crate::UnknownType) -> crate::UnknownType)), (purust_core::Func1::Static(Data_Maybe_Just))), /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(Purs_Data_Maybe::Maybe::__purust_ctor_Nothing()), crate::mk_int(purs_local_0), purs_local_1, purs_local_2)).into_class_perceus::<Purs_Data_Maybe::Maybe>(); match purust_core::arc_try_unwrap_fast(__ub_m) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__ub_v)) => std::option::Option::Some(__ub_v), std::result::Result::Ok(Purs_Data_Maybe::Maybe::Nothing) => std::option::Option::None, std::result::Result::Err(__ub_r) => match __ub_r.as_ref() { Purs_Data_Maybe::Maybe::Just(__ub_v) => std::option::Option::Some(__ub_v.clone()), Purs_Data_Maybe::Maybe::Nothing => std::option::Option::None } } }
 }
@@ -1320,34 +1048,6 @@ pub fn Data_Array_insertAt(mut purs_local_0: i64, mut purs_local_1: crate::Unkno
     { match Data_Array_insertAt__unboxed(purs_local_0, purs_local_1, purs_local_2) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__ub_v)), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
 }
 
-#[inline(always)]
-fn Data_Array_insertBy__ho<__F0: Fn(crate::UnknownType, crate::UnknownType) -> Purs_Data_Ordering::Ordering + Clone + Send + Sync + 'static>(mut purs_local_0: __F0, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> crate::UnknownType {
-{
-    let mut purs_local_3_s1 = ((Data_Array_findLastIndexImpl()).call_func4(purust_core::Value::mk_typed_func::<purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>>>(purust_core::Value::Func1(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType { /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared((purust_core::Func1::Static(Data_Maybe_Just))(_a0)) } as fn(crate::UnknownType) -> crate::UnknownType)), (purust_core::Func1::Static(Data_Maybe_Just))), /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(Purs_Data_Maybe::Maybe::__purust_ctor_Nothing()), purust_core::Value::Func1({
-    let mut purs_local_1 = purs_local_1.clone();
-    purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType| -> crate::UnknownType {
-    let mut purs_local_3 = _a0;
-    crate::mk_bool(matches!(((purs_local_0)(purs_local_1.clone(), purs_local_3)), Purs_Data_Ordering::Ordering::GT))
-}))
-}), purs_local_2.clone())).into_class_perceus::<Purs_Data_Maybe::Maybe>();
-    let mut purs_local_4 = ((Data_Array__insertAt()).call_func5(purust_core::Value::mk_typed_func::<purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>>>(purust_core::Value::Func1(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType { /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared((purust_core::Func1::Static(Data_Maybe_Just))(_a0)) } as fn(crate::UnknownType) -> crate::UnknownType)), (purust_core::Func1::Static(Data_Maybe_Just))), /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(Purs_Data_Maybe::Maybe::__purust_ctor_Nothing()), crate::mk_int(if matches!((purs_local_3_s1).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
-        0
-    } else if matches!((purs_local_3_s1).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        let mut __purust_uf_purs_local_3_s1 = match purust_core::arc_try_unwrap_fast(purs_local_3_s1) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__uf)) => __uf, std::result::Result::Err(__rc) => match __rc.as_ref() { Purs_Data_Maybe::Maybe::Just(ref __uf) => __uf.clone(), _ => unreachable!() }, _ => unreachable!() };
-        ((((__purust_uf_purs_local_3_s1).into_int()) as i32).wrapping_add((1) as i32) as i64)
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }), purs_local_1, purs_local_2)).into_class_perceus::<Purs_Data_Maybe::Maybe>();
-    if matches!((purs_local_4).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        let mut __purust_uf_purs_local_4 = match purust_core::arc_try_unwrap_fast(purs_local_4) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__uf)) => __uf, std::result::Result::Err(__rc) => match __rc.as_ref() { Purs_Data_Maybe::Maybe::Just(ref __uf) => __uf.clone(), _ => unreachable!() }, _ => unreachable!() };
-        __purust_uf_purs_local_4
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-}
-
-#[inline]
 pub fn Data_Array_insertBy(mut purs_local_0: purust_core::Func2<crate::UnknownType, crate::UnknownType, Purs_Data_Ordering::Ordering>, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_3_s1 = ((Data_Array_findLastIndexImpl()).call_func4(purust_core::Value::mk_typed_func::<purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>>>(purust_core::Value::Func1(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType { /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared((purust_core::Func1::Static(Data_Maybe_Just))(_a0)) } as fn(crate::UnknownType) -> crate::UnknownType)), (purust_core::Func1::Static(Data_Maybe_Just))), /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(Purs_Data_Maybe::Maybe::__purust_ctor_Nothing()), purust_core::Value::Func1({
@@ -1382,7 +1082,6 @@ pub fn Data_Array_insert(mut a0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>, mu
 Data_Array_insertBy((purs_local_0).compare.clone(), __purust_arg_0, __purust_arg_1)
 }
 
-#[inline]
 pub fn Data_Array_filter(mut purs_local_0: purust_core::Func1<crate::UnknownType, bool>, mut purs_local_1: crate::UnknownType) -> crate::UnknownType {
 {
     let __flt_arr = purs_local_1;
@@ -1441,7 +1140,6 @@ pub fn Data_Array_filter(mut purs_local_0: purust_core::Func1<crate::UnknownType
 }
 }
 
-#[inline]
 pub fn Data_Array_modifyAtIndices(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Foldable::Foldable>, mut purs_local_1: crate::UnknownType, mut purs_local_2: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut purs_local_3: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_4 = Purs_Data_Array_ST::Data_Array_ST_thaw_now(purs_local_3);
@@ -1531,18 +1229,6 @@ pub fn Data_Array_head(mut purs_local_0: crate::UnknownType) -> perceus_ptr::Per
     { match Data_Array_head__unboxed(purs_local_0) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__ub_v)), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
 }
 
-#[inline(always)]
-fn Data_Array_sortWith__ho<__F1: Fn(crate::UnknownType) -> crate::UnknownType + Clone + Send + Sync + 'static>(mut a0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>, mut a1: __F1, mut a2: crate::UnknownType) -> crate::UnknownType {
-    let mut __purust_arg_0: crate::UnknownType = a2;
-    let mut purs_local_0 = a0;
-    let mut purs_local_1 = a1;
-{
-    let mut __sa_out = (__purust_arg_0).unwrap_array().as_ref().clone();
-    __sa_out.sort_by(|__sa_l, __sa_r| { let mut purs_local_2 = __sa_l.clone(); let mut purs_local_3 = __sa_r.clone(); match ((purs_local_0).compare).invoke((purs_local_1)(purs_local_2), (purs_local_1)(purs_local_3)) { Purs_Data_Ordering::Ordering::LT => std::cmp::Ordering::Less, Purs_Data_Ordering::Ordering::EQ => std::cmp::Ordering::Equal, Purs_Data_Ordering::Ordering::GT => std::cmp::Ordering::Greater } });
-    crate::mk_array(__sa_out)
-}
-}
-
 #[inline]
 pub fn Data_Array_sortWith(mut a0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>, mut a1: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut a2: crate::UnknownType) -> crate::UnknownType {
     let mut __purust_arg_0: crate::UnknownType = a2;
@@ -1555,276 +1241,17 @@ pub fn Data_Array_sortWith(mut a0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>, 
 }
 }
 
-#[inline(always)]
-fn Data_Array_nubBy__ho<__F0: Fn(crate::UnknownType, crate::UnknownType) -> Purs_Data_Ordering::Ordering + Clone + Send + Sync + 'static>(mut purs_local_0: __F0, mut purs_local_1: crate::UnknownType) -> crate::UnknownType {
-{
-    let mut purs_local_2_s1 = {
-    let mut __sa_out = ({
-    let mut __map_arr = purs_local_1;
-    match &mut __map_arr {
-        purust_core::Value::EmptyArray => purust_core::Value::EmptyArray,
-        purust_core::Value::Array(__map_rc) => if let std::option::Option::Some(__map_vec) = perceus_ptr::PerceusPtr::get_mut(__map_rc) {
-            for (__map_i, __map_slot) in __map_vec.iter_mut().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = std::mem::replace(__map_slot, purust_core::Value::Unit);
-                std::mem::forget(std::mem::replace(__map_slot, /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1))));
-            }
-            __map_arr
-        } else {
-            {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_rc.len());
-            for (__map_i, __map_ref) in __map_rc.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = __map_ref.clone();
-                __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-            }
-                crate::mk_array(__map_out)
-            }
-        },
-        _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-            match purust_core::IntItemsRef::from(&__map_arr) {
-                purust_core::IntItemsRef::Ints32(__map_ints) => {
-        for (__map_i, &__map_el32) in __map_ints.iter().enumerate() { let __map_el: i64 = __map_el32 as i64;
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = crate::mk_int(__map_el);
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                }
-                purust_core::IntItemsRef::Ints(__map_ints) => {
-        for (__map_i, &__map_el) in __map_ints.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = crate::mk_int(__map_el);
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                }
-                purust_core::IntItemsRef::Numbers(__map_nums) => {
-        for (__map_i, &__map_el) in __map_nums.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = crate::mk_number(__map_el);
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                }
-                _ => {
-        for (__map_i, __map_el) in __map_arr.array_iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = __map_el;
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                }
-            }
-                crate::mk_array(__map_out)
-            })
-        }
-    }
-}).unwrap_array().as_ref().clone();
-    __sa_out.sort_by(|__sa_l, __sa_r| { let mut purs_local_2 = (__sa_l.clone()).into_class_perceus::<Purs_Data_Tuple::Tuple>(); let mut purs_local_3 = (__sa_r.clone()).into_class_perceus::<Purs_Data_Tuple::Tuple>(); match (purs_local_0)({ match purust_core::arc_try_unwrap_fast(purs_local_2) { std::result::Result::Ok(Purs_Data_Tuple::Tuple::Tuple(_, __mf, ..)) => __mf, std::result::Result::Err(__rc) => match __rc.as_ref() { Purs_Data_Tuple::Tuple::Tuple(_, ref f, ..) => f.clone(), _ => unreachable!() }, _ => unreachable!() } }, { match purust_core::arc_try_unwrap_fast(purs_local_3) { std::result::Result::Ok(Purs_Data_Tuple::Tuple::Tuple(_, __mf, ..)) => __mf, std::result::Result::Err(__rc) => match __rc.as_ref() { Purs_Data_Tuple::Tuple::Tuple(_, ref f, ..) => f.clone(), _ => unreachable!() }, _ => unreachable!() } }) { Purs_Data_Ordering::Ordering::LT => std::cmp::Ordering::Less, Purs_Data_Ordering::Ordering::EQ => std::cmp::Ordering::Equal, Purs_Data_Ordering::Ordering::GT => std::cmp::Ordering::Greater } });
-    crate::mk_array(__sa_out)
-};
-    {
-    if let std::option::Option::Some(mut __purust_opt_purs_local_3_s1) = (&purs_local_2_s1).array_get_opt(0) {
-        {
-    let mut purs_local_4 = __purust_opt_purs_local_3_s1;
-    {
-    let mut __map_arr = {
-    let __sw_arr = ({
-    let mut __purust_starr_own_purs_local_5: std::vec::Vec<crate::UnknownType> = purust_core::purust_array_into_boxed_vec(crate::mk_array(vec![purs_local_4]));
-    let __purust_starr_vec_purs_local_5: &mut std::vec::Vec<crate::UnknownType> = &mut __purust_starr_own_purs_local_5;
-    {
-    ({
-    let __purust_fe_arr = purs_local_2_s1;
-    match purust_core::IntItemsRef::from(&__purust_fe_arr) {
-        purust_core::IntItemsRef::Ints32(__purust_fe_ints) => {
-            for &__purust_fe_el32 in __purust_fe_ints.iter() {
-                let __purust_fe_el: i64 = __purust_fe_el32 as i64;
-            let mut purs_local_6 = (crate::mk_int(__purust_fe_el)).into_class_perceus::<Purs_Data_Tuple::Tuple>();
-            ({
-    let mut purs_local_7 = { match (purs_local_6).as_ref() { Purs_Data_Tuple::Tuple::Tuple(_, ref f, ..) => f.clone(), _ => unreachable!() } };
-    {
-    let mut purs_local_8_s1 = {
-    if let std::option::Option::Some(mut __purust_opt_purs_local_9) = { let __fz_i: i64 = ((((__purust_starr_vec_purs_local_5.len() as i64)) as i32).wrapping_sub((1) as i32) as i64); usize::try_from(__fz_i).ok().and_then(|__u| __purust_starr_vec_purs_local_5.get(__u).cloned()) } {
-        { match (__purust_opt_purs_local_9).unwrap_class::<Purs_Data_Tuple::Tuple>() { Purs_Data_Tuple::Tuple::Tuple(_, ref f, ..) => f.clone(), _ => unreachable!() } }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-};
-    if !(matches!(((purs_local_0)(purs_local_8_s1, purs_local_7)), Purs_Data_Ordering::Ordering::EQ)) {
-        {
-    { let __st_v: crate::UnknownType = /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(purs_local_6); __purust_starr_vec_purs_local_5.push(__st_v); };
-    crate::mk_unit(Data_Unit_unit())
-}
-    } else {
-        crate::mk_unit(Data_Unit_unit())
-    }
-}
-}).drop_fast();
-            }
-        }
-        purust_core::IntItemsRef::Ints(__purust_fe_ints) => {
-            for &__purust_fe_el in __purust_fe_ints.iter() {
-            let mut purs_local_6 = (crate::mk_int(__purust_fe_el)).into_class_perceus::<Purs_Data_Tuple::Tuple>();
-            ({
-    let mut purs_local_7 = { match (purs_local_6).as_ref() { Purs_Data_Tuple::Tuple::Tuple(_, ref f, ..) => f.clone(), _ => unreachable!() } };
-    {
-    let mut purs_local_8_s1 = {
-    if let std::option::Option::Some(mut __purust_opt_purs_local_9) = { let __fz_i: i64 = ((((__purust_starr_vec_purs_local_5.len() as i64)) as i32).wrapping_sub((1) as i32) as i64); usize::try_from(__fz_i).ok().and_then(|__u| __purust_starr_vec_purs_local_5.get(__u).cloned()) } {
-        { match (__purust_opt_purs_local_9).unwrap_class::<Purs_Data_Tuple::Tuple>() { Purs_Data_Tuple::Tuple::Tuple(_, ref f, ..) => f.clone(), _ => unreachable!() } }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-};
-    if !(matches!(((purs_local_0)(purs_local_8_s1, purs_local_7)), Purs_Data_Ordering::Ordering::EQ)) {
-        {
-    { let __st_v: crate::UnknownType = /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(purs_local_6); __purust_starr_vec_purs_local_5.push(__st_v); };
-    crate::mk_unit(Data_Unit_unit())
-}
-    } else {
-        crate::mk_unit(Data_Unit_unit())
-    }
-}
-}).drop_fast();
-            }
-        }
-        _ => {
-            for __purust_fe_el in __purust_fe_arr.array_iter() {
-            let mut purs_local_6 = (__purust_fe_el).into_class_perceus::<Purs_Data_Tuple::Tuple>();
-            ({
-    let mut purs_local_7 = { match (purs_local_6).as_ref() { Purs_Data_Tuple::Tuple::Tuple(_, ref f, ..) => f.clone(), _ => unreachable!() } };
-    {
-    let mut purs_local_8_s1 = {
-    if let std::option::Option::Some(mut __purust_opt_purs_local_9) = { let __fz_i: i64 = ((((__purust_starr_vec_purs_local_5.len() as i64)) as i32).wrapping_sub((1) as i32) as i64); usize::try_from(__fz_i).ok().and_then(|__u| __purust_starr_vec_purs_local_5.get(__u).cloned()) } {
-        { match (__purust_opt_purs_local_9).unwrap_class::<Purs_Data_Tuple::Tuple>() { Purs_Data_Tuple::Tuple::Tuple(_, ref f, ..) => f.clone(), _ => unreachable!() } }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-};
-    if !(matches!(((purs_local_0)(purs_local_8_s1, purs_local_7)), Purs_Data_Ordering::Ordering::EQ)) {
-        {
-    { let __st_v: crate::UnknownType = /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(purs_local_6); __purust_starr_vec_purs_local_5.push(__st_v); };
-    crate::mk_unit(Data_Unit_unit())
-}
-    } else {
-        crate::mk_unit(Data_Unit_unit())
-    }
-}
-}).drop_fast();
-            }
-        }
-    }
-    crate::Value::Unit
-}).drop_fast();
-    crate::mk_array(std::mem::take(&mut *__purust_starr_vec_purs_local_5))
-}
-}).unwrap_array();
-    let __sw_fn = purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> i64 { (purust_core::Func1::Static(|mut _a0: perceus_ptr::PerceusPtr<Purs_Data_Tuple::Tuple>| -> i64 { ((purust_core::Func1::Static(Data_Tuple_fst))(_a0)).into_int() } as fn(perceus_ptr::PerceusPtr<Purs_Data_Tuple::Tuple>) -> i64))((_a0).into_class_perceus::<Purs_Data_Tuple::Tuple>()) } as fn(crate::UnknownType) -> i64);
-    let __sw_len = __sw_arr.len();
-    let mut __sw_keys: Vec<i64> = Vec::with_capacity(__sw_len);
-    for __sw_el in __sw_arr.iter() {
-        __sw_keys.push((__sw_fn)(__sw_el.clone()));
-    }
-    purust_core::sort_with_int_keys(&__sw_arr, &__sw_keys, false)
-};
-    match &mut __map_arr {
-        purust_core::Value::EmptyArray => purust_core::Value::EmptyArray,
-        purust_core::Value::Array(__map_rc) => if let std::option::Option::Some(__map_vec) = perceus_ptr::PerceusPtr::get_mut(__map_rc) {
-            for __map_slot in __map_vec.iter_mut() {
-                let mut __purust_arr_el = (std::mem::replace(__map_slot, purust_core::Value::Unit)).into_class_perceus::<Purs_Data_Tuple::Tuple>();
-                std::mem::forget(std::mem::replace(__map_slot, Data_Tuple_snd(__purust_arr_el)));
-            }
-            __map_arr
-        } else {
-            {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_rc.len());
-            for __map_ref in __map_rc.iter() {
-                let mut __purust_arr_el = (__map_ref.clone()).into_class_perceus::<Purs_Data_Tuple::Tuple>();
-                __map_out.push(Data_Tuple_snd(__purust_arr_el));
-            }
-                crate::mk_array(__map_out)
-            }
-        },
-        _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-        for __map_el in __map_arr.array_iter() {
-            let mut __purust_arr_el = (__map_el).into_class_perceus::<Purs_Data_Tuple::Tuple>();
-            __map_out.push(Data_Tuple_snd(__purust_arr_el));
-        }
-                crate::mk_array(__map_out)
-            })
-        }
-    }
-}
-}
-    } else {
-        purust_core::empty_array()
-    }
-}
-}
-}
-
 pub fn Data_Array_nubBy(mut purs_local_0: purust_core::Func2<crate::UnknownType, crate::UnknownType, Purs_Data_Ordering::Ordering>, mut purs_local_1: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_2_s1 = {
     let mut __sa_out = ({
     let mut __map_arr = purs_local_1;
-    match &mut __map_arr {
-        purust_core::Value::EmptyArray => purust_core::Value::EmptyArray,
-        purust_core::Value::Array(__map_rc) => if let std::option::Option::Some(__map_vec) = perceus_ptr::PerceusPtr::get_mut(__map_rc) {
-            for (__map_i, __map_slot) in __map_vec.iter_mut().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = std::mem::replace(__map_slot, purust_core::Value::Unit);
-                std::mem::forget(std::mem::replace(__map_slot, /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1))));
-            }
-            __map_arr
-        } else {
-            {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_rc.len());
-            for (__map_i, __map_ref) in __map_rc.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = __map_ref.clone();
-                __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-            }
-                crate::mk_array(__map_out)
-            }
-        },
-        _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-            match purust_core::IntItemsRef::from(&__map_arr) {
-                purust_core::IntItemsRef::Ints32(__map_ints) => {
-        for (__map_i, &__map_el32) in __map_ints.iter().enumerate() { let __map_el: i64 = __map_el32 as i64;
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = crate::mk_int(__map_el);
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                }
-                purust_core::IntItemsRef::Ints(__map_ints) => {
-        for (__map_i, &__map_el) in __map_ints.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = crate::mk_int(__map_el);
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                }
-                purust_core::IntItemsRef::Numbers(__map_nums) => {
-        for (__map_i, &__map_el) in __map_nums.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = crate::mk_number(__map_el);
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                }
-                _ => {
-        for (__map_i, __map_el) in __map_arr.array_iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = __map_el;
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                }
-            }
-                crate::mk_array(__map_out)
-            })
-        }
-    }
+    let mut __map_fn = |__map_i: usize, __map_arg: crate::UnknownType| -> crate::UnknownType {
+        let mut __purust_arr_el0: i64 = __map_i as i64;
+        let mut __purust_arr_el1 = __map_arg;
+        /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1))
+    };
+    purust_core::__purust_map_boxed_cow_idx(__map_arr, &mut __map_fn)
 }).unwrap_array().as_ref().clone();
     __sa_out.sort_by(|__sa_l, __sa_r| { let mut purs_local_2 = (__sa_l.clone()).into_class_perceus::<Purs_Data_Tuple::Tuple>(); let mut purs_local_3 = (__sa_r.clone()).into_class_perceus::<Purs_Data_Tuple::Tuple>(); match (purs_local_0).invoke({ match purust_core::arc_try_unwrap_fast(purs_local_2) { std::result::Result::Ok(Purs_Data_Tuple::Tuple::Tuple(_, __mf, ..)) => __mf, std::result::Result::Err(__rc) => match __rc.as_ref() { Purs_Data_Tuple::Tuple::Tuple(_, ref f, ..) => f.clone(), _ => unreachable!() }, _ => unreachable!() } }, { match purust_core::arc_try_unwrap_fast(purs_local_3) { std::result::Result::Ok(Purs_Data_Tuple::Tuple::Tuple(_, __mf, ..)) => __mf, std::result::Result::Err(__rc) => match __rc.as_ref() { Purs_Data_Tuple::Tuple::Tuple(_, ref f, ..) => f.clone(), _ => unreachable!() }, _ => unreachable!() } }) { Purs_Data_Ordering::Ordering::LT => std::cmp::Ordering::Less, Purs_Data_Ordering::Ordering::EQ => std::cmp::Ordering::Equal, Purs_Data_Ordering::Ordering::GT => std::cmp::Ordering::Greater } });
     crate::mk_array(__sa_out)
@@ -1951,14 +1378,12 @@ pub fn Data_Array_nubBy(mut purs_local_0: purust_core::Func2<crate::UnknownType,
             }
         },
         _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
+            let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
         for __map_el in __map_arr.array_iter() {
             let mut __purust_arr_el = (__map_el).into_class_perceus::<Purs_Data_Tuple::Tuple>();
             __map_out.push(Data_Tuple_snd(__purust_arr_el));
         }
-                crate::mk_array(__map_out)
-            })
+            crate::mk_array(__map_out)
         }
     }
 }
@@ -1996,7 +1421,6 @@ Data_Foldable_foldrArray({
 }, __purust_arg_0, __purust_arg_1)
 }
 
-#[inline]
 pub fn Data_Array_all(mut purs_local_0: purust_core::Func1<crate::UnknownType, bool>, mut purs_local_1: crate::UnknownType) -> bool {
 {
     let __aa_arr = purs_local_1;
@@ -2043,7 +1467,6 @@ pub fn Data_Array_range(mut purs_local_0: i64, mut purs_local_1: i64) -> crate::
 (Data_Array_rangeImpl()).call_func2(crate::mk_int(purs_local_0), crate::mk_int(purs_local_1))
 }
 
-#[inline]
 fn Data_Array_elemIndex__unboxed(mut a0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>, mut a1: crate::UnknownType, mut a2: crate::UnknownType) -> std::option::Option<i64> {
     let mut __purust_arg_0: crate::UnknownType = a2;
     let purs_local_0 = a0;
@@ -2100,7 +1523,6 @@ pub fn Data_Array_elemIndex(mut a0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>, m
     { match Data_Array_elemIndex__unboxed(a0, a1, a2) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(crate::mk_int(__ub_v))), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
 }
 
-#[inline]
 pub fn Data_Array_elem(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> bool {
 {
     if let std::option::Option::Some(__purust_opt_raw) = {
@@ -2187,193 +1609,6 @@ pub fn Data_Array_dropEnd(mut purs_local_0: i64, mut purs_local_1: crate::Unknow
 }
 }
 
-#[inline(always)]
-fn Data_Array_nubByEq__ho<__F0: Fn(crate::UnknownType, crate::UnknownType) -> bool + Clone + Send + Sync + 'static>(mut purs_local_0: __F0, mut purs_local_1: crate::UnknownType) -> crate::UnknownType {
-{
-    let mut __purust_starr_own_purs_local_2: std::vec::Vec<crate::UnknownType> = std::vec::Vec::new();
-    let __purust_starr_vec_purs_local_2: &mut std::vec::Vec<crate::UnknownType> = &mut __purust_starr_own_purs_local_2;
-    {
-    ({
-    let __purust_fe_arr = purs_local_1;
-    match purust_core::IntItemsRef::from(&__purust_fe_arr) {
-        purust_core::IntItemsRef::Ints32(__purust_fe_ints) => {
-            for &__purust_fe_el32 in __purust_fe_ints.iter() {
-                let __purust_fe_el: i64 = __purust_fe_el32 as i64;
-            let mut purs_local_3 = crate::mk_int(__purust_fe_el);
-            ({
-    let mut purs_local_4_s1: bool = {
-    let mut purs_local_4 = crate::mk_array(__purust_starr_vec_purs_local_2.clone());
-    !({
-    let __aa_arr = purs_local_4;
-    let mut __aa_res = false;
-    match purust_core::IntItemsRef::from(&__aa_arr) {
-        purust_core::IntItemsRef::Ints32(__aa_ints) => {
-            for &__aa_el32 in __aa_ints.iter() {
-                let __aa_el: i64 = __aa_el32 as i64;
-            let mut purs_local_5 = crate::mk_int(__aa_el);
-                if (purs_local_0)(purs_local_5, purs_local_3.clone()) { __aa_res = true; break; }
-            }
-        }
-        purust_core::IntItemsRef::Ints(__aa_ints) => {
-            for &__aa_el in __aa_ints.iter() {
-            let mut purs_local_5 = crate::mk_int(__aa_el);
-                if (purs_local_0)(purs_local_5, purs_local_3.clone()) { __aa_res = true; break; }
-            }
-        }
-        purust_core::IntItemsRef::Numbers(__aa_nums) => {
-            for &__aa_el in __aa_nums.iter() {
-            let mut purs_local_5 = crate::mk_number(__aa_el);
-                if (purs_local_0)(purs_local_5, purs_local_3.clone()) { __aa_res = true; break; }
-            }
-        }
-        purust_core::IntItemsRef::Boxed(__aa_vals) => {
-            for __aa_el in __aa_vals.iter() {
-            let mut purs_local_5 = __aa_el.clone();
-                if (purs_local_0)(purs_local_5, purs_local_3.clone()) { __aa_res = true; break; }
-            }
-        }
-        _ => {
-            for __aa_el in __aa_arr.array_iter() {
-            let mut purs_local_5 = __aa_el;
-                if (purs_local_0)(purs_local_5, purs_local_3.clone()) { __aa_res = true; break; }
-            }
-        }
-    }
-    __aa_res
-})
-};
-    if purs_local_4_s1 {
-        {
-    { let __st_v: crate::UnknownType = purs_local_3; __purust_starr_vec_purs_local_2.push(__st_v); };
-    crate::mk_unit(Data_Unit_unit())
-}
-    } else {
-        crate::mk_unit(Data_Unit_unit())
-    }
-}).drop_fast();
-            }
-        }
-        purust_core::IntItemsRef::Ints(__purust_fe_ints) => {
-            for &__purust_fe_el in __purust_fe_ints.iter() {
-            let mut purs_local_3 = crate::mk_int(__purust_fe_el);
-            ({
-    let mut purs_local_4_s1: bool = {
-    let mut purs_local_4 = crate::mk_array(__purust_starr_vec_purs_local_2.clone());
-    !({
-    let __aa_arr = purs_local_4;
-    let mut __aa_res = false;
-    match purust_core::IntItemsRef::from(&__aa_arr) {
-        purust_core::IntItemsRef::Ints32(__aa_ints) => {
-            for &__aa_el32 in __aa_ints.iter() {
-                let __aa_el: i64 = __aa_el32 as i64;
-            let mut purs_local_5 = crate::mk_int(__aa_el);
-                if (purs_local_0)(purs_local_5, purs_local_3.clone()) { __aa_res = true; break; }
-            }
-        }
-        purust_core::IntItemsRef::Ints(__aa_ints) => {
-            for &__aa_el in __aa_ints.iter() {
-            let mut purs_local_5 = crate::mk_int(__aa_el);
-                if (purs_local_0)(purs_local_5, purs_local_3.clone()) { __aa_res = true; break; }
-            }
-        }
-        purust_core::IntItemsRef::Numbers(__aa_nums) => {
-            for &__aa_el in __aa_nums.iter() {
-            let mut purs_local_5 = crate::mk_number(__aa_el);
-                if (purs_local_0)(purs_local_5, purs_local_3.clone()) { __aa_res = true; break; }
-            }
-        }
-        purust_core::IntItemsRef::Boxed(__aa_vals) => {
-            for __aa_el in __aa_vals.iter() {
-            let mut purs_local_5 = __aa_el.clone();
-                if (purs_local_0)(purs_local_5, purs_local_3.clone()) { __aa_res = true; break; }
-            }
-        }
-        _ => {
-            for __aa_el in __aa_arr.array_iter() {
-            let mut purs_local_5 = __aa_el;
-                if (purs_local_0)(purs_local_5, purs_local_3.clone()) { __aa_res = true; break; }
-            }
-        }
-    }
-    __aa_res
-})
-};
-    if purs_local_4_s1 {
-        {
-    { let __st_v: crate::UnknownType = purs_local_3; __purust_starr_vec_purs_local_2.push(__st_v); };
-    crate::mk_unit(Data_Unit_unit())
-}
-    } else {
-        crate::mk_unit(Data_Unit_unit())
-    }
-}).drop_fast();
-            }
-        }
-        _ => {
-            for __purust_fe_el in __purust_fe_arr.array_iter() {
-            let mut purs_local_3 = __purust_fe_el;
-            ({
-    let mut purs_local_4_s1: bool = {
-    let mut purs_local_4 = crate::mk_array(__purust_starr_vec_purs_local_2.clone());
-    !({
-    let __aa_arr = purs_local_4;
-    let mut __aa_res = false;
-    match purust_core::IntItemsRef::from(&__aa_arr) {
-        purust_core::IntItemsRef::Ints32(__aa_ints) => {
-            for &__aa_el32 in __aa_ints.iter() {
-                let __aa_el: i64 = __aa_el32 as i64;
-            let mut purs_local_5 = crate::mk_int(__aa_el);
-                if (purs_local_0)(purs_local_5, purs_local_3.clone()) { __aa_res = true; break; }
-            }
-        }
-        purust_core::IntItemsRef::Ints(__aa_ints) => {
-            for &__aa_el in __aa_ints.iter() {
-            let mut purs_local_5 = crate::mk_int(__aa_el);
-                if (purs_local_0)(purs_local_5, purs_local_3.clone()) { __aa_res = true; break; }
-            }
-        }
-        purust_core::IntItemsRef::Numbers(__aa_nums) => {
-            for &__aa_el in __aa_nums.iter() {
-            let mut purs_local_5 = crate::mk_number(__aa_el);
-                if (purs_local_0)(purs_local_5, purs_local_3.clone()) { __aa_res = true; break; }
-            }
-        }
-        purust_core::IntItemsRef::Boxed(__aa_vals) => {
-            for __aa_el in __aa_vals.iter() {
-            let mut purs_local_5 = __aa_el.clone();
-                if (purs_local_0)(purs_local_5, purs_local_3.clone()) { __aa_res = true; break; }
-            }
-        }
-        _ => {
-            for __aa_el in __aa_arr.array_iter() {
-            let mut purs_local_5 = __aa_el;
-                if (purs_local_0)(purs_local_5, purs_local_3.clone()) { __aa_res = true; break; }
-            }
-        }
-    }
-    __aa_res
-})
-};
-    if purs_local_4_s1 {
-        {
-    { let __st_v: crate::UnknownType = purs_local_3; __purust_starr_vec_purs_local_2.push(__st_v); };
-    crate::mk_unit(Data_Unit_unit())
-}
-    } else {
-        crate::mk_unit(Data_Unit_unit())
-    }
-}).drop_fast();
-            }
-        }
-    }
-    crate::Value::Unit
-}).drop_fast();
-    crate::mk_array(std::mem::take(&mut *__purust_starr_vec_purs_local_2))
-}
-}
-}
-
-#[inline]
 pub fn Data_Array_nubByEq(mut purs_local_0: purust_core::Func2<crate::UnknownType, crate::UnknownType, bool>, mut purs_local_1: crate::UnknownType) -> crate::UnknownType {
 {
     let mut __purust_starr_own_purs_local_2: std::vec::Vec<crate::UnknownType> = std::vec::Vec::new();
@@ -2566,76 +1801,6 @@ pub fn Data_Array_nubEq(mut a0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>, mut a
 Data_Array_nubByEq((purs_local_0).eq.clone(), __purust_arg_0)
 }
 
-#[inline(always)]
-fn Data_Array_intersectBy__ho<__F0: Fn(crate::UnknownType, crate::UnknownType) -> bool + Clone + Send + Sync + 'static>(mut purs_local_0: __F0, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> crate::UnknownType {
-{
-    let __flt_arr = purs_local_1;
-    let mut __flt_pred = |__flt_arg: crate::UnknownType| -> bool {
-        let mut purs_local_3 = __flt_arg;
-        {
-    if let std::option::Option::Some(__purust_opt_raw) = {
-    let __fi_pred = {
-        let _fn_eval = (purust_core::Func2::Shared(std::sync::Arc::new(purs_local_0.clone())));
-        let mut eval_arg_0 = purs_local_3;
-    purust_core::Func1::Shared(std::sync::Arc::new(move |mut eta_0: crate::UnknownType| -> bool {
-    let mut eval_arg_0 = eval_arg_0.clone();
-    (_fn_eval).invoke(eval_arg_0, eta_0)
-}))
-};
-    let mut __fi_res: std::option::Option<i64> = std::option::Option::None;
-    match purust_core::IntItemsRef::from((&purs_local_2)) {
-        purust_core::IntItemsRef::Ints32(__fi_ints) => {
-            for (__fi_i, &__fi_el32) in __fi_ints.iter().enumerate() {
-                let __fi_el: i64 = __fi_el32 as i64;
-            let mut __fi_v_el = crate::mk_int(__fi_el);
-                if (__fi_pred).invoke(__fi_v_el) { __fi_res = std::option::Option::Some(__fi_i as i64); break; }
-            }
-        }
-        purust_core::IntItemsRef::Ints(__fi_ints) => {
-            for (__fi_i, &__fi_el) in __fi_ints.iter().enumerate() {
-            let mut __fi_v_el = crate::mk_int(__fi_el);
-                if (__fi_pred).invoke(__fi_v_el) { __fi_res = std::option::Option::Some(__fi_i as i64); break; }
-            }
-        }
-        purust_core::IntItemsRef::Numbers(__fi_nums) => {
-            for (__fi_i, &__fi_el) in __fi_nums.iter().enumerate() {
-            let mut __fi_v_el = crate::mk_number(__fi_el);
-                if (__fi_pred).invoke(__fi_v_el) { __fi_res = std::option::Option::Some(__fi_i as i64); break; }
-            }
-        }
-        purust_core::IntItemsRef::Boxed(__fi_vals) => {
-            for (__fi_i, __fi_el) in __fi_vals.iter().enumerate() {
-            let mut __fi_v_el = __fi_el.clone();
-                if (__fi_pred).invoke(__fi_v_el) { __fi_res = std::option::Option::Some(__fi_i as i64); break; }
-            }
-        }
-        _ => {
-            for (__fi_i, __fi_el) in ((&purs_local_2)).array_iter().enumerate() {
-            let mut __fi_v_el = __fi_el;
-                if (__fi_pred).invoke(__fi_v_el) { __fi_res = std::option::Option::Some(__fi_i as i64); break; }
-            }
-        }
-    }
-    __fi_res
-} {
-        let mut __purust_opt_purs_local_4: i64 = __purust_opt_raw;
-        true
-    } else {
-        false
-    }
-}
-    };
-    match purust_core::IntItemsRef::from(&__flt_arr) {
-        purust_core::IntItemsRef::Ints32(__s) => { let mut __o: std::vec::Vec<i32> = std::vec::Vec::with_capacity(__s.len()); for &__x in __s.iter() { let __flt_el: i64 = __x as i64; if __flt_pred(crate::mk_int(__flt_el)) { __o.push(__x); } } crate::mk_int32_array(__o) }
-        purust_core::IntItemsRef::Ints(__s) => { let mut __o: std::vec::Vec<i64> = std::vec::Vec::with_capacity(__s.len()); for &__flt_el in __s.iter() { if __flt_pred(crate::mk_int(__flt_el)) { __o.push(__flt_el); } } crate::mk_int_array(__o) }
-        purust_core::IntItemsRef::Numbers(__s) => { let mut __o: std::vec::Vec<f64> = std::vec::Vec::with_capacity(__s.len()); for &__flt_el in __s.iter() { if __flt_pred(crate::mk_number(__flt_el)) { __o.push(__flt_el); } } crate::mk_number_array(__o) }
-        purust_core::IntItemsRef::Boxed(__s) => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__s.len()); for __flt_el in __s.iter() { if __flt_pred(__flt_el.clone()) { __o.push(__flt_el.clone()); } } crate::mk_array(__o) }
-        _ => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__flt_arr.array_len()); for __flt_el in __flt_arr.array_iter() { if __flt_pred(__flt_el.clone()) { __o.push(__flt_el); } } crate::mk_array(__o) }
-    }
-}
-}
-
-#[inline]
 pub fn Data_Array_intersectBy(mut purs_local_0: purust_core::Func2<crate::UnknownType, crate::UnknownType, bool>, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> crate::UnknownType {
 {
     let __flt_arr = purs_local_1;
@@ -2694,13 +1859,7 @@ pub fn Data_Array_intersectBy(mut purs_local_0: purust_core::Func2<crate::Unknow
     }
 }
     };
-    match purust_core::IntItemsRef::from(&__flt_arr) {
-        purust_core::IntItemsRef::Ints32(__s) => { let mut __o: std::vec::Vec<i32> = std::vec::Vec::with_capacity(__s.len()); for &__x in __s.iter() { let __flt_el: i64 = __x as i64; if __flt_pred(crate::mk_int(__flt_el)) { __o.push(__x); } } crate::mk_int32_array(__o) }
-        purust_core::IntItemsRef::Ints(__s) => { let mut __o: std::vec::Vec<i64> = std::vec::Vec::with_capacity(__s.len()); for &__flt_el in __s.iter() { if __flt_pred(crate::mk_int(__flt_el)) { __o.push(__flt_el); } } crate::mk_int_array(__o) }
-        purust_core::IntItemsRef::Numbers(__s) => { let mut __o: std::vec::Vec<f64> = std::vec::Vec::with_capacity(__s.len()); for &__flt_el in __s.iter() { if __flt_pred(crate::mk_number(__flt_el)) { __o.push(__flt_el); } } crate::mk_number_array(__o) }
-        purust_core::IntItemsRef::Boxed(__s) => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__s.len()); for __flt_el in __s.iter() { if __flt_pred(__flt_el.clone()) { __o.push(__flt_el.clone()); } } crate::mk_array(__o) }
-        _ => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__flt_arr.array_len()); for __flt_el in __flt_arr.array_iter() { if __flt_pred(__flt_el.clone()) { __o.push(__flt_el); } } crate::mk_array(__o) }
-    }
+    purust_core::__purust_filter_any_owned(&__flt_arr, &mut __flt_pred)
 }
 }
 
@@ -2744,7 +1903,6 @@ pub fn Data_Array_replicate(mut purs_local_0: i64, mut purs_local_1: crate::Unkn
 (Data_Array_replicateImpl()).call_func2(crate::mk_int(purs_local_0), purs_local_1)
 }
 
-#[inline]
 pub fn Data_Array_notElem(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> bool {
 {
     if let std::option::Option::Some(__purust_opt_raw) = {
@@ -2819,7 +1977,6 @@ pub fn Data_Array_dropWhile(mut purs_local_0: purust_core::Func1<crate::UnknownT
 { let __rb = &(Data_Array_span__vborrow(purs_local_0, &purs_local_1)); if let std::option::Option::Some(__rr) = purust_core::Record_init_rest::borrow_from_value(__rb) { __rr.rest.as_ref().unwrap().clone() } else { __rb.__purust_dyn_get_slow("rest") } }
 }
 
-#[inline]
 pub fn Data_Array_foldRecM(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Control_Monad_Rec_Class::MonadRec>, mut purs_local_4: purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType>, mut purs_local_5: crate::UnknownType, mut purs_local_6: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_1 = ((purs_local_0).Monad0).invoke(purust_core::Value::Unit);
@@ -2882,67 +2039,6 @@ pub fn Data_Array_updateAt(mut purs_local_0: i64, mut purs_local_1: crate::Unkno
     { match Data_Array_updateAt__unboxed(purs_local_0, purs_local_1, purs_local_2) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__ub_v)), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
 }
 
-#[inline(always)]
-fn Data_Array_mapMaybe__ho<__F0: Fn(crate::UnknownType) -> perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> + Clone + Send + Sync + 'static>(mut purs_local_0: __F0, mut purs_local_1: crate::UnknownType) -> crate::UnknownType {
-{
-    let mut __ab_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::new();
-    let __ab_arr = purs_local_1;
-    match purust_core::IntItemsRef::from(&__ab_arr) {
-        purust_core::IntItemsRef::Ints32(__ab_ints) => {
-            for &__ab_el32 in __ab_ints.iter() {
-                let __ab_el: i64 = __ab_el32 as i64;
-            let mut purs_local_2 = crate::mk_int(__ab_el);
-                {
-    let mut purs_local_3 = (purs_local_0)(purs_local_2);
-    if matches!((purs_local_3).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
-        {}
-    } else if matches!((purs_local_3).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        let mut __purust_uf_purs_local_3 = match purust_core::arc_try_unwrap_fast(purs_local_3) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__uf)) => __uf, std::result::Result::Err(__rc) => match __rc.as_ref() { Purs_Data_Maybe::Maybe::Just(ref __uf) => __uf.clone(), _ => unreachable!() }, _ => unreachable!() };
-        { __ab_out.push(__purust_uf_purs_local_3); }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-            }
-        }
-        purust_core::IntItemsRef::Ints(__ab_ints) => {
-            for &__ab_el in __ab_ints.iter() {
-            let mut purs_local_2 = crate::mk_int(__ab_el);
-                {
-    let mut purs_local_3 = (purs_local_0)(purs_local_2);
-    if matches!((purs_local_3).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
-        {}
-    } else if matches!((purs_local_3).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        let mut __purust_uf_purs_local_3 = match purust_core::arc_try_unwrap_fast(purs_local_3) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__uf)) => __uf, std::result::Result::Err(__rc) => match __rc.as_ref() { Purs_Data_Maybe::Maybe::Just(ref __uf) => __uf.clone(), _ => unreachable!() }, _ => unreachable!() };
-        { __ab_out.push(__purust_uf_purs_local_3); }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-            }
-        }
-        _ => {
-            for __ab_el in __ab_arr.array_iter() {
-            let mut purs_local_2 = __ab_el;
-                {
-    let mut purs_local_3 = (purs_local_0)(purs_local_2);
-    if matches!((purs_local_3).as_ref(), Purs_Data_Maybe::Maybe::Nothing) {
-        {}
-    } else if matches!((purs_local_3).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) {
-        let mut __purust_uf_purs_local_3 = match purust_core::arc_try_unwrap_fast(purs_local_3) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__uf)) => __uf, std::result::Result::Err(__rc) => match __rc.as_ref() { Purs_Data_Maybe::Maybe::Just(ref __uf) => __uf.clone(), _ => unreachable!() }, _ => unreachable!() };
-        { __ab_out.push(__purust_uf_purs_local_3); }
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    }
-}
-            }
-        }
-    }
-    crate::mk_array(__ab_out)
-}
-}
-
-#[inline]
 pub fn Data_Array_mapMaybe(mut purs_local_0: purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>>, mut purs_local_1: crate::UnknownType) -> crate::UnknownType {
 {
     let mut __ab_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::new();
@@ -3002,7 +2098,6 @@ pub fn Data_Array_mapMaybe(mut purs_local_0: purust_core::Func1<crate::UnknownTy
 }
 }
 
-#[inline]
 pub fn Data_Array_filterA(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Control_Applicative::Applicative>, mut purs_local_2: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut purs_local_5: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_1 = ((((purs_local_0).Apply0).invoke(purust_core::Value::Unit)).Functor0.clone()).invoke(purust_core::Value::Unit);
@@ -3052,17 +2147,11 @@ pub fn Data_Array_foldMap(mut a0: perceus_ptr::PerceusPtr<Purs_Data_Monoid::Mono
 Data_Foldable_foldMap(Data_Foldable_foldableArray(), purs_local_0, __purust_arg_0, __purust_arg_1)
 }
 
-#[inline(always)]
-fn Data_Array_zipWith__ho<__F0: Fn(crate::UnknownType, crate::UnknownType) -> crate::UnknownType + Clone + Send + Sync + 'static>(mut purs_local_0: __F0, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> crate::UnknownType {
-(Data_Array_zipWithImpl()).call_func3(purust_core::Value::Func2(purust_core::Func2::Shared(std::sync::Arc::new(purs_local_0))), purs_local_1, purs_local_2)
-}
-
 #[inline]
 pub fn Data_Array_zipWith(mut purs_local_0: purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType>, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> crate::UnknownType {
 (Data_Array_zipWithImpl()).call_func3(purust_core::Value::Func2(purs_local_0), purs_local_1, purs_local_2)
 }
 
-#[inline]
 fn Data_Array_tail__unboxed(mut purs_local_0: crate::UnknownType) -> std::option::Option<crate::UnknownType> {
 { let __ub_m = ((Data_Array_unconsImpl()).call_func3(purust_core::Value::Func1(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType {
     drop(_a0);
@@ -3141,20 +2230,6 @@ pub fn Data_Array_group(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Eq::
 Data_Array_groupBy((purs_local_0).eq.clone(), purs_local_1)
 }
 
-#[inline(always)]
-fn Data_Array_unionBy__ho<__F0: Fn(crate::UnknownType, crate::UnknownType) -> bool + Clone + Send + Sync + 'static>(mut purs_local_0: __F0, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> crate::UnknownType {
-Data_Semigroup_concatArray(purs_local_1.clone(), {
-    let mut __fl_acc: crate::UnknownType = Data_Array_nubByEq__ho(purs_local_0.clone(), purs_local_2);
-    let __fl_arr = purs_local_1;
-        for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_3: crate::UnknownType = __fl_acc;
-            let mut purs_local_4 = __fl_el;
-            __fl_acc = Data_Array_deleteBy__ho(purs_local_0.clone(), purs_local_4, purs_local_3);
-        }
-    __fl_acc
-})
-}
-
 #[inline]
 pub fn Data_Array_unionBy(mut purs_local_0: purust_core::Func2<crate::UnknownType, crate::UnknownType, bool>, mut purs_local_1: crate::UnknownType, mut purs_local_2: crate::UnknownType) -> crate::UnknownType {
 Data_Semigroup_concatArray(purs_local_1.clone(), {
@@ -3182,7 +2257,6 @@ pub fn Data_Array_zipWithA(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Contro
 ((Data_Traversable_traversableArray()).sequence.clone()).invoke(purs_local_0, (Data_Array_zipWithImpl()).call_func3(purust_core::Value::Func2(purs_local_1), purs_local_2, purs_local_3))
 }
 
-#[inline]
 fn Data_Array_find__unboxed(mut purs_local_0: purust_core::Func1<crate::UnknownType, bool>, mut purs_local_1: crate::UnknownType) -> std::option::Option<crate::UnknownType> {
 {
     if let std::option::Option::Some(__purust_opt_raw) = {
@@ -3241,7 +2315,6 @@ pub fn Data_Array_find(mut purs_local_0: purust_core::Func1<crate::UnknownType, 
     { match Data_Array_find__unboxed(purs_local_0, purs_local_1) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__ub_v)), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
 }
 
-#[inline]
 fn Data_Array_alterAt__unboxed(mut purs_local_0: i64, mut purs_local_1: purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>>, mut purs_local_2: crate::UnknownType) -> std::option::Option<crate::UnknownType> {
 {
     if let std::option::Option::Some(mut __purust_opt_purs_local_3) = (&purs_local_2).array_get_opt(purs_local_0.clone()) {
@@ -3311,7 +2384,6 @@ pub fn Data_Array_groupAll(mut a0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>, 
 Data_Array_groupAllBy((purs_local_0).compare.clone(), __purust_arg_0)
 }
 
-#[inline]
 pub fn Data_Array_zip(mut a0: crate::UnknownType, mut a1: crate::UnknownType) -> crate::UnknownType {
     let mut __purust_arg_0: crate::UnknownType = a0;
     let mut __purust_arg_1: crate::UnknownType = a1;

@@ -54,18 +54,18 @@ use Purs_Unsafe_Coerce::*;
 
 
 #[inline]
-fn Data_Number_fromString__unboxed<const __PURUST_ASCII_0: bool>(mut purs_local_0: &str) -> std::option::Option<f64> {
+fn Data_Number_fromString__unboxed(mut purs_local_0: &str) -> std::option::Option<f64> {
 crate::Data_Number_fromString_fast(purs_local_0)
 }
 
 #[inline]
 pub fn Data_Number_fromString__sborrow(mut purs_local_0: &str) -> perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> {
-    { match (if purs_local_0.is_ascii() { Data_Number_fromString__unboxed::<true>(purs_local_0) } else { Data_Number_fromString__unboxed::<false>(purs_local_0) }) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(crate::mk_number(__ub_v))), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
+    { match Data_Number_fromString__unboxed(purs_local_0) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(crate::mk_number(__ub_v))), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
 }
 
 #[inline]
 pub fn Data_Number_fromString__xunboxed(mut purs_local_0: &str) -> std::option::Option<f64> {
-    (if purs_local_0.is_ascii() { Data_Number_fromString__unboxed::<true>(purs_local_0) } else { Data_Number_fromString__unboxed::<false>(purs_local_0) })
+    Data_Number_fromString__unboxed(purs_local_0)
 }
 
 #[inline]

@@ -230,26 +230,6 @@ pub struct CanCall {
 impl purust_core::PurustFreeze for CanCall { fn freeze_immortal(&self) {  } }
 purust_core::purust_impl_perceus_adt!(CanCall);
 
-fn Octo___purust_rebuild_Client(a0: purust_core::PursString, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Audience>) -> perceus_ptr::PerceusPtr<crate::Audience> {
-let payload = crate::Audience::Client(a0);
-if let std::option::Option::Some(slot) = purust_core::arc_get_mut_fast(&mut __purust_cell) { *slot = payload; __purust_cell } else { purust_core::adt_new(payload) }
-}
-fn Octo___purust_rebuild_HandlePool(a0: crate::UnknownType, mut __purust_cell: perceus_ptr::PerceusPtr<crate::HandlePool>) -> perceus_ptr::PerceusPtr<crate::HandlePool> {
-let payload = crate::HandlePool::HandlePool(a0);
-if let std::option::Option::Some(slot) = purust_core::arc_get_mut_fast(&mut __purust_cell) { *slot = payload; __purust_cell } else { purust_core::adt_new(payload) }
-}
-fn Octo___purust_rebuild_Resource(a0: crate::UnknownType, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Resource>) -> perceus_ptr::PerceusPtr<crate::Resource> {
-let payload = crate::Resource::Resource(a0);
-if let std::option::Option::Some(slot) = purust_core::arc_get_mut_fast(&mut __purust_cell) { *slot = payload; __purust_cell } else { purust_core::adt_new(payload) }
-}
-fn Octo___purust_rebuild_Topic(a0: purust_core::PursString, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Audience>) -> perceus_ptr::PerceusPtr<crate::Audience> {
-let payload = crate::Audience::Topic(a0);
-if let std::option::Option::Some(slot) = purust_core::arc_get_mut_fast(&mut __purust_cell) { *slot = payload; __purust_cell } else { purust_core::adt_new(payload) }
-}
-fn Octo___purust_rebuild_User(a0: purust_core::PursString, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Audience>) -> perceus_ptr::PerceusPtr<crate::Audience> {
-let payload = crate::Audience::User(a0);
-if let std::option::Option::Some(slot) = purust_core::arc_get_mut_fast(&mut __purust_cell) { *slot = payload; __purust_cell } else { purust_core::adt_new(payload) }
-}
 #[inline]
 pub fn Octo_User(mut a0: purust_core::PursString) -> perceus_ptr::PerceusPtr<crate::Audience> {
 (purust_core::Func1::Static(|mut a0: purust_core::PursString| -> perceus_ptr::PerceusPtr<crate::Audience> { purust_core::adt_new(crate::Audience::User(a0)) } as fn(purust_core::PursString) -> perceus_ptr::PerceusPtr<crate::Audience>)).invoke(a0)
@@ -1083,7 +1063,6 @@ purust_core::adt_new(crate::On::On(purust_core::Func1::Shared(std::sync::Arc::ne
 }))))
 }
 
-#[inline]
 pub fn Octo_bindClientUser(mut purs_local_0: perceus_ptr::PerceusPtr<crate::IsServerRuntime>, mut purs_local_1: purust_core::PursString) -> perceus_ptr::PerceusPtr<crate::On> {
 {
     let mut purs_local_2 = Octo_Runtime_bindClientUserImpl(purs_local_1);
@@ -1111,7 +1090,6 @@ pub fn Octo_bindClientUser(mut purs_local_0: perceus_ptr::PerceusPtr<crate::IsSe
 }
 }
 
-#[inline]
 pub fn Octo_catch(mut purs_local_0: perceus_ptr::PerceusPtr<crate::On>, mut purs_local_1: purust_core::Func1<purust_core::PursString, perceus_ptr::PerceusPtr<crate::On>>) -> perceus_ptr::PerceusPtr<crate::On> {
 purust_core::adt_new(crate::On::On(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
     let mut purs_local_2 = _a0;
@@ -1352,7 +1330,6 @@ pub fn Octo_parAll(mut purs_local_0: crate::UnknownType) -> perceus_ptr::Perceus
     Octo_parAll__vborrow(&purs_local_0)
 }
 
-#[inline]
 pub fn Octo_parTraverse(mut purs_local_0: purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<crate::On>>, mut purs_local_1: crate::UnknownType) -> perceus_ptr::PerceusPtr<crate::On> {
 Octo_parAll__vborrow(&({
     let mut __map_arr = purs_local_1;
@@ -1375,42 +1352,17 @@ Octo_parAll__vborrow(&({
             }
         },
         _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-            match purust_core::IntItemsRef::from(&__map_arr) {
-                purust_core::IntItemsRef::Ints32(__map_ints) => {
-        for &__map_el32 in __map_ints.iter() { let __map_el: i64 = __map_el32 as i64;
-            let mut __purust_arr_el = crate::mk_int(__map_el);
-            __map_out.push(/*pbx:crate::On*/purust_core::Value::box_shared((purs_local_0).invoke(__purust_arr_el)));
-        }
-                }
-                purust_core::IntItemsRef::Ints(__map_ints) => {
-        for &__map_el in __map_ints.iter() {
-            let mut __purust_arr_el = crate::mk_int(__map_el);
-            __map_out.push(/*pbx:crate::On*/purust_core::Value::box_shared((purs_local_0).invoke(__purust_arr_el)));
-        }
-                }
-                purust_core::IntItemsRef::Numbers(__map_nums) => {
-        for &__map_el in __map_nums.iter() {
-            let mut __purust_arr_el = crate::mk_number(__map_el);
-            __map_out.push(/*pbx:crate::On*/purust_core::Value::box_shared((purs_local_0).invoke(__purust_arr_el)));
-        }
-                }
-                _ => {
+            let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
         for __map_el in __map_arr.array_iter() {
             let mut __purust_arr_el = __map_el;
             __map_out.push(/*pbx:crate::On*/purust_core::Value::box_shared((purs_local_0).invoke(__purust_arr_el)));
         }
-                }
-            }
-                crate::mk_array(__map_out)
-            })
+            crate::mk_array(__map_out)
         }
     }
 }))
 }
 
-#[inline]
 pub fn Octo_invokeForgetRpc(mut purs_local_0: purust_core::PursString, mut purs_local_1: i64, mut purs_local_2: purust_core::PursString, mut purs_local_3: crate::UnknownType) -> perceus_ptr::PerceusPtr<crate::On> {
 purust_core::adt_new(crate::On::On(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
     let mut purs_local_4 = _a0;
@@ -1447,7 +1399,6 @@ purust_core::adt_new(crate::On::On(purust_core::Func1::Shared(std::sync::Arc::ne
 }))))
 }
 
-#[inline]
 pub fn Octo_bindOn(mut purs_local_0: perceus_ptr::PerceusPtr<crate::On>, mut purs_local_1: purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<crate::On>>) -> perceus_ptr::PerceusPtr<crate::On> {
 purust_core::adt_new(crate::On::On(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
     let mut purs_local_2 = _a0;
@@ -1579,7 +1530,6 @@ pub fn Octo_allocHandle(mut purs_local_0: perceus_ptr::PerceusPtr<crate::HandleP
     Octo_allocHandle__aborrow(purs_local_0.as_ref(), purs_local_1)
 }
 
-#[inline]
 pub fn Octo_joinClientTopic(mut purs_local_0: perceus_ptr::PerceusPtr<crate::IsServerRuntime>, mut purs_local_1: purust_core::PursString) -> perceus_ptr::PerceusPtr<crate::On> {
 {
     let mut purs_local_2 = Octo_Runtime_joinClientTopicImpl(purs_local_1);
@@ -1612,7 +1562,6 @@ pub fn Octo_call(mut purs_local_0: perceus_ptr::PerceusPtr<crate::CanCall>, mut 
 purs_local_1
 }
 
-#[inline]
 fn Octo_emit__aborrow<'__pa>(mut purs_local_0: &'__pa crate::StreamSink, mut purs_local_1: crate::UnknownType) -> perceus_ptr::PerceusPtr<crate::On> {
 {
     let mut purs_local_2 = ({ match purs_local_0 { crate::StreamSink::StreamSink(ref f, ..) => f.clone(), _ => unreachable!() } }).invoke(purs_local_1);
@@ -1645,7 +1594,6 @@ pub fn Octo_emit(mut purs_local_0: perceus_ptr::PerceusPtr<crate::StreamSink>, m
     Octo_emit__aborrow(purs_local_0.as_ref(), purs_local_1)
 }
 
-#[inline]
 pub fn Octo_withTimeout(mut purs_local_0: i64, mut purs_local_1: perceus_ptr::PerceusPtr<crate::On>) -> perceus_ptr::PerceusPtr<crate::On> {
 purust_core::adt_new(crate::On::On(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
     let mut purs_local_2 = _a0;
@@ -1874,7 +1822,6 @@ pub fn Octo_channel(mut a0: purust_core::PursString) -> perceus_ptr::PerceusPtr<
 (purust_core::Func1::Static(Octo_Channel)).invoke(a0)
 }
 
-#[inline]
 pub fn Octo_leaveClientTopic(mut purs_local_0: perceus_ptr::PerceusPtr<crate::IsServerRuntime>, mut purs_local_1: purust_core::PursString) -> perceus_ptr::PerceusPtr<crate::On> {
 {
     let mut purs_local_2 = Octo_Runtime_leaveClientTopicImpl(purs_local_1);
@@ -1913,7 +1860,6 @@ purust_core::adt_new(crate::On::On(purust_core::Func1::Shared(std::sync::Arc::ne
 }))))
 }
 
-#[inline]
 pub fn Octo_callStream(mut purs_local_0: perceus_ptr::PerceusPtr<crate::CanCall>, mut purs_local_1: purust_core::Func1<perceus_ptr::PerceusPtr<crate::StreamSink>, perceus_ptr::PerceusPtr<crate::On>>, mut purs_local_2: purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<crate::On>>) -> perceus_ptr::PerceusPtr<crate::On> {
 purust_core::adt_new(crate::On::On(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, crate::UnknownType>| -> crate::UnknownType {
     let mut purs_local_3 = _a0;
@@ -2066,7 +2012,6 @@ pub fn Octo_resource(mut purs_local_0: purust_core::PursString, mut purs_local_1
 purust_core::adt_new(crate::Resource::Resource(purust_core::Record_acquire_cache_name_release::into_value(Record_acquire_cache_name_release { name: Some(purust_core::Value::SharedString(purs_local_0)), acquire: Some(/*pbx:crate::On*/purust_core::Value::box_shared(purs_local_1)), release: Some(/*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(Purs_Data_Maybe::Maybe::__purust_ctor_Nothing())), cache: Some(Effect_Unsafe_unsafePerformEffect(Effect_Ref__new(/*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(Purs_Data_Maybe::Maybe::__purust_ctor_Nothing())))), ..Default::default() })))
 }
 
-#[inline]
 fn Octo_releaseHandle__aborrow<'__pa>(mut purs_local_0: &'__pa crate::HandlePool, mut purs_local_1: i64) -> perceus_ptr::PerceusPtr<crate::On> {
 {
     let mut purs_local_2_s1 = Effect_Ref_modify_(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType| -> crate::UnknownType {
@@ -2080,10 +2025,7 @@ fn Octo_releaseHandle__aborrow<'__pa>(mut purs_local_0: &'__pa crate::HandlePool
         let purs_local_3 = __flt_arg;
         !((/* purust record: direct scalar */({ let __rb0 = purs_local_3; if let std::option::Option::Some(__rr0) = purust_core::Record_id_val::borrow_from_value(__rb0) { __rr0.id.as_ref().unwrap().unwrap_int() } else { (__rb0.__purust_borrow_id_slow()).unwrap_int() } }) == purs_local_1.clone()))
     };
-    match purust_core::IntItemsRef::from(&__flt_arr) {
-        purust_core::IntItemsRef::Boxed(__s) => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__s.len()); for __flt_el in __s.iter() { if __flt_pred(__flt_el) { __o.push(__flt_el.clone()); } } crate::mk_array(__o) }
-        _ => { let mut __o: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__flt_arr.array_len()); for __flt_el in __flt_arr.array_iter() { if __flt_pred(&__flt_el) { __o.push(__flt_el); } } crate::mk_array(__o) }
-    }
+    purust_core::__purust_filter_any_ref(&__flt_arr, &mut __flt_pred)
 };
     if let std::option::Option::Some(__rm) = purust_core::Record_entries_nextId::make_mut_in_value(&mut _base) {
         std::mem::forget(std::mem::replace(&mut __rm.entries, std::option::Option::Some(_record_update_0)));
@@ -2143,7 +2085,6 @@ purust_core::adt_new(crate::On::On(purust_core::Func1::Shared(std::sync::Arc::ne
 }))))
 }
 
-#[inline]
 pub fn Octo_runMain(mut purs_local_0: perceus_ptr::PerceusPtr<crate::On>) -> crate::UnknownType {
 ({ match purust_core::arc_try_unwrap_fast(purs_local_0) { std::result::Result::Ok(crate::On::On(__mf, ..)) => __mf, std::result::Result::Err(__rc) => match __rc.as_ref() { crate::On::On(ref f, ..) => f.clone(), _ => unreachable!() }, _ => unreachable!() } }).invoke(purust_core::Func1::Static(|mut _a0: perceus_ptr::PerceusPtr<Purs_Data_Either::Either>| -> crate::UnknownType {
     let mut purs_local_1 = _a0;
@@ -2170,7 +2111,6 @@ pub fn Octo_runMain(mut purs_local_0: perceus_ptr::PerceusPtr<crate::On>) -> cra
 } as fn(perceus_ptr::PerceusPtr<Purs_Data_Either::Either>) -> crate::UnknownType))
 }
 
-#[inline]
 pub fn Octo_subscribeChannel(mut purs_local_0: purust_core::PursString, mut purs_local_1: purust_core::Func1<std::sync::Arc<Vec<u8>>, crate::UnknownType>, mut purs_local_2: purust_core::Func1<crate::UnknownType, perceus_ptr::PerceusPtr<crate::On>>) -> perceus_ptr::PerceusPtr<crate::On> {
 {
     let mut purs_local_3_s1 = Octo_Runtime_subscribeChannelImpl(purs_local_0, purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: std::sync::Arc<Vec<u8>>| -> crate::UnknownType {
@@ -2492,7 +2432,6 @@ pub fn Octo_use_kw(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Resource>) -
     Octo_use_kw__aborrow(purs_local_0.as_ref())
 }
 
-#[inline]
 pub fn Octo_setBrowserAuthToken(mut purs_local_0: purust_core::PursString) -> perceus_ptr::PerceusPtr<crate::On> {
 {
     let mut purs_local_1 = Octo_Runtime_setBrowserAuthTokenImpl(purs_local_0);
@@ -2727,21 +2666,6 @@ purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |m
 #[inline]
 pub fn Octo_mkHandlePool(mut purs_local_0: purust_core::PursString) -> perceus_ptr::PerceusPtr<crate::HandlePool> {
 purust_core::adt_new(crate::HandlePool::HandlePool(purust_core::Record_name_store::into_value(Record_name_store { name: Some(purust_core::Value::SharedString(purs_local_0)), store: Some(Effect_Unsafe_unsafePerformEffect(Effect_Ref__new({ static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_entries_nextId::into_value(Record_entries_nextId { nextId: Some(crate::mk_int(1)), entries: Some(purust_core::empty_array()), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }))), ..Default::default() })))
-}
-
-#[inline]
-fn Octo_resource__purust_reuse(mut purs_local_0: purust_core::PursString, mut purs_local_1: perceus_ptr::PerceusPtr<crate::On>, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Resource>) -> perceus_ptr::PerceusPtr<crate::Resource> {
-Octo___purust_rebuild_Resource(purust_core::Record_acquire_cache_name_release::into_value(Record_acquire_cache_name_release { name: Some(purust_core::Value::SharedString(purs_local_0)), acquire: Some(/*pbx:crate::On*/purust_core::Value::box_shared(purs_local_1)), release: Some(/*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(Purs_Data_Maybe::Maybe::__purust_ctor_Nothing())), cache: Some(Effect_Unsafe_unsafePerformEffect(Effect_Ref__new(/*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(Purs_Data_Maybe::Maybe::__purust_ctor_Nothing())))), ..Default::default() }), __purust_cell)
-}
-
-#[inline]
-fn Octo_resourceWithClose__purust_reuse(mut purs_local_0: purust_core::PursString, mut purs_local_1: perceus_ptr::PerceusPtr<crate::On>, mut purs_local_2: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Resource>) -> perceus_ptr::PerceusPtr<crate::Resource> {
-Octo___purust_rebuild_Resource(purust_core::Record_acquire_cache_name_release::into_value(Record_acquire_cache_name_release { name: Some(purust_core::Value::SharedString(purs_local_0)), acquire: Some(/*pbx:crate::On*/purust_core::Value::box_shared(purs_local_1)), release: Some(/*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(purust_core::Value::Func1(purs_local_2))))), cache: Some(Effect_Unsafe_unsafePerformEffect(Effect_Ref__new(/*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(Purs_Data_Maybe::Maybe::__purust_ctor_Nothing())))), ..Default::default() }), __purust_cell)
-}
-
-#[inline]
-fn Octo_mkHandlePool__purust_reuse(mut purs_local_0: purust_core::PursString, mut __purust_cell: perceus_ptr::PerceusPtr<crate::HandlePool>) -> perceus_ptr::PerceusPtr<crate::HandlePool> {
-Octo___purust_rebuild_HandlePool(purust_core::Record_name_store::into_value(Record_name_store { name: Some(purust_core::Value::SharedString(purs_local_0)), store: Some(Effect_Unsafe_unsafePerformEffect(Effect_Ref__new({ static __PURUST_CONST_REC: std::sync::OnceLock<purust_core::Value> = std::sync::OnceLock::new(); __PURUST_CONST_REC.get_or_init(|| purust_core::module_values::with_immortal_heap(|| { let __v = { purust_core::Record_entries_nextId::into_value(Record_entries_nextId { nextId: Some(crate::mk_int(1)), entries: Some(purust_core::empty_array()), ..Default::default() })  }; purust_core::PurustFreeze::freeze_immortal(&__v); __v })).clone() }))), ..Default::default() }), __purust_cell)
 }
 
 

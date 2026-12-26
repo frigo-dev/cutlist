@@ -1,5 +1,6 @@
-// Thin Tauri 2 raw-binary transport adapter for octopurs (`globalThis.__OCTO_TRANSPORT__`)
-// plus explicit manual updater bridge (`globalThis.__CUTLIST_UPDATER__`, never called at startup).
+// Thin Tauri 2 raw-binary transport adapter for octopurs (`globalThis.__OCTO_TRANSPORT__`),
+// explicit manual updater bridge (`globalThis.__CUTLIST_UPDATER__`, never called at startup),
+// and native OS Downloads folder export bridge (`globalThis.__CUTLIST_EXPORT__`).
 (function () {
   function getInvoke() {
     const invoke =
@@ -36,6 +37,12 @@
     },
     installUpdate() {
       return getInvoke()("install_update");
+    },
+  };
+
+  globalThis.__CUTLIST_EXPORT__ = {
+    saveTextFile(filename, content) {
+      return getInvoke()("save_export_file", { filename, content });
     },
   };
 })();

@@ -178,7 +178,6 @@ pub fn Octo_Wire_readChar__eff(mut purs_local_0: std::sync::Arc<Purs_Octo_Runtim
 }
 }
 
-#[inline]
 pub fn Octo_Wire_readChar(mut __eff_a_0: std::sync::Arc<Purs_Octo_Runtime::Reader>) -> crate::UnknownType {
 purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
     _u.drop_fast();
@@ -253,17 +252,12 @@ pub fn Octo_Wire_coerceVal(mut a0: crate::UnknownType) -> crate::UnknownType {
 }
 
 #[inline]
-pub fn Octo_Wire_variantMatch__sborrow_ascii<const __PURUST_ASCII_1: bool>(mut purs_local_0: crate::UnknownType, mut purs_local_1: &str, mut purs_local_2: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut purs_local_3: purust_core::Func1<(), crate::UnknownType>) -> crate::UnknownType {
+pub fn Octo_Wire_variantMatch__sborrow(mut purs_local_0: crate::UnknownType, mut purs_local_1: &str, mut purs_local_2: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut purs_local_3: purust_core::Func1<(), crate::UnknownType>) -> crate::UnknownType {
 if (((&purs_local_0).__purust_borrow_type_kw()).unwrap_string_ref() == purs_local_1) {
         (purs_local_2).invoke((purs_local_0).get_value())
     } else {
         (purs_local_3).invoke(Data_Unit_unit())
     }
-}
-
-#[inline]
-pub fn Octo_Wire_variantMatch__sborrow(mut purs_local_0: crate::UnknownType, mut purs_local_1: &str, mut purs_local_2: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut purs_local_3: purust_core::Func1<(), crate::UnknownType>) -> crate::UnknownType {
-    if purs_local_1.is_ascii() { Octo_Wire_variantMatch__sborrow_ascii::<true>(purs_local_0, purs_local_1, purs_local_2, purs_local_3) } else { Octo_Wire_variantMatch__sborrow_ascii::<false>(purs_local_0, purs_local_1, purs_local_2, purs_local_3) }
 }
 
 #[inline]
@@ -322,7 +316,6 @@ pub fn Octo_Wire_writeArray__eff(mut purs_local_0: std::sync::Arc<Purs_Octo_Runt
 }
 }
 
-#[inline]
 pub fn Octo_Wire_writeArray(mut __eff_a_0: std::sync::Arc<Purs_Octo_Runtime::Writer>, mut __eff_a_1: purust_core::Func2<std::sync::Arc<Purs_Octo_Runtime::Writer>, crate::UnknownType, crate::UnknownType>, mut __eff_a_2: crate::UnknownType) -> crate::UnknownType {
 purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
     _u.drop_fast();
@@ -406,7 +399,6 @@ pub fn Octo_Wire_readArray__eff(mut purs_local_0: std::sync::Arc<Purs_Octo_Runti
 }
 }
 
-#[inline]
 pub fn Octo_Wire_readArray(mut __eff_a_0: std::sync::Arc<Purs_Octo_Runtime::Reader>, mut __eff_a_1: purust_core::Func1<std::sync::Arc<Purs_Octo_Runtime::Reader>, crate::UnknownType>) -> crate::UnknownType {
 purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
     _u.drop_fast();

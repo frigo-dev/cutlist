@@ -46,18 +46,6 @@ pub struct Generic {
 impl purust_core::PurustFreeze for Generic { fn freeze_immortal(&self) { purust_core::PurustFreeze::freeze_immortal(&self.to); purust_core::PurustFreeze::freeze_immortal(&self.from); } }
 purust_core::purust_impl_perceus_adt!(Generic);
 
-fn Data_Generic_Rep___purust_rebuild_Inl(a0: crate::UnknownType, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Sum>) -> perceus_ptr::PerceusPtr<crate::Sum> {
-let payload = crate::Sum::Inl(a0);
-if let std::option::Option::Some(slot) = purust_core::arc_get_mut_fast(&mut __purust_cell) { *slot = payload; __purust_cell } else { purust_core::adt_new(payload) }
-}
-fn Data_Generic_Rep___purust_rebuild_Inr(a0: crate::UnknownType, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Sum>) -> perceus_ptr::PerceusPtr<crate::Sum> {
-let payload = crate::Sum::Inr(a0);
-if let std::option::Option::Some(slot) = purust_core::arc_get_mut_fast(&mut __purust_cell) { *slot = payload; __purust_cell } else { purust_core::adt_new(payload) }
-}
-fn Data_Generic_Rep___purust_rebuild_Product(a0: crate::UnknownType, a1: crate::UnknownType, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Product>) -> perceus_ptr::PerceusPtr<crate::Product> {
-let payload = crate::Product::Product(a0, a1);
-if let std::option::Option::Some(slot) = purust_core::arc_get_mut_fast(&mut __purust_cell) { *slot = payload; __purust_cell } else { purust_core::adt_new(payload) }
-}
 #[inline]
 pub fn Data_Generic_Rep_to(mut a0: perceus_ptr::PerceusPtr<crate::Generic>, mut a1: crate::UnknownType) -> crate::UnknownType {
     let __purust_arg_0: crate::UnknownType = a1;
@@ -112,7 +100,6 @@ purust_core::adt_new(Purs_Data_Show::Show { show: purust_core::Func1::Static(|mu
 }).clone()
 }
 
-#[inline]
 pub fn Data_Generic_Rep_showSum(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Show::Show>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Show::Show>) -> perceus_ptr::PerceusPtr<Purs_Data_Show::Show> {
 purust_core::adt_new(Purs_Data_Show::Show { show: purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType| -> purust_core::PursString {
     let mut purs_local_2 = (_a0).into_class_perceus::<crate::Sum>();
@@ -144,7 +131,6 @@ purust_core::adt_new(Purs_Data_Show::Show { show: purust_core::Func1::Shared(std
 })) })
 }
 
-#[inline]
 pub fn Data_Generic_Rep_showProduct(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Show::Show>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Show::Show>) -> perceus_ptr::PerceusPtr<Purs_Data_Show::Show> {
 purust_core::adt_new(Purs_Data_Show::Show { show: purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType| -> purust_core::PursString {
     let mut purs_local_2 = (_a0).into_class_perceus::<crate::Product>();

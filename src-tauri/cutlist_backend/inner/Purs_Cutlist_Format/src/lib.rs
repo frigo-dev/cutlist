@@ -60,45 +60,6 @@ use Purs_Unsafe_Coerce::*;
 
 
 
-#[inline]
-pub fn Cutlist_Format_gcdInt(mut purs_local_0: i64, mut purs_local_1: i64) -> i64 {
-    loop {
-        break if (purs_local_1.clone() == 0) {
-        purs_local_0
-    } else {
-        {
-        let _tco_temp_1 = Data_Int_rem(purs_local_0, purs_local_1.clone());
-        let _tco_temp_0 = purs_local_1;
-        purs_local_0 = _tco_temp_0;
-        purs_local_1 = _tco_temp_1;
-        continue;
-    }
-    };
-    }
-}
-
-#[inline]
-fn Cutlist_Format_reduceFraction__unboxed(mut purs_local_0: i64, mut purs_local_1: i64) -> (i64, i64) {
-{
-    let mut purs_local_2 = if (purs_local_1.clone() == 0) {
-        purs_local_0.clone()
-    } else {
-        Cutlist_Format_gcdInt(purs_local_1.clone(), Data_Int_rem(purs_local_0.clone(), purs_local_1.clone()))
-    };
-    ({ let _div_l: i64 = purs_local_1; let _div_r: i64 = purs_local_2.clone(); _div_l.checked_div_euclid(_div_r).unwrap_or(0_i64) }, { let _div_l: i64 = purs_local_0; let _div_r: i64 = purs_local_2; _div_l.checked_div_euclid(_div_r).unwrap_or(0_i64) })
-}
-}
-
-#[inline]
-pub fn Cutlist_Format_reduceFraction__xunboxed(mut purs_local_0: i64, mut purs_local_1: i64) -> (i64, i64) {
-    Cutlist_Format_reduceFraction__unboxed(purs_local_0, purs_local_1)
-}
-
-#[inline]
-pub fn Cutlist_Format_reduceFraction(mut purs_local_0: i64, mut purs_local_1: i64) -> crate::UnknownType {
-    { let (__ub_0, __ub_1) = Cutlist_Format_reduceFraction__unboxed(purs_local_0, purs_local_1); purust_core::Record_den_num::into_value(Record_den_num { den: ((__ub_0) as i32), num: ((__ub_1) as i32), ..Default::default() }) }
-}
-
 fn Cutlist_Format_formatDimBare__into(mut purs_local_0: Purs_Cutlist_Types::UnitSystem, mut purs_local_1: i64, __purust_out: &mut String) {
 if matches!((purs_local_0.clone()), Purs_Cutlist_Types::UnitSystem::Metric) {
 {
@@ -262,6 +223,125 @@ unimplemented!()
 }
 }
 
+#[inline]
+fn Cutlist_Format_formatFixed2__into(mut purs_local_0: f64, __purust_out: &mut String) {
+{
+    let mut purs_local_1 = Data_Int_unsafeClamp(Data_Number_round((purs_local_0 * 100.0)));
+{
+    let mut purs_local_2 = (purs_local_1.clone() < 0);
+{
+    let mut purs_local_3 = if purs_local_2.clone() {
+        ((purs_local_1 as i32).wrapping_neg() as i64)
+    } else if !(purs_local_2.clone()) {
+        purs_local_1
+    } else {
+        unimplemented!() /* Unsupported Expr: Fail */
+    };
+{
+    let mut purs_local_4 = Data_Int_rem(purs_local_3.clone(), 100);
+{
+{
+{
+if purs_local_2.clone() {
+__purust_out.push_str("-");
+} else if !(purs_local_2) {
+{}
+} else {
+unimplemented!()
+}
+purust_core::purust_show_int_into(&mut *__purust_out, { let _div_l: i64 = purs_local_3; let _div_r: i64 = 100; _div_l.checked_div_euclid(_div_r).unwrap_or(0_i64) });
+}
+__purust_out.push_str(".");
+}
+if (purs_local_4.clone() < 10) {
+{
+__purust_out.push_str("0");
+purust_core::purust_show_int_into(&mut *__purust_out, purs_local_4);
+}
+} else {
+purust_core::purust_show_int_into(&mut *__purust_out, purs_local_4);
+}
+}
+}
+}
+}
+}
+}
+
+#[inline]
+fn Cutlist_Format_formatFixed1__into(mut purs_local_0: f64, __purust_out: &mut String) {
+{
+    let mut purs_local_1 = Data_Int_unsafeClamp(Data_Number_round((purs_local_0 * 10.0)));
+{
+    let mut purs_local_2 = (purs_local_1.clone() < 0);
+{
+    let mut purs_local_3 = if purs_local_2.clone() {
+        ((purs_local_1 as i32).wrapping_neg() as i64)
+    } else if !(purs_local_2.clone()) {
+        purs_local_1
+    } else {
+        unimplemented!() /* Unsupported Expr: Fail */
+    };
+{
+{
+{
+if purs_local_2.clone() {
+__purust_out.push_str("-");
+} else if !(purs_local_2) {
+{}
+} else {
+unimplemented!()
+}
+purust_core::purust_show_int_into(&mut *__purust_out, { let _div_l: i64 = purs_local_3.clone(); let _div_r: i64 = 10; _div_l.checked_div_euclid(_div_r).unwrap_or(0_i64) });
+}
+__purust_out.push_str(".");
+}
+purust_core::purust_show_int_into(&mut *__purust_out, Data_Int_rem(purs_local_3, 10));
+}
+}
+}
+}
+}
+
+#[inline]
+pub fn Cutlist_Format_gcdInt(mut purs_local_0: i64, mut purs_local_1: i64) -> i64 {
+    loop {
+        break if (purs_local_1.clone() == 0) {
+        purs_local_0
+    } else {
+        {
+        let _tco_temp_1 = Data_Int_rem(purs_local_0, purs_local_1.clone());
+        let _tco_temp_0 = purs_local_1;
+        purs_local_0 = _tco_temp_0;
+        purs_local_1 = _tco_temp_1;
+        continue;
+    }
+    };
+    }
+}
+
+#[inline]
+fn Cutlist_Format_reduceFraction__unboxed(mut purs_local_0: i64, mut purs_local_1: i64) -> (i64, i64) {
+{
+    let mut purs_local_2 = if (purs_local_1.clone() == 0) {
+        purs_local_0.clone()
+    } else {
+        Cutlist_Format_gcdInt(purs_local_1.clone(), Data_Int_rem(purs_local_0.clone(), purs_local_1.clone()))
+    };
+    ({ let _div_l: i64 = purs_local_1; let _div_r: i64 = purs_local_2.clone(); _div_l.checked_div_euclid(_div_r).unwrap_or(0_i64) }, { let _div_l: i64 = purs_local_0; let _div_r: i64 = purs_local_2; _div_l.checked_div_euclid(_div_r).unwrap_or(0_i64) })
+}
+}
+
+#[inline]
+pub fn Cutlist_Format_reduceFraction__xunboxed(mut purs_local_0: i64, mut purs_local_1: i64) -> (i64, i64) {
+    Cutlist_Format_reduceFraction__unboxed(purs_local_0, purs_local_1)
+}
+
+#[inline]
+pub fn Cutlist_Format_reduceFraction(mut purs_local_0: i64, mut purs_local_1: i64) -> crate::UnknownType {
+    { let (__ub_0, __ub_1) = Cutlist_Format_reduceFraction__unboxed(purs_local_0, purs_local_1); purust_core::Record_den_num::into_value(Record_den_num { den: ((__ub_0) as i32), num: ((__ub_1) as i32), ..Default::default() }) }
+}
+
 pub fn Cutlist_Format_formatDimBare(mut purs_local_0: Purs_Cutlist_Types::UnitSystem, mut purs_local_1: i64) -> purust_core::PursString {
 if matches!((purs_local_0.clone()), Purs_Cutlist_Types::UnitSystem::Metric) {
         {
@@ -412,7 +492,6 @@ if matches!((purs_local_0.clone()), Purs_Cutlist_Types::UnitSystem::Metric) {
     }
 }
 
-#[inline]
 pub fn Cutlist_Format_formatDim(mut purs_local_0: Purs_Cutlist_Types::UnitSystem, mut purs_local_1: i64) -> purust_core::PursString {
 if matches!((purs_local_0.clone()), Purs_Cutlist_Types::UnitSystem::Metric) {
         {
@@ -441,51 +520,6 @@ if matches!((purs_local_0.clone()), Purs_Cutlist_Types::UnitSystem::Metric) {
     } else {
         unimplemented!() /* Unsupported Expr: Fail */
     }
-}
-
-#[inline]
-fn Cutlist_Format_formatFixed2__into(mut purs_local_0: f64, __purust_out: &mut String) {
-{
-    let mut purs_local_1 = Data_Int_unsafeClamp(Data_Number_round((purs_local_0 * 100.0)));
-{
-    let mut purs_local_2 = (purs_local_1.clone() < 0);
-{
-    let mut purs_local_3 = if purs_local_2.clone() {
-        ((purs_local_1 as i32).wrapping_neg() as i64)
-    } else if !(purs_local_2.clone()) {
-        purs_local_1
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    };
-{
-    let mut purs_local_4 = Data_Int_rem(purs_local_3.clone(), 100);
-{
-{
-{
-if purs_local_2.clone() {
-__purust_out.push_str("-");
-} else if !(purs_local_2) {
-{}
-} else {
-unimplemented!()
-}
-purust_core::purust_show_int_into(&mut *__purust_out, { let _div_l: i64 = purs_local_3; let _div_r: i64 = 100; _div_l.checked_div_euclid(_div_r).unwrap_or(0_i64) });
-}
-__purust_out.push_str(".");
-}
-if (purs_local_4.clone() < 10) {
-{
-__purust_out.push_str("0");
-purust_core::purust_show_int_into(&mut *__purust_out, purs_local_4);
-}
-} else {
-purust_core::purust_show_int_into(&mut *__purust_out, purs_local_4);
-}
-}
-}
-}
-}
-}
 }
 
 pub fn Cutlist_Format_formatFixed2(mut purs_local_0: f64) -> purust_core::PursString {
@@ -572,41 +606,6 @@ if matches!((purs_local_0), Purs_Cutlist_Types::UnitSystem::Imperial) {
     purust_core::PursString::from_std_string(__sb_buf)
 }
     }
-}
-
-#[inline]
-fn Cutlist_Format_formatFixed1__into(mut purs_local_0: f64, __purust_out: &mut String) {
-{
-    let mut purs_local_1 = Data_Int_unsafeClamp(Data_Number_round((purs_local_0 * 10.0)));
-{
-    let mut purs_local_2 = (purs_local_1.clone() < 0);
-{
-    let mut purs_local_3 = if purs_local_2.clone() {
-        ((purs_local_1 as i32).wrapping_neg() as i64)
-    } else if !(purs_local_2.clone()) {
-        purs_local_1
-    } else {
-        unimplemented!() /* Unsupported Expr: Fail */
-    };
-{
-{
-{
-if purs_local_2.clone() {
-__purust_out.push_str("-");
-} else if !(purs_local_2) {
-{}
-} else {
-unimplemented!()
-}
-purust_core::purust_show_int_into(&mut *__purust_out, { let _div_l: i64 = purs_local_3.clone(); let _div_r: i64 = 10; _div_l.checked_div_euclid(_div_r).unwrap_or(0_i64) });
-}
-__purust_out.push_str(".");
-}
-purust_core::purust_show_int_into(&mut *__purust_out, Data_Int_rem(purs_local_3, 10));
-}
-}
-}
-}
 }
 
 pub fn Cutlist_Format_formatFixed1(mut purs_local_0: f64) -> purust_core::PursString {

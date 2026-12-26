@@ -67,7 +67,6 @@ pub fn Data_Maybe_Last_Last(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_
     { match Data_Maybe_Last_Last__unboxed(purs_local_0) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__ub_v)), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
 }
 
-#[inline]
 pub fn Data_Maybe_Last_showLast(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Show::Show>) -> perceus_ptr::PerceusPtr<Purs_Data_Show::Show> {
 purust_core::adt_new(Purs_Data_Show::Show { show: purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType| -> purust_core::PursString {
     let mut purs_local_1 = (_a0).into_class_perceus::<Purs_Data_Maybe::Maybe>();
@@ -213,7 +212,6 @@ Data_Maybe_eq1Maybe()
 }).clone()
 }
 
-#[inline]
 pub fn Data_Maybe_Last_ordLast(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>) -> perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord> {
 {
     let mut purs_local_1 = ((purs_local_0).Eq0).invoke(purust_core::Value::Unit);

@@ -189,7 +189,6 @@ purust_core::adt_new(crate::Ord { compare: purust_core::Func2::Static(|mut _a0: 
 }).clone()
 }
 
-#[inline]
 pub fn Data_Ord_ordArray(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Ord>) -> perceus_ptr::PerceusPtr<crate::Ord> {
 {
     let mut purs_local_1 = Data_Eq_eqArray(((purs_local_0).Eq0).invoke(purust_core::Value::Unit));
@@ -308,7 +307,6 @@ purust_core::adt_new(crate::OrdRecord { compareRecord: purust_core::Func3::Stati
 }).clone()
 }
 
-#[inline]
 pub fn Data_Ord_ordRecordCons(mut purs_local_0: perceus_ptr::PerceusPtr<crate::OrdRecord>, mut purs_local_2: crate::UnknownType, mut purs_local_4: perceus_ptr::PerceusPtr<Purs_Data_Symbol::IsSymbol>, mut purs_local_6: perceus_ptr::PerceusPtr<crate::Ord>) -> perceus_ptr::PerceusPtr<crate::OrdRecord> {
 {
     let mut purs_local_1 = {
@@ -341,7 +339,6 @@ pub fn Data_Ord_ordRecordCons(mut purs_local_0: perceus_ptr::PerceusPtr<crate::O
 }
 }
 
-#[inline]
 pub fn Data_Ord_ordRecord(mut purs_local_0: crate::UnknownType, mut purs_local_1: perceus_ptr::PerceusPtr<crate::OrdRecord>) -> perceus_ptr::PerceusPtr<crate::Ord> {
 {
     let mut purs_local_2 = purust_core::adt_new(Purs_Data_Eq::Eq { eq: {

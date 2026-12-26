@@ -11,8 +11,12 @@ import Prelude
 
 import Cutlist.Engine
   ( JsPart
+  , JsPart1D
+  , JsPlan1DResult
   , JsPlanResult
   , JsPreset
+  , JsPreset1D
+  , JsSolve1DInput
   , JsSolveInput
   , StorageEntry
   , StorageLoadResult
@@ -36,11 +40,16 @@ type AppApi =
   { isDesktop :: Boolean
   , engineLabel :: String
   , getPresets :: Unit -> Array JsPreset
+  , getPresets1D :: Unit -> Array JsPreset1D
   , formatDim :: String -> Int -> String
   , formatDimBare :: String -> Int -> String
   , parseDim :: String -> String -> Int
   , parseCsv :: String -> Int -> String -> Array JsPart
+  , parseCsv1D :: String -> Int -> String -> Array JsPart1D
   , computePlanAsync :: JsSolveInput -> (JsPlanResult -> Effect Unit) -> (String -> Effect Unit) -> Effect Unit
+  , computePlan1DAsync :: JsSolve1DInput -> (JsPlan1DResult -> Effect Unit) -> (String -> Effect Unit) -> Effect Unit
+  , exportPdf2DAsync :: JsSolveInput -> String -> String -> (String -> Effect Unit) -> (String -> Effect Unit) -> Effect Unit
+  , exportPdf1DAsync :: JsSolve1DInput -> String -> String -> (String -> Effect Unit) -> (String -> Effect Unit) -> Effect Unit
   , storage :: AppStorageApi
   }
 

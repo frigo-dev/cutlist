@@ -699,7 +699,6 @@ pub fn Data_Enum_toEnumWithDefaults(mut purs_local_0: perceus_ptr::PerceusPtr<cr
 }
 }
 
-#[inline]
 pub fn Data_Enum_enumFromTo(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Enum>, mut purs_local_3: perceus_ptr::PerceusPtr<Purs_Data_Unfoldable1::Unfoldable1>, mut purs_local_4: crate::UnknownType, mut purs_local_5: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_1 = ((purs_local_0).Ord0).invoke(purust_core::Value::Unit);
@@ -753,7 +752,6 @@ pub fn Data_Enum_enumFromTo(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Enu
 }
 }
 
-#[inline]
 pub fn Data_Enum_enumFromThenTo(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Unfoldable::Unfoldable>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Functor::Functor>, mut purs_local_2: perceus_ptr::PerceusPtr<crate::BoundedEnum>, mut purs_local_3: crate::UnknownType, mut purs_local_4: crate::UnknownType, mut purs_local_5: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_6 = ((purs_local_2).fromEnum).invoke(purs_local_3);
@@ -788,7 +786,6 @@ pub fn Data_Enum_enumFromThenTo(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_D
 }
 }
 
-#[inline]
 pub fn Data_Enum_upFrom(mut a0: perceus_ptr::PerceusPtr<crate::Enum>, mut a1: perceus_ptr::PerceusPtr<Purs_Data_Unfoldable::Unfoldable>, mut a2: crate::UnknownType) -> crate::UnknownType {
     let __purust_arg_0: crate::UnknownType = a2;
     let purs_local_0 = a0;
@@ -831,7 +828,6 @@ pub fn Data_Enum_upFromIncluding(mut a0: perceus_ptr::PerceusPtr<crate::Enum>, m
 }).invoke(__purust_arg_0)
 }
 
-#[inline]
 pub fn Data_Enum_downFrom(mut a0: perceus_ptr::PerceusPtr<crate::Enum>, mut a1: perceus_ptr::PerceusPtr<Purs_Data_Unfoldable::Unfoldable>, mut a2: crate::UnknownType) -> crate::UnknownType {
     let __purust_arg_0: crate::UnknownType = a2;
     let purs_local_0 = a0;
@@ -874,7 +870,6 @@ pub fn Data_Enum_downFromIncluding(mut a0: perceus_ptr::PerceusPtr<crate::Enum>,
 }).invoke(__purust_arg_0)
 }
 
-#[inline]
 pub fn Data_Enum_defaultCardinality(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Bounded::Bounded>, mut purs_local_2: perceus_ptr::PerceusPtr<crate::Enum>) -> i64 {
 {
     let mut purs_local_1 = (purs_local_0).bottom.clone();
@@ -1015,7 +1010,6 @@ pub fn Data_Enum_defaultToEnum(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Da
     { match Data_Enum_defaultToEnum__unboxed(purs_local_0, purs_local_2, purs_local_3) { std::option::Option::Some(__ub_v) => purust_core::adt_new(Purs_Data_Maybe::Maybe::Just(__ub_v)), std::option::Option::None => Purs_Data_Maybe::Maybe::__purust_ctor_Nothing() } }
 }
 
-#[inline]
 pub fn Data_Enum_defaultFromEnum(mut a0: perceus_ptr::PerceusPtr<crate::Enum>, mut a1: crate::UnknownType) -> i64 {
     let mut __purust_arg_0: crate::UnknownType = a1;
     let purs_local_0 = a0;

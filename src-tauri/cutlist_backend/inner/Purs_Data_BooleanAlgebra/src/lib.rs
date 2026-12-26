@@ -95,7 +95,6 @@ pub fn Data_BooleanAlgebra_booleanAlgebraFn(mut purs_local_0: perceus_ptr::Perce
 }
 }
 
-#[inline]
 pub fn Data_BooleanAlgebra_booleanAlgebraRecord(mut purs_local_0: crate::UnknownType, mut purs_local_1: perceus_ptr::PerceusPtr<crate::BooleanAlgebraRecord>) -> perceus_ptr::PerceusPtr<crate::BooleanAlgebra> {
 {
     let mut purs_local_2 = ((purs_local_1).HeytingAlgebraRecord0).invoke(purust_core::Value::Unit);
@@ -157,7 +156,6 @@ purust_core::adt_new(crate::BooleanAlgebraRecord { HeytingAlgebraRecord0: purust
 }).clone()
 }
 
-#[inline]
 pub fn Data_BooleanAlgebra_booleanAlgebraRecordCons(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Symbol::IsSymbol>, mut purs_local_1: crate::UnknownType, mut purs_local_2: perceus_ptr::PerceusPtr<crate::BooleanAlgebraRecord>, mut purs_local_4: perceus_ptr::PerceusPtr<crate::BooleanAlgebra>) -> perceus_ptr::PerceusPtr<crate::BooleanAlgebraRecord> {
 {
     let mut purs_local_3 = {

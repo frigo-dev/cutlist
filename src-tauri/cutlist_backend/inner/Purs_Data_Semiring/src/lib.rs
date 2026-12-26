@@ -107,7 +107,6 @@ purust_core::adt_new(crate::Semiring { add: purust_core::Func2::Static(|mut _a0:
 }).clone()
 }
 
-#[inline]
 pub fn Data_Semiring_semiringFn(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Semiring>) -> perceus_ptr::PerceusPtr<crate::Semiring> {
 {
     let mut purs_local_1 = (purs_local_0).zero.clone();
@@ -212,7 +211,6 @@ purust_core::adt_new(crate::SemiringRecord { addRecord: purust_core::Func3::Stat
 }).clone()
 }
 
-#[inline]
 pub fn Data_Semiring_semiringRecordCons(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Symbol::IsSymbol>, mut purs_local_1: crate::UnknownType, mut purs_local_2: perceus_ptr::PerceusPtr<crate::SemiringRecord>, mut purs_local_3: perceus_ptr::PerceusPtr<crate::Semiring>) -> perceus_ptr::PerceusPtr<crate::SemiringRecord> {
 {
     let mut purs_local_4 = (purs_local_3).one.clone();

@@ -1004,7 +1004,6 @@ pub fn Data_TraversableWithIndex_traversableWithIndexCompose(mut purs_local_0: p
 }
 }
 
-#[inline]
 pub fn Data_TraversableWithIndex_traversableWithIndexApp(mut purs_local_0: perceus_ptr::PerceusPtr<crate::TraversableWithIndex>) -> perceus_ptr::PerceusPtr<crate::TraversableWithIndex> {
 {
     let mut purs_local_1 = ((purs_local_0).FunctorWithIndex0).invoke(purust_core::Value::Unit);
@@ -1058,7 +1057,6 @@ pub fn Data_TraversableWithIndex_mapAccumLWithIndex(mut purs_local_0: perceus_pt
 }))); move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType { let _c0 = _a0; let _c1 = _a1; purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new({ let _f2 = _f.clone(); move |mut _a2: crate::UnknownType| -> crate::UnknownType { _f2(_c0.clone(), _c1.clone(), _a2) } }))) } })), purs_local_3)).call_func1(purs_local_2)
 }
 
-#[inline]
 pub fn Data_TraversableWithIndex_scanlWithIndex(mut purs_local_0: perceus_ptr::PerceusPtr<crate::TraversableWithIndex>, mut purs_local_1: purust_core::Func3<crate::UnknownType, crate::UnknownType, crate::UnknownType, crate::UnknownType>, mut purs_local_2: crate::UnknownType, mut purs_local_3: crate::UnknownType) -> crate::UnknownType {
 ((((purs_local_0).traverseWithIndex).invoke(Data_Traversable_Accum_Internal_applicativeStateL(), purust_core::Func2::Shared(std::sync::Arc::new({ let _f = (purust_core::Func3::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType, mut _a2: crate::UnknownType| -> crate::UnknownType {
     let mut purs_local_4 = _a0;
@@ -1081,7 +1079,6 @@ pub fn Data_TraversableWithIndex_mapAccumRWithIndex(mut purs_local_0: perceus_pt
 }))); move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType { let _c0 = _a0; let _c1 = _a1; purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new({ let _f2 = _f.clone(); move |mut _a2: crate::UnknownType| -> crate::UnknownType { _f2(_c0.clone(), _c1.clone(), _a2) } }))) } })), purs_local_3)).call_func1(purs_local_2)
 }
 
-#[inline]
 pub fn Data_TraversableWithIndex_scanrWithIndex(mut purs_local_0: perceus_ptr::PerceusPtr<crate::TraversableWithIndex>, mut purs_local_1: purust_core::Func3<crate::UnknownType, crate::UnknownType, crate::UnknownType, crate::UnknownType>, mut purs_local_2: crate::UnknownType, mut purs_local_3: crate::UnknownType) -> crate::UnknownType {
 ((((purs_local_0).traverseWithIndex).invoke(Data_Traversable_Accum_Internal_applicativeStateR(), purust_core::Func2::Shared(std::sync::Arc::new({ let _f = (purust_core::Func3::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType, mut _a2: crate::UnknownType| -> crate::UnknownType {
     let mut purs_local_4 = _a0;

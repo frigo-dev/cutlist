@@ -4,7 +4,7 @@
 pub use cutlist_backend_inner as raw;
 
 /// Schema hash shared between this Rust library and the compiled `@Browser` bundle.
-pub const OCTO_SCHEMA_HASH: &str = "91a6a1c510b9c1021117a88783a46ceb57dd6f266a0ac3f44fcc0445208a8857";
+pub const OCTO_SCHEMA_HASH: &str = "b8ae1b3a88db65d6973ff3c54562de3e361e4b1b50ea5651f70ee2e2fb552252";
 
 /// PureScript entry module compiled inside `raw`.
 pub const OCTO_ENTRY_MODULE: &str = "Octo.Gen.WorkerRust";

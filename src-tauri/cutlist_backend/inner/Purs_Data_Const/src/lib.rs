@@ -121,7 +121,6 @@ purust_core::adt_new(Purs_Control_Apply::Apply { apply: purust_core::Func2::Shar
 } as fn(crate::UnknownType) -> perceus_ptr::PerceusPtr<Purs_Data_Functor::Functor>) })
 }
 
-#[inline]
 pub fn Data_Const_applicativeConst(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Monoid::Monoid>) -> perceus_ptr::PerceusPtr<Purs_Control_Applicative::Applicative> {
 {
     let mut purs_local_1 = (purs_local_0).mempty.clone();
@@ -177,7 +176,6 @@ pub fn Data_Const_ordConst(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_O
 purs_local_0
 }
 
-#[inline]
 pub fn Data_Const_ord1Const(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>) -> perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord1> {
 {
     let mut purs_local_1 = ((purs_local_0).Eq0).invoke(purust_core::Value::Unit);

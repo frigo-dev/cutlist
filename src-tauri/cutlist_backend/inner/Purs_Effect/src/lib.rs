@@ -100,7 +100,6 @@ purust_core::adt_new(Purs_Data_Functor::Functor { map: {
 } })
 }
 
-#[inline]
 pub fn Effect_semigroupEffect(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup>) -> perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup> {
 purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
     let mut purs_local_1 = _a0;
@@ -150,7 +149,6 @@ purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2
 })) })
 }
 
-#[inline]
 pub fn Effect_monoidEffect(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Monoid::Monoid>) -> perceus_ptr::PerceusPtr<Purs_Data_Monoid::Monoid> {
 {
     let mut purs_local_1 = ((purs_local_0).Semigroup0).invoke(purust_core::Value::Unit);

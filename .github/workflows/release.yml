@@ -68,12 +68,18 @@ jobs:
           releaseBody: |
             ## CutList Desktop (100 % hors ligne / 100% offline)
 
-            Optimiseur de découpe 2D guillotine (panneaux, bois massif, chutes) avec moteur natif Rust, bibliothèque de stocks de bois nommés et gestionnaire de projets locaux sur disque.
+            Optimiseur de découpe **2D panneaux** (guillotine : panneaux, bois massif, chutes) et **1D linéaire** (barres, tasseaux, baguettes, plinthes) avec moteur natif Rust, export **PDF vectoriel direct très léger** (~10 à 40 Ko), bibliothèque de stocks de bois nommés et gestionnaire de projets locaux sur disque.
+
+            ### Nouveautés v1.4.0
+            - **Mode 1D Barres / Tasseaux** : optimiseur linéaire multi-stratégies (avec priorité aux chutes, trait de scie, affranchissement des bouts, rendu SVG, import CSV 1D, stocks et projets 1D enregistrés).
+            - **Export PDF vectoriel direct (2D et 1D)** : bouton « Exporter PDF » générant directement un vrai fichier PDF vectoriel léger (~8 à 40 Ko, enregistrable en 1 clic dans votre dossier Téléchargements) en plus de l'impression classique.
+            - **Sens du fil explicite (3 états)** : bouton lisible par pièce (`↻ Libre`, `↔ Fil L`, `↕ Fil l`), rétrocompatible avec vos anciens projets `.cutlist.json`.
+            - **Ergonomie tableau des pièces** : dégagement bas ajouté pour que la barre de défilement ne gêne plus le clic sur le chant inférieur de la dernière pièce.
 
             ### Téléchargement / Downloads
             - **Windows** : `.msi` ou `-setup.exe`
             - **Linux** : `.AppImage` (lancement direct sans installation) ou `.deb` (Ubuntu / Debian / Mint)
-            - **macOS** : `.dmg`
+            - **macOS** : `.dmg` (Apple Silicon)
 
             > Note bêta : ces binaires ne sont pas encore signés par un certificat payant.
             > - **Windows** (SmartScreen) : cliquez sur *Informations complémentaires -> Exécuter quand même*.

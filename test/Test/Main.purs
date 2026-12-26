@@ -4,14 +4,18 @@ import Prelude
 
 import Cutlist.Export (exportSheetDxf, parsePartsCsv)
 import Cutlist.Format (formatDim, formatDimBare, parseDim)
+import Cutlist.Pdf (exportPlan1DPdf, exportPlan2DPdf)
 import Cutlist.Presets (allPresets)
 import Cutlist.Render (defaultRenderOptions, renderSheetSvg)
+import Cutlist.Render1D (renderBar1DSvg)
 import Cutlist.Solver (solve)
+import Cutlist.Solver1D (allPresets1D, parseParts1DCsv, solve1D)
 import Cutlist.Types
   ( CutOrientation(..)
   , CutPlan
   , CutSettings
   , Dim
+  , GrainDirection(..)
   , GuillotineNode(..)
   , PartSpec
   , PlacedPart
@@ -130,8 +134,15 @@ checkPartBounds specs sheet p =
     grainErr = case specM of
       Nothing -> [ "Unknown partId " <> p.partId ]
       Just sp ->
-        if p.rotated && sheet.hasGrain && not sp.canRotate then
-          [ "Grain lock violated on sheet " <> show sheet.sheetIndex <> " for part " <> p.partId ]
+        if sheet.hasGrain then
+          case sp.grain of
+            GrainLength ->
+              if p.rotated then [ "GrainLength lock violated on sheet " <> show sheet.sheetIndex <> " for part " <> p.partId ]
+              else []
+            GrainWidth ->
+              if not p.rotated then [ "GrainWidth lock violated (must rotate) on sheet " <> show sheet.sheetIndex <> " for part " <> p.partId ]
+              else []
+            GrainFree -> []
         else
           []
     boundErr =
@@ -260,10 +271,10 @@ testBookshelf =
     -- 1600mm tall bookshelf: 1600 + 3.2 + 764 = 2367.2 <= 2420 usable length!
     -- All 11 grain-locked parts fit cleanly on 1 sheet via guillotine cuts.
     parts =
-      [ { id: "side", label: "Side Panel", length: mmToDim 1600.0, width: mmToDim 300.0, qty: 2, canRotate: false, banding: { top: true, bottom: false, left: false, right: false } }
-      , { id: "shelf", label: "Shelf", length: mmToDim 764.0, width: mmToDim 285.0, qty: 5, canRotate: false, banding: { top: true, bottom: false, left: false, right: false } }
-      , { id: "topbot", label: "Top / Bottom", length: mmToDim 764.0, width: mmToDim 300.0, qty: 2, canRotate: false, banding: { top: true, bottom: false, left: false, right: false } }
-      , { id: "plinth", label: "Plinth", length: mmToDim 764.0, width: mmToDim 80.0, qty: 2, canRotate: false, banding: noBanding }
+      [ { id: "side", label: "Side Panel", length: mmToDim 1600.0, width: mmToDim 300.0, qty: 2, grain: GrainLength, banding: { top: true, bottom: false, left: false, right: false } }
+      , { id: "shelf", label: "Shelf", length: mmToDim 764.0, width: mmToDim 285.0, qty: 5, grain: GrainLength, banding: { top: true, bottom: false, left: false, right: false } }
+      , { id: "topbot", label: "Top / Bottom", length: mmToDim 764.0, width: mmToDim 300.0, qty: 2, grain: GrainLength, banding: { top: true, bottom: false, left: false, right: false } }
+      , { id: "plinth", label: "Plinth", length: mmToDim 764.0, width: mmToDim 80.0, qty: 2, grain: GrainLength, banding: noBanding }
       ]
     plan = solve settings [ ply2440 ] parts
     invErrs = checkInvariants settings [ ply2440 ] parts plan
@@ -293,7 +304,7 @@ testOffcutPriority =
       }
     settings = defaultSettings { kerf = mmToDim 3.0, trim = mmToDim 10.0, trimOffcuts = false }
     parts =
-      [ { id: "p1", label: "Drawer Front", length: mmToDim 420.0, width: mmToDim 200.0, qty: 4, canRotate: true, banding: allBanding }
+      [ { id: "p1", label: "Drawer Front", length: mmToDim 420.0, width: mmToDim 200.0, qty: 4, grain: GrainFree, banding: allBanding }
       ]
     plan = solve settings [ ply2440, offcut ] parts
     invErrs = checkInvariants settings [ ply2440, offcut ] parts plan
@@ -324,7 +335,7 @@ testExactKerfBoundary =
     tooShortSheet = exactSheet { id = "s-short", length = mmToDim 1003.1 }
     settings = defaultSettings { kerf = mmToDim 3.2, trim = 0 }
     parts =
-      [ { id: "sq", label: "Square 500", length: mmToDim 500.0, width: mmToDim 500.0, qty: 2, canRotate: false, banding: noBanding } ]
+      [ { id: "sq", label: "Square 500", length: mmToDim 500.0, width: mmToDim 500.0, qty: 2, grain: GrainLength, banding: noBanding } ]
     planExact = solve settings [ exactSheet ] parts
     planShort = solve settings [ tooShortSheet ] parts
     inv1 = checkInvariants settings [ exactSheet ] parts planExact
@@ -354,19 +365,23 @@ testGrainLockRejection =
       , isOffcut: false
       }
     settings = defaultSettings
-    lockedPart = [ { id: "long", label: "Long Rail", length: mmToDim 1500.0, width: mmToDim 400.0, qty: 1, canRotate: false, banding: noBanding } ]
-    rotPart = [ { id: "long", label: "Long Rail", length: mmToDim 1500.0, width: mmToDim 400.0, qty: 1, canRotate: true, banding: noBanding } ]
+    lockedPart = [ { id: "long", label: "Long Rail", length: mmToDim 1500.0, width: mmToDim 400.0, qty: 1, grain: GrainLength, banding: noBanding } ]
+    widthGrainPart = [ { id: "long", label: "Long Rail", length: mmToDim 1500.0, width: mmToDim 400.0, qty: 1, grain: GrainWidth, banding: noBanding } ]
+    rotPart = [ { id: "long", label: "Long Rail", length: mmToDim 1500.0, width: mmToDim 400.0, qty: 1, grain: GrainFree, banding: noBanding } ]
     planLocked = solve settings [ tallSheet ] lockedPart
+    planWidthGrain = solve settings [ tallSheet ] widthGrainPart
     planRot = solve settings [ tallSheet ] rotPart
     inv1 = checkInvariants settings [ tallSheet ] lockedPart planLocked
-    inv2 = checkInvariants settings [ tallSheet ] rotPart planRot
+    inv2 = checkInvariants settings [ tallSheet ] widthGrainPart planWidthGrain
+    inv3 = checkInvariants settings [ tallSheet ] rotPart planRot
     expectErrs =
-      (if planLocked.metrics.totalPartsUnplaced /= 1 then [ "Locked grain part exceeding sheet length MUST remain unplaced" ] else [])
-        <> (if planRot.metrics.totalPartsPlaced /= 1 then [ "Rotatable part should rotate and fit" ] else [])
+      (if planLocked.metrics.totalPartsUnplaced /= 1 then [ "GrainLength part exceeding sheet length MUST remain unplaced" ] else [])
+        <> (if planWidthGrain.metrics.totalPartsPlaced /= 1 then [ "GrainWidth part (width 400 <= 1200, length 1500 <= 2000) MUST rotate and fit" ] else [])
+        <> (if planRot.metrics.totalPartsPlaced /= 1 then [ "GrainFree part should rotate and fit" ] else [])
   in
-    { name: "Strict grain lock enforcement vs allowed rotation"
-    , errors: inv1 <> inv2 <> expectErrs
-    , summary: "locked=unplaced (correct), rotatable=placed rotated"
+    { name: "Strict 3-state grain enforcement (GrainLength vs GrainWidth vs GrainFree)"
+    , errors: inv1 <> inv2 <> inv3 <> expectErrs
+    , summary: "GrainLength=unplaced, GrainWidth=rotated OK, GrainFree=rotated OK"
     }
 
 testLargeCabinetRun :: TestResult
@@ -374,12 +389,12 @@ testLargeCabinetRun =
   let
     settings = defaultSettings { kerf = mmToDim 3.2, trim = mmToDim 5.0 }
     parts =
-      [ { id: "cab-side", label: "Cabinet Side", length: mmToDim 720.0, width: mmToDim 560.0, qty: 12, canRotate: true, banding: { top: true, bottom: false, left: false, right: false } }
-      , { id: "cab-bot", label: "Cabinet Bottom", length: mmToDim 564.0, width: mmToDim 560.0, qty: 6, canRotate: true, banding: { top: true, bottom: false, left: false, right: false } }
-      , { id: "cab-rail", label: "Top Rail", length: mmToDim 564.0, width: mmToDim 100.0, qty: 12, canRotate: true, banding: noBanding }
-      , { id: "cab-shelf", label: "Adjustable Shelf", length: mmToDim 562.0, width: mmToDim 520.0, qty: 12, canRotate: true, banding: { top: true, bottom: false, left: false, right: false } }
-      , { id: "drw-side", label: "Drawer Side", length: mmToDim 500.0, width: mmToDim 140.0, qty: 16, canRotate: true, banding: noBanding }
-      , { id: "drw-fb", label: "Drawer Front/Back", length: mmToDim 510.0, width: mmToDim 140.0, qty: 16, canRotate: true, banding: noBanding }
+      [ { id: "cab-side", label: "Cabinet Side", length: mmToDim 720.0, width: mmToDim 560.0, qty: 12, grain: GrainFree, banding: { top: true, bottom: false, left: false, right: false } }
+      , { id: "cab-bot", label: "Cabinet Bottom", length: mmToDim 564.0, width: mmToDim 560.0, qty: 6, grain: GrainFree, banding: { top: true, bottom: false, left: false, right: false } }
+      , { id: "cab-rail", label: "Top Rail", length: mmToDim 564.0, width: mmToDim 100.0, qty: 12, grain: GrainFree, banding: noBanding }
+      , { id: "cab-shelf", label: "Adjustable Shelf", length: mmToDim 562.0, width: mmToDim 520.0, qty: 12, grain: GrainFree, banding: { top: true, bottom: false, left: false, right: false } }
+      , { id: "drw-side", label: "Drawer Side", length: mmToDim 500.0, width: mmToDim 140.0, qty: 16, grain: GrainFree, banding: noBanding }
+      , { id: "drw-fb", label: "Drawer Front/Back", length: mmToDim 510.0, width: mmToDim 140.0, qty: 16, grain: GrainFree, banding: noBanding }
       ]
     plan = solve settings [ mdf2440 ] parts
     invErrs = checkInvariants settings [ mdf2440 ] parts plan
@@ -463,8 +478,12 @@ testFormatAndExport =
                   in
                     (if not (String.contains (Pattern "<svg") svg && String.contains (Pattern "</svg>") svg) then [ "Invalid SVG for preset " <> pr.id ] else [])
                       <> (if not (String.contains (Pattern "SECTION") dxf && String.contains (Pattern "EOF") dxf && String.contains (Pattern "PARTS") dxf) then [ "Invalid DXF for preset " <> pr.id ] else [])
+              pdf = exportPlan2DPdf pr.unit "fr" pr.nameFr plan
+              pdfErrs =
+                (if not (String.contains (Pattern "%PDF-1.4") pdf && String.contains (Pattern "%%EOF") pdf && String.contains (Pattern "WinAnsiEncoding") pdf) then [ "Invalid 2D PDF for preset " <> pr.id ] else [])
+                  <> (if String.length pdf > 80000 then [ "2D PDF unexpectedly bloated for preset " <> pr.id <> ": " <> show (String.length pdf) ] else [])
             in
-              inv <> unp <> svgOk
+              inv <> unp <> svgOk <> pdfErrs
         )
         allPresets
     errs =
@@ -492,6 +511,48 @@ testFormatAndExport =
     , summary: show (Array.length allPresets) <> " presets verified (invariants + SVG + DXF), CSV & fractions OK"
     }
 
+testLinear1DAndPdf :: TestResult
+testLinear1DAndPdf =
+  let
+    -- 1. Exact kerf boundary: two 500mm pieces + 3.2mm kerf = 1003.2mm exact fit vs 1003.1mm needs 2 bars
+    sExact = [ { id: "b1", label: "Exact 1003.2", length: mmToDim 1003.2, qty: 0, cost: 5.0, isOffcut: false } ]
+    sShort = [ { id: "b2", label: "Short 1003.1", length: mmToDim 1003.1, qty: 0, cost: 5.0, isOffcut: false } ]
+    sets = { kerf: mmToDim 3.2, trim: 0, trimOffcuts: false, minOffcutDim: mmToDim 200.0 }
+    parts = [ { id: "p", label: "Tasseau 500", length: mmToDim 500.0, qty: 2 } ]
+    pExact = solve1D sets sExact parts
+    pShort = solve1D sets sShort parts
+    -- 2. All 1D presets + offcut prioritization + SVG + lightweight Vector PDF (< 40 KB)
+    presetErrs =
+      Array.concatMap
+        (\pr ->
+          let
+            pl = solve1D pr.settings pr.stocks pr.parts
+            svgOk = case Array.head pl.bars of
+              Nothing -> [ "1D Preset " <> pr.id <> " produced no bars" ]
+              Just b ->
+                let s = renderBar1DSvg pr.unit "D" b
+                in if String.contains (Pattern "<svg") s && String.contains (Pattern "</svg>") s then [] else [ "Invalid 1D SVG for " <> pr.id ]
+            pdf = exportPlan1DPdf pr.unit "fr" pr.nameFr pl
+            pdfOk =
+              (if String.contains (Pattern "%PDF-1.4") pdf && String.contains (Pattern "%%EOF") pdf then [] else [ "Invalid 1D PDF for " <> pr.id ])
+                <> (if String.length pdf > 40000 then [ "1D PDF too large: " <> show (String.length pdf) ] else [])
+          in
+            (if pl.metrics.totalPartsUnplaced /= 0 then [ "1D Preset " <> pr.id <> " had unplaced parts" ] else [])
+              <> svgOk <> pdfOk
+        )
+        allPresets1D
+    csv1d = parseParts1DCsv Metric 0 "Montant, 1200, 4\nTraverse; 650; 2\n400\n"
+    errs =
+      (if pExact.metrics.barsUsed /= 1 then [ "1D exact kerf 1003.2 should fit on 1 bar, got " <> show pExact.metrics.barsUsed ] else [])
+        <> (if pShort.metrics.barsUsed /= 2 then [ "1D short kerf 1003.1 MUST use 2 bars, got " <> show pShort.metrics.barsUsed ] else [])
+        <> (if Array.length csv1d /= 3 then [ "Expected 3 1D CSV rows, got " <> show (Array.length csv1d) ] else [])
+        <> presetErrs
+  in
+    { name: "1D linear optimizer (exact kerf, presets, offcuts, SVG, Vector PDF)"
+    , errors: errs
+    , summary: "exact=1 bar, short=2 bars, " <> show (Array.length allPresets1D) <> " 1D presets + vector PDFs OK"
+    }
+
 main :: Effect Unit
 main = do
   let
@@ -503,6 +564,7 @@ main = do
       , testLargeCabinetRun
       , testEdgeCases
       , testFormatAndExport
+      , testLinear1DAndPdf
       ]
   log "=== Cutlist Guillotine 2D Solver Test Suite ==="
   let failed = Array.filter (\r -> not (Array.null r.errors)) results

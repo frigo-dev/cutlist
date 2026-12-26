@@ -73,7 +73,6 @@ pub fn Data_Functor_Coproduct_Coproduct(mut purs_local_0: perceus_ptr::PerceusPt
     { match Data_Functor_Coproduct_Coproduct__unboxed(purs_local_0) { std::result::Result::Ok(__ub_r) => purust_core::adt_new(Purs_Data_Either::Either::Right(__ub_r)), std::result::Result::Err(__ub_l) => purust_core::adt_new(Purs_Data_Either::Either::Left(__ub_l)) } }
 }
 
-#[inline]
 pub fn Data_Functor_Coproduct_eq1Coproduct(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq1>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq1>) -> perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq1> {
 purust_core::adt_new(Purs_Data_Eq::Eq1 { eq1: purust_core::Func3::Shared(std::sync::Arc::new(move |mut _a0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>, mut _a1: crate::UnknownType, mut _a2: crate::UnknownType| -> bool {
     let mut purs_local_2 = _a0;
@@ -88,7 +87,6 @@ purust_core::adt_new(Purs_Data_Eq::Eq1 { eq1: purust_core::Func3::Shared(std::sy
 })) })
 }
 
-#[inline]
 pub fn Data_Functor_Coproduct_eqCoproduct(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq1>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq1>, mut purs_local_2: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>) -> perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq> {
 purust_core::adt_new(Purs_Data_Eq::Eq { eq: purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> bool {
     let mut purs_local_3 = (_a0).into_class_perceus::<Purs_Data_Either::Either>();
@@ -183,7 +181,6 @@ pub fn Data_Functor_Coproduct_ordCoproduct(mut purs_local_0: perceus_ptr::Perceu
 }
 }
 
-#[inline]
 pub fn Data_Functor_Coproduct_showCoproduct(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Show::Show>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Show::Show>) -> perceus_ptr::PerceusPtr<Purs_Data_Show::Show> {
 purust_core::adt_new(Purs_Data_Show::Show { show: purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType| -> purust_core::PursString {
     let mut purs_local_2 = (_a0).into_class_perceus::<Purs_Data_Either::Either>();
@@ -215,7 +212,6 @@ purust_core::adt_new(Purs_Data_Show::Show { show: purust_core::Func1::Shared(std
 })) })
 }
 
-#[inline]
 pub fn Data_Functor_Coproduct_functorCoproduct(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Functor::Functor>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Functor::Functor>) -> perceus_ptr::PerceusPtr<Purs_Data_Functor::Functor> {
 purust_core::adt_new(Purs_Data_Functor::Functor { map: purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut _a1: crate::UnknownType| -> crate::UnknownType {
     let mut purs_local_2 = _a0;
@@ -311,7 +307,6 @@ pub fn Data_Functor_Coproduct_extendCoproduct(mut purs_local_0: perceus_ptr::Per
 }
 }
 
-#[inline]
 pub fn Data_Functor_Coproduct_comonadCoproduct(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Control_Comonad::Comonad>, mut purs_local_2: perceus_ptr::PerceusPtr<Purs_Control_Comonad::Comonad>) -> perceus_ptr::PerceusPtr<Purs_Control_Comonad::Comonad> {
 {
     let mut purs_local_1 = {
@@ -381,7 +376,6 @@ pub fn Data_Functor_Coproduct_right(mut purs_local_0: crate::UnknownType) -> per
     { match Data_Functor_Coproduct_right__unboxed(purs_local_0) { std::result::Result::Ok(__ub_r) => purust_core::adt_new(Purs_Data_Either::Either::Right(__ub_r)), std::result::Result::Err(__ub_l) => purust_core::adt_new(Purs_Data_Either::Either::Left(__ub_l)) } }
 }
 
-#[inline]
 pub fn Data_Functor_Coproduct_bihoistCoproduct(mut purs_local_0: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut purs_local_1: purust_core::Func1<crate::UnknownType, crate::UnknownType>) -> purust_core::Func1<perceus_ptr::PerceusPtr<Purs_Data_Either::Either>, perceus_ptr::PerceusPtr<Purs_Data_Either::Either>> {
 purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: perceus_ptr::PerceusPtr<Purs_Data_Either::Either>| -> perceus_ptr::PerceusPtr<Purs_Data_Either::Either> {
     let mut purs_local_2 = _a0;

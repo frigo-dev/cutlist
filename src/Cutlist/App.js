@@ -1,6 +1,6 @@
 // Shared browser DOM adapter for CutList (used by both Web `purjs` and Desktop `octopurs` + `purust --lib`).
-// All 2D guillotine solving, unit math, SVG drafting, DXF generation, CSV parsing,
-// and presets are executed by compiled PureScript.
+// All 2D guillotine & 1D linear solving, unit math, SVG drafting, Vector PDF 1.4, DXF generation,
+// CSV parsing, and presets are executed by compiled PureScript.
 
 const STORAGE_KEY = "frigo.cutlist.v1";
 const PROJECTS_KEY = "frigo.cutlist.projects.v1";
@@ -8,9 +8,11 @@ const STOCKS_KEY = "frigo.cutlist.stocks.v1";
 
 const I18N = {
   en: {
-    subtitle: "100% local 2D guillotine panel optimizer",
+    subtitle: "100% local 2D panel & 1D linear optimizer",
     noAccount: "No account · No subscription",
     desktopBadge: "100% offline · Native Rust engine",
+    mode2d: "2D Panels",
+    mode1d: "1D Linear",
     presets: "Presets",
     newProject: "New",
     projectPlaceholder: "Project name",
@@ -18,7 +20,11 @@ const I18N = {
     projectsBtn: "Projects",
     saveJson: "Export .json",
     loadJson: "Import .json",
-    printPdf: "Print / PDF",
+    exportPdf: "Export PDF",
+    printBtn: "Print",
+    pdfExportedToast: "Vector PDF exported",
+    pdfSavedToast: "Vector PDF saved",
+    pdfExportErrPrefix: "PDF export error:",
     feedbackBtn: "Feedback",
     updatesBtn: "Updates",
     proBtn: "Pro (soon)",
@@ -36,15 +42,20 @@ const I18N = {
     updatesCopyLink: "Copy link",
     updatesInstallErrPrefix: "Automatic install could not complete:",
     shopSettings: "Workshop settings",
+    shopSettings1D: "Linear workshop settings (1D)",
     kerf: "Blade kerf",
     trim: "Edge trim",
+    trim1d: "End trim (each end)",
     minOffcut: "Keep offcuts ≥",
     minOffcutTip: "Minimum length and width for a leftover piece to be highlighted green as reusable. Does not add any cutting margin.",
+    minOffcut1dTip: "Minimum length for a leftover piece of bar to be kept as reusable. Does not add any cutting margin.",
     priority: "Goal",
     minWaste: "Min waste",
     simplerCuts: "Fewer cuts",
     stockTitle: "Wood stock (sheets, lumber, offcuts)",
+    stockTitle1D: "Linear stock (bars, battens, offcuts)",
     addSheet: "+ Sheet / board",
+    addBar1D: "+ Bar / batten",
     addOffcut: "+ Offcut",
     stockLibEmpty: "No saved stock yet",
     stockLibPlaceholder: "Saved stocks",
@@ -55,10 +66,11 @@ const I18N = {
     stockResetBtn: "Clear (0)",
     stockResetTip: "Reset current project stock to zero (saved stocks stay safe)",
     stockManageBtn: "Manage",
+    stockModeMismatchWarn: "This saved stock is a 1D linear stock (no width). Switch to 1D Linear mode to load it.",
     applyCutBtn: "Apply cut to stock",
     applyCutTitle: "Update stock after cutting",
     applyCutIntro: "Review how this cut plan affects your current stock before applying:",
-    applyCutNoFinite: "All used sheets are set to unlimited quantity (∞), so no stock rows will be deducted.",
+    applyCutNoFinite: "All used stock items are set to unlimited quantity (∞), so no stock rows will be deducted.",
     applyCutDeductTitle: "Consumed stock (finite quantities)",
     applyCutRemain: "left",
     applyCutExhausted: "exhausted",
@@ -70,6 +82,7 @@ const I18N = {
     stockSaveModalTitle: "Save wood stock to library",
     stockSaveNameLabel: "Stock name",
     stockSavePlaceholder: "e.g. Shop plywood, Planed pine boards, 18mm offcuts",
+    stockSavePlaceholder1D: "e.g. 45x45 battens 2400mm, Oak moldings",
     stockSaveUpdate: "Update selected stock",
     stockSaveAsNew: "Save as new stock",
     stockSavedToast: "Stock saved to library",
@@ -78,10 +91,10 @@ const I18N = {
     stockClearedToast: "Project stock reset to zero (saved stocks kept)",
     stockDeletedToast: "Saved stock deleted",
     stockRenamedToast: "Saved stock renamed",
-    stockEmptyWarn: "Add at least one sheet, board, or offcut before saving a stock.",
+    stockEmptyWarn: "Add at least one stock item before saving a stock.",
     stockNameReqWarn: "Please enter a name for this stock.",
     stocksModalTitle: "Saved wood stocks",
-    stocksModalEmpty: "No saved stocks yet. Build your shop inventory (plywood sheets, solid lumber boards, offcuts) and click Save stock to reuse it across projects.",
+    stocksModalEmpty: "No saved stocks yet. Build your shop inventory (plywood sheets, solid lumber boards, battens, offcuts) and click Save stock to reuse it across projects.",
     projectsModalTitle: "Saved projects",
     projectsModalEmpty: "No saved projects yet. Click Save (Ctrl/Cmd+S) to keep the current project on disk and reopen or duplicate it anytime.",
     projectsSaveAs: "Save as copy...",
@@ -101,6 +114,7 @@ const I18N = {
     projectsDirLabel: "Local folder:",
     projectsBrowserHint: "Stored locally in this browser. Export .json for portable backups.",
     partsTitle: "Parts to cut",
+    partsTitle1D: "Linear pieces to cut",
     addPart: "+ Part",
     pasteCsv: "Paste CSV",
     colName: "Label",
@@ -108,21 +122,29 @@ const I18N = {
     colWid: "Width",
     colQty: "Qty",
     colPrice: "Cost",
+    colGrain: "Grain",
     colFlags: "Options",
     colBanding: "Banding",
+    grainFreeLabel: "↻ Free",
+    grainLengthLabel: "↔ Grain L",
+    grainWidthLabel: "↕ Grain W",
+    grainFreeTip: "Free grain: part may rotate 90 deg for better yield (click to lock grain)",
+    grainLengthTip: "Grain locked along Length: part Length follows sheet grain (click to switch to Width)",
+    grainWidthTip: "Grain locked along Width: part rotated 90 deg so its Width follows sheet grain (click to unlock)",
     grainTip: "Sheet or board has wood grain along Length",
     offcutTip: "Existing workshop offcut (prioritized first)",
-    rotTip: "Allow 90 deg rotation (unlock grain)",
     dupTip: "Duplicate row",
     delTip: "Delete row",
     qtyTip: "0 or blank = unlimited stock",
     mathTip: "Math expressions supported: e.g. 800 - 36 or (1200 - 3*18) / 2",
     unlimited: "∞",
     kpiSheets: "Sheets used",
+    kpiBars: "Bars used",
     kpiEff: "Yield",
     kpiCost: "Material cost",
     kpiBanding: "Edge banding",
     kpiCuts: "Through-cuts",
+    kpiCuts1D: "Crosscuts",
     kpiOffcuts: "Reusable offcuts",
     freshLabel: "fresh",
     offcutLabel: "offcut",
@@ -133,15 +155,21 @@ const I18N = {
     showGrain: "Grain",
     unplacedTitle: "Some parts could not be placed",
     emptyState: "Add at least one stock sheet or board and one part to generate a cut plan.",
+    emptyState1D: "Add at least one stock bar and one linear piece to generate a 1D cut plan.",
     sheetLabel: "Sheet",
+    barLabel: "Bar",
     downloadDxf: "DXF",
     addOffcutsBtn: "+ Save offcuts to stock",
+    addOffcut1DBtn: "+ Save offcut to stock",
     cutSeqTab: "Cut sequence",
     partsTab: "Parts on sheet",
+    partsTab1D: "Pieces on bar",
     offcutsTab: "Offcuts",
     cutColIdx: "#",
     cutColDir: "Cut",
     cutColFence: "Fence setting",
+    cutColStop1D: "Stop / Length",
+    cutColPos1D: "Position on bar",
     cutColSpan: "Length",
     cutColPanel: "Sub-panel",
     cutHoriz: "Rip (H)",
@@ -151,6 +179,8 @@ const I18N = {
     cutTrimBottom: "Trim bottom",
     cutTrimLeft: "Trim left",
     cutTrimRight: "Trim right",
+    cutTrimStart1D: "End trim (left)",
+    cutTrimEnd1D: "End trim (right)",
     hoverHint: "Click any cut to lock it on the diagram, or use ← / → right below the sheet.",
     stepperIdle: "Step through cuts:",
     stepperCut: "Cut",
@@ -162,12 +192,15 @@ const I18N = {
     scrapTag: "Scrap",
     rotatedTag: "Rotated",
     csvModalTitle: "Paste parts from CSV or spreadsheet",
-    csvModalHint: "One part per line: Label, Length, Width, Qty (comma, semicolon, or tab separated).",
-    csvPlaceholder: "Side Panel, 1600, 300, 2\nShelf, 764, 285, 5\nTop, 764, 300, 2",
+    csvModalHint: "One part per line: Label, Length, Width, Qty[, Grain: free/L/W] (comma, semicolon, or tab separated).",
+    csvPlaceholder: "Side Panel, 1600, 300, 2, L\nShelf, 764, 285, 5\nTop, 764, 300, 2, W",
+    csvModalHint1D: "One piece per line: Label, Length, Qty (or Length, Qty; comma, semicolon, or tab separated).",
+    csvPlaceholder1D: "Upright, 1180, 4\nRail, 760, 6\nBrace, 520, 4",
     csvCancel: "Cancel",
     csvImport: "Import parts",
     csvEmptyWarn: "No valid rows found. Check dimensions and format.",
     savedToast: "Exported .cutlist.json",
+    fileSavedToast: "File saved",
     newProjectToast: "New blank project created",
     offcutsAddedToast: "Reusable offcuts added to stock",
     invalidJsonToast: "Invalid project file",
@@ -181,11 +214,11 @@ const I18N = {
     grainBadge: "GRAIN",
     proModalTitle: "CutList Pro (One-Time License, No Subscription)",
     proModalIntro:
-      "The core 2D guillotine optimizer stays free, fast, and 100% local in your browser. A standalone offline Desktop app (Windows / Linux / macOS) is available with:",
+      "The core 2D and 1D optimizer stays free, fast, and 100% local in your browser. A standalone offline Desktop app (Windows / Linux / macOS) is available with:",
     proItems: [
       "100% offline workshop desktop app (Windows, Linux, macOS) with native Rust solver",
-      "Local disk project files and reusable named wood stocks (sheets, solid lumber, offcuts)",
-      "Printable shop sheets, step-by-step cut sequence, and DXF export",
+      "Local disk project files and reusable named wood stocks (sheets, solid lumber, battens, offcuts)",
+      "Lightweight direct vector PDF export, step-by-step cut sequence, and DXF export",
       "No account, no subscription, your files stay readable .json on your computer",
     ],
     proModalCta: "Missing something specific for your shop? Share feedback directly from the button next door.",
@@ -197,16 +230,21 @@ const I18N = {
     okBtn: "OK",
     cancelBtn: "Cancel",
     defaultNewName: "Untitled Project",
+    defaultNewName1D: "Untitled 1D Project",
     defaultNewSheet: "Plywood 18mm",
+    defaultNewBar1D: "Batten 45x45 (2.4m)",
     defaultNewPart: "Part 1",
+    defaultNewPart1D: "Piece 1",
     copySuffix: "(copy)",
     storageErrPrefix: "Storage error:",
     solverErrPrefix: "Solver error:",
   },
   fr: {
-    subtitle: "Optimiseur de découpe 2D guillotine 100 % local",
+    subtitle: "Optimiseur de découpe 2D panneaux & 1D barres, 100 % local",
     noAccount: "Sans compte · Sans abonnement",
     desktopBadge: "100 % hors ligne · Moteur natif Rust",
+    mode2d: "2D Panneaux",
+    mode1d: "1D Barres",
     presets: "Exemples",
     newProject: "Nouveau",
     projectPlaceholder: "Nom du projet",
@@ -214,7 +252,11 @@ const I18N = {
     projectsBtn: "Projets",
     saveJson: "Exporter .json",
     loadJson: "Importer .json",
-    printPdf: "Imprimer / PDF",
+    exportPdf: "Exporter PDF",
+    printBtn: "Imprimer",
+    pdfExportedToast: "PDF vectoriel exporté",
+    pdfSavedToast: "PDF vectoriel enregistré",
+    pdfExportErrPrefix: "Erreur d'export PDF :",
     feedbackBtn: "Avis",
     updatesBtn: "Mises à jour",
     proBtn: "Pro (bientôt)",
@@ -232,29 +274,35 @@ const I18N = {
     updatesCopyLink: "Copier le lien",
     updatesInstallErrPrefix: "L'installation automatique n'a pas pu aboutir :",
     shopSettings: "Réglages atelier",
+    shopSettings1D: "Réglages débit linéaire (1D)",
     kerf: "Trait de scie",
     trim: "Délignage",
+    trim1d: "Affranch. bouts (×2)",
     minOffcut: "Chute réutilisable ≥",
     minOffcutTip: "Dimension minimale (longueur et largeur) pour qu'un reste soit marqué en vert comme chute à conserver. N'ajoute aucune marge de coupe.",
+    minOffcut1dTip: "Longueur minimale pour qu'un reste de barre soit marqué en vert comme chute à conserver. N'ajoute aucune marge de coupe.",
     priority: "Priorité",
     minWaste: "Moins de chutes",
     simplerCuts: "Moins de coupes",
     stockTitle: "Stock bois (panneaux, massif, chutes)",
+    stockTitle1D: "Stock linéaire (barres, tasseaux, chutes)",
     addSheet: "+ Panneau / planche",
+    addBar1D: "+ Barre / tasseau",
     addOffcut: "+ Chute",
     stockLibEmpty: "Aucun stock enregistré",
     stockLibPlaceholder: "Stocks enregistrés",
     stockLoad: "Charger",
     stockLoadTip: "Remplacer le stock du projet par ce stock enregistré",
-    stockAppendTip: "Ajouter les planches/panneaux de ce stock au projet en cours",
+    stockAppendTip: "Ajouter les éléments de ce stock au projet en cours",
     stockSaveBtn: "Sauver stock",
     stockResetBtn: "Vider (0)",
     stockResetTip: "Remettre le stock du projet à zéro (les stocks enregistrés sont conservés)",
     stockManageBtn: "Gérer",
+    stockModeMismatchWarn: "Ce stock enregistré est un stock linéaire 1D (sans largeur). Passez en mode 1D Barres pour le charger.",
     applyCutBtn: "Appliquer au stock",
     applyCutTitle: "Mettre à jour le stock après découpe",
     applyCutIntro: "Vérifiez les modifications sur votre stock avant d'appliquer :",
-    applyCutNoFinite: "Tous les panneaux utilisés sont en quantité illimitée (∞), aucune ligne ne sera déduite.",
+    applyCutNoFinite: "Tous les éléments utilisés sont en quantité illimitée (∞), aucune ligne ne sera déduite.",
     applyCutDeductTitle: "Matière consommée (quantités finies)",
     applyCutRemain: "restant",
     applyCutExhausted: "épuisé",
@@ -266,6 +314,7 @@ const I18N = {
     stockSaveModalTitle: "Enregistrer un stock de bois",
     stockSaveNameLabel: "Nom du stock",
     stockSavePlaceholder: "Ex. Panneaux atelier, Pin massif raboté, Chutes CP 18 mm",
+    stockSavePlaceholder1D: "Ex. Tasseaux 45×45 2,40 m, Plinthes chêne",
     stockSaveUpdate: "Mettre à jour le stock sélectionné",
     stockSaveAsNew: "Enregistrer comme nouveau stock",
     stockSavedToast: "Stock enregistré dans la bibliothèque",
@@ -274,10 +323,10 @@ const I18N = {
     stockClearedToast: "Stock du projet remis à zéro (vos stocks enregistrés sont conservés)",
     stockDeletedToast: "Stock supprimé",
     stockRenamedToast: "Stock renommé",
-    stockEmptyWarn: "Ajoutez au moins un panneau, une planche ou une chute avant d'enregistrer un stock.",
+    stockEmptyWarn: "Ajoutez au moins un élément en stock avant d'enregistrer.",
     stockNameReqWarn: "Veuillez saisir un nom pour ce stock.",
     stocksModalTitle: "Bibliothèque de stocks bois",
-    stocksModalEmpty: "Aucun stock enregistré pour le moment. Saisissez vos panneaux, planches massif (surfaces capables) ou chutes puis cliquez sur « Sauver stock » pour les rappeler sur vos prochains projets.",
+    stocksModalEmpty: "Aucun stock enregistré pour le moment. Saisissez vos panneaux, planches massif, tasseaux ou chutes puis cliquez sur « Sauver stock » pour les rappeler sur vos prochains projets.",
     projectsModalTitle: "Projets enregistrés",
     projectsModalEmpty: "Aucun projet enregistré pour le moment. Cliquez sur « Enregistrer » (Ctrl/Cmd+S) pour conserver vos projets et les rouvrir ou les dupliquer comme base.",
     projectsSaveAs: "Enregistrer sous...",
@@ -297,6 +346,7 @@ const I18N = {
     projectsDirLabel: "Dossier local :",
     projectsBrowserHint: "Stockés localement dans votre navigateur. Exportez en .json pour sauvegarder un fichier.",
     partsTitle: "Pièces à découper",
+    partsTitle1D: "Pièces linéaires à débiter",
     addPart: "+ Pièce",
     pasteCsv: "Coller CSV",
     colName: "Nom",
@@ -304,21 +354,29 @@ const I18N = {
     colWid: "Largeur",
     colQty: "Qté",
     colPrice: "Prix",
+    colGrain: "Fil",
     colFlags: "Options",
     colBanding: "Chants",
+    grainFreeLabel: "↻ Libre",
+    grainLengthLabel: "↔ Fil L",
+    grainWidthLabel: "↕ Fil l",
+    grainFreeTip: "Fil libre : rotation 90° autorisée pour optimiser la découpe (cliquer pour verrouiller le fil)",
+    grainLengthTip: "Fil dans la Longueur : la longueur de la pièce suit le fil du panneau (cliquer pour basculer sur Largeur)",
+    grainWidthTip: "Fil dans la Largeur : la pièce est pivotée à 90° pour que sa largeur suive le fil du panneau (cliquer pour libérer)",
     grainTip: "Panneau ou planche avec sens du fil (le long de la longueur)",
     offcutTip: "Chute existante en stock (utilisée en priorité)",
-    rotTip: "Autoriser la rotation à 90° (fil libre)",
     dupTip: "Dupliquer",
     delTip: "Supprimer",
     qtyTip: "0 ou vide = stock illimité",
     mathTip: "Calculs directs acceptés : ex. 800 - 36 ou (1200 - 3*18) / 2",
     unlimited: "∞",
     kpiSheets: "Panneaux",
+    kpiBars: "Barres",
     kpiEff: "Rendement",
     kpiCost: "Coût matière",
     kpiBanding: "Chants à plaquer",
     kpiCuts: "Coupes traversantes",
+    kpiCuts1D: "Coupes",
     kpiOffcuts: "Chutes exploitables",
     freshLabel: "neuf",
     offcutLabel: "chute",
@@ -329,15 +387,21 @@ const I18N = {
     showGrain: "Sens du fil",
     unplacedTitle: "Certaines pièces n'ont pas pu être placées",
     emptyState: "Ajoutez au moins un panneau ou une planche en stock et une pièce pour générer un plan.",
+    emptyState1D: "Ajoutez au moins une barre ou un tasseau en stock et une pièce pour générer un plan 1D.",
     sheetLabel: "Panneau",
+    barLabel: "Barre",
     downloadDxf: "DXF",
     addOffcutsBtn: "+ Ajouter les chutes au stock",
+    addOffcut1DBtn: "+ Ajouter la chute au stock",
     cutSeqTab: "Ordre de coupe",
     partsTab: "Pièces",
+    partsTab1D: "Pièces sur barre",
     offcutsTab: "Chutes",
     cutColIdx: "#",
     cutColDir: "Coupe",
     cutColFence: "Réglage guide",
+    cutColStop1D: "Butée / Longueur",
+    cutColPos1D: "Position sur barre",
     cutColSpan: "Longueur",
     cutColPanel: "Sous-panneau",
     cutHoriz: "Long. (H)",
@@ -347,6 +411,8 @@ const I18N = {
     cutTrimBottom: "Délign. bas",
     cutTrimLeft: "Délign. gauche",
     cutTrimRight: "Délign. droit",
+    cutTrimStart1D: "Affranch. gauche",
+    cutTrimEnd1D: "Affranch. droit",
     hoverHint: "Cliquez sur une coupe pour la verrouiller sur le plan, ou utilisez ← / → juste sous le panneau.",
     stepperIdle: "Parcourir les coupes :",
     stepperCut: "Coupe",
@@ -358,12 +424,15 @@ const I18N = {
     scrapTag: "Perte",
     rotatedTag: "Pivotée",
     csvModalTitle: "Coller des pièces (CSV ou tableur)",
-    csvModalHint: "Une pièce par ligne : Nom, Longueur, Largeur, Quantité (virgule, point-virgule ou tabulation).",
-    csvPlaceholder: "Côté, 1600, 300, 2\nÉtagère, 764, 285, 5\nDessus, 764, 300, 2",
+    csvModalHint: "Une pièce par ligne : Nom, Longueur, Largeur, Quantité[, Fil : libre/L/l] (virgule, point-virgule ou tabulation).",
+    csvPlaceholder: "Côté, 1600, 300, 2, L\nÉtagère, 764, 285, 5\nDessus, 764, 300, 2, l",
+    csvModalHint1D: "Une pièce par ligne : Nom, Longueur, Quantité (ou Longueur, Quantité ; virgule, point-virgule ou tabulation).",
+    csvPlaceholder1D: "Montant, 1180, 4\nTraverse, 760, 6\nRenfort, 520, 4",
     csvCancel: "Annuler",
     csvImport: "Importer les pièces",
     csvEmptyWarn: "Aucune ligne valide détectée. Vérifiez les dimensions et le format.",
     savedToast: "Fichier .cutlist.json exporté",
+    fileSavedToast: "Fichier enregistré",
     newProjectToast: "Nouveau projet vierge créé",
     offcutsAddedToast: "Chutes réutilisables ajoutées au stock",
     invalidJsonToast: "Fichier projet invalide",
@@ -377,11 +446,11 @@ const I18N = {
     grainBadge: "FIL",
     proModalTitle: "CutList Bureau hors ligne (sans abonnement)",
     proModalIntro:
-      "Le cœur de CutList reste gratuit, rapide et 100 % local dans votre navigateur. Une version bureau hors ligne autonome (Windows, Linux, macOS) inclut :",
+      "Le cœur de CutList (2D et 1D) reste gratuit, rapide et 100 % local dans votre navigateur. Une version bureau hors ligne autonome (Windows, Linux, macOS) inclut :",
     proItems: [
       "Application bureau 100 % hors ligne (Windows, Linux, macOS) avec moteur natif Rust",
-      "Enregistrement local sur disque de vos projets et de vos stocks bois nommés (panneaux, massif, chutes)",
-      "Fiches atelier imprimables, ordre de coupe pas-à-pas et export DXF",
+      "Enregistrement local sur disque de vos projets et de vos stocks bois nommés (panneaux, massif, tasseaux, chutes)",
+      "Export PDF vectoriel direct très léger, ordre de coupe pas-à-pas et export DXF",
       "Sans compte et sans abonnement, vos fichiers restent en .json lisible sur votre ordinateur",
     ],
     proModalCta: "Il vous manque une fonction précise à l'atelier ? Partagez votre retour via le bouton Avis.",
@@ -393,8 +462,11 @@ const I18N = {
     okBtn: "Valider",
     cancelBtn: "Annuler",
     defaultNewName: "Nouveau projet",
+    defaultNewName1D: "Nouveau débit 1D",
     defaultNewSheet: "Contreplaqué 18 mm",
+    defaultNewBar1D: "Tasseau 45×45 (2,40 m)",
     defaultNewPart: "Pièce 1",
+    defaultNewPart1D: "Montant 1",
     copySuffix: "(copie)",
     storageErrPrefix: "Erreur de stockage :",
     solverErrPrefix: "Erreur du solveur :",
@@ -405,8 +477,12 @@ const UNPLACED_FR = {
   "No stock sheets configured": "Aucun panneau ou planche en stock configuré",
   "Stock sheet quantity exhausted": "Quantité de panneaux ou planches en stock épuisée",
   "Exceeds sheet length along locked grain direction": "Dépasse la longueur du panneau dans le sens du fil verrouillé",
+  "Exceeds sheet dimensions along locked grain direction": "Dépasse les dimensions utiles du panneau dans le sens du fil verrouillé",
   "Larger than usable area of all available stock sheets": "Plus grande que la zone utile de tous les panneaux disponibles",
   "Does not fit usable sheet bounds": "Ne rentre pas dans la zone utile du panneau",
+  "No stock bars configured": "Aucune barre ou tasseau en stock configuré",
+  "Stock bar quantity exhausted": "Quantité de barres ou tasseaux en stock épuisée",
+  "Exceeds usable length of all available stock bars": "Dépasse la longueur utile de toutes les barres disponibles",
 };
 
 function uid(prefix) {
@@ -433,6 +509,85 @@ function normalizeUnit(u) {
   return "metric";
 }
 
+function normalizeMode(m) {
+  return m === "1d" ? "1d" : "2d";
+}
+
+function normalizeGrain(grain, canRotate) {
+  if (grain === "width" || grain === "length" || grain === "free") return grain;
+  return canRotate === false ? "length" : "free";
+}
+
+function normalizePart2D(p) {
+  const grain = normalizeGrain(p.grain, p.canRotate);
+  return {
+    id: String(p.id || uid("part")),
+    label: String(p.label || ""),
+    length: Number(p.length) || 0,
+    width: Number(p.width) || 0,
+    qty: Math.max(1, Number(p.qty) || 1),
+    canRotate: grain === "free",
+    grain,
+    banding: p.banding
+      ? {
+          top: Boolean(p.banding.top),
+          bottom: Boolean(p.banding.bottom),
+          left: Boolean(p.banding.left),
+          right: Boolean(p.banding.right),
+        }
+      : { top: false, bottom: false, left: false, right: false },
+  };
+}
+
+function normalizeStock2D(s) {
+  return {
+    id: String(s.id || uid(s.isOffcut ? "offcut" : "sheet")),
+    label: String(s.label || ""),
+    length: Number(s.length) || 0,
+    width: Number(s.width) || 0,
+    qty: Math.max(0, Number(s.qty) || 0),
+    cost: Number(s.cost) || 0,
+    hasGrain: Boolean(s.hasGrain),
+    isOffcut: Boolean(s.isOffcut),
+  };
+}
+
+function normalizeStock1D(s) {
+  return {
+    id: String(s.id || uid(s.isOffcut ? "offcut1d" : "bar")),
+    label: String(s.label || ""),
+    length: Number(s.length) || 0,
+    qty: Math.max(0, Number(s.qty) || 0),
+    cost: Number(s.cost) || 0,
+    isOffcut: Boolean(s.isOffcut),
+  };
+}
+
+function normalizePart1D(p) {
+  return {
+    id: String(p.id || uid("p1d")),
+    label: String(p.label || ""),
+    length: Number(p.length) || 0,
+    qty: Math.max(1, Number(p.qty) || 1),
+  };
+}
+
+function slugifyName(name) {
+  return (
+    String(name || "cutlist")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "cutlist"
+  );
+}
+
+function formatByteSize(bytes, lang) {
+  const kb = Math.max(1, Math.round(bytes / 1024));
+  return lang === "fr" ? `${kb} Ko` : `${kb} KB`;
+}
+
 function formatIsoDate(iso, lang) {
   if (!iso) return "";
   try {
@@ -450,7 +605,11 @@ function formatIsoDate(iso, lang) {
   }
 }
 
-function downloadText(filename, content, mime) {
+async function downloadText(filename, content, mime) {
+  if (globalThis.__CUTLIST_EXPORT__ && typeof globalThis.__CUTLIST_EXPORT__.saveTextFile === "function") {
+    const savedPath = await globalThis.__CUTLIST_EXPORT__.saveTextFile(filename, content);
+    return { desktop: true, path: String(savedPath || filename) };
+  }
   const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -459,7 +618,8 @@ function downloadText(filename, content, mime) {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return { desktop: false, path: filename };
 }
 
 // =============================================================================
@@ -615,6 +775,21 @@ export const mountApp = (api) => () => {
       api.computePlanAsync(inp)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
     });
 
+  const callCompute1D = (inp) =>
+    new Promise((resolve, reject) => {
+      api.computePlan1DAsync(inp)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
+    });
+
+  const callExportPdf2D = (inp, lang, projectName) =>
+    new Promise((resolve, reject) => {
+      api.exportPdf2DAsync(inp)(lang)(projectName)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
+    });
+
+  const callExportPdf1D = (inp, lang, projectName) =>
+    new Promise((resolve, reject) => {
+      api.exportPdf1DAsync(inp)(lang)(projectName)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
+    });
+
   const store = {
     listProjects: () =>
       new Promise((resolve, reject) => {
@@ -655,9 +830,50 @@ export const mountApp = (api) => () => {
   };
 
   const presets = api.getPresets(undefined);
+  const presets1d = api.getPresets1D(undefined);
 
-  function presetToState(preset, lang) {
+  function default1DBlock(unit) {
+    const base = presets1d[0];
+    if (base) {
+      return {
+        settings1d: { ...base.settings },
+        stocks1d: base.stocks.map(normalizeStock1D),
+        parts1d: base.parts.map(normalizePart1D),
+      };
+    }
+    const isImp = unit === "imperial";
     return {
+      settings1d: {
+        kerf: 32,
+        trim: 0,
+        trimOffcuts: false,
+        minOffcutDim: isImp ? 3048 : 3000,
+      },
+      stocks1d: [
+        {
+          id: uid("bar"),
+          label: isImp ? '2x4 Stud 8ft' : "Tasseau 45×45 (2,40 m)",
+          length: isImp ? 24384 : 24000,
+          qty: 0,
+          cost: 6,
+          isOffcut: false,
+        },
+      ],
+      parts1d: [
+        {
+          id: uid("p1d"),
+          label: "Piece 1",
+          length: isImp ? 9144 : 11800,
+          qty: 4,
+        },
+      ],
+    };
+  }
+
+  function presetToState(preset, lang, prev1d) {
+    const d1 = prev1d || default1DBlock(normalizeUnit(preset.unit));
+    return {
+      mode: "2d",
       lang: lang || "en",
       unit: normalizeUnit(preset.unit),
       projectName: lang === "fr" ? preset.nameFr : preset.nameEn,
@@ -665,8 +881,11 @@ export const mountApp = (api) => () => {
       activeStockId: "",
       dirty: false,
       settings: { ...preset.settings },
-      stocks: preset.stocks.map((s) => ({ ...s })),
-      parts: preset.parts.map((p) => ({ ...p, banding: { ...p.banding } })),
+      stocks: preset.stocks.map(normalizeStock2D),
+      parts: preset.parts.map(normalizePart2D),
+      settings1d: { ...d1.settings1d },
+      stocks1d: d1.stocks1d.map(normalizeStock1D),
+      parts1d: d1.parts1d.map(normalizePart1D),
       render: {
         showCuts: true,
         showOffcuts: true,
@@ -674,17 +893,48 @@ export const mountApp = (api) => () => {
         showGrain: true,
       },
       activeTabs: {},
+      activeTabs1d: {},
       selectedCuts: {},
     };
   }
 
-  function blankProjectState(lang, unit) {
+  function preset1DToState(preset, lang, prevState) {
+    const unit = normalizeUnit(preset.unit);
+    return {
+      mode: "1d",
+      lang: lang || "en",
+      unit,
+      projectName: lang === "fr" ? preset.nameFr : preset.nameEn,
+      activeProjectId: "",
+      activeStockId: "",
+      dirty: false,
+      settings: prevState?.settings ? { ...prevState.settings } : { ...presets[0].settings },
+      stocks: prevState?.stocks ? prevState.stocks.map(normalizeStock2D) : presets[0].stocks.map(normalizeStock2D),
+      parts: prevState?.parts ? prevState.parts.map(normalizePart2D) : presets[0].parts.map(normalizePart2D),
+      settings1d: { ...preset.settings },
+      stocks1d: preset.stocks.map(normalizeStock1D),
+      parts1d: preset.parts.map(normalizePart1D),
+      render: prevState?.render || {
+        showCuts: true,
+        showOffcuts: true,
+        showBanding: true,
+        showGrain: true,
+      },
+      activeTabs: {},
+      activeTabs1d: {},
+      selectedCuts: {},
+    };
+  }
+
+  function blankProjectState(lang, unit, mode) {
     const isImp = unit === "imperial";
     const dict = I18N[lang] || I18N.en;
+    const m = normalizeMode(mode);
     return {
+      mode: m,
       lang,
       unit,
-      projectName: dict.defaultNewName,
+      projectName: m === "1d" ? dict.defaultNewName1D : dict.defaultNewName,
       activeProjectId: "",
       activeStockId: "",
       dirty: true,
@@ -715,7 +965,32 @@ export const mountApp = (api) => () => {
           width: isImp ? 3048 : 4000,
           qty: 2,
           canRotate: true,
+          grain: "free",
           banding: { top: false, bottom: false, left: false, right: false },
+        },
+      ],
+      settings1d: {
+        kerf: 32,
+        trim: 0,
+        trimOffcuts: false,
+        minOffcutDim: isImp ? 3048 : 3000,
+      },
+      stocks1d: [
+        {
+          id: uid("bar"),
+          label: isImp ? '2x4 Stud 8ft' : dict.defaultNewBar1D,
+          length: isImp ? 24384 : 24000,
+          qty: 0,
+          cost: 6,
+          isOffcut: false,
+        },
+      ],
+      parts1d: [
+        {
+          id: uid("p1d"),
+          label: dict.defaultNewPart1D,
+          length: isImp ? 9144 : 10000,
+          qty: 4,
         },
       ],
       render: {
@@ -725,6 +1000,7 @@ export const mountApp = (api) => () => {
         showGrain: true,
       },
       activeTabs: {},
+      activeTabs1d: {},
       selectedCuts: {},
     };
   }
@@ -736,18 +1012,25 @@ export const mountApp = (api) => () => {
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.stocks) && Array.isArray(parsed.parts) && parsed.settings) {
+          const unit = normalizeUnit(parsed.unit);
+          const d1 = default1DBlock(unit);
           return {
+            mode: normalizeMode(parsed.mode),
             lang: parsed.lang === "fr" ? "fr" : "en",
-            unit: normalizeUnit(parsed.unit),
+            unit,
             projectName: parsed.projectName || (parsed.lang === "fr" ? "Mon projet" : "My Cutlist"),
             activeProjectId: typeof parsed.activeProjectId === "string" ? parsed.activeProjectId : "",
             activeStockId: typeof parsed.activeStockId === "string" ? parsed.activeStockId : "",
             dirty: false,
             settings: parsed.settings,
-            stocks: parsed.stocks,
-            parts: parsed.parts,
+            stocks: parsed.stocks.map(normalizeStock2D),
+            parts: parsed.parts.map(normalizePart2D),
+            settings1d: parsed.settings1d ? { ...d1.settings1d, ...parsed.settings1d } : d1.settings1d,
+            stocks1d: Array.isArray(parsed.stocks1d) ? parsed.stocks1d.map(normalizeStock1D) : d1.stocks1d,
+            parts1d: Array.isArray(parsed.parts1d) ? parsed.parts1d.map(normalizePart1D) : d1.parts1d,
             render: parsed.render || { showCuts: true, showOffcuts: true, showBanding: true, showGrain: true },
             activeTabs: {},
+            activeTabs1d: {},
             selectedCuts: {},
           };
         }
@@ -760,6 +1043,7 @@ export const mountApp = (api) => () => {
 
   let state = loadInitialState();
   let lastResult = null;
+  let lastResult1D = null;
   let lastSolveMs = 0;
   let solveSeq = 0;
   let savedProjects = [];
@@ -799,6 +1083,7 @@ export const mountApp = (api) => () => {
       localStorage.setItem(
         STORAGE_KEY,
         JSON.stringify({
+          mode: state.mode,
           lang: state.lang,
           unit: state.unit,
           projectName: state.projectName,
@@ -807,6 +1092,9 @@ export const mountApp = (api) => () => {
           settings: state.settings,
           stocks: state.stocks,
           parts: state.parts,
+          settings1d: state.settings1d,
+          stocks1d: state.stocks1d,
+          parts1d: state.parts1d,
           render: state.render,
         })
       );
@@ -821,15 +1109,15 @@ export const mountApp = (api) => () => {
     el.textContent = msg;
     el.classList.add("visible");
     clearTimeout(el._timer);
-    el._timer = setTimeout(() => el.classList.remove("visible"), 2400);
+    el._timer = setTimeout(() => el.classList.remove("visible"), 3000);
   }
 
   function currentSolveInput() {
     return {
       unit: state.unit,
       settings: state.settings,
-      stocks: state.stocks,
-      parts: state.parts,
+      stocks: state.stocks.map(normalizeStock2D),
+      parts: state.parts.map(normalizePart2D),
       render: {
         ...state.render,
         trimPrefix: state.lang === "fr" ? "D" : "T",
@@ -837,43 +1125,63 @@ export const mountApp = (api) => () => {
     };
   }
 
+  function currentSolve1DInput() {
+    return {
+      unit: state.unit,
+      trimPrefix: state.lang === "fr" ? "D" : "T",
+      settings: state.settings1d,
+      stocks: state.stocks1d.map(normalizeStock1D),
+      parts: state.parts1d.map(normalizePart1D),
+    };
+  }
+
   function buildProjectSummary() {
+    if (state.mode === "1d") {
+      const totalParts = state.parts1d.reduce((acc, p) => acc + Math.max(0, Number(p.qty) || 0), 0);
+      return `1D · ${totalParts} ${t("partsCount")} · ${state.stocks1d.length} ${t("stocksCount")}`;
+    }
     const totalParts = state.parts.reduce((acc, p) => acc + Math.max(0, Number(p.qty) || 0), 0);
     const totalStocks = state.stocks.length;
     return `${totalParts} ${t("partsCount")} · ${totalStocks} ${t("stocksCount")}`;
   }
 
-  function buildStockSummary(stocks) {
+  function buildStockSummary(stocks, mode) {
     const offcuts = stocks.filter((s) => s.isOffcut).length;
     const sheets = stocks.length - offcuts;
+    const prefix = mode === "1d" ? "1D · " : "";
     if (offcuts > 0 && sheets > 0) {
-      return `${sheets} + ${offcuts} ${t("offcutLabel")}`;
+      return `${prefix}${sheets} + ${offcuts} ${t("offcutLabel")}`;
     }
     if (offcuts > 0) {
-      return `${offcuts} ${t("offcutLabel")}`;
+      return `${prefix}${offcuts} ${t("offcutLabel")}`;
     }
-    return `${sheets} ${t("stocksCount")}`;
+    return `${prefix}${sheets} ${t("stocksCount")}`;
   }
 
   function serializeProjectPayload() {
     return JSON.stringify(
       {
         version: 1,
+        mode: state.mode,
         projectName: state.projectName,
         unit: state.unit,
         settings: state.settings,
         stocks: state.stocks,
         parts: state.parts,
+        settings1d: state.settings1d,
+        stocks1d: state.stocks1d,
+        parts1d: state.parts1d,
       },
       null,
       2
     );
   }
 
-  function serializeStockPayload(name, stocks) {
+  function serializeStockPayload(name, stocks, mode) {
     return JSON.stringify(
       {
         version: 1,
+        mode: normalizeMode(mode),
         name,
         unit: state.unit,
         stocks,
@@ -894,6 +1202,33 @@ export const mountApp = (api) => () => {
       hasGrain: Boolean(s.hasGrain),
       isOffcut: Boolean(s.isOffcut),
     }));
+  }
+
+  function cloneStocks1DFreshIds(stocks) {
+    return stocks.map((s) => ({
+      id: uid(s.isOffcut ? "offcut1d" : "bar"),
+      label: String(s.label || ""),
+      length: Number(s.length) || 0,
+      qty: Number(s.qty) || 0,
+      cost: Number(s.cost) || 0,
+      isOffcut: Boolean(s.isOffcut),
+    }));
+  }
+
+  function grainVisual(grain) {
+    if (grain === "length") {
+      return { cls: "grain-btn grain-len", label: t("grainLengthLabel"), tip: t("grainLengthTip") };
+    }
+    if (grain === "width") {
+      return { cls: "grain-btn grain-wid", label: t("grainWidthLabel"), tip: t("grainWidthTip") };
+    }
+    return { cls: "grain-btn", label: t("grainFreeLabel"), tip: t("grainFreeTip") };
+  }
+
+  function nextGrainState(cur) {
+    if (cur === "free") return "length";
+    if (cur === "length") return "width";
+    return "free";
   }
 
   function cutStepBadge(c) {
@@ -972,10 +1307,13 @@ export const mountApp = (api) => () => {
         return false;
       }
       const data = JSON.parse(loaded.payload);
-      if (!Array.isArray(data.stocks) || !Array.isArray(data.parts)) {
+      const has2d = Array.isArray(data.stocks) && Array.isArray(data.parts);
+      const has1d = Array.isArray(data.stocks1d) && Array.isArray(data.parts1d);
+      if (!has2d && !has1d) {
         throw new Error("Invalid project payload");
       }
       const baseName = loaded.entry.name || data.projectName || t("defaultNewName");
+      state.mode = normalizeMode(data.mode || (has1d && !has2d ? "1d" : "2d"));
       state.unit = normalizeUnit(data.unit);
       state.projectName = asCopy ? `${baseName} ${t("copySuffix")}` : baseName;
       state.activeProjectId = asCopy ? "" : loaded.entry.id;
@@ -984,13 +1322,20 @@ export const mountApp = (api) => () => {
       if (data.settings) {
         state.settings = { ...state.settings, ...data.settings };
       }
-      state.stocks = data.stocks.map((s) => ({ ...s }));
-      state.parts = data.parts.map((p) => ({
-        ...p,
-        banding: p.banding ? { ...p.banding } : { top: false, bottom: false, left: false, right: false },
-      }));
+      if (has2d) {
+        state.stocks = data.stocks.map(normalizeStock2D);
+        state.parts = data.parts.map(normalizePart2D);
+      }
+      if (data.settings1d) {
+        state.settings1d = { ...state.settings1d, ...data.settings1d };
+      }
+      if (has1d) {
+        state.stocks1d = data.stocks1d.map(normalizeStock1D);
+        state.parts1d = data.parts1d.map(normalizePart1D);
+      }
       state.selectedCuts = {};
       state.activeTabs = {};
+      state.activeTabs1d = {};
       renderAll();
       showToast(asCopy ? t("projectsDuplicatedToast") : `${t("projectsOpenedToast")} : ${state.projectName}`);
       return true;
@@ -1007,14 +1352,31 @@ export const mountApp = (api) => () => {
       if (!loaded || !loaded.found) return false;
       const data = JSON.parse(loaded.payload);
       if (!Array.isArray(data.stocks)) return false;
-      const cloned = cloneStocksFreshIds(data.stocks);
-      if (mode === "append") {
-        state.stocks.push(...cloned);
-        showToast(`${t("stockAppendedToast")} (${loaded.entry.name})`);
+      const savedMode = normalizeMode(data.mode);
+      if (state.mode === "2d" && savedMode === "1d") {
+        showToast(t("stockModeMismatchWarn"));
+        return false;
+      }
+      if (state.mode === "1d") {
+        const cloned = cloneStocks1DFreshIds(data.stocks);
+        if (mode === "append") {
+          state.stocks1d.push(...cloned);
+          showToast(`${t("stockAppendedToast")} (${loaded.entry.name})`);
+        } else {
+          state.stocks1d = cloned;
+          state.activeStockId = loaded.entry.id;
+          showToast(`${t("stockLoadedToast")} (${loaded.entry.name})`);
+        }
       } else {
-        state.stocks = cloned;
-        state.activeStockId = loaded.entry.id;
-        showToast(`${t("stockLoadedToast")} (${loaded.entry.name})`);
+        const cloned = cloneStocksFreshIds(data.stocks);
+        if (mode === "append") {
+          state.stocks.push(...cloned);
+          showToast(`${t("stockAppendedToast")} (${loaded.entry.name})`);
+        } else {
+          state.stocks = cloned;
+          state.activeStockId = loaded.entry.id;
+          showToast(`${t("stockLoadedToast")} (${loaded.entry.name})`);
+        }
       }
       markDirty();
       renderSidebar();
@@ -1030,6 +1392,20 @@ export const mountApp = (api) => () => {
     persistState();
     const mySeq = ++solveSeq;
     const t0 = performance.now();
+    if (state.mode === "1d") {
+      callCompute1D(currentSolve1DInput())
+        .then((res) => {
+          if (mySeq !== solveSeq) return;
+          lastResult1D = res;
+          lastSolveMs = Math.max(0.1, performance.now() - t0);
+          renderOutputPane();
+        })
+        .catch((err) => {
+          if (mySeq !== solveSeq) return;
+          showToast(`${t("solverErrPrefix")} ${err.message}`);
+        });
+      return;
+    }
     callCompute(currentSolveInput())
       .then((res) => {
         if (mySeq !== solveSeq) return;
@@ -1043,16 +1419,34 @@ export const mountApp = (api) => () => {
       });
   }
 
-  function exportCurrentProjectJson() {
-    const slug =
-      (state.projectName || "cutlist")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") || "cutlist";
-    downloadText(`${slug}.cutlist.json`, serializeProjectPayload(), "application/json");
-    showToast(t("savedToast"));
+  async function exportCurrentProjectJson() {
+    const filename = `${slugifyName(state.projectName)}.cutlist.json`;
+    try {
+      const res = await downloadText(filename, serializeProjectPayload(), "application/json");
+      showToast(res.desktop ? `${t("fileSavedToast")} : ${res.path}` : t("savedToast"));
+    } catch (err) {
+      showToast(`${t("storageErrPrefix")} ${err.message}`);
+    }
+  }
+
+  async function exportCurrentPdf() {
+    const suffix = state.mode === "1d" ? "-1d" : "";
+    const filename = `${slugifyName(state.projectName)}${suffix}.pdf`;
+    try {
+      const pdfBytes =
+        state.mode === "1d"
+          ? await callExportPdf1D(currentSolve1DInput(), state.lang, state.projectName)
+          : await callExportPdf2D(currentSolveInput(), state.lang, state.projectName);
+      const sizeStr = formatByteSize(pdfBytes.length, state.lang);
+      const res = await downloadText(filename, pdfBytes, "application/pdf");
+      showToast(
+        res.desktop
+          ? `${t("pdfSavedToast")} (${sizeStr}) : ${res.path}`
+          : `${t("pdfExportedToast")} (${sizeStr}) : ${filename}`
+      );
+    } catch (err) {
+      showToast(`${t("pdfExportErrPrefix")} ${err.message}`);
+    }
   }
 
   function triggerImportJsonFile() {
@@ -1066,7 +1460,8 @@ export const mountApp = (api) => () => {
   function renderHeader() {
     const el = document.getElementById("app-header");
     if (!el) return;
-    const presetButtons = presets
+    const activePresets = state.mode === "1d" ? presets1d : presets;
+    const presetButtons = activePresets
       .map(
         (pr) =>
           `<button class="chip-btn" data-preset="${esc(pr.id)}" title="${esc(state.lang === "fr" ? pr.descFr : pr.descEn)}">${esc(
@@ -1084,6 +1479,10 @@ export const mountApp = (api) => () => {
           <div>
             <div class="brand-row">
               <h1>CutList</h1>
+              <div class="mode-switch" role="group" aria-label="Optimization mode">
+                <button class="${state.mode === "2d" ? "active" : ""}" data-mode="2d">${esc(t("mode2d"))}</button>
+                <button class="${state.mode === "1d" ? "active" : ""}" data-mode="1d">${esc(t("mode1d"))}</button>
+              </div>
               <input class="project-name-input" id="project-name-input" type="text" value="${esc(state.projectName)}" placeholder="${esc(
       t("projectPlaceholder")
     )}" aria-label="${esc(t("projectPlaceholder"))}" />
@@ -1112,7 +1511,8 @@ export const mountApp = (api) => () => {
       state.dirty ? " •" : ""
     }</button>
           <button class="btn-secondary" id="btn-open-projects">${esc(t("projectsBtn"))} (${savedProjects.length})</button>
-          <button class="btn-primary" id="btn-print">${esc(t("printPdf"))}</button>
+          <button class="btn-primary" id="btn-export-pdf">${esc(t("exportPdf"))}</button>
+          <button class="btn-secondary" id="btn-print">${esc(t("printBtn"))}</button>
           <button class="btn-ghost" id="btn-feedback">${esc(t("feedbackBtn"))}</button>
           ${
             api.isDesktop && globalThis.__CUTLIST_UPDATER__
@@ -1126,6 +1526,16 @@ export const mountApp = (api) => () => {
       </div>
     `;
 
+    el.querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextMode = normalizeMode(btn.dataset.mode);
+        if (nextMode === state.mode) return;
+        state.mode = nextMode;
+        state.activeStockId = "";
+        renderAll();
+      });
+    });
+
     el.querySelector("#project-name-input")?.addEventListener("input", (ev) => {
       state.projectName = ev.target.value;
       const printHeading = document.querySelector(".print-header h1");
@@ -1137,17 +1547,29 @@ export const mountApp = (api) => () => {
     });
 
     el.querySelector("#btn-new-project")?.addEventListener("click", () => {
-      state = blankProjectState(state.lang, state.unit);
+      state = blankProjectState(state.lang, state.unit, state.mode);
       renderAll();
       showToast(t("newProjectToast"));
     });
 
     el.querySelectorAll("[data-preset]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const found = presets.find((p) => p.id === btn.dataset.preset);
-        if (found) {
-          state = presetToState(found, state.lang);
-          renderAll();
+        if (state.mode === "1d") {
+          const found = presets1d.find((p) => p.id === btn.dataset.preset);
+          if (found) {
+            state = preset1DToState(found, state.lang, state);
+            renderAll();
+          }
+        } else {
+          const found = presets.find((p) => p.id === btn.dataset.preset);
+          if (found) {
+            state = presetToState(found, state.lang, {
+              settings1d: state.settings1d,
+              stocks1d: state.stocks1d,
+              parts1d: state.parts1d,
+            });
+            renderAll();
+          }
         }
       });
     });
@@ -1181,17 +1603,27 @@ export const mountApp = (api) => () => {
       reader.onload = () => {
         try {
           const data = JSON.parse(String(reader.result));
-          if (!Array.isArray(data.stocks) || !Array.isArray(data.parts)) {
+          const has2d = Array.isArray(data.stocks) && Array.isArray(data.parts);
+          const has1d = Array.isArray(data.stocks1d) && Array.isArray(data.parts1d);
+          if (!has2d && !has1d) {
             throw new Error("Invalid");
           }
+          state.mode = normalizeMode(data.mode || (has1d && !has2d ? "1d" : "2d"));
           state.unit = normalizeUnit(data.unit);
           state.projectName = data.projectName || file.name.replace(/\.cutlist\.json$/i, "").replace(/\.json$/i, "");
           state.activeProjectId = "";
           state.activeStockId = "";
           state.dirty = true;
           if (data.settings) state.settings = { ...state.settings, ...data.settings };
-          state.stocks = data.stocks;
-          state.parts = data.parts;
+          if (has2d) {
+            state.stocks = data.stocks.map(normalizeStock2D);
+            state.parts = data.parts.map(normalizePart2D);
+          }
+          if (data.settings1d) state.settings1d = { ...state.settings1d, ...data.settings1d };
+          if (has1d) {
+            state.stocks1d = data.stocks1d.map(normalizeStock1D);
+            state.parts1d = data.parts1d.map(normalizePart1D);
+          }
           renderAll();
         } catch (_) {
           showToast(t("invalidJsonToast"));
@@ -1200,6 +1632,7 @@ export const mountApp = (api) => () => {
       reader.readAsText(file);
     });
 
+    el.querySelector("#btn-export-pdf")?.addEventListener("click", exportCurrentPdf);
     el.querySelector("#btn-print")?.addEventListener("click", () => window.print());
     el.querySelector("#btn-feedback")?.addEventListener("click", openFeedbackModal);
     el.querySelector("#btn-updates")?.addEventListener("click", openUpdatesModal);
@@ -1256,7 +1689,11 @@ export const mountApp = (api) => () => {
     bar.querySelector("#btn-stock-save")?.addEventListener("click", openSaveStockModal);
 
     bar.querySelector("#btn-stock-reset")?.addEventListener("click", () => {
-      state.stocks = [];
+      if (state.mode === "1d") {
+        state.stocks1d = [];
+      } else {
+        state.stocks = [];
+      }
       state.activeStockId = "";
       markDirty();
       renderSidebar();
@@ -1267,9 +1704,299 @@ export const mountApp = (api) => () => {
     bar.querySelector("#btn-stock-manage")?.addEventListener("click", openManageStocksModal);
   }
 
+  function renderSidebar1D(el) {
+    const unitSuffix = unitSuffixFor(state.unit);
+    const fBare = (d) => api.formatDimBare(state.unit)(d);
+
+    const stockRows = state.stocks1d
+      .map(
+        (s, idx) => `
+      <tr data-stock1d-idx="${idx}" class="${s.isOffcut ? "row-offcut" : ""}">
+        <td><input class="in-text" type="text" data-sf1d="label" value="${esc(s.label)}" /></td>
+        <td><input class="in-dim" type="text" data-sf1d="length" value="${esc(fBare(s.length))}" title="${esc(t("mathTip"))}" /></td>
+        <td><input class="in-qty" type="number" min="0" data-sf1d="qty" value="${s.qty > 0 ? s.qty : ""}" placeholder="${esc(t("unlimited"))}" title="${esc(
+          t("qtyTip")
+        )}" /></td>
+        <td><input class="in-cost" type="number" min="0" step="0.5" data-sf1d="cost" value="${s.cost}" /></td>
+        <td class="cell-actions">
+          <button class="icon-toggle ${s.isOffcut ? "on-green" : ""}" data-s1dtoggle="isOffcut" title="${esc(t("offcutTip"))}">♻</button>
+          <button class="icon-del" data-s1ddel="${idx}" title="${esc(t("delTip"))}">×</button>
+        </td>
+      </tr>
+    `
+      )
+      .join("");
+
+    const partRows = state.parts1d
+      .map(
+        (p, idx) => `
+      <tr data-part1d-idx="${idx}">
+        <td><input class="in-text" type="text" data-pf1d="label" value="${esc(p.label)}" /></td>
+        <td><input class="in-dim" type="text" data-pf1d="length" value="${esc(fBare(p.length))}" title="${esc(t("mathTip"))}" /></td>
+        <td><input class="in-qty" type="number" min="1" data-pf1d="qty" value="${p.qty}" /></td>
+        <td class="cell-actions">
+          <button class="icon-dup" data-p1ddup="${idx}" title="${esc(t("dupTip"))}">⧉</button>
+          <button class="icon-del" data-p1ddel="${idx}" title="${esc(t("delTip"))}">×</button>
+        </td>
+      </tr>
+    `
+      )
+      .join("");
+
+    el.innerHTML = `
+      <section class="panel-card">
+        <div class="card-head">
+          <h2>${esc(t("shopSettings1D"))}</h2>
+        </div>
+        <div class="settings-grid">
+          <label>
+            <span>${esc(t("kerf"))} (${unitSuffix})</span>
+            <input class="in-dim" type="text" id="set1d-kerf" value="${esc(fBare(state.settings1d.kerf))}" />
+          </label>
+          <label>
+            <span>${esc(t("trim1d"))} (${unitSuffix})</span>
+            <input class="in-dim" type="text" id="set1d-trim" value="${esc(fBare(state.settings1d.trim))}" />
+          </label>
+          <label title="${esc(t("minOffcut1dTip"))}">
+            <span>${esc(t("minOffcut"))} (${unitSuffix})</span>
+            <input class="in-dim" type="text" id="set1d-min-offcut" value="${esc(fBare(state.settings1d.minOffcutDim))}" title="${esc(
+      t("minOffcut1dTip")
+    )}" />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <div class="card-head">
+          <h2>${esc(t("stockTitle1D"))}</h2>
+          <div class="head-btns">
+            <button class="btn-mini" id="btn-add-bar1d">${esc(t("addBar1D"))}</button>
+            <button class="btn-mini btn-mini-green" id="btn-add-offcut1d">${esc(t("addOffcut"))}</button>
+          </div>
+        </div>
+        <div class="stock-lib-bar" id="stock-lib-bar"></div>
+        <div class="table-wrap">
+          <table class="edit-table">
+            <thead>
+              <tr>
+                <th>${esc(t("colName"))}</th>
+                <th>${esc(t("colLen"))}</th>
+                <th>${esc(t("colQty"))}</th>
+                <th>${esc(t("colPrice"))}</th>
+                <th>${esc(t("colFlags"))}</th>
+              </tr>
+            </thead>
+            <tbody>${stockRows}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <div class="card-head">
+          <h2>${esc(t("partsTitle1D"))}</h2>
+          <div class="head-btns">
+            <button class="btn-mini" id="btn-paste-csv">${esc(t("pasteCsv"))}</button>
+            <button class="btn-mini btn-mini-accent" id="btn-add-part1d">${esc(t("addPart"))}</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="edit-table">
+            <thead>
+              <tr>
+                <th>${esc(t("colName"))}</th>
+                <th>${esc(t("colLen"))}</th>
+                <th>${esc(t("colQty"))}</th>
+                <th>${esc(t("colFlags"))}</th>
+              </tr>
+            </thead>
+            <tbody>${partRows}</tbody>
+          </table>
+        </div>
+      </section>
+    `;
+
+    renderStockLibraryBar();
+
+    const bindDim1D = (selector, field) => {
+      const inp = el.querySelector(selector);
+      inp?.addEventListener("input", () => {
+        const parsed = api.parseDim(state.unit)(inp.value);
+        if (parsed >= 0) {
+          inp.classList.remove("invalid");
+          state.settings1d[field] = parsed;
+          markDirty();
+          recomputeAndRenderOutput();
+        } else {
+          inp.classList.add("invalid");
+        }
+      });
+      inp?.addEventListener("blur", () => {
+        if (!inp.classList.contains("invalid")) {
+          inp.value = api.formatDimBare(state.unit)(state.settings1d[field]);
+        }
+      });
+    };
+    bindDim1D("#set1d-kerf", "kerf");
+    bindDim1D("#set1d-trim", "trim");
+    bindDim1D("#set1d-min-offcut", "minOffcutDim");
+
+    el.querySelector("#btn-add-bar1d")?.addEventListener("click", () => {
+      const isImp = state.unit === "imperial";
+      state.stocks1d.push({
+        id: uid("bar"),
+        label: isImp ? '2x4 Stud 8ft' : t("defaultNewBar1D"),
+        length: isImp ? 24384 : 24000,
+        qty: 0,
+        cost: 6,
+        isOffcut: false,
+      });
+      markDirty();
+      renderSidebar();
+      recomputeAndRenderOutput();
+    });
+
+    el.querySelector("#btn-add-offcut1d")?.addEventListener("click", () => {
+      const isImp = state.unit === "imperial";
+      state.stocks1d.push({
+        id: uid("offcut1d"),
+        label: state.lang === "fr" ? "Chute barre" : "Linear Offcut",
+        length: isImp ? 12192 : 12000,
+        qty: 1,
+        cost: 0,
+        isOffcut: true,
+      });
+      markDirty();
+      renderSidebar();
+      recomputeAndRenderOutput();
+    });
+
+    el.querySelector("#btn-add-part1d")?.addEventListener("click", () => {
+      const isImp = state.unit === "imperial";
+      state.parts1d.push({
+        id: uid("p1d"),
+        label: `${state.lang === "fr" ? "Pièce" : "Piece"} ${state.parts1d.length + 1}`,
+        length: isImp ? 6096 : 8000,
+        qty: 2,
+      });
+      markDirty();
+      renderSidebar();
+      recomputeAndRenderOutput();
+    });
+
+    el.querySelector("#btn-paste-csv")?.addEventListener("click", openCsvModal);
+
+    el.querySelectorAll("tr[data-stock1d-idx]").forEach((tr) => {
+      const idx = Number(tr.dataset.stock1dIdx);
+      tr.querySelectorAll("[data-sf1d]").forEach((inp) => {
+        const field = inp.dataset.sf1d;
+        inp.addEventListener("input", () => {
+          const stock = state.stocks1d[idx];
+          if (!stock) return;
+          if (field === "label") {
+            stock.label = inp.value;
+          } else if (field === "length") {
+            const parsed = api.parseDim(state.unit)(inp.value);
+            if (parsed > 0) {
+              inp.classList.remove("invalid");
+              stock.length = parsed;
+            } else {
+              inp.classList.add("invalid");
+              return;
+            }
+          } else if (field === "qty") {
+            const n = parseInt(inp.value, 10);
+            stock.qty = Number.isFinite(n) && n > 0 ? n : 0;
+          } else if (field === "cost") {
+            const c = parseFloat(inp.value);
+            stock.cost = Number.isFinite(c) && c >= 0 ? c : 0;
+          }
+          markDirty();
+          recomputeAndRenderOutput();
+        });
+        if (field === "length") {
+          inp.addEventListener("blur", () => {
+            const stock = state.stocks1d[idx];
+            if (stock && !inp.classList.contains("invalid")) {
+              inp.value = api.formatDimBare(state.unit)(stock.length);
+            }
+          });
+        }
+      });
+
+      tr.querySelector("[data-s1dtoggle]")?.addEventListener("click", () => {
+        state.stocks1d[idx].isOffcut = !state.stocks1d[idx].isOffcut;
+        markDirty();
+        renderSidebar();
+        recomputeAndRenderOutput();
+      });
+
+      tr.querySelector("[data-s1ddel]")?.addEventListener("click", () => {
+        state.stocks1d.splice(idx, 1);
+        markDirty();
+        renderSidebar();
+        recomputeAndRenderOutput();
+      });
+    });
+
+    el.querySelectorAll("tr[data-part1d-idx]").forEach((tr) => {
+      const idx = Number(tr.dataset.part1dIdx);
+      tr.querySelectorAll("[data-pf1d]").forEach((inp) => {
+        const field = inp.dataset.pf1d;
+        inp.addEventListener("input", () => {
+          const part = state.parts1d[idx];
+          if (!part) return;
+          if (field === "label") {
+            part.label = inp.value;
+          } else if (field === "length") {
+            const parsed = api.parseDim(state.unit)(inp.value);
+            if (parsed > 0) {
+              inp.classList.remove("invalid");
+              part.length = parsed;
+            } else {
+              inp.classList.add("invalid");
+              return;
+            }
+          } else if (field === "qty") {
+            const n = parseInt(inp.value, 10);
+            part.qty = Number.isFinite(n) && n >= 1 ? n : 1;
+          }
+          markDirty();
+          recomputeAndRenderOutput();
+        });
+        if (field === "length") {
+          inp.addEventListener("blur", () => {
+            const part = state.parts1d[idx];
+            if (part && !inp.classList.contains("invalid")) {
+              inp.value = api.formatDimBare(state.unit)(part.length);
+            }
+          });
+        }
+      });
+
+      tr.querySelector("[data-p1ddup]")?.addEventListener("click", () => {
+        const orig = state.parts1d[idx];
+        state.parts1d.splice(idx + 1, 0, { ...orig, id: uid("p1d") });
+        markDirty();
+        renderSidebar();
+        recomputeAndRenderOutput();
+      });
+
+      tr.querySelector("[data-p1ddel]")?.addEventListener("click", () => {
+        state.parts1d.splice(idx, 1);
+        markDirty();
+        renderSidebar();
+        recomputeAndRenderOutput();
+      });
+    });
+  }
+
   function renderSidebar() {
     const el = document.getElementById("sidebar");
     if (!el) return;
+    if (state.mode === "1d") {
+      renderSidebar1D(el);
+      return;
+    }
     const unitSuffix = unitSuffixFor(state.unit);
     const fBare = (d) => api.formatDimBare(state.unit)(d);
 
@@ -1297,13 +2024,18 @@ export const mountApp = (api) => () => {
       .join("");
 
     const partRows = state.parts
-      .map(
-        (p, idx) => `
+      .map((p, idx) => {
+        const g = normalizeGrain(p.grain, p.canRotate);
+        const gv = grainVisual(g);
+        return `
       <tr data-part-idx="${idx}">
         <td><input class="in-text" type="text" data-pf="label" value="${esc(p.label)}" /></td>
         <td><input class="in-dim" type="text" data-pf="length" value="${esc(fBare(p.length))}" title="${esc(t("mathTip"))}" /></td>
         <td><input class="in-dim" type="text" data-pf="width" value="${esc(fBare(p.width))}" title="${esc(t("mathTip"))}" /></td>
         <td><input class="in-qty" type="number" min="1" data-pf="qty" value="${p.qty}" /></td>
+        <td>
+          <button class="${gv.cls}" data-pgrain="${idx}" title="${esc(gv.tip)}">${esc(gv.label)}</button>
+        </td>
         <td class="cell-banding">
           <div class="band-box" title="${esc(t("colBanding"))}">
             <button class="band-edge band-top ${p.banding.top ? "on" : ""}" data-band="top" aria-label="Top edge"></button>
@@ -1313,13 +2045,12 @@ export const mountApp = (api) => () => {
           </div>
         </td>
         <td class="cell-actions">
-          <button class="icon-toggle ${p.canRotate ? "on" : ""}" data-ptoggle="canRotate" title="${esc(t("rotTip"))}">↻</button>
           <button class="icon-dup" data-pdup="${idx}" title="${esc(t("dupTip"))}">⧉</button>
           <button class="icon-del" data-pdel="${idx}" title="${esc(t("delTip"))}">×</button>
         </td>
       </tr>
-    `
-      )
+    `;
+      })
       .join("");
 
     el.innerHTML = `
@@ -1392,6 +2123,7 @@ export const mountApp = (api) => () => {
                 <th>${esc(t("colLen"))}</th>
                 <th>${esc(t("colWid"))}</th>
                 <th>${esc(t("colQty"))}</th>
+                <th>${esc(t("colGrain"))}</th>
                 <th>${esc(t("colBanding"))}</th>
                 <th>${esc(t("colFlags"))}</th>
               </tr>
@@ -1479,6 +2211,7 @@ export const mountApp = (api) => () => {
         width: isImp ? 3048 : 3000,
         qty: 1,
         canRotate: true,
+        grain: "free",
         banding: { top: false, bottom: false, left: false, right: false },
       });
       markDirty();
@@ -1591,14 +2324,19 @@ export const mountApp = (api) => () => {
         });
       });
 
-      tr.querySelectorAll("[data-ptoggle]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const field = btn.dataset.ptoggle;
-          state.parts[idx][field] = !state.parts[idx][field];
-          btn.classList.toggle("on", state.parts[idx][field]);
-          markDirty();
-          recomputeAndRenderOutput();
-        });
+      tr.querySelector("[data-pgrain]")?.addEventListener("click", (ev) => {
+        const part = state.parts[idx];
+        if (!part) return;
+        const cur = normalizeGrain(part.grain, part.canRotate);
+        const next = nextGrainState(cur);
+        part.grain = next;
+        part.canRotate = next === "free";
+        const gv = grainVisual(next);
+        ev.currentTarget.className = gv.cls;
+        ev.currentTarget.textContent = gv.label;
+        ev.currentTarget.title = gv.tip;
+        markDirty();
+        recomputeAndRenderOutput();
       });
 
       tr.querySelector("[data-pdup]")?.addEventListener("click", () => {
@@ -1667,9 +2405,217 @@ export const mountApp = (api) => () => {
     }
   }
 
+  function renderOutputPane1D(el) {
+    if (!lastResult1D) return;
+    const m = lastResult1D.metrics;
+    const effClass = m.efficiencyPct >= 80 ? "kpi-good" : m.efficiencyPct >= 60 ? "kpi-warn" : "kpi-low";
+
+    const barsDetail =
+      m.offcutsUsed > 0
+        ? `${m.freshBarsUsed} ${t("freshLabel")} + ${m.offcutsUsed} ${t("offcutLabel")}`
+        : `${m.totalPartsPlaced}/${m.totalPartsRequested} ${t("partsCount")}`;
+
+    const unplacedBanner =
+      lastResult1D.unplaced.length > 0
+        ? `
+      <div class="alert-banner">
+        <strong>${esc(t("unplacedTitle"))} (${m.totalPartsUnplaced}) :</strong>
+        <ul>
+          ${lastResult1D.unplaced
+            .map(
+              (u) =>
+                `<li><b>${esc(u.label)}</b> (${u.qty} × ${esc(api.formatDim(state.unit)(u.length))}) : ${esc(translateReason(u.reason))}</li>`
+            )
+            .join("")}
+        </ul>
+      </div>
+    `
+        : "";
+
+    const barsHtml =
+      lastResult1D.bars.length === 0
+        ? `<div class="empty-state">${esc(t("emptyState1D"))}</div>`
+        : lastResult1D.bars
+            .map((b) => {
+              const tab = state.activeTabs1d[b.barIndex] || "cuts";
+              const cutRows = b.cuts
+                .map((c) => {
+                  const badge = c.isTrim ? `${state.lang === "fr" ? "D" : "T"}${c.seqNum}` : `#${c.seqNum}`;
+                  const kind = c.isTrim
+                    ? c.seqNum === 1
+                      ? t("cutTrimStart1D")
+                      : t("cutTrimEnd1D")
+                    : c.label;
+                  return `
+                <tr class="${c.isTrim ? "cut-step-trim" : ""}">
+                  <td class="mono">${esc(badge)}</td>
+                  <td><span class="cut-pill ${c.isTrim ? "pill-trim" : "pill-v"}">${esc(kind)}</span></td>
+                  <td class="mono bold">${esc(c.measureText)}</td>
+                  <td class="mono muted">${esc(c.positionText)}</td>
+                </tr>
+              `;
+                })
+                .join("");
+
+              const partsSummary = b.parts
+                .map(
+                  (p) =>
+                    `<span class="part-pill">${esc(p.label)} <span class="mono">${esc(p.dimText)}</span></span>`
+                )
+                .join("");
+
+              return `
+          <article class="sheet-card" data-bar1d-card="${b.barIndex}">
+            <div class="sheet-head">
+              <div class="sheet-title">
+                <span class="sheet-num">${esc(t("barLabel"))} #${b.barIndex}</span>
+                <h3>${esc(b.stockLabel)}</h3>
+                <span class="mono muted">${esc(b.dimText)}</span>
+                ${b.isOffcut ? `<span class="tag-green">${esc(t("offcutBadge"))}</span>` : ""}
+              </div>
+              <div class="sheet-meta">
+                <span class="eff-badge">${esc(b.efficiencyText)}</span>
+                <span class="muted small">${b.partCount} ${esc(t("partsCount"))} · ${b.cutCount} ${esc(t("cutsCount"))}</span>
+                ${
+                  b.reusable && b.leftover > 0
+                    ? `<button class="btn-mini btn-mini-green no-print" data-save-offcut1d="${b.barIndex}">${esc(t("addOffcut1DBtn"))} (${esc(
+                        b.leftoverText
+                      )})</button>`
+                    : ""
+                }
+              </div>
+            </div>
+
+            <div class="svg-stage">
+              ${b.svg}
+            </div>
+
+            <div class="sheet-details">
+              <div class="detail-tabs no-print">
+                <button class="${tab === "cuts" ? "active" : ""}" data-tab1d-bar="${b.barIndex}" data-tab1d="cuts">${esc(t("cutSeqTab"))} (${b.cutCount})</button>
+                <button class="${tab === "parts" ? "active" : ""}" data-tab1d-bar="${b.barIndex}" data-tab1d="parts">${esc(t("partsTab1D"))} (${b.partCount})</button>
+              </div>
+
+              <div class="tab-panel ${tab === "cuts" ? "open" : "print-show"}">
+                <div class="cuts-scroll-wrap">
+                  <table class="cuts-table">
+                    <thead>
+                      <tr>
+                        <th>${esc(t("cutColIdx"))}</th>
+                        <th>${esc(t("cutColDir"))}</th>
+                        <th>${esc(t("cutColStop1D"))}</th>
+                        <th>${esc(t("cutColPos1D"))}</th>
+                      </tr>
+                    </thead>
+                    <tbody>${cutRows}</tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="tab-panel ${tab === "parts" ? "open" : ""}">
+                <div class="pills-wrap">${partsSummary}</div>
+              </div>
+            </div>
+          </article>
+        `;
+            })
+            .join("");
+
+    el.innerHTML = `
+      <div class="print-only print-header">
+        <h1>${esc(t("printTitle"))} (1D) · ${esc(state.projectName)}</h1>
+        <p>${esc(t("printSummary"))} : ${m.barsUsed} ${esc(t("kpiBars").toLowerCase())}, ${esc(m.efficiencyText)} ${esc(
+      t("kpiEff").toLowerCase()
+    )}, ${esc(t("kpiCuts1D"))} : ${m.totalCutCount}.</p>
+      </div>
+
+      <section class="kpi-grid kpi-grid-5">
+        <div class="kpi-card">
+          <span class="kpi-label">${esc(t("kpiBars"))}</span>
+          <strong class="kpi-val">${m.barsUsed}</strong>
+          <span class="kpi-sub">${esc(barsDetail)}</span>
+        </div>
+        <div class="kpi-card ${effClass}">
+          <span class="kpi-label">${esc(t("kpiEff"))}</span>
+          <strong class="kpi-val">${esc(m.efficiencyText)}</strong>
+          <span class="kpi-sub">${esc(m.usedLengthText)} / ${esc(m.wasteLengthText)}</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">${esc(t("kpiCost"))}</span>
+          <strong class="kpi-val">${esc(m.totalCostText)}</strong>
+          <span class="kpi-sub">${m.freshBarsUsed} ${esc(t("freshLabel"))}</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">${esc(t("kpiCuts1D"))}</span>
+          <strong class="kpi-val">${m.totalCutCount}</strong>
+          <span class="kpi-sub">${m.totalPartsPlaced} ${esc(t("partsCount"))}</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">${esc(t("kpiOffcuts"))}</span>
+          <strong class="kpi-val">${esc(m.reusableOffcutText)}</strong>
+          <span class="kpi-sub">≥ ${esc(api.formatDim(state.unit)(state.settings1d.minOffcutDim))}</span>
+        </div>
+      </section>
+
+      ${unplacedBanner}
+
+      <div class="overlay-bar no-print">
+        <div class="overlay-toggles">
+          <span class="group-label">${esc(t("mode1d"))}</span>
+        </div>
+        <div class="overlay-right">
+          ${
+            lastResult1D.bars.length > 0
+              ? `<button class="btn-mini btn-mini-green" id="btn-apply-cut-stock">${esc(t("applyCutBtn"))}</button>`
+              : ""
+          }
+          <span class="perf-pill mono" title="${esc(api.engineLabel || "PureScript")}">${esc(lastResult1D.strategy)} · ${lastSolveMs.toFixed(1)} ms</span>
+        </div>
+      </div>
+
+      <div class="sheets-stack">
+        ${barsHtml}
+      </div>
+    `;
+
+    el.querySelector("#btn-apply-cut-stock")?.addEventListener("click", openApplyCutModal);
+
+    el.querySelectorAll("[data-tab1d-bar]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeTabs1d[Number(btn.dataset.tab1dBar)] = btn.dataset.tab1d;
+        renderOutputPane();
+      });
+    });
+
+    el.querySelectorAll("[data-save-offcut1d]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const bIdx = Number(btn.dataset.saveOffcut1d);
+        const bar = lastResult1D.bars.find((b) => b.barIndex === bIdx);
+        if (!bar || !bar.reusable || bar.leftover <= 0) return;
+        state.stocks1d.unshift({
+          id: uid("offcut1d"),
+          label: `${bar.stockLabel} (${state.lang === "fr" ? "Chute" : "Offcut"})`,
+          length: bar.leftover,
+          qty: 1,
+          cost: 0,
+          isOffcut: true,
+        });
+        markDirty();
+        renderSidebar();
+        recomputeAndRenderOutput();
+        showToast(t("offcutsAddedToast"));
+      });
+    });
+  }
+
   function renderOutputPane() {
     const el = document.getElementById("output-pane");
-    if (!el || !lastResult) return;
+    if (!el) return;
+    if (state.mode === "1d") {
+      renderOutputPane1D(el);
+      return;
+    }
+    if (!lastResult) return;
     const m = lastResult.metrics;
     const effClass = m.efficiencyPct >= 75 ? "kpi-good" : m.efficiencyPct >= 55 ? "kpi-warn" : "kpi-low";
 
@@ -1935,11 +2881,18 @@ export const mountApp = (api) => () => {
 
     // DXF export
     el.querySelectorAll("[data-dl-dxf]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
         const sIdx = Number(btn.dataset.dlDxf);
         const sheet = lastResult.sheets.find((s) => s.sheetIndex === sIdx);
         if (sheet) {
-          downloadText(`cutlist-sheet-${sIdx}.dxf`, sheet.dxf, "application/dxf");
+          try {
+            const res = await downloadText(`cutlist-sheet-${sIdx}.dxf`, sheet.dxf, "application/dxf");
+            if (res.desktop) {
+              showToast(`${t("fileSavedToast")} : ${res.path}`);
+            }
+          } catch (err) {
+            showToast(`${t("storageErrPrefix")} ${err.message}`);
+          }
         }
       });
     });
@@ -2016,7 +2969,9 @@ export const mountApp = (api) => () => {
   }
 
   function openSaveStockModal() {
-    if (state.stocks.length === 0) {
+    const is1D = state.mode === "1d";
+    const curStocks = is1D ? state.stocks1d : state.stocks;
+    if (curStocks.length === 0) {
       showToast(t("stockEmptyWarn"));
       return;
     }
@@ -2027,9 +2982,11 @@ export const mountApp = (api) => () => {
         <h3>${esc(t("stockSaveModalTitle"))}</h3>
         <label class="modal-field">
           <span>${esc(t("stockSaveNameLabel"))}</span>
-          <input type="text" id="stock-save-name" value="${esc(defaultName)}" placeholder="${esc(t("stockSavePlaceholder"))}" />
+          <input type="text" id="stock-save-name" value="${esc(defaultName)}" placeholder="${esc(
+        is1D ? t("stockSavePlaceholder1D") : t("stockSavePlaceholder")
+      )}" />
         </label>
-        <p class="muted small">${state.stocks.length} ${esc(t("stocksCount"))} (${esc(buildStockSummary(state.stocks))})</p>
+        <p class="muted small">${curStocks.length} ${esc(t("stocksCount"))} (${esc(buildStockSummary(curStocks, state.mode))})</p>
         <p class="modal-err" id="stock-save-err"></p>
         <div class="modal-actions">
           <button class="btn-secondary" id="stock-save-cancel">${esc(t("cancelBtn"))}</button>
@@ -2057,8 +3014,8 @@ export const mountApp = (api) => () => {
             const saved = await store.saveStock({
               id: targetId,
               name,
-              summary: buildStockSummary(state.stocks),
-              payload: serializeStockPayload(name, state.stocks),
+              summary: buildStockSummary(curStocks, state.mode),
+              payload: serializeStockPayload(name, curStocks, state.mode),
             });
             state.activeStockId = saved.id;
             persistState();
@@ -2230,15 +3187,18 @@ export const mountApp = (api) => () => {
   }
 
   function openApplyCutModal() {
-    if (!lastResult || lastResult.sheets.length === 0) return;
-    // Count consumption by stockId across sheets
+    const is1D = state.mode === "1d";
+    const usedUnits = is1D ? lastResult1D?.bars || [] : lastResult?.sheets || [];
+    if (usedUnits.length === 0) return;
+    const curStocks = is1D ? state.stocks1d : state.stocks;
+
     const usedByStockId = new Map();
-    lastResult.sheets.forEach((sh) => {
-      usedByStockId.set(sh.stockId, (usedByStockId.get(sh.stockId) || 0) + 1);
+    usedUnits.forEach((u) => {
+      usedByStockId.set(u.stockId, (usedByStockId.get(u.stockId) || 0) + 1);
     });
 
     const finiteChanges = [];
-    state.stocks.forEach((s) => {
+    curStocks.forEach((s) => {
       const used = usedByStockId.get(s.id) || 0;
       if (used > 0 && s.qty > 0) {
         const remaining = Math.max(0, s.qty - used);
@@ -2247,17 +3207,28 @@ export const mountApp = (api) => () => {
     });
 
     const allReusableOffcuts = [];
-    lastResult.sheets.forEach((sh) => {
-      sh.reusableOffcuts.forEach((o, i) => {
-        allReusableOffcuts.push({
-          label: `${sh.stockLabel} (${state.lang === "fr" ? "Chute" : "Offcut"} ${i + 1})`,
-          length: o.w,
-          width: o.h,
-          dimText: o.dimText,
-          hasGrain: sh.hasGrain,
+    if (is1D) {
+      usedUnits.forEach((b) => {
+        if (b.reusable && b.leftover > 0) {
+          allReusableOffcuts.push({
+            label: `${b.stockLabel} (${state.lang === "fr" ? "Chute" : "Offcut"})`,
+            length: b.leftover,
+          });
+        }
+      });
+    } else {
+      usedUnits.forEach((sh) => {
+        sh.reusableOffcuts.forEach((o, i) => {
+          allReusableOffcuts.push({
+            label: `${sh.stockLabel} (${state.lang === "fr" ? "Chute" : "Offcut"} ${i + 1})`,
+            length: o.w,
+            width: o.h,
+            dimText: o.dimText,
+            hasGrain: sh.hasGrain,
+          });
         });
       });
-    });
+    }
 
     const changesHtml =
       finiteChanges.length === 0
@@ -2316,7 +3287,7 @@ export const mountApp = (api) => () => {
           const libTargetId = modal.querySelector("#apply-cut-lib-target")?.value || "";
 
           const nextStocks = [];
-          state.stocks.forEach((s) => {
+          curStocks.forEach((s) => {
             const used = usedByStockId.get(s.id) || 0;
             if (used > 0 && s.qty > 0) {
               const rem = s.qty - used;
@@ -2330,20 +3301,35 @@ export const mountApp = (api) => () => {
 
           if (addOffcuts) {
             allReusableOffcuts.forEach((o) => {
-              nextStocks.unshift({
-                id: uid("offcut"),
-                label: o.label,
-                length: o.length,
-                width: o.width,
-                qty: 1,
-                cost: 0,
-                hasGrain: o.hasGrain,
-                isOffcut: true,
-              });
+              if (is1D) {
+                nextStocks.unshift({
+                  id: uid("offcut1d"),
+                  label: o.label,
+                  length: o.length,
+                  qty: 1,
+                  cost: 0,
+                  isOffcut: true,
+                });
+              } else {
+                nextStocks.unshift({
+                  id: uid("offcut"),
+                  label: o.label,
+                  length: o.length,
+                  width: o.width,
+                  qty: 1,
+                  cost: 0,
+                  hasGrain: o.hasGrain,
+                  isOffcut: true,
+                });
+              }
             });
           }
 
-          state.stocks = nextStocks;
+          if (is1D) {
+            state.stocks1d = nextStocks;
+          } else {
+            state.stocks = nextStocks;
+          }
           markDirty();
 
           if (libTargetId) {
@@ -2353,8 +3339,8 @@ export const mountApp = (api) => () => {
                 await store.saveStock({
                   id: targetEntry.id,
                   name: targetEntry.name,
-                  summary: buildStockSummary(state.stocks),
-                  payload: serializeStockPayload(targetEntry.name, state.stocks),
+                  summary: buildStockSummary(nextStocks, state.mode),
+                  payload: serializeStockPayload(targetEntry.name, nextStocks, state.mode),
                 });
                 savedStocks = await store.listStocks();
               } catch (err) {
@@ -2597,11 +3583,12 @@ export const mountApp = (api) => () => {
   }
 
   function openCsvModal() {
+    const is1D = state.mode === "1d";
     showModal(
       `
         <h3>${esc(t("csvModalTitle"))}</h3>
-        <p class="muted small">${esc(t("csvModalHint"))}</p>
-        <textarea id="csv-textarea" rows="8" placeholder="${esc(t("csvPlaceholder"))}"></textarea>
+        <p class="muted small">${esc(is1D ? t("csvModalHint1D") : t("csvModalHint"))}</p>
+        <textarea id="csv-textarea" rows="8" placeholder="${esc(is1D ? t("csvPlaceholder1D") : t("csvPlaceholder"))}"></textarea>
         <p class="modal-err" id="csv-err"></p>
         <div class="modal-actions">
           <button class="btn-secondary" id="csv-cancel">${esc(t("csvCancel"))}</button>
@@ -2612,13 +3599,23 @@ export const mountApp = (api) => () => {
         modal.querySelector("#csv-cancel")?.addEventListener("click", close);
         modal.querySelector("#csv-confirm")?.addEventListener("click", () => {
           const raw = modal.querySelector("#csv-textarea")?.value || "";
-          const parsed = api.parseCsv(state.unit)(state.parts.length)(raw);
-          if (parsed.length === 0) {
-            const err = modal.querySelector("#csv-err");
-            if (err) err.textContent = t("csvEmptyWarn");
-            return;
+          if (is1D) {
+            const parsed = api.parseCsv1D(state.unit)(state.parts1d.length)(raw);
+            if (parsed.length === 0) {
+              const err = modal.querySelector("#csv-err");
+              if (err) err.textContent = t("csvEmptyWarn");
+              return;
+            }
+            state.parts1d.push(...parsed.map(normalizePart1D));
+          } else {
+            const parsed = api.parseCsv(state.unit)(state.parts.length)(raw);
+            if (parsed.length === 0) {
+              const err = modal.querySelector("#csv-err");
+              if (err) err.textContent = t("csvEmptyWarn");
+              return;
+            }
+            state.parts.push(...parsed.map(normalizePart2D));
           }
-          state.parts.push(...parsed);
           markDirty();
           close();
           renderSidebar();
@@ -2755,10 +3752,14 @@ export const mountApp = (api) => () => {
   }
 
   function openFeedbackModal() {
-    const m = lastResult?.metrics;
-    const summaryText = m
-      ? `${state.projectName} (${state.unit}): ${m.sheetsUsed} sheets, ${m.efficiencyText} yield, ${m.totalPartsPlaced}/${m.totalPartsRequested} parts, ${m.totalCutCount} cuts (${lastResult.strategy}).`
-      : state.projectName;
+    let summaryText = state.projectName;
+    if (state.mode === "1d" && lastResult1D?.metrics) {
+      const m = lastResult1D.metrics;
+      summaryText = `${state.projectName} (1D, ${state.unit}): ${m.barsUsed} bars, ${m.efficiencyText} yield, ${m.totalPartsPlaced}/${m.totalPartsRequested} parts, ${m.totalCutCount} cuts (${lastResult1D.strategy}).`;
+    } else if (lastResult?.metrics) {
+      const m = lastResult.metrics;
+      summaryText = `${state.projectName} (2D, ${state.unit}): ${m.sheetsUsed} sheets, ${m.efficiencyText} yield, ${m.totalPartsPlaced}/${m.totalPartsRequested} parts, ${m.totalCutCount} cuts (${lastResult.strategy}).`;
+    }
     showModal(
       `
         <h3>${esc(t("feedbackModalTitle"))}</h3>
@@ -2778,13 +3779,14 @@ export const mountApp = (api) => () => {
     );
   }
 
-  // Global keyboard shortcuts (Ctrl/Cmd+S to save, Left/Right arrows to step cuts)
+  // Global keyboard shortcuts (Ctrl/Cmd+S to save, Left/Right arrows to step cuts in 2D)
   window.addEventListener("keydown", (ev) => {
     if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "s") {
       ev.preventDefault();
       saveCurrentProject();
       return;
     }
+    if (state.mode !== "2d") return;
     const tag = (ev.target?.tagName || "").toLowerCase();
     if (tag === "input" || tag === "textarea" || tag === "select") return;
     if (!document.getElementById("csv-modal")?.hidden) return;

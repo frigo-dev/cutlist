@@ -65,7 +65,6 @@ pub fn Data_Functor_Compose_eqCompose(mut purs_local_0: perceus_ptr::PerceusPtr<
 }
 }
 
-#[inline]
 pub fn Data_Functor_Compose_ordCompose(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord1>, mut purs_local_2: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord1>, mut purs_local_5: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>) -> perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord> {
 {
     let mut purs_local_1 = ((purs_local_0).Eq10).invoke(purust_core::Value::Unit);
@@ -149,7 +148,6 @@ purust_core::adt_new(Purs_Data_Functor::Functor { map: purust_core::Func2::Share
 })) })
 }
 
-#[inline]
 pub fn Data_Functor_Compose_applyCompose(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Control_Apply::Apply>, mut purs_local_2: perceus_ptr::PerceusPtr<Purs_Control_Apply::Apply>) -> perceus_ptr::PerceusPtr<Purs_Control_Apply::Apply> {
 {
     let mut purs_local_1 = ((purs_local_0).Functor0).invoke(purust_core::Value::Unit);
@@ -184,7 +182,6 @@ pub fn Data_Functor_Compose_applyCompose(mut purs_local_0: perceus_ptr::PerceusP
 }
 }
 
-#[inline]
 pub fn Data_Functor_Compose_applicativeCompose(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Control_Applicative::Applicative>, mut purs_local_3: perceus_ptr::PerceusPtr<Purs_Control_Applicative::Applicative>) -> perceus_ptr::PerceusPtr<Purs_Control_Applicative::Applicative> {
 {
     let mut purs_local_1 = ((purs_local_0).Apply0).invoke(purust_core::Value::Unit);
@@ -234,7 +231,6 @@ pub fn Data_Functor_Compose_applicativeCompose(mut purs_local_0: perceus_ptr::Pe
 }
 }
 
-#[inline]
 pub fn Data_Functor_Compose_altCompose(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Control_Alt::Alt>, mut purs_local_2: perceus_ptr::PerceusPtr<Purs_Data_Functor::Functor>) -> perceus_ptr::PerceusPtr<Purs_Control_Alt::Alt> {
 {
     let mut purs_local_1 = ((purs_local_0).Functor0).invoke(purust_core::Value::Unit);
@@ -263,7 +259,6 @@ pub fn Data_Functor_Compose_altCompose(mut purs_local_0: perceus_ptr::PerceusPtr
 }
 }
 
-#[inline]
 pub fn Data_Functor_Compose_plusCompose(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Control_Plus::Plus>, mut purs_local_4: perceus_ptr::PerceusPtr<Purs_Data_Functor::Functor>) -> perceus_ptr::PerceusPtr<Purs_Control_Plus::Plus> {
 {
     let mut purs_local_1 = (purs_local_0).empty.clone();
@@ -304,7 +299,6 @@ pub fn Data_Functor_Compose_plusCompose(mut purs_local_0: perceus_ptr::PerceusPt
 }
 }
 
-#[inline]
 pub fn Data_Functor_Compose_alternativeCompose(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Control_Alternative::Alternative>, mut purs_local_6: perceus_ptr::PerceusPtr<Purs_Control_Applicative::Applicative>) -> perceus_ptr::PerceusPtr<Purs_Control_Alternative::Alternative> {
 {
     let mut purs_local_1 = {
@@ -383,7 +377,6 @@ purust_core::adt_new(Purs_Data_Newtype::Newtype { Coercible0: purust_core::Func1
 }).clone()
 }
 
-#[inline]
 pub fn Data_Functor_Compose_eq1Compose(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq1>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq1>) -> perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq1> {
 purust_core::adt_new(Purs_Data_Eq::Eq1 { eq1: purust_core::Func3::Shared(std::sync::Arc::new({ let _f = (purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>| -> purust_core::Func2<crate::UnknownType, crate::UnknownType, bool> {
     let mut purs_local_2 = _a0;

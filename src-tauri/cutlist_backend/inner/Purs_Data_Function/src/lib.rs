@@ -42,7 +42,6 @@ pub fn Data_Function_applyFlipped(mut purs_local_0: crate::UnknownType, mut purs
 (purs_local_1).invoke(purs_local_0)
 }
 
-#[inline]
 pub fn Data_Function_applyN(mut a0: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut a1: i64, mut a2: crate::UnknownType) -> crate::UnknownType {
     let mut __purust_arg_0: i64 = a1;
     let mut __purust_arg_1: crate::UnknownType = a2;

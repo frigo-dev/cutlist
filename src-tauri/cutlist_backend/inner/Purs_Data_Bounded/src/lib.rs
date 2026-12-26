@@ -225,7 +225,6 @@ pub fn Data_Bounded_boundedRecordCons(mut purs_local_0: perceus_ptr::PerceusPtr<
 }
 }
 
-#[inline]
 pub fn Data_Bounded_boundedRecord(mut purs_local_0: crate::UnknownType, mut purs_local_1: perceus_ptr::PerceusPtr<crate::BoundedRecord>) -> perceus_ptr::PerceusPtr<crate::Bounded> {
 {
     let mut purs_local_2 = ((purs_local_1).OrdRecord0).invoke(purust_core::Value::Unit);

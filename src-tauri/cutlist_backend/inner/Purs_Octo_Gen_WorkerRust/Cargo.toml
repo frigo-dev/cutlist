@@ -26,8 +26,11 @@ Purs_Cutlist_Desktop_Disk = { path = "../Purs_Cutlist_Desktop_Disk" }
 Purs_Cutlist_Engine = { path = "../Purs_Cutlist_Engine" }
 Purs_Cutlist_Export = { path = "../Purs_Cutlist_Export" }
 Purs_Cutlist_Format = { path = "../Purs_Cutlist_Format" }
+Purs_Cutlist_Pdf = { path = "../Purs_Cutlist_Pdf" }
 Purs_Cutlist_Render = { path = "../Purs_Cutlist_Render" }
+Purs_Cutlist_Render1D = { path = "../Purs_Cutlist_Render1D" }
 Purs_Cutlist_Solver = { path = "../Purs_Cutlist_Solver" }
+Purs_Cutlist_Solver1D = { path = "../Purs_Cutlist_Solver1D" }
 Purs_Cutlist_Types = { path = "../Purs_Cutlist_Types" }
 Purs_Data_Array = { path = "../Purs_Data_Array" }
 Purs_Data_Array_NonEmpty_Internal = { path = "../Purs_Data_Array_NonEmpty_Internal" }
@@ -83,6 +86,7 @@ Purs_Data_Semigroup_Foldable = { path = "../Purs_Data_Semigroup_Foldable" }
 Purs_Data_Semigroup_Traversable = { path = "../Purs_Data_Semigroup_Traversable" }
 Purs_Data_Semiring = { path = "../Purs_Data_Semiring" }
 Purs_Data_Show = { path = "../Purs_Data_Show" }
+Purs_Data_String_CodePoints = { path = "../Purs_Data_String_CodePoints" }
 Purs_Data_String_CodeUnits = { path = "../Purs_Data_String_CodeUnits" }
 Purs_Data_String_Common = { path = "../Purs_Data_String_Common" }
 Purs_Data_String_Pattern = { path = "../Purs_Data_String_Pattern" }

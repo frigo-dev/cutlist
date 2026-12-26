@@ -1,4 +1,4 @@
-KEY	469b7ef12d8828de232abaf4d5caf6c81333d92516314d8e78273db4cda8bd0d
+KEY	9d8abaa4c3ec9a640d91068c6ec0799931dd636122f43f7cc3307a1ae1e9966b
 Control_Alt	Alt	0,0,0		
 Control_Alternative	Alternative	0,0,0		
 Control_Applicative	Applicative	0,0,0		
@@ -21,9 +21,12 @@ Cutlist_Desktop_Disk		1,0,0
 Cutlist_Engine		0,0,0		
 Cutlist_Export		0,0,0		
 Cutlist_Format		0,0,0		
+Cutlist_Pdf		0,0,0		
 Cutlist_Render		0,0,0		
+Cutlist_Render1D		0,0,0		
 Cutlist_Solver	SortOrder,FitHeuristic,SplitRule	0,0,0		
-Cutlist_Types	UnitSystem,CutOrientation,StrategyId,GuillotineNode	0,0,0		
+Cutlist_Solver1D		0,0,0		
+Cutlist_Types	UnitSystem,CutOrientation,GrainDirection,StrategyId,GuillotineNode	0,0,0		
 Data_Array		1,0,0		?:perceus_ptr
 Data_ArrayBuffer_Types	ArrayViewType	0,0,0		
 Data_Array_NonEmpty_Internal		1,0,0		
@@ -83,6 +86,7 @@ Data_Semigroup_Last		0,0,0
 Data_Semigroup_Traversable	Traversable1	0,0,0		
 Data_Semiring	Semiring,SemiringRecord	1,0,0		
 Data_Show	Show,ShowRecordFields	1,0,0		
+Data_String_CodePoints		1,1,0	Data_Maybe::Maybe	Data_Maybe::Maybe
 Data_String_CodeUnits		1,1,0	Data_Maybe::Maybe	Data_Maybe::Maybe
 Data_String_Common		1,0,0		
 Data_String_Pattern		0,0,0		

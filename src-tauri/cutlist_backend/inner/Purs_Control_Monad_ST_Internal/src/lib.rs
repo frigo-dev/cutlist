@@ -216,7 +216,6 @@ purust_core::adt_new(Purs_Control_Monad_Rec_Class::MonadRec { tailRecM: purust_c
 }).clone()
 }
 
-#[inline]
 pub fn Control_Monad_ST_Internal_semigroupST(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup>) -> perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup> {
 purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
     let mut purs_local_1 = _a0;
@@ -251,7 +250,6 @@ purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2
 })) })
 }
 
-#[inline]
 pub fn Control_Monad_ST_Internal_monoidST(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Monoid::Monoid>) -> perceus_ptr::PerceusPtr<Purs_Data_Monoid::Monoid> {
 {
     let mut purs_local_1 = ((purs_local_0).Semigroup0).invoke(purust_core::Value::Unit);
@@ -327,11 +325,11 @@ Control_Monad_ST_Internal_modifyImpl(purust_core::Func1::Shared(std::sync::Arc::
 // __PURUST_FFI_BEGIN__
 use std::sync::Arc as Rc;
 
-pub struct PurustSTRef(perceus_ptr::CellLock<crate::UnknownType>);
+pub struct PurustSTRef(perceus_ptr::STCell<crate::UnknownType>);
 
 impl PurustSTRef {
     #[inline(always)]
-    pub fn lock(&self) -> perceus_ptr::CellLockGuard<'_, crate::UnknownType> {
+    pub fn lock(&self) -> perceus_ptr::STCellGuard<'_, crate::UnknownType> {
         self.0.lock()
     }
 }
@@ -411,7 +409,7 @@ pub fn Control_Monad_ST_Internal_foreach(
 
 #[inline]
 pub fn Control_Monad_ST_Internal_new_now(value: crate::UnknownType) -> crate::UnknownType {
-    crate::Value::FastClass(purust_core::PurustShared::from_rc(Rc::new(PurustSTRef(perceus_ptr::CellLock::new(value)))))
+    crate::Value::FastClass(purust_core::PurustShared::from_rc(Rc::new(PurustSTRef(perceus_ptr::STCell::new(value)))))
 }
 
 pub fn Control_Monad_ST_Internal_new(value: crate::UnknownType) -> crate::UnknownType {

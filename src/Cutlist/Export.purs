@@ -13,6 +13,7 @@ import Cutlist.Types
   ( CutOrientation(..)
   , CutStep
   , Dim
+  , GrainDirection(..)
   , PartSpec
   , PlacedPart
   , SheetPlan
@@ -183,35 +184,37 @@ parseLine unit startIndex idx line =
         len <- parseDim unit c1
         wid <- parseDim unit c2
         if len > 0 && wid > 0 then
-          Just { id: partId, label: "Part " <> show (startIndex + idx + 1), length: len, width: wid, qty: 1, canRotate: true, banding: noBanding }
+          Just { id: partId, label: "Part " <> show (startIndex + idx + 1), length: len, width: wid, qty: 1, grain: GrainFree, banding: noBanding }
         else
           Nothing
       -- Either (Label, Length, Width) OR (Length, Width, Qty)
       [ c1, c2, c3 ] ->
         case parseDim unit c1, parseDim unit c2, Int.fromString c3 of
           Just len, Just wid, Just qty | len > 0 && wid > 0 && qty > 0 ->
-            Just { id: partId, label: "Part " <> show (startIndex + idx + 1), length: len, width: wid, qty, canRotate: true, banding: noBanding }
+            Just { id: partId, label: "Part " <> show (startIndex + idx + 1), length: len, width: wid, qty, grain: GrainFree, banding: noBanding }
           _, _, _ -> do
             len <- parseDim unit c2
             wid <- parseDim unit c3
             if len > 0 && wid > 0 then
-              Just { id: partId, label: if c1 == "" then "Part " <> show (startIndex + idx + 1) else c1, length: len, width: wid, qty: 1, canRotate: true, banding: noBanding }
+              Just { id: partId, label: if c1 == "" then "Part " <> show (startIndex + idx + 1) else c1, length: len, width: wid, qty: 1, grain: GrainFree, banding: noBanding }
             else
               Nothing
-      -- Label, Length, Width, Qty [, Rotate]
+      -- Label, Length, Width, Qty [, Grain/Rotate]
       _ ->
         case Array.index cols 0, Array.index cols 1, Array.index cols 2, Array.index cols 3 of
           Just lbl, Just lenS, Just widS, Just qtyS -> do
             len <- parseDim unit lenS
             wid <- parseDim unit widS
             let qty = max 1 (fromMaybe 1 (Int.fromString qtyS))
-            let rotFlag = case Array.index cols 4 of
+            let grainDir = case Array.index cols 4 of
                   Just r ->
                     let low = String.toLower r
-                    in not (low == "false" || low == "no" || low == "non" || low == "0" || low == "lock")
-                  Nothing -> true
+                    in if low == "w" || low == "width" || low == "larg" || low == "largeur" then GrainWidth
+                       else if low == "l" || low == "length" || low == "long" || low == "longueur" || low == "false" || low == "no" || low == "non" || low == "0" || low == "lock" then GrainLength
+                       else GrainFree
+                  Nothing -> GrainFree
             if len > 0 && wid > 0 then
-              Just { id: partId, label: if lbl == "" then "Part " <> show (startIndex + idx + 1) else lbl, length: len, width: wid, qty, canRotate: rotFlag, banding: noBanding }
+              Just { id: partId, label: if lbl == "" then "Part " <> show (startIndex + idx + 1) else lbl, length: len, width: wid, qty, grain: grainDir, banding: noBanding }
             else
               Nothing
           _, _, _, _ -> Nothing

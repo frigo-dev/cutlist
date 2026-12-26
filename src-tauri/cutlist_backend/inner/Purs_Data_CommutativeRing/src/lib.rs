@@ -71,7 +71,6 @@ pub fn Data_CommutativeRing_commutativeRingFn(mut purs_local_0: perceus_ptr::Per
 }
 }
 
-#[inline]
 pub fn Data_CommutativeRing_commutativeRingRecord(mut purs_local_0: crate::UnknownType, mut purs_local_1: perceus_ptr::PerceusPtr<crate::CommutativeRingRecord>) -> perceus_ptr::PerceusPtr<crate::CommutativeRing> {
 {
     let mut purs_local_2 = ((purs_local_1).RingRecord0).invoke(purust_core::Value::Unit);

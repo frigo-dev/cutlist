@@ -3832,6 +3832,9 @@ const $m$Cutlist_Types = (() => {
   const Imperial = 2 /* Imperial */;
   const Horizontal = 0 /* Horizontal */;
   const Vertical = 1 /* Vertical */;
+  const GrainFree = 0 /* GrainFree */;
+  const GrainLength = 1 /* GrainLength */;
+  const GrainWidth = 2 /* GrainWidth */;
   const EmptyLeaf = (value0) => (value1) => ({ tag: 0 /* EmptyLeaf */, _1: value0, _2: value1 });
   const PlacedLeaf = (value0) => ({ tag: 1 /* PlacedLeaf */, _1: value0 });
   const SplitNode = (value0) => ({ tag: 2 /* SplitNode */, _1: value0 });
@@ -3842,6 +3845,18 @@ const $m$Cutlist_Types = (() => {
     }
     if ($clause0 === 1 /* Vertical */) {
       return "Vertical";
+    }
+    $runtime.fail();
+  } };
+  const showGrainDirection = { show: ($clause0) => {
+    if ($clause0 === 0 /* GrainFree */) {
+      return "free";
+    }
+    if ($clause0 === 1 /* GrainLength */) {
+      return "length";
+    }
+    if ($clause0 === 2 /* GrainWidth */) {
+      return "width";
     }
     $runtime.fail();
   } };
@@ -3861,6 +3876,15 @@ const $m$Cutlist_Types = (() => {
     }
     return $x === 1 /* Vertical */ && $y === 1 /* Vertical */;
   } };
+  const eqGrainDirection = { eq: ($x) => ($y) => {
+    if ($x === 0 /* GrainFree */) {
+      return $y === 0 /* GrainFree */;
+    }
+    if ($x === 1 /* GrainLength */) {
+      return $y === 1 /* GrainLength */;
+    }
+    return $x === 2 /* GrainWidth */ && $y === 2 /* GrainWidth */;
+  } };
   const eqStrategyId = { eq: ($x) => ($y) => $x._1 === $y._1 };
   const noBanding = { top: false, bottom: false, left: false, right: false };
   const allBanding = { top: true, bottom: true, left: true, right: true };
@@ -3879,7 +3903,7 @@ const $m$Cutlist_Types = (() => {
     }
     return p.banding;
   };
-  return { Metric: Metric, Centimeters: Centimeters, Imperial: Imperial, Horizontal: Horizontal, Vertical: Vertical, EmptyLeaf: EmptyLeaf, PlacedLeaf: PlacedLeaf, SplitNode: SplitNode, StrategyId: StrategyId, showCutOrientation: showCutOrientation, showStrategyId: showStrategyId, eqUnitSystem: eqUnitSystem, eqCutOrientation: eqCutOrientation, eqStrategyId: eqStrategyId, noBanding: noBanding, allBanding: allBanding, rectArea: rectArea, defaultSettings: defaultSettings, mmToDim: mmToDim, dimToMm: dimToMm, cmToDim: cmToDim, dimToCm: dimToCm, inToDim: inToDim, dimToIn: dimToIn, bandingLengthForPart: bandingLengthForPart, effectiveBanding: effectiveBanding };
+  return { Metric: Metric, Centimeters: Centimeters, Imperial: Imperial, Horizontal: Horizontal, Vertical: Vertical, GrainFree: GrainFree, GrainLength: GrainLength, GrainWidth: GrainWidth, EmptyLeaf: EmptyLeaf, PlacedLeaf: PlacedLeaf, SplitNode: SplitNode, StrategyId: StrategyId, showCutOrientation: showCutOrientation, showGrainDirection: showGrainDirection, showStrategyId: showStrategyId, eqUnitSystem: eqUnitSystem, eqCutOrientation: eqCutOrientation, eqGrainDirection: eqGrainDirection, eqStrategyId: eqStrategyId, noBanding: noBanding, allBanding: allBanding, rectArea: rectArea, defaultSettings: defaultSettings, mmToDim: mmToDim, dimToMm: dimToMm, cmToDim: cmToDim, dimToCm: dimToCm, inToDim: inToDim, dimToIn: dimToIn, bandingLengthForPart: bandingLengthForPart, effectiveBanding: effectiveBanding };
 })();
 
 const $m$Data_Functor_App = (() => {
@@ -9504,7 +9528,7 @@ const $m$Cutlist_Export = (() => {
         const $1 = $m$Cutlist_Format.parseDim$u(unit, cols[1]);
         if ($1 !== $m$Data_Maybe.Nothing) {
           if ($0._1 > 0 && $1._1 > 0) {
-            return { _1: { id: partId, label: "Part " + ((startIndex + idx | 0) + 1 | 0), length: $0._1, width: $1._1, qty: 1, canRotate: true, banding: $m$Cutlist_Types.noBanding } };
+            return { _1: { id: partId, label: "Part " + ((startIndex + idx | 0) + 1 | 0), length: $0._1, width: $1._1, qty: 1, grain: $m$Cutlist_Types.GrainFree, banding: $m$Cutlist_Types.noBanding } };
           }
           return $m$Data_Maybe.Nothing;
         }
@@ -9517,14 +9541,14 @@ const $m$Cutlist_Export = (() => {
       const $1 = $m$Cutlist_Format.parseDim$u(unit, cols[1]);
       const $2 = $m$Data_Int.fromString(cols[2]);
       if ($0 !== $m$Data_Maybe.Nothing && ($1 !== $m$Data_Maybe.Nothing && ($2 !== $m$Data_Maybe.Nothing && ($0._1 > 0 && ($1._1 > 0 && $2._1 > 0))))) {
-        return { _1: { id: partId, label: "Part " + ((startIndex + idx | 0) + 1 | 0), length: $0._1, width: $1._1, qty: $2._1, canRotate: true, banding: $m$Cutlist_Types.noBanding } };
+        return { _1: { id: partId, label: "Part " + ((startIndex + idx | 0) + 1 | 0), length: $0._1, width: $1._1, qty: $2._1, grain: $m$Cutlist_Types.GrainFree, banding: $m$Cutlist_Types.noBanding } };
       }
       const $3 = $m$Cutlist_Format.parseDim$u(unit, cols[1]);
       if ($3 !== $m$Data_Maybe.Nothing) {
         const $4 = $m$Cutlist_Format.parseDim$u(unit, cols[2]);
         if ($4 !== $m$Data_Maybe.Nothing) {
           if ($3._1 > 0 && $4._1 > 0) {
-            return { _1: { id: partId, label: cols[0] === "" ? "Part " + ((startIndex + idx | 0) + 1 | 0) : cols[0], length: $3._1, width: $4._1, qty: 1, canRotate: true, banding: $m$Cutlist_Types.noBanding } };
+            return { _1: { id: partId, label: cols[0] === "" ? "Part " + ((startIndex + idx | 0) + 1 | 0) : cols[0], length: $3._1, width: $4._1, qty: 1, grain: $m$Cutlist_Types.GrainFree, banding: $m$Cutlist_Types.noBanding } };
           }
           return $m$Data_Maybe.Nothing;
         }
@@ -9544,40 +9568,58 @@ const $m$Cutlist_Export = (() => {
           const $6 = $m$Data_Int.fromString($3._1);
           const $7 = $6 === $m$Data_Maybe.Nothing ? 1 : $6._1;
           if (1 < $7) {
-            const rotFlag = (() => {
+            const grainDir = (() => {
               if (4 < cols.length) {
                 const low = cols[4].toLowerCase();
-                return !(low === "false" || (low === "no" || (low === "non" || (low === "0" || low === "lock"))));
+                if (low === "w" || (low === "width" || (low === "larg" || low === "largeur"))) {
+                  return $m$Cutlist_Types.GrainWidth;
+                }
+                if (low === "l" || (low === "length" || (low === "long" || (low === "longueur" || (low === "false" || (low === "no" || (low === "non" || (low === "0" || low === "lock")))))))) {
+                  return $m$Cutlist_Types.GrainLength;
+                }
+                return $m$Cutlist_Types.GrainFree;
               }
-              return true;
+              return $m$Cutlist_Types.GrainFree;
             })();
             if ($4._1 > 0 && $5._1 > 0) {
-              return { _1: { id: partId, label: $0._1 === "" ? "Part " + ((startIndex + idx | 0) + 1 | 0) : $0._1, length: $4._1, width: $5._1, qty: $7, canRotate: rotFlag, banding: $m$Cutlist_Types.noBanding } };
+              return { _1: { id: partId, label: $0._1 === "" ? "Part " + ((startIndex + idx | 0) + 1 | 0) : $0._1, length: $4._1, width: $5._1, qty: $7, grain: grainDir, banding: $m$Cutlist_Types.noBanding } };
             }
             return $m$Data_Maybe.Nothing;
           }
           if (1 === $7) {
-            const rotFlag = (() => {
+            const grainDir = (() => {
               if (4 < cols.length) {
                 const low = cols[4].toLowerCase();
-                return !(low === "false" || (low === "no" || (low === "non" || (low === "0" || low === "lock"))));
+                if (low === "w" || (low === "width" || (low === "larg" || low === "largeur"))) {
+                  return $m$Cutlist_Types.GrainWidth;
+                }
+                if (low === "l" || (low === "length" || (low === "long" || (low === "longueur" || (low === "false" || (low === "no" || (low === "non" || (low === "0" || low === "lock")))))))) {
+                  return $m$Cutlist_Types.GrainLength;
+                }
+                return $m$Cutlist_Types.GrainFree;
               }
-              return true;
+              return $m$Cutlist_Types.GrainFree;
             })();
             if ($4._1 > 0 && $5._1 > 0) {
-              return { _1: { id: partId, label: $0._1 === "" ? "Part " + ((startIndex + idx | 0) + 1 | 0) : $0._1, length: $4._1, width: $5._1, qty: 1, canRotate: rotFlag, banding: $m$Cutlist_Types.noBanding } };
+              return { _1: { id: partId, label: $0._1 === "" ? "Part " + ((startIndex + idx | 0) + 1 | 0) : $0._1, length: $4._1, width: $5._1, qty: 1, grain: grainDir, banding: $m$Cutlist_Types.noBanding } };
             }
             return $m$Data_Maybe.Nothing;
           }
-          const rotFlag = (() => {
+          const grainDir = (() => {
             if (4 < cols.length) {
               const low = cols[4].toLowerCase();
-              return !(low === "false" || (low === "no" || (low === "non" || (low === "0" || low === "lock"))));
+              if (low === "w" || (low === "width" || (low === "larg" || low === "largeur"))) {
+                return $m$Cutlist_Types.GrainWidth;
+              }
+              if (low === "l" || (low === "length" || (low === "long" || (low === "longueur" || (low === "false" || (low === "no" || (low === "non" || (low === "0" || low === "lock")))))))) {
+                return $m$Cutlist_Types.GrainLength;
+              }
+              return $m$Cutlist_Types.GrainFree;
             }
-            return true;
+            return $m$Cutlist_Types.GrainFree;
           })();
           if ($4._1 > 0 && $5._1 > 0) {
-            return { _1: { id: partId, label: $0._1 === "" ? "Part " + ((startIndex + idx | 0) + 1 | 0) : $0._1, length: $4._1, width: $5._1, qty: 1, canRotate: rotFlag, banding: $m$Cutlist_Types.noBanding } };
+            return { _1: { id: partId, label: $0._1 === "" ? "Part " + ((startIndex + idx | 0) + 1 | 0) : $0._1, length: $4._1, width: $5._1, qty: 1, grain: grainDir, banding: $m$Cutlist_Types.noBanding } };
           }
           return $m$Data_Maybe.Nothing;
         }
@@ -9613,10 +9655,2162 @@ const $m$Cutlist_Export = (() => {
   return { fmtNum: fmtNum, dxfLine: dxfLine, dxfRect: dxfRect, dxfText: dxfText, exportSheetDxf: exportSheetDxf, stripQuotes: stripQuotes, parseLine: parseLine, parsePartsCsv: parsePartsCsv, dxfLine$u: dxfLine$u, dxfRect$u: dxfRect$u, dxfText$u: dxfText$u, exportSheetDxf$u: exportSheetDxf$u, parseLine$u: parseLine$u, parsePartsCsv$u: parsePartsCsv$u };
 })();
 
+const $m$Cutlist_Solver1D = (() => {
+  const sanitizeSettings1D = (s) => ({ kerf: (() => {
+    const $0 = s.kerf;
+    if (0 < $0) {
+      return s.kerf;
+    }
+    if (0 === $0) {
+      return 0;
+    }
+    return 0;
+  })(), trim: (() => {
+    const $0 = s.trim;
+    if (0 < $0) {
+      return s.trim;
+    }
+    if (0 === $0) {
+      return 0;
+    }
+    return 0;
+  })(), trimOffcuts: s.trimOffcuts, minOffcutDim: (() => {
+    const $0 = s.minOffcutDim;
+    if (1 < $0) {
+      return s.minOffcutDim;
+    }
+    if (1 === $0) {
+      return 1;
+    }
+    return 1;
+  })() });
+  const expandParts1D = (specs) => {
+    const $xs = $m$Control_Bind.arrayBind(specs)((p) => {
+      if (p.qty <= 0 || p.length <= 0) {
+        return [];
+      }
+      const $rs = 1;
+      const $re = p.qty;
+      const $rstep = $rs > $re ? -1 : 1;
+      const $len = ($rstep * ($re - $rs) | 0) + 1 | 0;
+      let $rv = $rs;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const idx = $rv;
+        $res[$i] = { partId: p.id, instanceIndex: idx, label: p.label, length: p.length };
+        $rv = $rv + $rstep | 0;
+      }
+      return $res;
+    });
+    if ($xs.length < 2) {
+      return $xs;
+    }
+    const $cmpFn = ($sa, $sb) => {
+      const a = $sa;
+      const b = $sb;
+      const $sc = (() => {
+        const $0 = b.length;
+        const $1 = a.length;
+        if ($0 < $1) {
+          return $m$Data_Ordering.LT;
+        }
+        if ($0 === $1) {
+          const $2 = a.partId;
+          const $3 = b.partId;
+          if ($2 < $3) {
+            return $m$Data_Ordering.LT;
+          }
+          if ($2 === $3) {
+            return $m$Data_Ordering.EQ;
+          }
+          return $m$Data_Ordering.GT;
+        }
+        return $m$Data_Ordering.GT;
+      })();
+      return $sc === 0 ? -1 : $sc === 2 ? 0 : 1;
+    };
+    if ($xs.includes(undefined)) {
+      return $xs.map(($sv) => [$sv]).sort(($sa1, $sb1) => $cmpFn($sa1[0], $sb1[0])).map(($sv1) => $sv1[0]);
+    }
+    return $xs.slice().sort($cmpFn);
+  };
+  const pickBetter1D$u = (a, b) => {
+    if (b.metrics.totalPartsUnplaced < a.metrics.totalPartsUnplaced) {
+      return b;
+    }
+    if (a.metrics.totalPartsUnplaced < b.metrics.totalPartsUnplaced) {
+      return a;
+    }
+    if (b.metrics.barsUsed < a.metrics.barsUsed) {
+      return b;
+    }
+    if (a.metrics.barsUsed < b.metrics.barsUsed) {
+      return a;
+    }
+    if (b.metrics.totalCost + 0.001 < a.metrics.totalCost) {
+      return b;
+    }
+    if (a.metrics.totalCost + 0.001 < b.metrics.totalCost) {
+      return a;
+    }
+    if (b.metrics.freshBarsUsed < a.metrics.freshBarsUsed) {
+      return b;
+    }
+    if (a.metrics.freshBarsUsed < b.metrics.freshBarsUsed) {
+      return a;
+    }
+    if (b.metrics.totalReusableOffcutMm > a.metrics.totalReusableOffcutMm + 1.0) {
+      return b;
+    }
+    if (a.metrics.totalReusableOffcutMm > b.metrics.totalReusableOffcutMm + 1.0) {
+      return a;
+    }
+    if (b.metrics.overallEfficiencyPct > a.metrics.overallEfficiencyPct) {
+      return b;
+    }
+    return a;
+  };
+  const pickBetter1D = ($a0) => ($a1) => pickBetter1D$u($a0, $a1);
+  const addPartToBar$u = (kerf, bar, p) => ({ parts: $m$Data_$$Array.snoc$u(bar.parts, p), stock: bar.stock, trim: bar.trim, usable: bar.usable, usedWithKerf: bar.parts.length === 0 ? p.length : (bar.usedWithKerf + kerf | 0) + p.length | 0 });
+  const addPartToBar = ($a0) => ($a1) => ($a2) => addPartToBar$u($a0, $a1, $a2);
+  const computeMetrics1D$u = (rawParts, bars, unplaced) => {
+    const barsUsed = bars.length;
+    const offcutsUsed = (() => {
+      const $arr = bars;
+      const $len = $arr.length;
+      const $res = [];
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const $fe = $arr[$i];
+        const $w0 = $fe;
+        if ($w0.isOffcut) {
+          $res.push($fe);
+        }
+      }
+      return $res;
+    })().length;
+    const $arr$i0 = bars;
+    const $len$i0 = $arr$i0.length;
+    let $acc$i0 = 0;
+    for (let $i = 0; $i < $len$i0; $i = $i + 1) {
+      const acc$1 = $acc$i0;
+      const b = $arr$i0[$i];
+      $acc$i0 = acc$1 + b.length | 0;
+    }
+    const totalStockMm = $acc$i0 / 10.0;
+    const $arr$i1 = bars;
+    const $len$i1 = $arr$i1.length;
+    let $acc$i1 = 0;
+    for (let $i = 0; $i < $len$i1; $i = $i + 1) {
+      const acc$1 = $acc$i1;
+      const b = $arr$i1[$i];
+      $acc$i1 = acc$1 + (() => {
+        const $arr1 = b.parts;
+        const $len1 = $arr1.length;
+        let $acc2 = 0;
+        for (let $i1 = 0; $i1 < $len1; $i1 = $i1 + 1) {
+          const s = $acc2;
+          const p = $arr1[$i1];
+          $acc2 = s + p.length | 0;
+        }
+        return $acc2;
+      })() | 0;
+    }
+    const totalUsedMm = $acc$i1 / 10.0;
+    return { barsUsed, freshBarsUsed: barsUsed - offcutsUsed | 0, offcutsUsed, totalPartsRequested: (() => {
+      const $arr = rawParts;
+      const $len = $arr.length;
+      let $acc = 0;
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const acc$1 = $acc;
+        const p = $arr[$i];
+        const $0 = p.qty;
+        if (0 < $0) {
+          $acc = acc$1 + p.qty | 0;
+        } else if (0 === $0) {
+          $acc = acc$1 + 0 | 0;
+        } else {
+          $acc = acc$1 + 0 | 0;
+        }
+      }
+      return $acc;
+    })(), totalPartsPlaced: (() => {
+      const $arr = bars;
+      const $len = $arr.length;
+      let $acc = 0;
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const acc$1 = $acc;
+        const b = $arr[$i];
+        $acc = acc$1 + b.parts.length | 0;
+      }
+      return $acc;
+    })(), totalPartsUnplaced: (() => {
+      const $arr = unplaced;
+      const $len = $arr.length;
+      let $acc = 0;
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const acc$1 = $acc;
+        const u = $arr[$i];
+        $acc = acc$1 + u.qty | 0;
+      }
+      return $acc;
+    })(), totalStockLengthMm: totalStockMm, totalUsedLengthMm: totalUsedMm, totalWasteLengthMm: (() => {
+      const $0 = totalStockMm - totalUsedMm;
+      if (0.0 < $0) {
+        return $0;
+      }
+      if (0.0 === $0) {
+        return 0.0;
+      }
+      return 0.0;
+    })(), totalReusableOffcutMm: (() => {
+      const $arr = bars;
+      const $len = $arr.length;
+      let $acc = 0;
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const acc$1 = $acc;
+        const b = $arr[$i];
+        if (b.reusable) {
+          $acc = acc$1 + b.leftover | 0;
+        } else {
+          $acc = acc$1 + 0 | 0;
+        }
+      }
+      return $acc;
+    })() / 10.0, overallEfficiencyPct: totalStockMm <= 0.0 ? 0.0 : totalUsedMm / totalStockMm * 100.0, totalCutCount: (() => {
+      const $arr = bars;
+      const $len = $arr.length;
+      let $acc = 0;
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const acc$1 = $acc;
+        const b = $arr[$i];
+        $acc = acc$1 + b.cuts.length | 0;
+      }
+      return $acc;
+    })(), totalCost: (() => {
+      const $arr = bars;
+      const $len = $arr.length;
+      let $acc = 0.0;
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const $w0 = $arr[$i];
+        $acc = $m$Data_Semiring.numAdd($acc)($w0.cost);
+      }
+      return $acc;
+    })() };
+  };
+  const computeMetrics1D = ($a0) => ($a1) => ($a2) => computeMetrics1D$u($a0, $a1, $a2);
+  const finalizeBar1D$u = (settings, idx, bar) => {
+    const $arr$i2 = bar.parts;
+    const $len$i2 = $arr$i2.length;
+    let $acc$i1 = { cursor: bar.trim, placed: [], cuts: [], cutSeq: 1 };
+    for (let $i = 0; $i < $len$i2; $i = $i + 1) {
+      const acc$1 = $acc$i1;
+      const _arg3 = { _1: $i, _2: $arr$i2[$i] };
+      const $0 = _arg3._2;
+      const placed = { partId: $0.partId, instanceIndex: $0.instanceIndex, label: $0.label, start: acc$1.cursor, length: $0.length };
+      const endPos = acc$1.cursor + $0.length | 0;
+      const isLast = _arg3._1 === (bar.parts.length - 1 | 0);
+      if (isLast) {
+        $acc$i1 = { cursor: endPos, cutSeq: acc$1.cutSeq, cuts: acc$1.cuts, placed: (() => {
+          const $1 = acc$1.placed;
+          const result = $1.slice();
+          result.push(placed);
+          return result;
+        })() };
+      } else if (!isLast) {
+        $acc$i1 = { cursor: endPos + settings.kerf | 0, placed: (() => {
+          const $1 = acc$1.placed;
+          const result = $1.slice();
+          result.push(placed);
+          return result;
+        })(), cuts: (() => {
+          const $1 = acc$1.cuts;
+          const result = $1.slice();
+          result.push({ index: 0, seqNum: acc$1.cutSeq, position: endPos, measure: $0.length, label: $0.label, isTrim: false });
+          return result;
+        })(), cutSeq: acc$1.cutSeq + 1 | 0 };
+      } else {
+        $runtime.fail();
+      }
+    }
+    const placedRes = $acc$i1;
+    const $0 = (bar.stock.length - bar.trim | 0) - placedRes.cursor | 0;
+    const $1 = 0 < $0 ? $m$Data_Ordering.LT : 0 === $0 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+    const remAfterLast = (() => {
+      if ($1 === 0 /* LT */) {
+        return $0;
+      }
+      if ($1 === 2 /* EQ */) {
+        return 0;
+      }
+      if ($1 === 1 /* GT */) {
+        return 0;
+      }
+      $runtime.fail();
+    })();
+    if (bar.parts.length === 0) {
+      const $arr$i0 = placedRes.placed;
+      const $len$i0 = $arr$i0.length;
+      let $acc = 0;
+      for (let $i = 0; $i < $len$i0; $i = $i + 1) {
+        const acc$1 = $acc;
+        const p = $arr$i0[$i];
+        $acc = acc$1 + p.length | 0;
+      }
+      const usedLen = $acc;
+      return { barIndex: idx + 1 | 0, stockId: bar.stock.id, stockLabel: bar.stock.label, length: bar.stock.length, trim: bar.trim, cost: bar.stock.cost, isOffcut: bar.stock.isOffcut, parts: placedRes.placed, cuts: (() => {
+        const $arr = (bar.trim > 0 ? [{ index: 0, seqNum: 1, position: bar.trim, measure: bar.trim, label: "Trim start", isTrim: true }, { index: 0, seqNum: 2, position: bar.stock.length - bar.trim | 0, measure: bar.trim, label: "Trim end", isTrim: true }] : []).concat([]);
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const i$1 = $i;
+          const c = $arr[$i];
+          $res[$i] = { index: i$1 + 1 | 0, isTrim: c.isTrim, label: c.label, measure: c.measure, position: c.position, seqNum: c.seqNum };
+        }
+        return $res;
+      })(), leftover: bar.usable, reusable: bar.usable >= settings.minOffcutDim, efficiencyPct: bar.stock.length <= 0 ? 0.0 : usedLen / bar.stock.length * 100.0 };
+    }
+    if (remAfterLast > 0) {
+      const $2 = placedRes.cuts;
+      const $3 = { index: 0, seqNum: placedRes.cutSeq, position: placedRes.cursor, measure: (() => {
+        const $3 = placedRes.placed.length - 1 | 0;
+        if ($3 >= 0 && $3 < placedRes.placed.length) {
+          return placedRes.placed[$3].length;
+        }
+        return 0;
+      })(), label: (() => {
+        const $3 = placedRes.placed.length - 1 | 0;
+        if ($3 >= 0 && $3 < placedRes.placed.length) {
+          return placedRes.placed[$3].label;
+        }
+        return "";
+      })(), isTrim: false };
+      const $4 = remAfterLast - settings.kerf | 0;
+      if (0 < $4) {
+        const $arr$i0 = placedRes.placed;
+        const $len$i0 = $arr$i0.length;
+        let $acc = 0;
+        for (let $i = 0; $i < $len$i0; $i = $i + 1) {
+          const acc$1 = $acc;
+          const p = $arr$i0[$i];
+          $acc = acc$1 + p.length | 0;
+        }
+        const usedLen = $acc;
+        return { barIndex: idx + 1 | 0, stockId: bar.stock.id, stockLabel: bar.stock.label, length: bar.stock.length, trim: bar.trim, cost: bar.stock.cost, isOffcut: bar.stock.isOffcut, parts: placedRes.placed, cuts: (() => {
+          const $arr = (bar.trim > 0 ? [{ index: 0, seqNum: 1, position: bar.trim, measure: bar.trim, label: "Trim start", isTrim: true }, { index: 0, seqNum: 2, position: bar.stock.length - bar.trim | 0, measure: bar.trim, label: "Trim end", isTrim: true }] : []).concat((() => {
+            const result = $2.slice();
+            result.push($3);
+            return result;
+          })());
+          const $len = $arr.length;
+          const $res = new Array($len);
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            const i$1 = $i;
+            const c = $arr[$i];
+            $res[$i] = { index: i$1 + 1 | 0, isTrim: c.isTrim, label: c.label, measure: c.measure, position: c.position, seqNum: c.seqNum };
+          }
+          return $res;
+        })(), leftover: $4, reusable: $4 >= settings.minOffcutDim, efficiencyPct: bar.stock.length <= 0 ? 0.0 : usedLen / bar.stock.length * 100.0 };
+      }
+      if (0 === $4) {
+        const $arr$i0 = placedRes.placed;
+        const $len$i0 = $arr$i0.length;
+        let $acc = 0;
+        for (let $i = 0; $i < $len$i0; $i = $i + 1) {
+          const acc$1 = $acc;
+          const p = $arr$i0[$i];
+          $acc = acc$1 + p.length | 0;
+        }
+        const usedLen = $acc;
+        return { barIndex: idx + 1 | 0, stockId: bar.stock.id, stockLabel: bar.stock.label, length: bar.stock.length, trim: bar.trim, cost: bar.stock.cost, isOffcut: bar.stock.isOffcut, parts: placedRes.placed, cuts: (() => {
+          const $arr = (bar.trim > 0 ? [{ index: 0, seqNum: 1, position: bar.trim, measure: bar.trim, label: "Trim start", isTrim: true }, { index: 0, seqNum: 2, position: bar.stock.length - bar.trim | 0, measure: bar.trim, label: "Trim end", isTrim: true }] : []).concat((() => {
+            const result = $2.slice();
+            result.push($3);
+            return result;
+          })());
+          const $len = $arr.length;
+          const $res = new Array($len);
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            const i$1 = $i;
+            const c = $arr[$i];
+            $res[$i] = { index: i$1 + 1 | 0, isTrim: c.isTrim, label: c.label, measure: c.measure, position: c.position, seqNum: c.seqNum };
+          }
+          return $res;
+        })(), leftover: 0, reusable: 0 >= settings.minOffcutDim, efficiencyPct: bar.stock.length <= 0 ? 0.0 : usedLen / bar.stock.length * 100.0 };
+      }
+      const $arr$i1 = placedRes.placed;
+      const $len$i1 = $arr$i1.length;
+      let $acc$i0 = 0;
+      for (let $i = 0; $i < $len$i1; $i = $i + 1) {
+        const acc$1 = $acc$i0;
+        const p = $arr$i1[$i];
+        $acc$i0 = acc$1 + p.length | 0;
+      }
+      const usedLen = $acc$i0;
+      return { barIndex: idx + 1 | 0, stockId: bar.stock.id, stockLabel: bar.stock.label, length: bar.stock.length, trim: bar.trim, cost: bar.stock.cost, isOffcut: bar.stock.isOffcut, parts: placedRes.placed, cuts: (() => {
+        const $arr = (bar.trim > 0 ? [{ index: 0, seqNum: 1, position: bar.trim, measure: bar.trim, label: "Trim start", isTrim: true }, { index: 0, seqNum: 2, position: bar.stock.length - bar.trim | 0, measure: bar.trim, label: "Trim end", isTrim: true }] : []).concat((() => {
+          const result = $2.slice();
+          result.push($3);
+          return result;
+        })());
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const i$1 = $i;
+          const c = $arr[$i];
+          $res[$i] = { index: i$1 + 1 | 0, isTrim: c.isTrim, label: c.label, measure: c.measure, position: c.position, seqNum: c.seqNum };
+        }
+        return $res;
+      })(), leftover: 0, reusable: 0 >= settings.minOffcutDim, efficiencyPct: bar.stock.length <= 0 ? 0.0 : usedLen / bar.stock.length * 100.0 };
+    }
+    const $arr$i3 = placedRes.placed;
+    const $len$i3 = $arr$i3.length;
+    let $acc$i2 = 0;
+    for (let $i = 0; $i < $len$i3; $i = $i + 1) {
+      const acc$1 = $acc$i2;
+      const p = $arr$i3[$i];
+      $acc$i2 = acc$1 + p.length | 0;
+    }
+    const usedLen = $acc$i2;
+    return { barIndex: idx + 1 | 0, stockId: bar.stock.id, stockLabel: bar.stock.label, length: bar.stock.length, trim: bar.trim, cost: bar.stock.cost, isOffcut: bar.stock.isOffcut, parts: placedRes.placed, cuts: (() => {
+      const $arr = (bar.trim > 0 ? [{ index: 0, seqNum: 1, position: bar.trim, measure: bar.trim, label: "Trim start", isTrim: true }, { index: 0, seqNum: 2, position: bar.stock.length - bar.trim | 0, measure: bar.trim, label: "Trim end", isTrim: true }] : []).concat(placedRes.cuts);
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const i$1 = $i;
+        const c = $arr[$i];
+        $res[$i] = { index: i$1 + 1 | 0, isTrim: c.isTrim, label: c.label, measure: c.measure, position: c.position, seqNum: c.seqNum };
+      }
+      return $res;
+    })(), leftover: 0, reusable: 0 >= settings.minOffcutDim, efficiencyPct: bar.stock.length <= 0 ? 0.0 : usedLen / bar.stock.length * 100.0 };
+  };
+  const finalizeBar1D = ($a0) => ($a1) => ($a2) => finalizeBar1D$u($a0, $a1, $a2);
+  const groupUnplaced1D = /*#__PURE__*/ $m$Data_Foldable.foldlArray((acc) => (item) => {
+    const $0 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (u) => u.partId === item.part.partId && u.reason === item.reason, acc);
+    if ($0 === $m$Data_Maybe.Nothing) {
+      const result = acc.slice();
+      result.push({ partId: item.part.partId, label: item.part.label, length: item.part.length, qty: 1, reason: item.reason });
+      return result;
+    }
+    if ($0._1 >= 0 && $0._1 < acc.length) {
+      const $1 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, $0._1, (() => {
+        const $1 = acc[$0._1];
+        return { label: $1.label, length: $1.length, partId: $1.partId, qty: $1.qty + 1 | 0, reason: $1.reason };
+      })(), acc);
+      if ($1 === $m$Data_Maybe.Nothing) {
+        return acc;
+      }
+      return $1._1;
+    }
+    return acc;
+  })([]);
+  const buildPlan1D$u = (strategy, settings, rawParts, openBars, rawUnplaced) => {
+    const $mwif = finalizeBar1D(settings);
+    const $arr = openBars;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = $mwif($i)($arr[$i]);
+    }
+    const bars = $res;
+    const unplaced = groupUnplaced1D(rawUnplaced);
+    return { strategy, settings, bars, unplaced, metrics: computeMetrics1D$u(rawParts, bars, unplaced) };
+  };
+  const buildPlan1D = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => buildPlan1D$u($a0, $a1, $a2, $a3, $a4);
+  const diagnoseUnplaced1D$u = (settings, trackers, len) => {
+    if (trackers.length === 0) {
+      return "No stock bars configured";
+    }
+    if (!(() => {
+      const $arr = trackers;
+      const $len1 = $arr.length;
+      for (let $i = 0; $i < $len1; $i = $i + 1) {
+        const tr = $arr[$i];
+        if (tr.remaining === $m$Data_Maybe.Nothing ? true : tr.remaining._1 > 0) {
+          return true;
+        }
+      }
+      return false;
+    })()) {
+      return "Stock bar quantity exhausted";
+    }
+    const anyFitsIgnoringQty = (() => {
+      const $arr = trackers;
+      const $len1 = $arr.length;
+      for (let $i = 0; $i < $len1; $i = $i + 1) {
+        const tr = $arr[$i];
+        if (tr.stock.isOffcut && !settings.trimOffcuts ? len <= (tr.stock.length - Math.imul(2, 0) | 0) : len <= (tr.stock.length - Math.imul(2, settings.trim) | 0)) {
+          return true;
+        }
+      }
+      return false;
+    })();
+    if (anyFitsIgnoringQty) {
+      return "Stock bar quantity exhausted";
+    }
+    if (!anyFitsIgnoringQty) {
+      return "Exceeds usable length of all available stock bars";
+    }
+    $runtime.fail();
+  };
+  const diagnoseUnplaced1D = ($a0) => ($a1) => ($a2) => diagnoseUnplaced1D$u($a0, $a1, $a2);
+  const findBestSubset$u = (kerf, cap, candidates) => {
+    const go = (go$a0$copy, go$a1$copy, go$a2$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy, go$a2 = go$a2$copy;
+      while (true) {
+        const i = go$a0, acc = go$a1, arr = go$a2;
+        if (i < 0) {
+          return arr;
+        }
+        if (i >= 0 && i < candidates.length) {
+          const acc$p = (acc + candidates[i].length | 0) + kerf | 0;
+          go$a0 = i - 1 | 0;
+          go$a1 = acc$p;
+          go$a2 = [acc$p].concat(arr);
+          continue;
+        }
+        const acc$p = acc + 0 | 0;
+        go$a0 = i - 1 | 0;
+        go$a1 = acc$p;
+        go$a2 = [acc$p].concat(arr);
+      }
+    };
+    const suffixSums = go(candidates.length - 1 | 0, 0, [0]);
+    const skipSameLength = (skipSameLength$a0$copy, skipSameLength$a1$copy) => {
+      let skipSameLength$a0 = skipSameLength$a0$copy, skipSameLength$a1 = skipSameLength$a1$copy;
+      while (true) {
+        const i = skipSameLength$a0, len = skipSameLength$a1;
+        if (i >= 0 && i < candidates.length && candidates[i].length === len) {
+          skipSameLength$a0 = i + 1 | 0;
+          skipSameLength$a1 = len;
+          continue;
+        }
+        return i;
+      }
+    };
+    const dfs$u = (idx, curUsed, curIdx, best) => {
+      if (best.nodes >= 400) {
+        return best;
+      }
+      if (curUsed === cap) {
+        return { used: curUsed, indices: curIdx, nodes: best.nodes + 1 | 0 };
+      }
+      if (idx >= candidates.length) {
+        if (curUsed > best.used) {
+          return { used: curUsed, indices: curIdx, nodes: best.nodes + 1 | 0 };
+        }
+        return { indices: best.indices, nodes: best.nodes + 1 | 0, used: best.used };
+      }
+      if (idx >= 0 && idx < suffixSums.length ? (curUsed + suffixSums[idx] | 0) <= best.used : (curUsed + 0 | 0) <= best.used) {
+        return { indices: best.indices, nodes: best.nodes + 1 | 0, used: best.used };
+      }
+      const best0 = { indices: best.indices, nodes: best.nodes + 1 | 0, used: best.used };
+      if (idx >= 0 && idx < candidates.length) {
+        const $0 = candidates[idx];
+        const cost = $0.length + kerf | 0;
+        const best1 = (() => {
+          if ((curUsed + cost | 0) <= cap) {
+            const u$p = curUsed + cost | 0;
+            const idx$p = $m$Data_$$Array.snoc$u(curIdx, idx);
+            return dfs$u(idx + 1 | 0, u$p, idx$p, u$p > best0.used ? { used: u$p, indices: idx$p, nodes: best0.nodes } : best0);
+          }
+          return best0;
+        })();
+        const nextDiff = skipSameLength(idx + 1 | 0, $0.length);
+        if (best1.used === cap || best1.nodes >= 400) {
+          return best1;
+        }
+        return dfs$u(nextDiff, curUsed, curIdx, best1);
+      }
+      return best0;
+    };
+    return dfs$u(0, 0, [], { used: 0, indices: [], nodes: 0 }).indices;
+  };
+  const findBestSubset = ($a0) => ($a1) => ($a2) => findBestSubset$u($a0, $a1, $a2);
+  const pickStockBar1D$u = (settings, trackers, len) => {
+    const $arr = trackers;
+    const $len1 = $arr.length;
+    let $acc = $m$Data_Maybe.Nothing;
+    for (let $i = 0; $i < $len1; $i = $i + 1) {
+      const $fe = { _1: $i, _2: $arr[$i] };
+      const _arg89 = $fe;
+      if ((() => {
+        const u = _arg89._2.stock.isOffcut && !settings.trimOffcuts ? _arg89._2.stock.length - Math.imul(2, 0) | 0 : _arg89._2.stock.length - Math.imul(2, settings.trim) | 0;
+        return (_arg89._2.remaining === $m$Data_Maybe.Nothing ? true : _arg89._2.remaining._1 > 0) && (u > 0 && len <= u);
+      })()) {
+        const $clause0 = $acc;
+        const $clause1 = $fe;
+        if ($clause0 === $m$Data_Maybe.Nothing) {
+          $acc = { _1: $clause1 };
+        } else if ($clause0._1._2.stock.isOffcut) {
+          if (!$clause1._2.stock.isOffcut) {
+            $acc = { _1: $clause0._1 };
+          } else if ($clause1._2.stock.isOffcut) {
+            if ($clause1._2.stock.length < $clause0._1._2.stock.length) {
+              $acc = { _1: $clause1 };
+            } else {
+              $acc = { _1: $clause0._1 };
+            }
+          } else {
+            $runtime.fail();
+          }
+        } else if ($clause1._2.stock.isOffcut) {
+          $acc = { _1: $clause1 };
+        } else if ($clause1._2.stock.cost < $clause0._1._2.stock.cost) {
+          $acc = { _1: $clause1 };
+        } else if ($clause0._1._2.stock.cost < $clause1._2.stock.cost) {
+          $acc = { _1: $clause0._1 };
+        } else if ($clause1._2.stock.length > $clause0._1._2.stock.length) {
+          $acc = { _1: $clause1 };
+        } else {
+          $acc = { _1: $clause0._1 };
+        }
+      }
+    }
+    const best = $acc;
+    if (best === $m$Data_Maybe.Nothing) {
+      return $m$Data_Maybe.Nothing;
+    }
+    const t = best._1._2.stock.isOffcut && !settings.trimOffcuts ? 0 : settings.trim;
+    return { _1: { bar: { stock: best._1._2.stock, trim: t, usable: best._1._2.stock.length - Math.imul(2, t) | 0, usedWithKerf: 0, parts: [] }, trackers: (() => {
+      if (best._1._1 >= 0 && best._1._1 < trackers.length) {
+        const $0 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, best._1._1, (() => {
+          const $0 = trackers[best._1._1];
+          return { remaining: $0.remaining !== $m$Data_Maybe.Nothing ? { _1: $0.remaining._1 - 1 | 0 } : $m$Data_Maybe.Nothing, stock: $0.stock };
+        })(), trackers);
+        if ($0 === $m$Data_Maybe.Nothing) {
+          return trackers;
+        }
+        return $0._1;
+      }
+      return trackers;
+    })() } };
+  };
+  const pickStockBar1D = ($a0) => ($a1) => ($a2) => pickStockBar1D$u($a0, $a1, $a2);
+  const runExactFill$u = (settings, stocks, rawParts, insts) => {
+    const loop = (loop$a0$copy, loop$a1$copy, loop$a2$copy, loop$a3$copy) => {
+      let loop$a0 = loop$a0$copy, loop$a1 = loop$a1$copy, loop$a2 = loop$a2$copy, loop$a3 = loop$a3$copy;
+      while (true) {
+        const remaining = loop$a0, trackers = loop$a1, bars = loop$a2, unplaced = loop$a3;
+        const $0 = $m$Data_$$Array.unconsImpl((_unused0) => $m$Data_Maybe.Nothing, (x) => (xs) => ({ _1: { head: x, tail: xs } }), remaining);
+        if ($0 === $m$Data_Maybe.Nothing) {
+          return { bars, unplaced };
+        }
+        const $1 = $0._1.tail;
+        const $2 = pickStockBar1D$u(settings, trackers, $0._1.head.length);
+        if ($2 === $m$Data_Maybe.Nothing) {
+          loop$a0 = $1;
+          loop$a1 = trackers;
+          loop$a2 = bars;
+          const $3 = { part: $0._1.head, reason: diagnoseUnplaced1D$u(settings, trackers, $0._1.head.length) };
+          const result = unplaced.slice();
+          result.push($3);
+          loop$a3 = result;
+          continue;
+        }
+        const pickedIndices = findBestSubset$u(settings.kerf, $2._1.bar.usable - $0._1.head.length | 0, $1);
+        loop$a0 = $m$Control_Bind.arrayBind((() => {
+          const $arr = $1;
+          const $len = $arr.length;
+          const $res = new Array($len);
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            $res[$i] = { _1: $i, _2: $arr[$i] };
+          }
+          return $res;
+        })())((x) => {
+          const $3 = x._1;
+          const $4 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, ($w0) => $w0 === $3, pickedIndices);
+          if ($4 === $m$Data_Maybe.Nothing ? false : true) {
+            return [];
+          }
+          return [x._2];
+        });
+        loop$a1 = $2._1.trackers;
+        loop$a2 = $m$Data_$$Array.snoc$u(bars, (() => {
+          const $fl = addPartToBar(settings.kerf);
+          const $arr = $m$Control_Bind.arrayBind(pickedIndices)((x) => {
+            if (x >= 0 && x < $1.length) {
+              return [$1[x]];
+            }
+            return [];
+          });
+          const $len = $arr.length;
+          let $acc = addPartToBar$u(settings.kerf, $2._1.bar, $0._1.head);
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            $acc = $fl($acc)($arr[$i]);
+          }
+          return $acc;
+        })());
+        loop$a3 = unplaced;
+      }
+    };
+    const res = loop(insts, (() => {
+      const $arr = stocks;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const s = $arr[$i];
+        $res[$i] = { stock: s, remaining: s.qty <= 0 ? $m$Data_Maybe.Nothing : { _1: s.qty } };
+      }
+      return $res;
+    })(), [], []);
+    const openBars = res.bars;
+    const rawUnplaced = res.unplaced;
+    const $mwif = finalizeBar1D(settings);
+    const $arr$i0 = openBars;
+    const $len$i0 = $arr$i0.length;
+    const $res1 = new Array($len$i0);
+    for (let $i = 0; $i < $len$i0; $i = $i + 1) {
+      $res1[$i] = $mwif($i)($arr$i0[$i]);
+    }
+    const bars = $res1;
+    const unplaced = groupUnplaced1D(rawUnplaced);
+    return { strategy: "1D/ExactFill", settings, bars, unplaced, metrics: computeMetrics1D$u(rawParts, bars, unplaced) };
+  };
+  const runExactFill = ($a0) => ($a1) => ($a2) => ($a3) => runExactFill$u($a0, $a1, $a2, $a3);
+  const runGreedy1D$u = (stratName, useBestFit, settings, stocks, rawParts, insts) => {
+    const $arr$i0 = insts;
+    const $len$i0 = $arr$i0.length;
+    let $acc = { bars: [], trackers: (() => {
+      const $arr = stocks;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const s = $arr[$i];
+        $res[$i] = { stock: s, remaining: s.qty <= 0 ? $m$Data_Maybe.Nothing : { _1: s.qty } };
+      }
+      return $res;
+    })(), unplaced: [] };
+    for (let $i = 0; $i < $len$i0; $i = $i + 1) {
+      const st = $acc;
+      const p = $arr$i0[$i];
+      const $arr1$i0 = st.bars;
+      const $len1$i0 = $arr1$i0.length;
+      const $res = [];
+      for (let $i1 = 0; $i1 < $len1$i0; $i1 = $i1 + 1) {
+        const $fe = { _1: $i1, _2: $arr1$i0[$i1] };
+        const _arg12 = $fe;
+        if (_arg12._2.parts.length === 0 ? p.length <= _arg12._2.usable : ((_arg12._2.usedWithKerf + settings.kerf | 0) + p.length | 0) <= _arg12._2.usable) {
+          $res.push($fe);
+        }
+      }
+      const fitting = $res;
+      if (useBestFit) {
+        const $arr1 = fitting;
+        const $len1 = $arr1.length;
+        let $acc1 = $m$Data_Maybe.Nothing;
+        for (let $i1 = 0; $i1 < $len1; $i1 = $i1 + 1) {
+          const acc$2 = $acc1;
+          const _arg31 = $arr1[$i1];
+          if (acc$2 === $m$Data_Maybe.Nothing) {
+            $acc1 = { _1: _arg31 };
+          } else if ((_arg31._2.parts.length === 0 ? _arg31._2.usable - p.length | 0 : _arg31._2.usable - ((_arg31._2.usedWithKerf + settings.kerf | 0) + p.length | 0) | 0) < (acc$2._1._2.parts.length === 0 ? acc$2._1._2.usable - p.length | 0 : acc$2._1._2.usable - ((acc$2._1._2.usedWithKerf + settings.kerf | 0) + p.length | 0) | 0)) {
+            $acc1 = { _1: _arg31 };
+          } else {
+            $acc1 = { _1: acc$2._1 };
+          }
+        }
+        const $0 = $acc1;
+        if ($0 !== $m$Data_Maybe.Nothing) {
+          $acc = { bars: (() => {
+            if ($0._1._1 >= 0 && $0._1._1 < st.bars.length) {
+              const $1 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, $0._1._1, addPartToBar$u(settings.kerf, st.bars[$0._1._1], p), st.bars);
+              if ($1 === $m$Data_Maybe.Nothing) {
+                return st.bars;
+              }
+              return $1._1;
+            }
+            return st.bars;
+          })(), trackers: st.trackers, unplaced: st.unplaced };
+        } else {
+          const $1 = pickStockBar1D$u(settings, st.trackers, p.length);
+          if ($1 === $m$Data_Maybe.Nothing) {
+            $acc = { bars: st.bars, trackers: st.trackers, unplaced: (() => {
+              const $2 = st.unplaced;
+              const $3 = { part: p, reason: diagnoseUnplaced1D$u(settings, st.trackers, p.length) };
+              const result = $2.slice();
+              result.push($3);
+              return result;
+            })() };
+          } else {
+            $acc = { bars: $m$Data_$$Array.snoc$u(st.bars, addPartToBar$u(settings.kerf, $1._1.bar, p)), trackers: $1._1.trackers, unplaced: st.unplaced };
+          }
+        }
+      } else if (0 < fitting.length) {
+        const $0 = fitting[0]._1;
+        $acc = { bars: (() => {
+          if ($0 >= 0 && $0 < st.bars.length) {
+            const $1 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, $0, addPartToBar$u(settings.kerf, st.bars[$0], p), st.bars);
+            if ($1 === $m$Data_Maybe.Nothing) {
+              return st.bars;
+            }
+            return $1._1;
+          }
+          return st.bars;
+        })(), trackers: st.trackers, unplaced: st.unplaced };
+      } else {
+        const $0 = pickStockBar1D$u(settings, st.trackers, p.length);
+        if ($0 === $m$Data_Maybe.Nothing) {
+          $acc = { bars: st.bars, trackers: st.trackers, unplaced: (() => {
+            const $1 = st.unplaced;
+            const $2 = { part: p, reason: diagnoseUnplaced1D$u(settings, st.trackers, p.length) };
+            const result = $1.slice();
+            result.push($2);
+            return result;
+          })() };
+        } else {
+          $acc = { bars: $m$Data_$$Array.snoc$u(st.bars, addPartToBar$u(settings.kerf, $0._1.bar, p)), trackers: $0._1.trackers, unplaced: st.unplaced };
+        }
+      }
+    }
+    const finalSt = $acc;
+    const openBars = finalSt.bars;
+    const rawUnplaced = finalSt.unplaced;
+    const $mwif = finalizeBar1D(settings);
+    const $arr$i1 = openBars;
+    const $len$i1 = $arr$i1.length;
+    const $res$i0 = new Array($len$i1);
+    for (let $i = 0; $i < $len$i1; $i = $i + 1) {
+      $res$i0[$i] = $mwif($i)($arr$i1[$i]);
+    }
+    const bars = $res$i0;
+    const unplaced = groupUnplaced1D(rawUnplaced);
+    return { strategy: stratName, settings, bars, unplaced, metrics: computeMetrics1D$u(rawParts, bars, unplaced) };
+  };
+  const runGreedy1D = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => runGreedy1D$u($a0, $a1, $a2, $a3, $a4, $a5);
+  const solve1D$u = (rawSettings, rawStocks, rawParts) => {
+    const settings = sanitizeSettings1D(rawSettings);
+    const $arr = rawStocks;
+    const $len = $arr.length;
+    const $res = [];
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      const $fe = $arr[$i];
+      const s = $fe;
+      if (s.length > 0) {
+        $res.push($fe);
+      }
+    }
+    const validStocks = $res;
+    const insts = expandParts1D(rawParts);
+    return pickBetter1D$u(pickBetter1D$u(runExactFill$u(settings, validStocks, rawParts, insts), runGreedy1D$u("1D/BFD", true, settings, validStocks, rawParts, insts)), runGreedy1D$u("1D/FFD", false, settings, validStocks, rawParts, insts));
+  };
+  const solve1D = ($a0) => ($a1) => ($a2) => solve1D$u($a0, $a1, $a2);
+  const parseParts1DCsv$u = (unit, startIndex, raw) => $m$Control_Bind.arrayBind((() => {
+    const $arr = raw.replaceAll("\r\n", "\n").replaceAll("\r", "\n").split("\n");
+    const $len = $arr.length;
+    let $mwi = 0;
+    const $res = [];
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      const $fe = $m$Data_$$String_Common.trim($arr[$i]);
+      const $w0 = $fe;
+      if (!($w0 === "")) {
+        const idx = $mwi;
+        const line = $fe;
+        $mwi = $mwi + 1;
+        $res.push((() => {
+          const $arr1 = line.split($m$Data_$$String_CodeUnits.contains("\t")(line) ? "\t" : $m$Data_$$String_CodeUnits.contains(";")(line) ? ";" : ",");
+          const $len1 = $arr1.length;
+          const $res1 = new Array($len1);
+          for (let $i1 = 0; $i1 < $len1; $i1 = $i1 + 1) {
+            const x = $arr1[$i1];
+            $res1[$i1] = (() => {
+              const $0 = $m$Data_$$String_CodeUnits.stripPrefix$u("\"", x);
+              const s1 = $0 === $m$Data_Maybe.Nothing ? x : $0._1;
+              const $1 = $m$Data_$$String_CodeUnits.stripSuffix$u("\"", s1);
+              if ($1 === $m$Data_Maybe.Nothing) {
+                return s1;
+              }
+              return $1._1;
+            })().trim();
+          }
+          const cols = $res1;
+          const pid = "csv1d-" + ((startIndex + idx | 0) + 1 | 0);
+          const defLbl = "Bar " + ((startIndex + idx | 0) + 1 | 0);
+          if (cols.length === 1) {
+            const $0 = $m$Cutlist_Format.parseDim$u(unit, cols[0]);
+            if ($0 !== $m$Data_Maybe.Nothing) {
+              if ($0._1 > 0) {
+                return { _1: { id: pid, label: defLbl, length: $0._1, qty: 1 } };
+              }
+              return $m$Data_Maybe.Nothing;
+            }
+            return $m$Data_Maybe.Nothing;
+          }
+          if (cols.length === 2) {
+            const $0 = $m$Cutlist_Format.parseDim$u(unit, cols[0]);
+            const $1 = $m$Data_Int.fromString(cols[1]);
+            if ($0 !== $m$Data_Maybe.Nothing && ($1 !== $m$Data_Maybe.Nothing && ($0._1 > 0 && $1._1 > 0))) {
+              return { _1: { id: pid, label: defLbl, length: $0._1, qty: $1._1 } };
+            }
+            const $2 = $m$Cutlist_Format.parseDim$u(unit, cols[1]);
+            if ($2 !== $m$Data_Maybe.Nothing) {
+              if ($2._1 > 0) {
+                return { _1: { id: pid, label: cols[0] === "" ? defLbl : cols[0], length: $2._1, qty: 1 } };
+              }
+              return $m$Data_Maybe.Nothing;
+            }
+            return $m$Data_Maybe.Nothing;
+          }
+          if (0 < cols.length) {
+            const $0 = cols[0];
+            if (1 < cols.length) {
+              const $1 = cols[1];
+              if (2 < cols.length) {
+                const $2 = cols[2];
+                const $3 = $m$Cutlist_Format.parseDim$u(unit, $1);
+                if ($3 !== $m$Data_Maybe.Nothing) {
+                  const $4 = $m$Data_Int.fromString($2);
+                  const $5 = $4 === $m$Data_Maybe.Nothing ? 1 : $4._1;
+                  if (1 < $5) {
+                    if ($3._1 > 0) {
+                      return { _1: { id: pid, label: $0 === "" ? defLbl : $0, length: $3._1, qty: $5 } };
+                    }
+                    return $m$Data_Maybe.Nothing;
+                  }
+                  if (1 === $5) {
+                    if ($3._1 > 0) {
+                      return { _1: { id: pid, label: $0 === "" ? defLbl : $0, length: $3._1, qty: 1 } };
+                    }
+                    return $m$Data_Maybe.Nothing;
+                  }
+                  if ($3._1 > 0) {
+                    return { _1: { id: pid, label: $0 === "" ? defLbl : $0, length: $3._1, qty: 1 } };
+                  }
+                  return $m$Data_Maybe.Nothing;
+                }
+                return $m$Data_Maybe.Nothing;
+              }
+              return $m$Data_Maybe.Nothing;
+            }
+            if (2 < cols.length) {
+              return $m$Data_Maybe.Nothing;
+            }
+            return $m$Data_Maybe.Nothing;
+          }
+          if (1 < cols.length) {
+            if (2 < cols.length) {
+              return $m$Data_Maybe.Nothing;
+            }
+            return $m$Data_Maybe.Nothing;
+          }
+          if (2 < cols.length) {
+            return $m$Data_Maybe.Nothing;
+          }
+          return $m$Data_Maybe.Nothing;
+        })());
+      }
+    }
+    return $res;
+  })())((x) => {
+    if (x === $m$Data_Maybe.Nothing) {
+      return [];
+    }
+    return [x._1];
+  });
+  const parseParts1DCsv = ($a0) => ($a1) => ($a2) => parseParts1DCsv$u($a0, $a1, $a2);
+  const allPresets1D = [{ id: "framing-1d", nameEn: "Battens 45x45 (1D)", nameFr: "Tasseaux 45x45 (1D)", descEn: "Timber framing battens (2400 mm stock + 1150 mm offcut), 3 mm kerf, 10 mm end trim.", descFr: "Ossature en tasseaux 45x45 (longueurs 2400 mm + chute 1150 mm), trait 3 mm, affranchissement 10 mm.", unit: $m$Cutlist_Types.Metric, settings: { kerf: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(30.0)), trim: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(100.0)), trimOffcuts: false, minOffcutDim: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(2500.0)) }, stocks: [{ id: "offcut-1d-1", label: "Chute tasseau 45x45", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(11500.0)), qty: 1, cost: 0.0, isOffcut: true }, { id: "bar-2400", label: "Tasseau sapin 45x45 (2.4m)", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(24000.0)), qty: 0, cost: 4.8, isOffcut: false }], parts: [{ id: "montant", label: "Montant", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(11200.0)), qty: 4 }, { id: "traverse", label: "Traverse", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(6400.0)), qty: 6 }, { id: "entretoise", label: "Entretoise", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(3800.0)), qty: 6 }] }, { id: "moldings-1d", nameEn: "Oak Moldings (1D)", nameFr: "Plinthes / moulures (1D)", descEn: "Solid oak skirting boards & trim from 2500 mm bars with minimal waste.", descFr: "Plinthes et moulures chêne massif en barres de 2500 mm avec chutes minimales.", unit: $m$Cutlist_Types.Metric, settings: { kerf: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(32.0)), trim: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(50.0)), trimOffcuts: false, minOffcutDim: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(3000.0)) }, stocks: [{ id: "oak-2500", label: "Plinthe chêne (2.5m)", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(25000.0)), qty: 0, cost: 16.5, isOffcut: false }], parts: [{ id: "mur-nord", label: "Mur nord", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(18400.0)), qty: 2 }, { id: "mur-est", label: "Mur est", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(12600.0)), qty: 2 }, { id: "retour", label: "Retour porte", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(6100.0)), qty: 4 }, { id: "encadrement", label: "Encadrement", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(4200.0)), qty: 4 }] }];
+  return { sanitizeSettings1D: sanitizeSettings1D, expandParts1D: expandParts1D, pickBetter1D: pickBetter1D, addPartToBar: addPartToBar, computeMetrics1D: computeMetrics1D, finalizeBar1D: finalizeBar1D, groupUnplaced1D: groupUnplaced1D, buildPlan1D: buildPlan1D, diagnoseUnplaced1D: diagnoseUnplaced1D, findBestSubset: findBestSubset, pickStockBar1D: pickStockBar1D, runExactFill: runExactFill, runGreedy1D: runGreedy1D, solve1D: solve1D, parseParts1DCsv: parseParts1DCsv, allPresets1D: allPresets1D, pickBetter1D$u: pickBetter1D$u, addPartToBar$u: addPartToBar$u, computeMetrics1D$u: computeMetrics1D$u, finalizeBar1D$u: finalizeBar1D$u, buildPlan1D$u: buildPlan1D$u, diagnoseUnplaced1D$u: diagnoseUnplaced1D$u, findBestSubset$u: findBestSubset$u, pickStockBar1D$u: pickStockBar1D$u, runExactFill$u: runExactFill$u, runGreedy1D$u: runGreedy1D$u, solve1D$u: solve1D$u, parseParts1DCsv$u: parseParts1DCsv$u };
+})();
+
+const $m$Cutlist_Pdf = (() => {
+  const rgb$u = (r, g, b) => ({ r: r / 255.0, g: g / 255.0, b: b / 255.0 });
+  const rgb = ($a0) => ($a1) => ($a2) => rgb$u($a0, $a1, $a2);
+  const palette = [{ fill: { r: 220 / 255.0, g: 232 / 255.0, b: 245 / 255.0 }, stroke: { r: 58 / 255.0, g: 110 / 255.0, b: 165 / 255.0 }, text: { r: 21 / 255.0, g: 50 / 255.0, b: 82 / 255.0 } }, { fill: { r: 246 / 255.0, g: 226 / 255.0, b: 200 / 255.0 }, stroke: { r: 181 / 255.0, g: 110 / 255.0, b: 39 / 255.0 }, text: { r: 84 / 255.0, g: 48 / 255.0, b: 11 / 255.0 } }, { fill: { r: 217 / 255.0, g: 239 / 255.0, b: 226 / 255.0 }, stroke: { r: 46 / 255.0, g: 125 / 255.0, b: 84 / 255.0 }, text: { r: 19 / 255.0, g: 66 / 255.0, b: 42 / 255.0 } }, { fill: { r: 243 / 255.0, g: 220 / 255.0, b: 239 / 255.0 }, stroke: { r: 154 / 255.0, g: 74 / 255.0, b: 138 / 255.0 }, text: { r: 76 / 255.0, g: 29 / 255.0, b: 67 / 255.0 } }, { fill: { r: 251 / 255.0, g: 240 / 255.0, b: 196 / 255.0 }, stroke: { r: 173 / 255.0, g: 134 / 255.0, b: 26 / 255.0 }, text: { r: 82 / 255.0, g: 61 / 255.0, b: 6 / 255.0 } }, { fill: { r: 217 / 255.0, g: 240 / 255.0, b: 240 / 255.0 }, stroke: { r: 38 / 255.0, g: 123 / 255.0, b: 130 / 255.0 }, text: { r: 16 / 255.0, g: 61 / 255.0, b: 64 / 255.0 } }, { fill: { r: 250 / 255.0, g: 219 / 255.0, b: 214 / 255.0 }, stroke: { r: 184 / 255.0, g: 74 / 255.0, b: 57 / 255.0 }, text: { r: 87 / 255.0, g: 30 / 255.0, b: 21 / 255.0 } }, { fill: { r: 229 / 255.0, g: 224 / 255.0, b: 247 / 255.0 }, stroke: { r: 98 / 255.0, g: 82 / 255.0, b: 168 / 255.0 }, text: { r: 43 / 255.0, g: 34 / 255.0, b: 82 / 255.0 } }, { fill: { r: 231 / 255.0, g: 238 / 255.0, b: 213 / 255.0 }, stroke: { r: 99 / 255.0, g: 128 / 255.0, b: 40 / 255.0 }, text: { r: 46 / 255.0, g: 61 / 255.0, b: 16 / 255.0 } }, { fill: { r: 235 / 255.0, g: 220 / 255.0, b: 210 / 255.0 }, stroke: { r: 140 / 255.0, g: 93 / 255.0, b: 66 / 255.0 }, text: { r: 66 / 255.0, g: 39 / 255.0, b: 23 / 255.0 } }];
+  const n = (v) => {
+    const tenths = $m$Data_Int.unsafeClamp($m$Data_$$Number.round(v * 10.0));
+    const neg = tenths < 0;
+    const absT = (() => {
+      if (neg) {
+        return -tenths | 0;
+      }
+      if (!neg) {
+        return tenths;
+      }
+      $runtime.fail();
+    })();
+    const whole = Math.floor(absT / 10) | 0;
+    const frac = absT % 10;
+    const p = (() => {
+      if (neg) {
+        return "-";
+      }
+      if (!neg) {
+        return "";
+      }
+      $runtime.fail();
+    })();
+    if (frac === 0) {
+      return p + ("" + whole);
+    }
+    return p + ("" + whole) + "." + ("" + frac);
+  };
+  const toOctalEscape = (code) => {
+    const rem1 = code % 64;
+    return "\\" + (code >> 6) + ("" + (rem1 >> 3)) + ("" + rem1 % 8);
+  };
+  const pdfStr = (s) => (() => {
+    const $arr = s.split("");
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      const c = $arr[$i];
+      $res[$i] = (() => {
+        const code = c.charCodeAt(0);
+        if (code === 40) {
+          return "\\(";
+        }
+        if (code === 41) {
+          return "\\)";
+        }
+        if (code === 92) {
+          return "\\\\";
+        }
+        if (code === 8364) {
+          return "\\200";
+        }
+        if (code === 8230) {
+          return "\\205";
+        }
+        if (code === 8216) {
+          return "'";
+        }
+        if (code === 8217) {
+          return "'";
+        }
+        if (code === 8220) {
+          return "\"";
+        }
+        if (code === 8221) {
+          return "\"";
+        }
+        if (code === 8226) {
+          return "\\225";
+        }
+        if (code === 338) {
+          return "\\214";
+        }
+        if (code === 339) {
+          return "\\234";
+        }
+        if (code === 8594) {
+          return "->";
+        }
+        if (code === 8592) {
+          return "<-";
+        }
+        if (code === 8596) {
+          return "<->";
+        }
+        if (code === 8597) {
+          return "^v";
+        }
+        if (code === 8805) {
+          return ">=";
+        }
+        if (code === 8635) {
+          return "(R)";
+        }
+        if (code >= 32 && code <= 126) {
+          return c;
+        }
+        if (code >= 160 && code <= 255) {
+          const rem1 = code % 64;
+          return "\\" + (code >> 6) + ("" + (rem1 >> 3)) + ("" + rem1 % 8);
+        }
+        return " ";
+      })();
+    }
+    return $res;
+  })().join("");
+  const n3 = (v) => {
+    if (1.0 < v) {
+      const $0 = 0.0 < 1.0 ? $m$Data_Ordering.LT : 0.0 === 1.0 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+      const th = $m$Data_Int.unsafeClamp($m$Data_$$Number.round((() => {
+        if ($0 === 0 /* LT */) {
+          return 1.0 * 1000.0;
+        }
+        if ($0 === 2 /* EQ */) {
+          return 0.0;
+        }
+        if ($0 === 1 /* GT */) {
+          return 0.0;
+        }
+        $runtime.fail();
+      })()));
+      const frac = th % 1000;
+      return "" + (Math.floor(th / 1000) | 0) + "." + (frac < 10 ? "00" + frac : frac < 100 ? "0" + frac : "" + frac);
+    }
+    if (1.0 === v) {
+      const $0 = 0.0 < 1.0 ? $m$Data_Ordering.LT : 0.0 === 1.0 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+      const th = $m$Data_Int.unsafeClamp($m$Data_$$Number.round((() => {
+        if ($0 === 0 /* LT */) {
+          return 1.0 * 1000.0;
+        }
+        if ($0 === 2 /* EQ */) {
+          return 0.0;
+        }
+        if ($0 === 1 /* GT */) {
+          return 0.0;
+        }
+        $runtime.fail();
+      })()));
+      const frac = th % 1000;
+      return "" + (Math.floor(th / 1000) | 0) + "." + (frac < 10 ? "00" + frac : frac < 100 ? "0" + frac : "" + frac);
+    }
+    const $0 = 0.0 < v ? $m$Data_Ordering.LT : 0.0 === v ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+    const th = $m$Data_Int.unsafeClamp($m$Data_$$Number.round((() => {
+      if ($0 === 0 /* LT */) {
+        return v * 1000.0;
+      }
+      if ($0 === 2 /* EQ */) {
+        return 0.0;
+      }
+      if ($0 === 1 /* GT */) {
+        return 0.0;
+      }
+      $runtime.fail();
+    })()));
+    const frac = th % 1000;
+    return "" + (Math.floor(th / 1000) | 0) + "." + (frac < 10 ? "00" + frac : frac < 100 ? "0" + frac : "" + frac);
+  };
+  const rgbFill = (c) => n3(c.r) + " " + n3(c.g) + " " + n3(c.b) + " rg ";
+  const drawText$u = (font, size, col, x, y, txt) => "BT " + rgbFill(col) + "/" + font + " " + n(size) + " Tf " + n(x) + " " + n(y) + " Td (" + pdfStr(txt) + ") Tj ET\n";
+  const drawText = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => drawText$u($a0, $a1, $a2, $a3, $a4, $a5);
+  const fillRect$u = (x, y, w, h, col) => rgbFill(col) + n(x) + " " + n(y) + " " + n(w) + " " + n(h) + " re f\n";
+  const fillRect = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => fillRect$u($a0, $a1, $a2, $a3, $a4);
+  const truncateText$u = (maxLen, s) => {
+    if (s.length <= maxLen) {
+      return s;
+    }
+    if (maxLen <= 3) {
+      return s.substr(0, maxLen);
+    }
+    return s.substr(0, maxLen - 3 | 0) + "...";
+  };
+  const truncateText = ($a0) => ($a1) => truncateText$u($a0, $a1);
+  const drawHeaderBar$u = (title, subtitle) => rgbFill({ r: 31 / 255.0, g: 28 / 255.0, b: 24 / 255.0 }) + n(28.0) + " " + n(536.0) + " " + n(786.0) + " " + n(34.0) + " re f\n" + drawText$u("F2", 10.5, { r: 255 / 255.0, g: 255 / 255.0, b: 255 / 255.0 }, 38.0, 555.0, title.length <= 110 ? title : 110 <= 3 ? title.substr(0, 110) : title.substr(0, 110 - 3 | 0) + "...") + drawText$u("F1", 8.0, { r: 225 / 255.0, g: 220 / 255.0, b: 212 / 255.0 }, 38.0, 542.5, subtitle.length <= 140 ? subtitle : 140 <= 3 ? subtitle.substr(0, 140) : subtitle.substr(0, 140 - 3 | 0) + "...");
+  const drawHeaderBar = ($a0) => ($a1) => drawHeaderBar$u($a0, $a1);
+  const renderEmptyPage$u = (isFr, projectName) => drawHeaderBar$u(isFr ? "CutList - Fiche atelier : " + projectName : "CutList - Workshop Sheet: " + projectName, "") + drawText$u("F1", 12.0, { r: 80 / 255.0, g: 76 / 255.0, b: 70 / 255.0 }, 32.0, 500.0, isFr ? "Aucun panneau dans ce plan de coupe." : "No sheets in this cut plan.");
+  const renderEmptyPage = ($a0) => ($a1) => renderEmptyPage$u($a0, $a1);
+  const drawCenteredText$u = (font, size, col, cx, y, txt) => drawText$u(font, size, col, cx - txt.length * size * (font === "F3" ? 0.6 : 0.52) / 2.0, y, txt);
+  const drawCenteredText = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => drawCenteredText$u($a0, $a1, $a2, $a3, $a4, $a5);
+  const rgbStroke = (c) => n3(c.r) + " " + n3(c.g) + " " + n3(c.b) + " RG ";
+  const strokeDashedRect$u = (x, y, w, h, col, lw, dash) => "q [" + dash + "] 0 d " + n(lw) + " w " + rgbStroke(col) + n(x) + " " + n(y) + " " + n(w) + " " + n(h) + " re S Q\n";
+  const strokeDashedRect = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => ($a6) => strokeDashedRect$u($a0, $a1, $a2, $a3, $a4, $a5, $a6);
+  const drawLine$u = (x1, y1, x2, y2, col, lw, dash) => (dash === "" ? "q [] 0 d " : "q [" + dash + "] 0 d ") + n(lw) + " w " + rgbStroke(col) + n(x1) + " " + n(y1) + " m " + n(x2) + " " + n(y2) + " l S Q\n";
+  const drawLine = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => ($a6) => drawLine$u($a0, $a1, $a2, $a3, $a4, $a5, $a6);
+  const drawCutRow$u = (unit, isFr, xBase, y, c) => {
+    const ink = c.isTrim ? { r: 115 / 255.0, g: 104 / 255.0, b: 88 / 255.0 } : { r: 31 / 255.0, g: 28 / 255.0, b: 24 / 255.0 };
+    return drawText$u("F3", 7.5, ink, xBase + 4.0, y, c.isTrim ? (isFr ? "D" : "T") + ("" + c.seqNum) : "#" + c.seqNum) + drawText$u("F1", 7.5, ink, xBase + 34.0, y, (() => {
+      if (c.isTrim) {
+        if (isFr) {
+          if (c.seqNum === 1) {
+            return "Délign. haut";
+          }
+          if (c.seqNum === 2) {
+            return "Délign. bas";
+          }
+          if (c.seqNum === 3) {
+            return "Délign. gauche";
+          }
+          if (c.seqNum === 4) {
+            return "Délign. droit";
+          }
+          return "Délignage";
+        }
+        if (c.seqNum === 1) {
+          return "Trim top";
+        }
+        if (c.seqNum === 2) {
+          return "Trim bottom";
+        }
+        if (c.seqNum === 3) {
+          return "Trim left";
+        }
+        if (c.seqNum === 4) {
+          return "Trim right";
+        }
+        return "Trim";
+      }
+      if (c.orientation === 0 /* Horizontal */) {
+        if (isFr) {
+          return "Long. (H)";
+        }
+        return "Rip (H)";
+      }
+      if (c.orientation === 1 /* Vertical */) {
+        if (isFr) {
+          return "Trans. (V)";
+        }
+        return "Crosscut (V)";
+      }
+      $runtime.fail();
+    })()) + drawText$u("F2", 7.5, ink, xBase + 112.0, y, $m$Cutlist_Format.formatDim$u(unit, c.measureFromEdge)) + drawText$u("F3", 7.5, { r: 75 / 255.0, g: 70 / 255.0, b: 64 / 255.0 }, xBase + 180.0, y, $m$Cutlist_Format.formatDim$u(unit, c.span)) + drawText$u("F3", 7.0, { r: 110 / 255.0, g: 104 / 255.0, b: 96 / 255.0 }, xBase + 250.0, y, $m$Cutlist_Format.formatDimBare$u(unit, c.region.w) + " x " + $m$Cutlist_Format.formatDim$u(unit, c.region.h)) + drawLine$u(xBase, y - 3.0, xBase + 386.0, y - 3.0, { r: 232 / 255.0, g: 227 / 255.0, b: 218 / 255.0 }, 0.4, "");
+  };
+  const drawCutRow = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => drawCutRow$u($a0, $a1, $a2, $a3, $a4);
+  const fillStrokeRect$u = (x, y, w, h, fillCol, strokeCol, lw) => "q [] 0 d " + n(lw) + " w " + rgbFill(fillCol) + rgbStroke(strokeCol) + n(x) + " " + n(y) + " " + n(w) + " " + n(h) + " re B Q\n";
+  const fillStrokeRect = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => ($a6) => fillStrokeRect$u($a0, $a1, $a2, $a3, $a4, $a5, $a6);
+  const swatchFor = (partId) => {
+    const $arr = partId.split("");
+    const $len = $arr.length;
+    let $acc = 7;
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      const acc$1 = $acc;
+      const ch = $arr[$i];
+      $acc = (Math.imul(acc$1, 31) + ch.charCodeAt(0) | 0) % 997;
+    }
+    const hash = $acc;
+    const $0 = { fill: { r: 220 / 255.0, g: 232 / 255.0, b: 245 / 255.0 }, stroke: { r: 58 / 255.0, g: 110 / 255.0, b: 165 / 255.0 }, text: { r: 21 / 255.0, g: 50 / 255.0, b: 82 / 255.0 } };
+    const $1 = (hash < 0 ? -hash | 0 : hash) % palette.length;
+    if ($1 >= 0 && $1 < palette.length) {
+      return palette[$1];
+    }
+    return $0;
+  };
+  const repeatChar$u = (count, ch) => {
+    if (count <= 0) {
+      return "";
+    }
+    return ch + repeatChar$u(count - 1 | 0, ch);
+  };
+  const repeatChar = ($a0) => ($a1) => repeatChar$u($a0, $a1);
+  const pad10 = (v) => {
+    const s = "" + v;
+    const $0 = 10 - s.length | 0;
+    if (0 < $0) {
+      if ($0 <= 0) {
+        return "" + s;
+      }
+      return "0" + repeatChar$u($0 - 1 | 0, "0") + s;
+    }
+    if (0 === $0) {
+      if (0 <= 0) {
+        return "" + s;
+      }
+      return "0" + repeatChar$u(0 - 1 | 0, "0") + s;
+    }
+    if (0 <= 0) {
+      return "" + s;
+    }
+    return "0" + repeatChar$u(0 - 1 | 0, "0") + s;
+  };
+  const chunkArray$u = (size, xs) => {
+    if (xs.length === 0 || size <= 0) {
+      return [];
+    }
+    return [size < 1 ? [] : xs.slice(0, size)].concat(chunkArray$u(size, size < 1 ? xs : xs.slice(size, xs.length)));
+  };
+  const chunkArray = ($a0) => ($a1) => chunkArray$u($a0, $a1);
+  const drawCuts2ColTable$u = (unit, isFr, cuts, startY) => {
+    const half = (cuts.length + 1 | 0) >> 1;
+    const rightCuts = half < 1 ? cuts : cuts.slice(half, cuts.length);
+    const drawHdr = (xBase) => rgbFill({ r: 242 / 255.0, g: 238 / 255.0, b: 230 / 255.0 }) + n(xBase) + " " + n(startY - 2.0) + " " + n(386.0) + " " + n(13.0) + " re f\n" + drawText$u("F2", 7.5, { r: 60 / 255.0, g: 56 / 255.0, b: 50 / 255.0 }, xBase + 4.0, startY + 1.5, "#") + drawText$u("F2", 7.5, { r: 60 / 255.0, g: 56 / 255.0, b: 50 / 255.0 }, xBase + 34.0, startY + 1.5, isFr ? "Coupe" : "Cut") + drawText$u("F2", 7.5, { r: 60 / 255.0, g: 56 / 255.0, b: 50 / 255.0 }, xBase + 112.0, startY + 1.5, isFr ? "Guide" : "Fence") + drawText$u("F2", 7.5, { r: 60 / 255.0, g: 56 / 255.0, b: 50 / 255.0 }, xBase + 180.0, startY + 1.5, isFr ? "Longueur" : "Length") + drawText$u("F2", 7.5, { r: 60 / 255.0, g: 56 / 255.0, b: 50 / 255.0 }, xBase + 250.0, startY + 1.5, isFr ? "Sous-panneau" : "Sub-panel");
+    return drawHdr(28.0) + (rightCuts.length === 0 ? "" : drawHdr(428.0)) + (() => {
+      const xs = half < 1 ? [] : cuts.slice(0, half);
+      return (() => {
+        const $arr = xs;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const i$1 = $i;
+          const c = $arr[$i];
+          $res[$i] = drawCutRow$u(unit, isFr, 28.0, startY - 14.0 - i$1 * 13.5, c);
+        }
+        return $res;
+      })().join("");
+    })() + (() => {
+      const $arr = rightCuts;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const i$1 = $i;
+        const c = $arr[$i];
+        $res[$i] = drawCutRow$u(unit, isFr, 428.0, startY - 14.0 - i$1 * 13.5, c);
+      }
+      return $res;
+    })().join("");
+  };
+  const drawCuts2ColTable = ($a0) => ($a1) => ($a2) => ($a3) => drawCuts2ColTable$u($a0, $a1, $a2, $a3);
+  const drawFooter$u = (isFr, pageNum, totalPages) => drawLine$u(28.0, 24.0, 814.0, 24.0, { r: 215 / 255.0, g: 210 / 255.0, b: 200 / 255.0 }, 0.5, "") + drawText$u("F1", 7.5, { r: 120 / 255.0, g: 114 / 255.0, b: 106 / 255.0 }, 28.0, 13.0, isFr ? "Généré par CutList (100 % local, vectoriel)" : "Generated by CutList (100% local vector PDF)") + drawText$u("F3", 7.5, { r: 120 / 255.0, g: 114 / 255.0, b: 106 / 255.0 }, 760.0, 13.0, (isFr ? "Page " : "Page ") + ("" + pageNum) + " / " + ("" + totalPages));
+  const drawFooter = ($a0) => ($a1) => ($a2) => drawFooter$u($a0, $a1, $a2);
+  const drawPdfPart$u = (unit, sheetHasGrain, px, py, sw, sh, p) => {
+    const x = px(p.x);
+    const y = py(p.y + p.h | 0);
+    const w = sw(p.w);
+    const h = sh(p.h);
+    const swatch = swatchFor(p.partId);
+    const eb = p.rotated ? { top: p.banding.left, right: p.banding.top, bottom: p.banding.right, left: p.banding.bottom } : p.banding;
+    const $0 = w / 5.0;
+    const $1 = h / 5.0;
+    const $2 = $0 < $1 ? $m$Data_Ordering.LT : $0 === $1 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+    const $3 = (() => {
+      if ($2 === 0 /* LT */) {
+        return $0;
+      }
+      if ($2 === 2 /* EQ */) {
+        return $0;
+      }
+      if ($2 === 1 /* GT */) {
+        return $1;
+      }
+      $runtime.fail();
+    })();
+    const $4 = 3.0 < $3 ? $m$Data_Ordering.LT : 3.0 === $3 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+    const bt = (() => {
+      if ($4 === 0 /* LT */) {
+        return 3.0;
+      }
+      if ($4 === 2 /* EQ */) {
+        return 3.0;
+      }
+      if ($4 === 1 /* GT */) {
+        return $3;
+      }
+      $runtime.fail();
+    })();
+    const redCol = { r: 200 / 255.0, g: 75 / 255.0, b: 49 / 255.0 };
+    const rawDimStr = $m$Cutlist_Format.formatDimBare$u(unit, p.w) + " x " + $m$Cutlist_Format.formatDimBare$u(unit, p.h);
+    const fullDimStr = p.rotated ? rawDimStr + " (R)" : rawDimStr + "";
+    const chosenDim = (() => {
+      const $5 = w >= 90.0 && h >= 32.0 ? 7.5 : 6.5;
+      const $cps = fullDimStr;
+      let $cpn = 0;
+      for (let $cpi = 0, $cpl = $cps.length; $cpi < $cpl; $cpn = $cpn + 1 | 0) {
+        $cpi = $cpi + ($cps.codePointAt($cpi) > 65535 ? 2 : 1) | 0;
+      }
+      const $6 = $cpn;
+      const $7 = 1.0 < $6 ? $m$Data_Ordering.LT : 1.0 === $6 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+      const $8 = (w - 6.0) / (() => {
+        if ($7 === 0 /* LT */) {
+          return 0.62 * $6;
+        }
+        if ($7 === 2 /* EQ */) {
+          return 0.62;
+        }
+        if ($7 === 1 /* GT */) {
+          return 0.62;
+        }
+        $runtime.fail();
+      })();
+      if ($5 < $8) {
+        return $5;
+      }
+      if ($5 === $8) {
+        return $5;
+      }
+      return $8;
+    })() >= 4.6 ? { str: fullDimStr, size: (() => {
+      const $5 = w >= 90.0 && h >= 32.0 ? 7.5 : 6.5;
+      const $cps = fullDimStr;
+      let $cpn = 0;
+      for (let $cpi = 0, $cpl = $cps.length; $cpi < $cpl; $cpn = $cpn + 1 | 0) {
+        $cpi = $cpi + ($cps.codePointAt($cpi) > 65535 ? 2 : 1) | 0;
+      }
+      const $6 = $cpn;
+      const $7 = 1.0 < $6 ? $m$Data_Ordering.LT : 1.0 === $6 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+      const $8 = (w - 6.0) / (() => {
+        if ($7 === 0 /* LT */) {
+          return 0.62 * $6;
+        }
+        if ($7 === 2 /* EQ */) {
+          return 0.62;
+        }
+        if ($7 === 1 /* GT */) {
+          return 0.62;
+        }
+        $runtime.fail();
+      })();
+      if ($5 < $8) {
+        return $5;
+      }
+      if ($5 === $8) {
+        return $5;
+      }
+      return $8;
+    })() } : { str: rawDimStr, size: (() => {
+      const $5 = w >= 90.0 && h >= 32.0 ? 7.5 : 6.5;
+      const $cps = rawDimStr;
+      let $cpn = 0;
+      for (let $cpi = 0, $cpl = $cps.length; $cpi < $cpl; $cpn = $cpn + 1 | 0) {
+        $cpi = $cpi + ($cps.codePointAt($cpi) > 65535 ? 2 : 1) | 0;
+      }
+      const $6 = $cpn;
+      const $7 = 1.0 < $6 ? $m$Data_Ordering.LT : 1.0 === $6 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+      const $8 = (w - 6.0) / (() => {
+        if ($7 === 0 /* LT */) {
+          return 0.62 * $6;
+        }
+        if ($7 === 2 /* EQ */) {
+          return 0.62;
+        }
+        if ($7 === 1 /* GT */) {
+          return 0.62;
+        }
+        $runtime.fail();
+      })();
+      if ($5 < $8) {
+        return $5;
+      }
+      if ($5 === $8) {
+        return $5;
+      }
+      return $8;
+    })() };
+    const titleSize = w >= 90.0 && h >= 32.0 ? 8.5 : 7.0;
+    const $5 = $m$Data_Int.unsafeClamp($m$Data_$$Number.floor((w - 6.0) / (titleSize * 0.56)));
+    const maxLen = 4 < $5 ? $5 : 4 === $5 ? 4 : 4;
+    const s = p.label;
+    const shortLbl = s.length <= maxLen ? s : maxLen <= 3 ? s.substr(0, maxLen) : s.substr(0, maxLen - 3 | 0) + "...";
+    return fillStrokeRect$u(x, y, w, h, swatch.fill, swatch.stroke, 0.9) + (() => {
+      if (eb.top) {
+        const x$1 = x + 0.5;
+        const y$1 = y + h - bt - 0.5;
+        const $6 = w - 1.0;
+        const w$1 = 0.0 < $6 ? $6 : 0.0 === $6 ? 0.0 : 0.0;
+        return rgbFill(redCol) + n(x$1) + " " + n(y$1) + " " + n(w$1) + " " + n(bt) + " re f\n";
+      }
+      if (!eb.top) {
+        return "";
+      }
+      $runtime.fail();
+    })() + (() => {
+      if (eb.bottom) {
+        const x$1 = x + 0.5;
+        const y$1 = y + 0.5;
+        const $6 = w - 1.0;
+        const w$1 = 0.0 < $6 ? $6 : 0.0 === $6 ? 0.0 : 0.0;
+        return rgbFill(redCol) + n(x$1) + " " + n(y$1) + " " + n(w$1) + " " + n(bt) + " re f\n";
+      }
+      if (!eb.bottom) {
+        return "";
+      }
+      $runtime.fail();
+    })() + (() => {
+      if (eb.left) {
+        const x$1 = x + 0.5;
+        const y$1 = y + 0.5;
+        const $6 = h - 1.0;
+        const h$1 = 0.0 < $6 ? $6 : 0.0 === $6 ? 0.0 : 0.0;
+        return rgbFill(redCol) + n(x$1) + " " + n(y$1) + " " + n(bt) + " " + n(h$1) + " re f\n";
+      }
+      if (!eb.left) {
+        return "";
+      }
+      $runtime.fail();
+    })() + (() => {
+      if (eb.right) {
+        const x$1 = x + w - bt - 0.5;
+        const y$1 = y + 0.5;
+        const $6 = h - 1.0;
+        const h$1 = 0.0 < $6 ? $6 : 0.0 === $6 ? 0.0 : 0.0;
+        return rgbFill(redCol) + n(x$1) + " " + n(y$1) + " " + n(bt) + " " + n(h$1) + " re f\n";
+      }
+      if (!eb.right) {
+        return "";
+      }
+      $runtime.fail();
+    })() + (sheetHasGrain && (w >= 30.0 && h >= 18.0) ? drawLine$u(x + 4.0, y + 3.5, (() => {
+      const $6 = w - 6.0;
+      if (16.0 < $6) {
+        return x + 16.0;
+      }
+      if (16.0 === $6) {
+        return x + 16.0;
+      }
+      return x + $6;
+    })(), y + 3.5, swatch.stroke, 0.7, "") : "") + (() => {
+      if (w >= 40.0 && (h >= 22.0 && chosenDim.size >= 4.2)) {
+        return drawText$u("F2", titleSize, swatch.text, x + w / 2.0 - shortLbl.length * titleSize * ("F2" === "F3" ? 0.6 : 0.52) / 2.0, y + h / 2.0 + 1.5, shortLbl) + (() => {
+          const size = chosenDim.size;
+          const col = swatch.text;
+          const cx = x + w / 2.0;
+          const y$1 = y + h / 2.0 - chosenDim.size - 1.0;
+          const txt = chosenDim.str;
+          return drawText$u("F3", size, col, cx - txt.length * size * ("F3" === "F3" ? 0.6 : 0.52) / 2.0, y$1, txt);
+        })();
+      }
+      if (w >= 24.0 && (h >= 11.0 && chosenDim.size >= 4.0)) {
+        const size = chosenDim.size;
+        const col = swatch.text;
+        const cx = x + w / 2.0;
+        const y$1 = y + h / 2.0 - chosenDim.size * 0.35;
+        const txt = chosenDim.str;
+        return drawText$u("F3", size, col, cx - txt.length * size * ("F3" === "F3" ? 0.6 : 0.52) / 2.0, y$1, txt);
+      }
+      return "";
+    })();
+  };
+  const drawPdfPart = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => ($a6) => drawPdfPart$u($a0, $a1, $a2, $a3, $a4, $a5, $a6);
+  const drawSheetDiagram$u = (unit, isFr, sheet) => {
+    const $0 = sheet.length;
+    const $1 = 1.0 < $0 ? $m$Data_Ordering.LT : 1.0 === $0 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+    const lenN = (() => {
+      if ($1 === 0 /* LT */) {
+        return $0;
+      }
+      if ($1 === 2 /* EQ */) {
+        return 1.0;
+      }
+      if ($1 === 1 /* GT */) {
+        return 1.0;
+      }
+      $runtime.fail();
+    })();
+    const $2 = sheet.width;
+    const $3 = 1.0 < $2 ? $m$Data_Ordering.LT : 1.0 === $2 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+    const widN = (() => {
+      if ($3 === 0 /* LT */) {
+        return $2;
+      }
+      if ($3 === 2 /* EQ */) {
+        return 1.0;
+      }
+      if ($3 === 1 /* GT */) {
+        return 1.0;
+      }
+      $runtime.fail();
+    })();
+    const $4 = 754.0 / lenN;
+    const $5 = 266.0 / widN;
+    const $6 = $4 < $5 ? $m$Data_Ordering.LT : $4 === $5 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+    const scale = (() => {
+      if ($6 === 0 /* LT */) {
+        return $4;
+      }
+      if ($6 === 2 /* EQ */) {
+        return $4;
+      }
+      if ($6 === 1 /* GT */) {
+        return $5;
+      }
+      $runtime.fail();
+    })();
+    const drawW = lenN * scale;
+    const drawH = widN * scale;
+    const origX = 56.0 + (754.0 - drawW) / 2.0;
+    const origY = 238.0 + (266.0 - drawH) / 2.0;
+    const topY = origY + drawH;
+    return fillStrokeRect$u(origX, origY, drawW, drawH, { r: 239 / 255.0, g: 236 / 255.0, b: 228 / 255.0 }, { r: 45 / 255.0, g: 42 / 255.0, b: 38 / 255.0 }, 1.2) + (sheet.trim > 0 ? strokeDashedRect$u(origX + sheet.trim * scale, topY - (sheet.width - sheet.trim | 0) * scale, (sheet.length - Math.imul(2, sheet.trim) | 0) * scale, (sheet.width - Math.imul(2, sheet.trim) | 0) * scale, { r: 154 / 255.0, g: 123 / 255.0, b: 79 / 255.0 }, 0.7, "4 3") : "") + (() => {
+      const $arr = sheet.offcuts;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const off = $arr[$i];
+        $res[$i] = (() => {
+          const x = origX + off.rect.x * scale;
+          const y = topY - (off.rect.y + off.rect.h | 0) * scale;
+          const w = off.rect.w * scale;
+          const h = off.rect.h * scale;
+          const dimTxt = $m$Cutlist_Format.formatDimBare$u(unit, off.rect.w) + " x " + $m$Cutlist_Format.formatDimBare$u(unit, off.rect.h);
+          const $cps = dimTxt;
+          let $cpn = 0;
+          for (let $cpi = 0, $cpl = $cps.length; $cpi < $cpl; $cpn = $cpn + 1 | 0) {
+            $cpi = $cpi + ($cps.codePointAt($cpi) > 65535 ? 2 : 1) | 0;
+          }
+          const $7 = $cpn;
+          const $8 = 1.0 < $7 ? $m$Data_Ordering.LT : 1.0 === $7 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+          const $9 = (w - 6.0) / (() => {
+            if ($8 === 0 /* LT */) {
+              return 0.62 * $7;
+            }
+            if ($8 === 2 /* EQ */) {
+              return 0.62;
+            }
+            if ($8 === 1 /* GT */) {
+              return 0.62;
+            }
+            $runtime.fail();
+          })();
+          if (7.0 < $9) {
+            return (off.reusable ? rgbFill({ r: 232 / 255.0, g: 244 / 255.0, b: 236 / 255.0 }) + n(x) + " " + n(y) + " " + n(w) + " " + n(h) + " re f\n" + strokeDashedRect$u(x, y, w, h, { r: 75 / 255.0, g: 150 / 255.0, b: 105 / 255.0 }, 0.8, "4 2") : strokeDashedRect$u(x, y, w, h, { r: 190 / 255.0, g: 183 / 255.0, b: 170 / 255.0 }, 0.5, "2 2")) + (() => {
+              if (w >= 28.0 && (h >= 12.0 && 7.0 >= 4.4)) {
+                const col = off.reusable ? { r: 43 / 255.0, g: 102 / 255.0, b: 68 / 255.0 } : { r: 126 / 255.0, g: 120 / 255.0, b: 110 / 255.0 };
+                const cx = x + w / 2.0;
+                const y$1 = y + h / 2.0 - 7.0 * 0.35;
+                return drawText$u("F3", 7.0, col, cx - dimTxt.length * 7.0 * ("F3" === "F3" ? 0.6 : 0.52) / 2.0, y$1, dimTxt);
+              }
+              return "";
+            })();
+          }
+          if (7.0 === $9) {
+            return (off.reusable ? rgbFill({ r: 232 / 255.0, g: 244 / 255.0, b: 236 / 255.0 }) + n(x) + " " + n(y) + " " + n(w) + " " + n(h) + " re f\n" + strokeDashedRect$u(x, y, w, h, { r: 75 / 255.0, g: 150 / 255.0, b: 105 / 255.0 }, 0.8, "4 2") : strokeDashedRect$u(x, y, w, h, { r: 190 / 255.0, g: 183 / 255.0, b: 170 / 255.0 }, 0.5, "2 2")) + (() => {
+              if (w >= 28.0 && (h >= 12.0 && 7.0 >= 4.4)) {
+                const col = off.reusable ? { r: 43 / 255.0, g: 102 / 255.0, b: 68 / 255.0 } : { r: 126 / 255.0, g: 120 / 255.0, b: 110 / 255.0 };
+                const cx = x + w / 2.0;
+                const y$1 = y + h / 2.0 - 7.0 * 0.35;
+                return drawText$u("F3", 7.0, col, cx - dimTxt.length * 7.0 * ("F3" === "F3" ? 0.6 : 0.52) / 2.0, y$1, dimTxt);
+              }
+              return "";
+            })();
+          }
+          return (off.reusable ? rgbFill({ r: 232 / 255.0, g: 244 / 255.0, b: 236 / 255.0 }) + n(x) + " " + n(y) + " " + n(w) + " " + n(h) + " re f\n" + strokeDashedRect$u(x, y, w, h, { r: 75 / 255.0, g: 150 / 255.0, b: 105 / 255.0 }, 0.8, "4 2") : strokeDashedRect$u(x, y, w, h, { r: 190 / 255.0, g: 183 / 255.0, b: 170 / 255.0 }, 0.5, "2 2")) + (() => {
+            if (w >= 28.0 && (h >= 12.0 && $9 >= 4.4)) {
+              const col = off.reusable ? { r: 43 / 255.0, g: 102 / 255.0, b: 68 / 255.0 } : { r: 126 / 255.0, g: 120 / 255.0, b: 110 / 255.0 };
+              const cx = x + w / 2.0;
+              const y$1 = y + h / 2.0 - $9 * 0.35;
+              return drawText$u("F3", $9, col, cx - dimTxt.length * $9 * ("F3" === "F3" ? 0.6 : 0.52) / 2.0, y$1, dimTxt);
+            }
+            return "";
+          })();
+        })();
+      }
+      return $res;
+    })().join("") + (() => {
+      const sheetHasGrain = sheet.hasGrain;
+      const $mf = (p) => {
+        const d = p.x;
+        const x = origX + d * scale;
+        const d$1 = p.y + p.h | 0;
+        const y = topY - d$1 * scale;
+        const d$2 = p.w;
+        const w = d$2 * scale;
+        const d$3 = p.h;
+        const h = d$3 * scale;
+        const swatch = swatchFor(p.partId);
+        const eb = p.rotated ? { top: p.banding.left, right: p.banding.top, bottom: p.banding.right, left: p.banding.bottom } : p.banding;
+        const $7 = w / 5.0;
+        const $8 = h / 5.0;
+        const $9 = $7 < $8 ? $m$Data_Ordering.LT : $7 === $8 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+        const $10 = (() => {
+          if ($9 === 0 /* LT */) {
+            return $7;
+          }
+          if ($9 === 2 /* EQ */) {
+            return $7;
+          }
+          if ($9 === 1 /* GT */) {
+            return $8;
+          }
+          $runtime.fail();
+        })();
+        const $11 = 3.0 < $10 ? $m$Data_Ordering.LT : 3.0 === $10 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+        const bt = (() => {
+          if ($11 === 0 /* LT */) {
+            return 3.0;
+          }
+          if ($11 === 2 /* EQ */) {
+            return 3.0;
+          }
+          if ($11 === 1 /* GT */) {
+            return $10;
+          }
+          $runtime.fail();
+        })();
+        const redCol = { r: 200 / 255.0, g: 75 / 255.0, b: 49 / 255.0 };
+        const rawDimStr = $m$Cutlist_Format.formatDimBare$u(unit, p.w) + " x " + $m$Cutlist_Format.formatDimBare$u(unit, p.h);
+        const fullDimStr = p.rotated ? rawDimStr + " (R)" : rawDimStr + "";
+        const chosenDim = (() => {
+          const $12 = w >= 90.0 && h >= 32.0 ? 7.5 : 6.5;
+          const $cps = fullDimStr;
+          let $cpn = 0;
+          for (let $cpi = 0, $cpl = $cps.length; $cpi < $cpl; $cpn = $cpn + 1 | 0) {
+            $cpi = $cpi + ($cps.codePointAt($cpi) > 65535 ? 2 : 1) | 0;
+          }
+          const $13 = $cpn;
+          const $14 = 1.0 < $13 ? $m$Data_Ordering.LT : 1.0 === $13 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+          const $15 = (w - 6.0) / (() => {
+            if ($14 === 0 /* LT */) {
+              return 0.62 * $13;
+            }
+            if ($14 === 2 /* EQ */) {
+              return 0.62;
+            }
+            if ($14 === 1 /* GT */) {
+              return 0.62;
+            }
+            $runtime.fail();
+          })();
+          if ($12 < $15) {
+            return $12;
+          }
+          if ($12 === $15) {
+            return $12;
+          }
+          return $15;
+        })() >= 4.6 ? { str: fullDimStr, size: (() => {
+          const $12 = w >= 90.0 && h >= 32.0 ? 7.5 : 6.5;
+          const $cps = fullDimStr;
+          let $cpn = 0;
+          for (let $cpi = 0, $cpl = $cps.length; $cpi < $cpl; $cpn = $cpn + 1 | 0) {
+            $cpi = $cpi + ($cps.codePointAt($cpi) > 65535 ? 2 : 1) | 0;
+          }
+          const $13 = $cpn;
+          const $14 = 1.0 < $13 ? $m$Data_Ordering.LT : 1.0 === $13 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+          const $15 = (w - 6.0) / (() => {
+            if ($14 === 0 /* LT */) {
+              return 0.62 * $13;
+            }
+            if ($14 === 2 /* EQ */) {
+              return 0.62;
+            }
+            if ($14 === 1 /* GT */) {
+              return 0.62;
+            }
+            $runtime.fail();
+          })();
+          if ($12 < $15) {
+            return $12;
+          }
+          if ($12 === $15) {
+            return $12;
+          }
+          return $15;
+        })() } : { str: rawDimStr, size: (() => {
+          const $12 = w >= 90.0 && h >= 32.0 ? 7.5 : 6.5;
+          const $cps = rawDimStr;
+          let $cpn = 0;
+          for (let $cpi = 0, $cpl = $cps.length; $cpi < $cpl; $cpn = $cpn + 1 | 0) {
+            $cpi = $cpi + ($cps.codePointAt($cpi) > 65535 ? 2 : 1) | 0;
+          }
+          const $13 = $cpn;
+          const $14 = 1.0 < $13 ? $m$Data_Ordering.LT : 1.0 === $13 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+          const $15 = (w - 6.0) / (() => {
+            if ($14 === 0 /* LT */) {
+              return 0.62 * $13;
+            }
+            if ($14 === 2 /* EQ */) {
+              return 0.62;
+            }
+            if ($14 === 1 /* GT */) {
+              return 0.62;
+            }
+            $runtime.fail();
+          })();
+          if ($12 < $15) {
+            return $12;
+          }
+          if ($12 === $15) {
+            return $12;
+          }
+          return $15;
+        })() };
+        const titleSize = w >= 90.0 && h >= 32.0 ? 8.5 : 7.0;
+        const $12 = $m$Data_Int.unsafeClamp($m$Data_$$Number.floor((w - 6.0) / (titleSize * 0.56)));
+        const maxLen = 4 < $12 ? $12 : 4 === $12 ? 4 : 4;
+        const s = p.label;
+        const shortLbl = s.length <= maxLen ? s : maxLen <= 3 ? s.substr(0, maxLen) : s.substr(0, maxLen - 3 | 0) + "...";
+        return fillStrokeRect$u(x, y, w, h, swatch.fill, swatch.stroke, 0.9) + (() => {
+          if (eb.top) {
+            const x$1 = x + 0.5;
+            const y$1 = y + h - bt - 0.5;
+            const $13 = w - 1.0;
+            const w$1 = 0.0 < $13 ? $13 : 0.0 === $13 ? 0.0 : 0.0;
+            return rgbFill(redCol) + n(x$1) + " " + n(y$1) + " " + n(w$1) + " " + n(bt) + " re f\n";
+          }
+          if (!eb.top) {
+            return "";
+          }
+          $runtime.fail();
+        })() + (() => {
+          if (eb.bottom) {
+            const x$1 = x + 0.5;
+            const y$1 = y + 0.5;
+            const $13 = w - 1.0;
+            const w$1 = 0.0 < $13 ? $13 : 0.0 === $13 ? 0.0 : 0.0;
+            return rgbFill(redCol) + n(x$1) + " " + n(y$1) + " " + n(w$1) + " " + n(bt) + " re f\n";
+          }
+          if (!eb.bottom) {
+            return "";
+          }
+          $runtime.fail();
+        })() + (() => {
+          if (eb.left) {
+            const x$1 = x + 0.5;
+            const y$1 = y + 0.5;
+            const $13 = h - 1.0;
+            const h$1 = 0.0 < $13 ? $13 : 0.0 === $13 ? 0.0 : 0.0;
+            return rgbFill(redCol) + n(x$1) + " " + n(y$1) + " " + n(bt) + " " + n(h$1) + " re f\n";
+          }
+          if (!eb.left) {
+            return "";
+          }
+          $runtime.fail();
+        })() + (() => {
+          if (eb.right) {
+            const x$1 = x + w - bt - 0.5;
+            const y$1 = y + 0.5;
+            const $13 = h - 1.0;
+            const h$1 = 0.0 < $13 ? $13 : 0.0 === $13 ? 0.0 : 0.0;
+            return rgbFill(redCol) + n(x$1) + " " + n(y$1) + " " + n(bt) + " " + n(h$1) + " re f\n";
+          }
+          if (!eb.right) {
+            return "";
+          }
+          $runtime.fail();
+        })() + (sheetHasGrain && (w >= 30.0 && h >= 18.0) ? drawLine$u(x + 4.0, y + 3.5, (() => {
+          const $13 = w - 6.0;
+          if (16.0 < $13) {
+            return x + 16.0;
+          }
+          if (16.0 === $13) {
+            return x + 16.0;
+          }
+          return x + $13;
+        })(), y + 3.5, swatch.stroke, 0.7, "") : "") + (() => {
+          if (w >= 40.0 && (h >= 22.0 && chosenDim.size >= 4.2)) {
+            return drawText$u("F2", titleSize, swatch.text, x + w / 2.0 - shortLbl.length * titleSize * ("F2" === "F3" ? 0.6 : 0.52) / 2.0, y + h / 2.0 + 1.5, shortLbl) + (() => {
+              const size = chosenDim.size;
+              const col = swatch.text;
+              const cx = x + w / 2.0;
+              const y$1 = y + h / 2.0 - chosenDim.size - 1.0;
+              const txt = chosenDim.str;
+              return drawText$u("F3", size, col, cx - txt.length * size * ("F3" === "F3" ? 0.6 : 0.52) / 2.0, y$1, txt);
+            })();
+          }
+          if (w >= 24.0 && (h >= 11.0 && chosenDim.size >= 4.0)) {
+            const size = chosenDim.size;
+            const col = swatch.text;
+            const cx = x + w / 2.0;
+            const y$1 = y + h / 2.0 - chosenDim.size * 0.35;
+            const txt = chosenDim.str;
+            return drawText$u("F3", size, col, cx - txt.length * size * ("F3" === "F3" ? 0.6 : 0.52) / 2.0, y$1, txt);
+          }
+          return "";
+        })();
+      };
+      const $arr = sheet.parts;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = $mf($arr[$i]);
+      }
+      return $res;
+    })().join("") + (() => {
+      const $7 = isFr ? "D" : "T";
+      const $mf = (c) => {
+        if (c.orientation === 0 /* Horizontal */) {
+          const $8 = origX + c.start * scale;
+          const $9 = topY - c.position * scale;
+          const $10 = origX + c.end * scale;
+          const $11 = topY - c.position * scale;
+          const badge = c.isTrim ? $7 + ("" + c.seqNum) : "" + c.seqNum;
+          const mx = ($8 + $10) / 2.0;
+          const my = ($9 + $11) / 2.0;
+          return drawLine$u($8, $9, $10, $11, c.isTrim ? { r: 154 / 255.0, g: 123 / 255.0, b: 79 / 255.0 } : { r: 180 / 255.0, g: 83 / 255.0, b: 9 / 255.0 }, 0.9, "4 2") + (c.isTrim ? "" : rgbFill({ r: 180 / 255.0, g: 83 / 255.0, b: 9 / 255.0 }) + n(mx - 6.5) + " " + n(my - 4.5) + " " + n(13.0) + " " + n(9.0) + " re f\n" + drawText$u("F2", 6.5, { r: 255 / 255.0, g: 255 / 255.0, b: 255 / 255.0 }, mx - badge.length * 6.5 * ("F2" === "F3" ? 0.6 : 0.52) / 2.0, my - 2.2, badge));
+        }
+        if (c.orientation === 1 /* Vertical */) {
+          const $8 = origX + c.position * scale;
+          const $9 = topY - c.start * scale;
+          const $10 = origX + c.position * scale;
+          const $11 = topY - c.end * scale;
+          const badge = c.isTrim ? $7 + ("" + c.seqNum) : "" + c.seqNum;
+          const mx = ($8 + $10) / 2.0;
+          const my = ($9 + $11) / 2.0;
+          return drawLine$u($8, $9, $10, $11, c.isTrim ? { r: 154 / 255.0, g: 123 / 255.0, b: 79 / 255.0 } : { r: 180 / 255.0, g: 83 / 255.0, b: 9 / 255.0 }, 0.9, "4 2") + (c.isTrim ? "" : rgbFill({ r: 180 / 255.0, g: 83 / 255.0, b: 9 / 255.0 }) + n(mx - 6.5) + " " + n(my - 4.5) + " " + n(13.0) + " " + n(9.0) + " re f\n" + drawText$u("F2", 6.5, { r: 255 / 255.0, g: 255 / 255.0, b: 255 / 255.0 }, mx - badge.length * 6.5 * ("F2" === "F3" ? 0.6 : 0.52) / 2.0, my - 2.2, badge));
+        }
+        $runtime.fail();
+      };
+      const $arr = sheet.cuts;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = $mf($arr[$i]);
+      }
+      return $res;
+    })().join("") + drawLine$u(origX, topY + 10.0, origX + drawW, topY + 10.0, { r: 100 / 255.0, g: 95 / 255.0, b: 88 / 255.0 }, 0.6, "") + (() => {
+      const col = { r: 45 / 255.0, g: 42 / 255.0, b: 38 / 255.0 };
+      const cx = origX + drawW / 2.0;
+      const y = topY + 14.0;
+      const txt = $m$Cutlist_Format.formatDim$u(unit, sheet.length) + (() => {
+        if (sheet.hasGrain) {
+          if (isFr) {
+            return " (fil ->)";
+          }
+          return " (grain ->)";
+        }
+        return "";
+      })();
+      return drawText$u("F3", 8.5, col, cx - txt.length * 8.5 * ("F3" === "F3" ? 0.6 : 0.52) / 2.0, y, txt);
+    })() + drawLine$u(origX - 10.0, origY, origX - 10.0, topY, { r: 100 / 255.0, g: 95 / 255.0, b: 88 / 255.0 }, 0.6, "") + drawText$u("F3", 8.0, { r: 45 / 255.0, g: 42 / 255.0, b: 38 / 255.0 }, (() => {
+      const $7 = origX - 48.0;
+      if (16.0 < $7) {
+        return $7;
+      }
+      if (16.0 === $7) {
+        return 16.0;
+      }
+      return 16.0;
+    })(), origY + drawH / 2.0 - 3.0, $m$Cutlist_Format.formatDim$u(unit, sheet.width));
+  };
+  const drawSheetDiagram = ($a0) => ($a1) => ($a2) => drawSheetDiagram$u($a0, $a1, $a2);
+  const renderOverflowCutPages$u = (unit, isFr, title, sheetIdx, totalSheets, cuts) => {
+    if (cuts.length === 0) {
+      return [];
+    }
+    return [drawHeaderBar$u(title, isFr ? "Suite de l'ordre de coupe" : "Cut sequence (continued)") + drawCuts2ColTable$u(unit, isFr, cuts.slice(0, 56), 515.0) + drawFooter$u(isFr, sheetIdx, totalSheets)].concat(renderOverflowCutPages$u(unit, isFr, title, sheetIdx, totalSheets, cuts.slice(56, cuts.length)));
+  };
+  const renderOverflowCutPages = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => renderOverflowCutPages$u($a0, $a1, $a2, $a3, $a4, $a5);
+  const renderSheetPages$u = (unit, isFr, projectName, plan, sheet) => {
+    const title = (isFr ? "CutList : " + projectName + "  |  " : "CutList: " + projectName + "  |  ") + (isFr ? "Panneau #" : "Sheet #") + ("" + sheet.sheetIndex) + " : " + sheet.stockLabel + " (" + $m$Cutlist_Format.formatDimBare$u(unit, sheet.length) + " x " + $m$Cutlist_Format.formatDim$u(unit, sheet.width) + ")";
+    return [drawHeaderBar$u(title, (isFr ? "Rendement : " : "Yield: ") + $m$Cutlist_Format.formatFixed1(sheet.efficiencyPct) + "%  |  " + ("" + sheet.parts.length) + (isFr ? " pièces  |  " : " parts  |  ") + ("" + sheet.cuts.length) + (isFr ? " coupes  |  Chants projet : " : " cuts  |  Project banding: ") + $m$Cutlist_Format.formatLinear$u(unit, plan.metrics.totalEdgeBandingMm) + (isFr ? "  |  Coût projet : " : "  |  Project cost: ") + $m$Cutlist_Format.formatFixed2(plan.metrics.totalCost)) + drawSheetDiagram$u(unit, isFr, sheet) + drawCuts2ColTable$u(unit, isFr, sheet.cuts.slice(0, 24), 212.0) + drawFooter$u(isFr, sheet.sheetIndex, plan.sheets.length)].concat(renderOverflowCutPages$u(unit, isFr, title, sheet.sheetIndex, plan.sheets.length, sheet.cuts.slice(24, sheet.cuts.length)));
+  };
+  const renderSheetPages = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => renderSheetPages$u($a0, $a1, $a2, $a3, $a4);
+  const assemblePdf = (pageStreams) => {
+    const nPages = pageStreams.length;
+    const allObjs = ["1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n", "2 0 obj\n<< /Type /Pages /Kids [ " + (() => {
+      const $rs = 0;
+      const $re = nPages - 1 | 0;
+      const $rstep = $rs > $re ? -1 : 1;
+      const $len = ($rstep * ($re - $rs) | 0) + 1 | 0;
+      let $rv = $rs;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const k = $rv;
+        const id = 7 + Math.imul(2, k) | 0;
+        $res[$i] = "" + id + " 0 R";
+        $rv = $rv + $rstep | 0;
+      }
+      return $res;
+    })().join(" ") + " ] /Count " + ("" + nPages) + " >>\nendobj\n", "3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n", "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n", "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>\nendobj\n"].concat($m$Data_$$Array.concat((() => {
+      const $arr = pageStreams;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const k = $i;
+        const content = $arr[$i];
+        $res[$i] = (() => {
+          const cId = 6 + Math.imul(2, k) | 0;
+          return ["" + cId + " 0 obj\n<< /Length " + ("" + content.length) + " >>\nstream\n" + content + "endstream\nendobj\n", "" + (7 + Math.imul(2, k) | 0) + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents " + ("" + cId) + " 0 R >>\nendobj\n"];
+        })();
+      }
+      return $res;
+    })()));
+    const $arr$i0 = allObjs;
+    const $len$i0 = $arr$i0.length;
+    let $acc = { body: "%PDF-1.4\n%CutList Vector\n", offsets: [], cursor: 25 };
+    for (let $i = 0; $i < $len$i0; $i = $i + 1) {
+      const acc$1 = $acc;
+      const obj = $arr$i0[$i];
+      $acc = { body: acc$1.body + obj, offsets: $m$Data_$$Array.snoc$u(acc$1.offsets, acc$1.cursor), cursor: acc$1.cursor + obj.length | 0 };
+    }
+    const built = $acc;
+    const totalObjs = allObjs.length + 1 | 0;
+    return built.body + "xref\n0 " + ("" + totalObjs) + "\n0000000000 65535 f \n" + (() => {
+      const $arr = built.offsets;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const off = $arr[$i];
+        $res[$i] = pad10(off) + " 00000 n \n";
+      }
+      return $res;
+    })().join("") + "trailer\n<< /Size " + ("" + totalObjs) + " /Root 1 0 R >>\nstartxref\n" + ("" + built.cursor) + "\n%%EOF\n";
+  };
+  const drawOneBarPdf$u = (unit, isFr, topY, bar) => {
+    const barY = topY - 34.0;
+    const $0 = bar.length;
+    const $1 = 1.0 < $0 ? $m$Data_Ordering.LT : 1.0 === $0 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+    const scale = (() => {
+      if ($1 === 0 /* LT */) {
+        return 778.0 / $0;
+      }
+      if ($1 === 2 /* EQ */) {
+        return 778.0;
+      }
+      if ($1 === 1 /* GT */) {
+        return 778.0;
+      }
+      $runtime.fail();
+    })();
+    const trimPref = isFr ? "D" : "T";
+    return drawText$u("F2", 8.5, { r: 31 / 255.0, g: 28 / 255.0, b: 24 / 255.0 }, 32.0, topY + 6.0, (isFr ? "Barre #" : "Bar #") + ("" + bar.barIndex) + " : " + bar.stockLabel + " (" + $m$Cutlist_Format.formatDim$u(unit, bar.length) + ")  |  " + $m$Cutlist_Format.formatFixed1(bar.efficiencyPct) + "%" + (bar.leftover > 0 ? (isFr ? "  |  Reste : " : "  |  Leftover: ") + $m$Cutlist_Format.formatDim$u(unit, bar.leftover) : "")) + fillStrokeRect$u(32.0, barY, 778.0, 34.0, { r: 239 / 255.0, g: 236 / 255.0, b: 228 / 255.0 }, { r: 45 / 255.0, g: 42 / 255.0, b: 38 / 255.0 }, 1.0) + (() => {
+      if (bar.leftover > 0) {
+        const ox = 32.0 + ((bar.length - bar.trim | 0) - bar.leftover | 0) * scale;
+        const ow = bar.leftover * scale;
+        return (bar.reusable ? rgbFill({ r: 232 / 255.0, g: 244 / 255.0, b: 236 / 255.0 }) + n(ox) + " " + n(barY) + " " + n(ow) + " " + n(34.0) + " re f\n" + strokeDashedRect$u(ox, barY, ow, 34.0, { r: 75 / 255.0, g: 150 / 255.0, b: 105 / 255.0 }, 0.8, "4 2") : strokeDashedRect$u(ox, barY, ow, 34.0, { r: 190 / 255.0, g: 183 / 255.0, b: 170 / 255.0 }, 0.5, "2 2")) + (() => {
+          if (ow >= 36.0) {
+            const col = bar.reusable ? { r: 43 / 255.0, g: 102 / 255.0, b: 68 / 255.0 } : { r: 120 / 255.0, g: 114 / 255.0, b: 106 / 255.0 };
+            const cx = ox + ow / 2.0;
+            const y = barY + 17.0 - 2.5;
+            const txt = $m$Cutlist_Format.formatDimBare$u(unit, bar.leftover);
+            return drawText$u("F3", 7.0, col, cx - txt.length * 7.0 * ("F3" === "F3" ? 0.6 : 0.52) / 2.0, y, txt);
+          }
+          return "";
+        })();
+      }
+      return "";
+    })() + (() => {
+      const $arr = bar.parts;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const p = $arr[$i];
+        $res[$i] = (() => {
+          const x = 32.0 + p.start * scale;
+          const $2 = p.length * scale;
+          const $3 = 1.0 < $2 ? $m$Data_Ordering.LT : 1.0 === $2 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+          const w = (() => {
+            if ($3 === 0 /* LT */) {
+              return $2;
+            }
+            if ($3 === 2 /* EQ */) {
+              return 1.0;
+            }
+            if ($3 === 1 /* GT */) {
+              return 1.0;
+            }
+            $runtime.fail();
+          })();
+          const swatch = swatchFor(p.partId);
+          const dimTxt = $m$Cutlist_Format.formatDimBare$u(unit, p.length);
+          const $4 = $m$Data_Int.unsafeClamp($m$Data_$$Number.floor((w - 5.0) / 4.4));
+          if (3 < $4) {
+            return fillStrokeRect$u(x, barY, w, 34.0, swatch.fill, swatch.stroke, 0.85) + (() => {
+              if (w >= 42.0) {
+                return (() => {
+                  const col = swatch.text;
+                  const cx = x + w / 2.0;
+                  const y = barY + 17.0 + 1.5;
+                  const s = p.label;
+                  const txt = s.length <= $4 ? s : $4 <= 3 ? s.substr(0, $4) : s.substr(0, $4 - 3 | 0) + "...";
+                  return drawText$u("F2", 7.5, col, cx - txt.length * 7.5 * ("F2" === "F3" ? 0.6 : 0.52) / 2.0, y, txt);
+                })() + drawText$u("F3", 7.0, swatch.text, x + w / 2.0 - dimTxt.length * 7.0 * ("F3" === "F3" ? 0.6 : 0.52) / 2.0, barY + 17.0 - 8.5, dimTxt);
+              }
+              if (w >= 22.0) {
+                const col = swatch.text;
+                const cx = x + w / 2.0;
+                const y = barY + 17.0 - 2.2;
+                return drawText$u("F3", 6.2, col, cx - dimTxt.length * 6.2 * ("F3" === "F3" ? 0.6 : 0.52) / 2.0, y, dimTxt);
+              }
+              return "";
+            })();
+          }
+          if (3 === $4) {
+            return fillStrokeRect$u(x, barY, w, 34.0, swatch.fill, swatch.stroke, 0.85) + (() => {
+              if (w >= 42.0) {
+                return (() => {
+                  const col = swatch.text;
+                  const cx = x + w / 2.0;
+                  const y = barY + 17.0 + 1.5;
+                  const s = p.label;
+                  const txt = s.length <= 3 ? s : 3 <= 3 ? s.substr(0, 3) : s.substr(0, 3 - 3 | 0) + "...";
+                  return drawText$u("F2", 7.5, col, cx - txt.length * 7.5 * ("F2" === "F3" ? 0.6 : 0.52) / 2.0, y, txt);
+                })() + drawText$u("F3", 7.0, swatch.text, x + w / 2.0 - dimTxt.length * 7.0 * ("F3" === "F3" ? 0.6 : 0.52) / 2.0, barY + 17.0 - 8.5, dimTxt);
+              }
+              if (w >= 22.0) {
+                const col = swatch.text;
+                const cx = x + w / 2.0;
+                const y = barY + 17.0 - 2.2;
+                return drawText$u("F3", 6.2, col, cx - dimTxt.length * 6.2 * ("F3" === "F3" ? 0.6 : 0.52) / 2.0, y, dimTxt);
+              }
+              return "";
+            })();
+          }
+          return fillStrokeRect$u(x, barY, w, 34.0, swatch.fill, swatch.stroke, 0.85) + (() => {
+            if (w >= 42.0) {
+              return (() => {
+                const col = swatch.text;
+                const cx = x + w / 2.0;
+                const y = barY + 17.0 + 1.5;
+                const s = p.label;
+                const txt = s.length <= 3 ? s : 3 <= 3 ? s.substr(0, 3) : s.substr(0, 3 - 3 | 0) + "...";
+                return drawText$u("F2", 7.5, col, cx - txt.length * 7.5 * ("F2" === "F3" ? 0.6 : 0.52) / 2.0, y, txt);
+              })() + drawText$u("F3", 7.0, swatch.text, x + w / 2.0 - dimTxt.length * 7.0 * ("F3" === "F3" ? 0.6 : 0.52) / 2.0, barY + 17.0 - 8.5, dimTxt);
+            }
+            if (w >= 22.0) {
+              const col = swatch.text;
+              const cx = x + w / 2.0;
+              const y = barY + 17.0 - 2.2;
+              return drawText$u("F3", 6.2, col, cx - dimTxt.length * 6.2 * ("F3" === "F3" ? 0.6 : 0.52) / 2.0, y, dimTxt);
+            }
+            return "";
+          })();
+        })();
+      }
+      return $res;
+    })().join("") + drawText$u("F3", 7.2, { r: 80 / 255.0, g: 74 / 255.0, b: 66 / 255.0 }, 32.0, barY - 12.0, (() => {
+      const s = (isFr ? "Coupes : " : "Cuts: ") + (() => {
+        const $arr = bar.cuts;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const c = $arr[$i];
+          $res[$i] = (c.isTrim ? trimPref + ("" + c.seqNum) + ": " : "#" + c.seqNum + ": ") + $m$Cutlist_Format.formatDim$u(unit, c.measure);
+        }
+        return $res;
+      })().join("  |  ");
+      if (s.length <= 135) {
+        return s;
+      }
+      if (135 <= 3) {
+        return s.substr(0, 135);
+      }
+      return s.substr(0, 135 - 3 | 0) + "...";
+    })());
+  };
+  const drawOneBarPdf = ($a0) => ($a1) => ($a2) => ($a3) => drawOneBarPdf$u($a0, $a1, $a2, $a3);
+  const renderBarsPage$u = (unit, isFr, projectName, plan, totalPages, pageIdx, bars) => drawHeaderBar$u((isFr ? "CutList 1D : " + projectName + "  |  " : "CutList 1D: " + projectName + "  |  ") + ("" + plan.metrics.barsUsed) + (isFr ? " barres" : " bars"), (isFr ? "Rendement : " : "Yield: ") + $m$Cutlist_Format.formatFixed1(plan.metrics.overallEfficiencyPct) + "%  |  " + ("" + plan.metrics.totalPartsPlaced) + "/" + ("" + plan.metrics.totalPartsRequested) + (isFr ? " pièces  |  Longueur utile : " : " parts  |  Used length: ") + $m$Cutlist_Format.formatLinear$u(unit, plan.metrics.totalUsedLengthMm) + (isFr ? "  |  Chutes réutilisables : " : "  |  Reusable offcuts: ") + $m$Cutlist_Format.formatLinear$u(unit, plan.metrics.totalReusableOffcutMm) + (isFr ? "  |  Coût : " : "  |  Cost: ") + $m$Cutlist_Format.formatFixed2(plan.metrics.totalCost)) + (() => {
+    const $arr = bars;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      const i$1 = $i;
+      const b = $arr[$i];
+      $res[$i] = drawOneBarPdf$u(unit, isFr, 480.0 - i$1 * 88.0, b);
+    }
+    return $res;
+  })().join("") + drawFooter$u(isFr, pageIdx + 1 | 0, totalPages);
+  const renderBarsPage = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => ($a6) => renderBarsPage$u($a0, $a1, $a2, $a3, $a4, $a5, $a6);
+  const exportPlan1DPdf$u = (unit, lang, projectName, plan) => {
+    const isFr = lang === "fr";
+    const chunks = chunkArray$u(5, plan.bars);
+    const $0 = chunks.length;
+    if (1 < $0) {
+      return assemblePdf((() => {
+        if (chunks.length === 0) {
+          return [drawHeaderBar$u(isFr ? "CutList - Fiche atelier : " + projectName : "CutList - Workshop Sheet: " + projectName, "") + drawText$u("F1", 12.0, { r: 80 / 255.0, g: 76 / 255.0, b: 70 / 255.0 }, 32.0, 500.0, isFr ? "Aucun panneau dans ce plan de coupe." : "No sheets in this cut plan.")];
+        }
+        const $mwif = renderBarsPage(unit)(isFr)(projectName)(plan)($0);
+        const $arr = chunks;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          $res[$i] = $mwif($i)($arr[$i]);
+        }
+        return $res;
+      })());
+    }
+    if (1 === $0) {
+      return assemblePdf((() => {
+        if (chunks.length === 0) {
+          return [drawHeaderBar$u(isFr ? "CutList - Fiche atelier : " + projectName : "CutList - Workshop Sheet: " + projectName, "") + drawText$u("F1", 12.0, { r: 80 / 255.0, g: 76 / 255.0, b: 70 / 255.0 }, 32.0, 500.0, isFr ? "Aucun panneau dans ce plan de coupe." : "No sheets in this cut plan.")];
+        }
+        const $mwif = renderBarsPage(unit)(isFr)(projectName)(plan)(1);
+        const $arr = chunks;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          $res[$i] = $mwif($i)($arr[$i]);
+        }
+        return $res;
+      })());
+    }
+    return assemblePdf((() => {
+      if (chunks.length === 0) {
+        return [drawHeaderBar$u(isFr ? "CutList - Fiche atelier : " + projectName : "CutList - Workshop Sheet: " + projectName, "") + drawText$u("F1", 12.0, { r: 80 / 255.0, g: 76 / 255.0, b: 70 / 255.0 }, 32.0, 500.0, isFr ? "Aucun panneau dans ce plan de coupe." : "No sheets in this cut plan.")];
+      }
+      const $mwif = renderBarsPage(unit)(isFr)(projectName)(plan)(1);
+      const $arr = chunks;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = $mwif($i)($arr[$i]);
+      }
+      return $res;
+    })());
+  };
+  const exportPlan1DPdf = ($a0) => ($a1) => ($a2) => ($a3) => exportPlan1DPdf$u($a0, $a1, $a2, $a3);
+  const exportPlan2DPdf$u = (unit, lang, projectName, plan) => {
+    const isFr = lang === "fr";
+    return assemblePdf(plan.sheets.length === 0 ? [drawHeaderBar$u(isFr ? "CutList - Fiche atelier : " + projectName : "CutList - Workshop Sheet: " + projectName, "") + drawText$u("F1", 12.0, { r: 80 / 255.0, g: 76 / 255.0, b: 70 / 255.0 }, 32.0, 500.0, isFr ? "Aucun panneau dans ce plan de coupe." : "No sheets in this cut plan.")] : $m$Control_Bind.arrayBind(plan.sheets)(renderSheetPages(unit)(isFr)(projectName)(plan)));
+  };
+  const exportPlan2DPdf = ($a0) => ($a1) => ($a2) => ($a3) => exportPlan2DPdf$u($a0, $a1, $a2, $a3);
+  return { rgb: rgb, palette: palette, n: n, toOctalEscape: toOctalEscape, pdfStr: pdfStr, n3: n3, rgbFill: rgbFill, drawText: drawText, fillRect: fillRect, truncateText: truncateText, drawHeaderBar: drawHeaderBar, renderEmptyPage: renderEmptyPage, drawCenteredText: drawCenteredText, rgbStroke: rgbStroke, strokeDashedRect: strokeDashedRect, drawLine: drawLine, drawCutRow: drawCutRow, fillStrokeRect: fillStrokeRect, swatchFor: swatchFor, repeatChar: repeatChar, pad10: pad10, chunkArray: chunkArray, drawCuts2ColTable: drawCuts2ColTable, drawFooter: drawFooter, drawPdfPart: drawPdfPart, drawSheetDiagram: drawSheetDiagram, renderOverflowCutPages: renderOverflowCutPages, renderSheetPages: renderSheetPages, assemblePdf: assemblePdf, drawOneBarPdf: drawOneBarPdf, renderBarsPage: renderBarsPage, exportPlan1DPdf: exportPlan1DPdf, exportPlan2DPdf: exportPlan2DPdf, rgb$u: rgb$u, drawText$u: drawText$u, fillRect$u: fillRect$u, truncateText$u: truncateText$u, drawHeaderBar$u: drawHeaderBar$u, renderEmptyPage$u: renderEmptyPage$u, drawCenteredText$u: drawCenteredText$u, strokeDashedRect$u: strokeDashedRect$u, drawLine$u: drawLine$u, drawCutRow$u: drawCutRow$u, fillStrokeRect$u: fillStrokeRect$u, repeatChar$u: repeatChar$u, chunkArray$u: chunkArray$u, drawCuts2ColTable$u: drawCuts2ColTable$u, drawFooter$u: drawFooter$u, drawPdfPart$u: drawPdfPart$u, drawSheetDiagram$u: drawSheetDiagram$u, renderOverflowCutPages$u: renderOverflowCutPages$u, renderSheetPages$u: renderSheetPages$u, drawOneBarPdf$u: drawOneBarPdf$u, renderBarsPage$u: renderBarsPage$u, exportPlan1DPdf$u: exportPlan1DPdf$u, exportPlan2DPdf$u: exportPlan2DPdf$u };
+})();
+
 const $m$Cutlist_Presets = (() => {
-  const bookshelfPreset = { id: "bookshelf", nameEn: "Bookshelf (1 sheet)", nameFr: "Bibliothèque (1 panneau)", descEn: "1600 mm birch plywood bookcase, grain-locked, front edge banding, 10 mm trim.", descFr: "Bibliothèque 1600 mm en contreplaqué bouleau, fil verrouillé, chants en façade, délignage 10 mm.", unit: $m$Cutlist_Types.Metric, settings: { kerf: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(32.0)), minOffcutDim: $m$Cutlist_Types.defaultSettings.minOffcutDim, prioritizeCutSimplicity: $m$Cutlist_Types.defaultSettings.prioritizeCutSimplicity, trim: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(100.0)), trimOffcuts: $m$Cutlist_Types.defaultSettings.trimOffcuts }, stocks: [{ id: "ply-18", label: "Birch Plywood 18mm", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(24400.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(12200.0)), qty: $m$Data_Maybe.Nothing, cost: 68.0, hasGrain: true, isOffcut: false }], parts: [{ id: "side", label: "Side Panel", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(16000.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(3000.0)), qty: 2, canRotate: false, banding: { top: true, bottom: false, left: false, right: false } }, { id: "shelf", label: "Shelf", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(7640.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(2850.0)), qty: 5, canRotate: false, banding: { top: true, bottom: false, left: false, right: false } }, { id: "topbot", label: "Top / Bottom", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(7640.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(3000.0)), qty: 2, canRotate: false, banding: { top: true, bottom: false, left: false, right: false } }, { id: "plinth", label: "Plinth", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(7640.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(800.0)), qty: 2, canRotate: false, banding: $m$Cutlist_Types.noBanding }] };
-  const kitchenCabinetPreset = { id: "kitchen", nameEn: "Kitchen Run + Offcut", nameFr: "Caissons cuisine + chute", descEn: "Three 600 mm base cabinets reusing a shop offcut before opening fresh melamine sheets.", descFr: "Trois caissons bas de 600 mm avec réutilisation d'une chute d'atelier avant d'entamer des panneaux neufs.", unit: $m$Cutlist_Types.Metric, settings: { kerf: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(32.0)), minOffcutDim: $m$Cutlist_Types.defaultSettings.minOffcutDim, prioritizeCutSimplicity: $m$Cutlist_Types.defaultSettings.prioritizeCutSimplicity, trim: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(50.0)), trimOffcuts: $m$Cutlist_Types.defaultSettings.trimOffcuts }, stocks: [{ id: "offcut-1", label: "Shop Offcut 18mm", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(11800.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(6200.0)), qty: { _1: 1 }, cost: 0.0, hasGrain: false, isOffcut: true }, { id: "mel-18", label: "White Melamine 18mm", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(24400.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(12200.0)), qty: $m$Data_Maybe.Nothing, cost: 46.0, hasGrain: false, isOffcut: false }], parts: [{ id: "side", label: "Cabinet Side", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(7200.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5600.0)), qty: 6, canRotate: true, banding: { top: true, bottom: false, left: false, right: false } }, { id: "bot", label: "Bottom Panel", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5640.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5600.0)), qty: 3, canRotate: true, banding: { top: true, bottom: false, left: false, right: false } }, { id: "rail", label: "Top Stretcher", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5640.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(1000.0)), qty: 6, canRotate: true, banding: $m$Cutlist_Types.noBanding }, { id: "shelf", label: "Interior Shelf", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5620.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5200.0)), qty: 3, canRotate: true, banding: { top: true, bottom: false, left: false, right: false } }, { id: "door", label: "Door Front", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(7160.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(2970.0)), qty: 6, canRotate: true, banding: $m$Cutlist_Types.allBanding }] };
-  const workshopStoragePreset = { id: "us-shop", nameEn: "Shop Cabinet (Imperial)", nameFr: "Meuble d'atelier (pouces)", descEn: "4x8 ft Baltic birch cabinet with drawers in inches and 1/8\" table-saw kerf.", descFr: "Meuble d'atelier en panneaux 4x8 pieds (pouces) avec lame de 1/8 de pouce.", unit: $m$Cutlist_Types.Imperial, settings: { kerf: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(32.0)), minOffcutDim: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(1524.0)), prioritizeCutSimplicity: $m$Cutlist_Types.defaultSettings.prioritizeCutSimplicity, trim: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(0.0)), trimOffcuts: $m$Cutlist_Types.defaultSettings.trimOffcuts }, stocks: [{ id: "ply-4x8", label: "Plywood 3/4\" (4x8 ft)", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(24384.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(12192.0)), qty: $m$Data_Maybe.Nothing, cost: 74.0, hasGrain: true, isOffcut: false }], parts: [{ id: "side", label: "Carcass Side", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(8636.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5842.0)), qty: 2, canRotate: false, banding: { top: true, bottom: false, left: false, right: false } }, { id: "top", label: "Top / Bottom", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(11811.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5842.0)), qty: 2, canRotate: false, banding: { top: true, bottom: false, left: false, right: false } }, { id: "div", label: "Center Divider", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(8255.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5651.5)), qty: 1, canRotate: false, banding: { top: true, bottom: false, left: false, right: false } }, { id: "dside", label: "Drawer Side", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5334.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(1524.0)), qty: 8, canRotate: true, banding: $m$Cutlist_Types.noBanding }, { id: "dfb", label: "Drawer Front/Back", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5270.5)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(1524.0)), qty: 8, canRotate: true, banding: $m$Cutlist_Types.noBanding }, { id: "dface", label: "Drawer Face", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5842.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(1968.5)), qty: 4, canRotate: false, banding: $m$Cutlist_Types.allBanding }] };
+  const bookshelfPreset = { id: "bookshelf", nameEn: "Bookshelf (1 sheet)", nameFr: "Bibliothèque (1 panneau)", descEn: "1600 mm birch plywood bookcase, grain-locked, front edge banding, 10 mm trim.", descFr: "Bibliothèque 1600 mm en contreplaqué bouleau, fil verrouillé, chants en façade, délignage 10 mm.", unit: $m$Cutlist_Types.Metric, settings: { kerf: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(32.0)), minOffcutDim: $m$Cutlist_Types.defaultSettings.minOffcutDim, prioritizeCutSimplicity: $m$Cutlist_Types.defaultSettings.prioritizeCutSimplicity, trim: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(100.0)), trimOffcuts: $m$Cutlist_Types.defaultSettings.trimOffcuts }, stocks: [{ id: "ply-18", label: "Birch Plywood 18mm", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(24400.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(12200.0)), qty: $m$Data_Maybe.Nothing, cost: 68.0, hasGrain: true, isOffcut: false }], parts: [{ id: "side", label: "Side Panel", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(16000.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(3000.0)), qty: 2, grain: $m$Cutlist_Types.GrainLength, banding: { top: true, bottom: false, left: false, right: false } }, { id: "shelf", label: "Shelf", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(7640.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(2850.0)), qty: 5, grain: $m$Cutlist_Types.GrainLength, banding: { top: true, bottom: false, left: false, right: false } }, { id: "topbot", label: "Top / Bottom", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(7640.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(3000.0)), qty: 2, grain: $m$Cutlist_Types.GrainLength, banding: { top: true, bottom: false, left: false, right: false } }, { id: "plinth", label: "Plinth", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(7640.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(800.0)), qty: 2, grain: $m$Cutlist_Types.GrainLength, banding: $m$Cutlist_Types.noBanding }] };
+  const kitchenCabinetPreset = { id: "kitchen", nameEn: "Kitchen Run + Offcut", nameFr: "Caissons cuisine + chute", descEn: "Three 600 mm base cabinets reusing a shop offcut before opening fresh melamine sheets.", descFr: "Trois caissons bas de 600 mm avec réutilisation d'une chute d'atelier avant d'entamer des panneaux neufs.", unit: $m$Cutlist_Types.Metric, settings: { kerf: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(32.0)), minOffcutDim: $m$Cutlist_Types.defaultSettings.minOffcutDim, prioritizeCutSimplicity: $m$Cutlist_Types.defaultSettings.prioritizeCutSimplicity, trim: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(50.0)), trimOffcuts: $m$Cutlist_Types.defaultSettings.trimOffcuts }, stocks: [{ id: "offcut-1", label: "Shop Offcut 18mm", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(11800.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(6200.0)), qty: { _1: 1 }, cost: 0.0, hasGrain: false, isOffcut: true }, { id: "mel-18", label: "White Melamine 18mm", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(24400.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(12200.0)), qty: $m$Data_Maybe.Nothing, cost: 46.0, hasGrain: false, isOffcut: false }], parts: [{ id: "side", label: "Cabinet Side", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(7200.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5600.0)), qty: 6, grain: $m$Cutlist_Types.GrainFree, banding: { top: true, bottom: false, left: false, right: false } }, { id: "bot", label: "Bottom Panel", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5640.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5600.0)), qty: 3, grain: $m$Cutlist_Types.GrainFree, banding: { top: true, bottom: false, left: false, right: false } }, { id: "rail", label: "Top Stretcher", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5640.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(1000.0)), qty: 6, grain: $m$Cutlist_Types.GrainFree, banding: $m$Cutlist_Types.noBanding }, { id: "shelf", label: "Interior Shelf", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5620.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5200.0)), qty: 3, grain: $m$Cutlist_Types.GrainFree, banding: { top: true, bottom: false, left: false, right: false } }, { id: "door", label: "Door Front", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(7160.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(2970.0)), qty: 6, grain: $m$Cutlist_Types.GrainFree, banding: $m$Cutlist_Types.allBanding }] };
+  const workshopStoragePreset = { id: "us-shop", nameEn: "Shop Cabinet (Imperial)", nameFr: "Meuble d'atelier (pouces)", descEn: "4x8 ft Baltic birch cabinet with drawers in inches and 1/8\" table-saw kerf.", descFr: "Meuble d'atelier en panneaux 4x8 pieds (pouces) avec lame de 1/8 de pouce.", unit: $m$Cutlist_Types.Imperial, settings: { kerf: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(32.0)), minOffcutDim: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(1524.0)), prioritizeCutSimplicity: $m$Cutlist_Types.defaultSettings.prioritizeCutSimplicity, trim: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(0.0)), trimOffcuts: $m$Cutlist_Types.defaultSettings.trimOffcuts }, stocks: [{ id: "ply-4x8", label: "Plywood 3/4\" (4x8 ft)", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(24384.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(12192.0)), qty: $m$Data_Maybe.Nothing, cost: 74.0, hasGrain: true, isOffcut: false }], parts: [{ id: "side", label: "Carcass Side", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(8636.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5842.0)), qty: 2, grain: $m$Cutlist_Types.GrainLength, banding: { top: true, bottom: false, left: false, right: false } }, { id: "top", label: "Top / Bottom", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(11811.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5842.0)), qty: 2, grain: $m$Cutlist_Types.GrainLength, banding: { top: true, bottom: false, left: false, right: false } }, { id: "div", label: "Center Divider", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(8255.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5651.5)), qty: 1, grain: $m$Cutlist_Types.GrainLength, banding: { top: true, bottom: false, left: false, right: false } }, { id: "dside", label: "Drawer Side", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5334.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(1524.0)), qty: 8, grain: $m$Cutlist_Types.GrainFree, banding: $m$Cutlist_Types.noBanding }, { id: "dfb", label: "Drawer Front/Back", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5270.5)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(1524.0)), qty: 8, grain: $m$Cutlist_Types.GrainFree, banding: $m$Cutlist_Types.noBanding }, { id: "dface", label: "Drawer Face", length: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(5842.0)), width: $m$Data_Int.unsafeClamp($m$Data_$$Number.round(1968.5)), qty: 4, grain: $m$Cutlist_Types.GrainLength, banding: $m$Cutlist_Types.allBanding }] };
   const allPresets = [bookshelfPreset, kitchenCabinetPreset, workshopStoragePreset];
   return { bookshelfPreset: bookshelfPreset, kitchenCabinetPreset: kitchenCabinetPreset, workshopStoragePreset: workshopStoragePreset, allPresets: allPresets };
 })();
@@ -10170,6 +12364,135 @@ const $m$Cutlist_Render = (() => {
   };
   const renderCutHighlightOverlay = ($a0) => ($a1) => ($a2) => renderCutHighlightOverlay$u($a0, $a1, $a2);
   return { defaultRenderOptions: defaultRenderOptions, palette: palette, swatchForPart: swatchForPart, num: num, renderCutHighlighted: renderCutHighlighted, renderDimensionCallouts: renderDimensionCallouts, renderBandingStripes: renderBandingStripes, truncateText: truncateText, renderPart: renderPart, renderSheetSvg: renderSheetSvg, renderCutHighlightOverlay: renderCutHighlightOverlay, renderCutHighlighted$u: renderCutHighlighted$u, renderDimensionCallouts$u: renderDimensionCallouts$u, renderBandingStripes$u: renderBandingStripes$u, truncateText$u: truncateText$u, renderPart$u: renderPart$u, renderSheetSvg$u: renderSheetSvg$u, renderCutHighlightOverlay$u: renderCutHighlightOverlay$u };
+})();
+
+const $m$Cutlist_Render1D = (() => {
+  const palette = [{ fill: "#DCE8F5", stroke: "#3A6EA5", text: "#153252" }, { fill: "#F6E2C8", stroke: "#B56E27", text: "#54300B" }, { fill: "#D9EFE2", stroke: "#2E7D54", text: "#13422A" }, { fill: "#F3DCEF", stroke: "#9A4A8A", text: "#4C1D43" }, { fill: "#FBF0C4", stroke: "#AD861A", text: "#523D06" }, { fill: "#D9F0F0", stroke: "#267B82", text: "#103D40" }, { fill: "#FADBD6", stroke: "#B84A39", text: "#571E15" }, { fill: "#E5E0F7", stroke: "#6252A8", text: "#2B2252" }];
+  const swatchFor = (partId) => {
+    const $arr = partId.split("");
+    const $len = $arr.length;
+    let $acc = 7;
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      const acc$1 = $acc;
+      const ch = $arr[$i];
+      $acc = (Math.imul(acc$1, 31) + ch.charCodeAt(0) | 0) % 997;
+    }
+    const hash = $acc;
+    const $0 = (hash < 0 ? -hash | 0 : hash) % palette.length;
+    if ($0 >= 0 && $0 < palette.length) {
+      return palette[$0];
+    }
+    return { fill: "#DCE8F5", stroke: "#3A6EA5", text: "#153252" };
+  };
+  const num = (n) => {
+    const tenths = $m$Data_Int.unsafeClamp($m$Data_$$Number.round(n * 10.0));
+    const whole = Math.floor(tenths / 10) | 0;
+    const frac = (tenths < 0 ? -tenths | 0 : tenths) % 10;
+    if (frac === 0) {
+      return "" + whole;
+    }
+    return "" + whole + "." + ("" + frac);
+  };
+  const truncateText$u = (maxLen, s) => {
+    if (s.length <= maxLen) {
+      return s;
+    }
+    if (maxLen <= 2) {
+      return s.substr(0, maxLen);
+    }
+    return s.substr(0, maxLen - 1 | 0) + "…";
+  };
+  const truncateText = ($a0) => ($a1) => truncateText$u($a0, $a1);
+  const renderBar1DSvg$u = (unit, trimPrefix, bar) => {
+    const $0 = bar.length;
+    const $1 = 1.0 < $0 ? $m$Data_Ordering.LT : 1.0 === $0 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+    const scale = (() => {
+      if ($1 === 0 /* LT */) {
+        return 872.0 / $0;
+      }
+      if ($1 === 2 /* EQ */) {
+        return 872.0;
+      }
+      if ($1 === 1 /* GT */) {
+        return 872.0;
+      }
+      $runtime.fail();
+    })();
+    const patId = "waste1d-" + bar.barIndex;
+    return "<svg class=\"bar1d-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 " + num(920.0) + " " + num(112.0) + "\"><defs><pattern id=\"" + patId + "\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"#D6D0C4\" stroke-width=\"1.2\" /></pattern></defs><rect x=\"" + num(24.0) + "\" y=\"" + num(30.0) + "\" width=\"" + num(872.0) + "\" height=\"" + num(54.0) + "\" fill=\"#EFECE4\" stroke=\"#2D2A26\" stroke-width=\"1.6\" rx=\"3\" /><rect x=\"" + num(24.0) + "\" y=\"" + num(30.0) + "\" width=\"" + num(872.0) + "\" height=\"" + num(54.0) + "\" fill=\"url(#" + patId + ")\" />" + (() => {
+      if (bar.trim > 0) {
+        const $2 = bar.trim * scale;
+        if (2.0 < $2) {
+          return "<rect x=\"" + num(24.0) + "\" y=\"" + num(30.0) + "\" width=\"" + num($2) + "\" height=\"" + num(54.0) + "\" fill=\"#9A7B4F\" fill-opacity=\"0.22\" /><rect x=\"" + num(896.0 - $2) + "\" y=\"" + num(30.0) + "\" width=\"" + num($2) + "\" height=\"" + num(54.0) + "\" fill=\"#9A7B4F\" fill-opacity=\"0.22\" />";
+        }
+        if (2.0 === $2) {
+          return "<rect x=\"" + num(24.0) + "\" y=\"" + num(30.0) + "\" width=\"" + num(2.0) + "\" height=\"" + num(54.0) + "\" fill=\"#9A7B4F\" fill-opacity=\"0.22\" /><rect x=\"" + num(896.0 - 2.0) + "\" y=\"" + num(30.0) + "\" width=\"" + num(2.0) + "\" height=\"" + num(54.0) + "\" fill=\"#9A7B4F\" fill-opacity=\"0.22\" />";
+        }
+        return "<rect x=\"" + num(24.0) + "\" y=\"" + num(30.0) + "\" width=\"" + num(2.0) + "\" height=\"" + num(54.0) + "\" fill=\"#9A7B4F\" fill-opacity=\"0.22\" /><rect x=\"" + num(896.0 - 2.0) + "\" y=\"" + num(30.0) + "\" width=\"" + num(2.0) + "\" height=\"" + num(54.0) + "\" fill=\"#9A7B4F\" fill-opacity=\"0.22\" />";
+      }
+      return "";
+    })() + (() => {
+      if (bar.leftover > 0) {
+        const ox = 24.0 + ((bar.length - bar.trim | 0) - bar.leftover | 0) * scale;
+        const ow = bar.leftover * scale;
+        const dimTxt = $m$Cutlist_Format.formatDimBare$u(unit, bar.leftover);
+        return "<rect x=\"" + num(ox) + "\" y=\"" + num(30.0) + "\" width=\"" + num(ow) + "\" height=\"" + num(54.0) + "\" fill=\"" + (bar.reusable ? "#E8F4EC" : "none") + "\" fill-opacity=\"0.85\" stroke=\"" + (bar.reusable ? "#4B9669" : "#BEB7AA") + "\" stroke-width=\"1.1\" stroke-dasharray=\"5 3\" />" + (ow >= 48.0 ? "<text x=\"" + num(ox + ow / 2.0) + "\" y=\"" + num(61.0) + "\" text-anchor=\"middle\" font-size=\"10\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"" + (bar.reusable ? "#2B6644" : "#7E786E") + "\">" + $m$Cutlist_Format.escapeXml(dimTxt) + "</text>" : "");
+      }
+      return "";
+    })() + (() => {
+      const $arr = bar.parts;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const p = $arr[$i];
+        $res[$i] = (() => {
+          const x = 24.0 + p.start * scale;
+          const $2 = p.length * scale;
+          if (1.0 < $2) {
+            const swatch = swatchFor(p.partId);
+            const dimStr = $m$Cutlist_Format.formatDimBare$u(unit, p.length);
+            const $3 = $m$Data_Int.unsafeClamp($m$Data_$$Number.floor(($2 - 8.0) / 6.4));
+            const maxLen = 4 < $3 ? $3 : 4 === $3 ? 4 : 4;
+            const s = p.label;
+            const shortLbl = s.length <= maxLen ? s : maxLen <= 2 ? s.substr(0, maxLen) : s.substr(0, maxLen - 1 | 0) + "…";
+            return "<g><title>" + $m$Cutlist_Format.escapeXml(p.label) + " (" + $m$Cutlist_Format.escapeXml(dimStr) + ")</title><rect x=\"" + num(x) + "\" y=\"" + num(30.0) + "\" width=\"" + num($2) + "\" height=\"" + num(54.0) + "\" fill=\"" + swatch.fill + "\" stroke=\"" + swatch.stroke + "\" stroke-width=\"1.4\" />" + ($2 >= 60.0 ? "<text x=\"" + num(x + $2 / 2.0) + "\" y=\"" + num(54.0) + "\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" font-family=\"system-ui, sans-serif\" fill=\"" + swatch.text + "\">" + $m$Cutlist_Format.escapeXml(shortLbl) + "</text><text x=\"" + num(x + $2 / 2.0) + "\" y=\"" + num(68.0) + "\" text-anchor=\"middle\" font-size=\"10\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"" + swatch.text + "\" fill-opacity=\"0.85\">" + $m$Cutlist_Format.escapeXml(dimStr) + "</text>" : $2 >= 28.0 ? "<text x=\"" + num(x + $2 / 2.0) + "\" y=\"" + num(60.5) + "\" text-anchor=\"middle\" font-size=\"8.5\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"" + swatch.text + "\">" + $m$Cutlist_Format.escapeXml(dimStr) + "</text>" : "") + "</g>";
+          }
+          if (1.0 === $2) {
+            const swatch = swatchFor(p.partId);
+            const dimStr = $m$Cutlist_Format.formatDimBare$u(unit, p.length);
+            const $3 = $m$Data_Int.unsafeClamp($m$Data_$$Number.floor((1.0 - 8.0) / 6.4));
+            const maxLen = 4 < $3 ? $3 : 4 === $3 ? 4 : 4;
+            const s = p.label;
+            const shortLbl = s.length <= maxLen ? s : maxLen <= 2 ? s.substr(0, maxLen) : s.substr(0, maxLen - 1 | 0) + "…";
+            return "<g><title>" + $m$Cutlist_Format.escapeXml(p.label) + " (" + $m$Cutlist_Format.escapeXml(dimStr) + ")</title><rect x=\"" + num(x) + "\" y=\"" + num(30.0) + "\" width=\"" + num(1.0) + "\" height=\"" + num(54.0) + "\" fill=\"" + swatch.fill + "\" stroke=\"" + swatch.stroke + "\" stroke-width=\"1.4\" />" + (1.0 >= 60.0 ? "<text x=\"" + num(x + 1.0 / 2.0) + "\" y=\"" + num(54.0) + "\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" font-family=\"system-ui, sans-serif\" fill=\"" + swatch.text + "\">" + $m$Cutlist_Format.escapeXml(shortLbl) + "</text><text x=\"" + num(x + 1.0 / 2.0) + "\" y=\"" + num(68.0) + "\" text-anchor=\"middle\" font-size=\"10\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"" + swatch.text + "\" fill-opacity=\"0.85\">" + $m$Cutlist_Format.escapeXml(dimStr) + "</text>" : 1.0 >= 28.0 ? "<text x=\"" + num(x + 1.0 / 2.0) + "\" y=\"" + num(60.5) + "\" text-anchor=\"middle\" font-size=\"8.5\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"" + swatch.text + "\">" + $m$Cutlist_Format.escapeXml(dimStr) + "</text>" : "") + "</g>";
+          }
+          const swatch = swatchFor(p.partId);
+          const dimStr = $m$Cutlist_Format.formatDimBare$u(unit, p.length);
+          const $3 = $m$Data_Int.unsafeClamp($m$Data_$$Number.floor((1.0 - 8.0) / 6.4));
+          const maxLen = 4 < $3 ? $3 : 4 === $3 ? 4 : 4;
+          const s = p.label;
+          const shortLbl = s.length <= maxLen ? s : maxLen <= 2 ? s.substr(0, maxLen) : s.substr(0, maxLen - 1 | 0) + "…";
+          return "<g><title>" + $m$Cutlist_Format.escapeXml(p.label) + " (" + $m$Cutlist_Format.escapeXml(dimStr) + ")</title><rect x=\"" + num(x) + "\" y=\"" + num(30.0) + "\" width=\"" + num(1.0) + "\" height=\"" + num(54.0) + "\" fill=\"" + swatch.fill + "\" stroke=\"" + swatch.stroke + "\" stroke-width=\"1.4\" />" + (1.0 >= 60.0 ? "<text x=\"" + num(x + 1.0 / 2.0) + "\" y=\"" + num(54.0) + "\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" font-family=\"system-ui, sans-serif\" fill=\"" + swatch.text + "\">" + $m$Cutlist_Format.escapeXml(shortLbl) + "</text><text x=\"" + num(x + 1.0 / 2.0) + "\" y=\"" + num(68.0) + "\" text-anchor=\"middle\" font-size=\"10\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"" + swatch.text + "\" fill-opacity=\"0.85\">" + $m$Cutlist_Format.escapeXml(dimStr) + "</text>" : 1.0 >= 28.0 ? "<text x=\"" + num(x + 1.0 / 2.0) + "\" y=\"" + num(60.5) + "\" text-anchor=\"middle\" font-size=\"8.5\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"" + swatch.text + "\">" + $m$Cutlist_Format.escapeXml(dimStr) + "</text>" : "") + "</g>";
+        })();
+      }
+      return $res;
+    })().join("") + (() => {
+      const $arr = bar.cuts;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const c = $arr[$i];
+        $res[$i] = (() => {
+          const cx = 24.0 + c.position * scale;
+          const col = c.isTrim ? "#9A7B4F" : "#B45309";
+          return "<g><line x1=\"" + num(cx) + "\" y1=\"" + num(27.0) + "\" x2=\"" + num(cx) + "\" y2=\"" + num(90.0) + "\" stroke=\"" + col + "\" stroke-width=\"1.4\" stroke-dasharray=\"4 2\" /><text x=\"" + num(cx) + "\" y=\"" + num(102.0) + "\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" fill=\"" + col + "\">" + $m$Cutlist_Format.escapeXml(c.isTrim ? trimPrefix + ("" + c.seqNum) : "#" + c.seqNum) + "</text></g>";
+        })();
+      }
+      return $res;
+    })().join("") + "<g stroke=\"#57534E\" fill=\"#292524\" font-family=\"ui-monospace, SFMono-Regular, Menlo, monospace\" font-size=\"11\"><line x1=\"" + num(24.0) + "\" y1=\"" + num(14.0) + "\" x2=\"" + num(896.0) + "\" y2=\"" + num(14.0) + "\" stroke-width=\"1\" /><line x1=\"" + num(24.0) + "\" y1=\"" + num(10.0) + "\" x2=\"" + num(24.0) + "\" y2=\"" + num(18.0) + "\" stroke-width=\"1\" /><line x1=\"" + num(896.0) + "\" y1=\"" + num(10.0) + "\" x2=\"" + num(896.0) + "\" y2=\"" + num(18.0) + "\" stroke-width=\"1\" /><rect x=\"" + num(420.0) + "\" y=\"" + num(6.0) + "\" width=\"80\" height=\"15\" fill=\"#FAF8F4\" stroke=\"none\" /><text x=\"" + num(460.0) + "\" y=\"" + num(17.5) + "\" text-anchor=\"middle\" stroke=\"none\">" + $m$Cutlist_Format.escapeXml($m$Cutlist_Format.formatDimBare$u(unit, bar.length)) + "</text></g></svg>";
+  };
+  const renderBar1DSvg = ($a0) => ($a1) => ($a2) => renderBar1DSvg$u($a0, $a1, $a2);
+  return { palette: palette, swatchFor: swatchFor, num: num, truncateText: truncateText, renderBar1DSvg: renderBar1DSvg, truncateText$u: truncateText$u, renderBar1DSvg$u: renderBar1DSvg$u };
 })();
 
 const $m$Cutlist_Solver = (() => {
@@ -12826,7 +15149,7 @@ const $m$Cutlist_Solver = (() => {
       const $res = new Array($len);
       for (let $i = 0; $i < $len; $i = $i + 1) {
         const idx = $rv;
-        $res[$i] = { partId: p.id, instanceIndex: idx, label: p.label, length: p.length, width: p.width, canRotate: p.canRotate, banding: p.banding };
+        $res[$i] = { partId: p.id, instanceIndex: idx, label: p.label, length: p.length, width: p.width, grain: p.grain, banding: p.banding };
         $rv = $rv + $rstep | 0;
       }
       return $res;
@@ -13153,14 +15476,16 @@ const $m$Cutlist_Solver = (() => {
     if (trackers.length === 0) {
       return "No stock sheets configured";
     }
-    const fitsIfRotated = (() => {
+    const fitsIfUnconstrained = (() => {
       const $arr = trackers;
       const $len = $arr.length;
       for (let $i = 0; $i < $len; $i = $i + 1) {
         const tr = $arr[$i];
         if ((() => {
           const t = tr.stock.isOffcut && !settings.trimOffcuts ? 0 : settings.trim;
-          return part.width <= (tr.stock.length - Math.imul(2, t) | 0) && part.length <= (tr.stock.width - Math.imul(2, t) | 0);
+          const uw = tr.stock.length - Math.imul(2, t) | 0;
+          const uh = tr.stock.width - Math.imul(2, t) | 0;
+          return part.length <= uw && part.width <= uh || part.width <= uw && part.length <= uh;
         })()) {
           return true;
         }
@@ -13180,7 +15505,7 @@ const $m$Cutlist_Solver = (() => {
     })()) {
       return "Stock sheet quantity exhausted";
     }
-    if (fitsIfRotated && !part.canRotate) {
+    if (fitsIfUnconstrained && !(part.grain === 0 /* GrainFree */)) {
       return "Exceeds sheet length along locked grain direction";
     }
     return "Larger than usable area of all available stock sheets";
@@ -13259,7 +15584,28 @@ const $m$Cutlist_Solver = (() => {
       const _arg72 = { _1: $i, _2: $arr[$i] };
       const $0 = _arg72._1;
       const normal = { pw: part.length, ph: part.width, rotated: false };
-      const $1 = (part.canRotate || !_arg72._2.stock.hasGrain) && !(part.length === part.width) ? [normal, { pw: part.width, ph: part.length, rotated: true }] : [normal];
+      const rot = { pw: part.width, ph: part.length, rotated: true };
+      const $1 = (() => {
+        if (!_arg72._2.stock.hasGrain || part.grain === 0 /* GrainFree */) {
+          if (!(part.length === part.width)) {
+            return [normal, rot];
+          }
+          return [normal];
+        }
+        if (part.grain === 1 /* GrainLength */) {
+          return [normal];
+        }
+        if (part.grain === 2 /* GrainWidth */) {
+          return [rot];
+        }
+        if (part.grain === 0 /* GrainFree */) {
+          if (!(part.length === part.width)) {
+            return [normal, rot];
+          }
+          return [normal];
+        }
+        $runtime.fail();
+      })();
       const $fl = (bestSoFar$1) => (fn) => {
         const $arr1 = $1;
         const $len1 = $arr1.length;
@@ -13297,7 +15643,39 @@ const $m$Cutlist_Solver = (() => {
     const t = _arg0._2.stock.isOffcut && !settings.trimOffcuts ? 0 : settings.trim;
     const uw = _arg0._2.stock.length - Math.imul(2, t) | 0;
     const uh = _arg0._2.stock.width - Math.imul(2, t) | 0;
-    return (_arg0._2.remaining === $m$Data_Maybe.Nothing ? true : _arg0._2.remaining._1 > 0) && (uw > 0 && (uh > 0 && (part.length <= uw && part.width <= uh || (part.canRotate || !_arg0._2.stock.hasGrain) && (part.width <= uw && part.length <= uh))));
+    const normal = { pw: part.length, ph: part.width, rotated: false };
+    const rot = { pw: part.width, ph: part.length, rotated: true };
+    return (_arg0._2.remaining === $m$Data_Maybe.Nothing ? true : _arg0._2.remaining._1 > 0) && (uw > 0 && (uh > 0 && (() => {
+      const $arr = (() => {
+        if (!_arg0._2.stock.hasGrain || part.grain === 0 /* GrainFree */) {
+          if (!(part.length === part.width)) {
+            return [normal, rot];
+          }
+          return [normal];
+        }
+        if (part.grain === 1 /* GrainLength */) {
+          return [normal];
+        }
+        if (part.grain === 2 /* GrainWidth */) {
+          return [rot];
+        }
+        if (part.grain === 0 /* GrainFree */) {
+          if (!(part.length === part.width)) {
+            return [normal, rot];
+          }
+          return [normal];
+        }
+        $runtime.fail();
+      })();
+      const $len = $arr.length;
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const o = $arr[$i];
+        if (o.pw <= uw && o.ph <= uh) {
+          return true;
+        }
+      }
+      return false;
+    })()));
   };
   const canFitTracker = ($a0) => ($a1) => ($a2) => canFitTracker$u($a0, $a1, $a2);
   const pickBestTracker$u = ($clause0, $clause1) => {
@@ -13502,8 +15880,19 @@ const $m$Cutlist_Engine = (() => {
   };
   const toStockSheet = (s) => ({ id: s.id, label: s.label, length: s.length, width: s.width, qty: s.qty <= 0 ? $m$Data_Maybe.Nothing : { _1: s.qty }, cost: s.cost, hasGrain: s.hasGrain, isOffcut: s.isOffcut });
   const fromStockSheet = (s) => ({ id: s.id, label: s.label, length: s.length, width: s.width, qty: s.qty === $m$Data_Maybe.Nothing ? 0 : s.qty._1, cost: s.cost, hasGrain: s.hasGrain, isOffcut: s.isOffcut });
-  const toPartSpec = (p) => ({ id: p.id, label: p.label, length: p.length, width: p.width, qty: p.qty, canRotate: p.canRotate, banding: p.banding });
-  const fromPartSpec = (p) => ({ id: p.id, label: p.label, length: p.length, width: p.width, qty: p.qty, canRotate: p.canRotate, banding: p.banding });
+  const toPartSpec = (p) => ({ id: p.id, label: p.label, length: p.length, width: p.width, qty: p.qty, grain: p.grain === "width" ? $m$Cutlist_Types.GrainWidth : p.grain === "length" ? $m$Cutlist_Types.GrainLength : p.grain === "free" ? $m$Cutlist_Types.GrainFree : p.canRotate ? $m$Cutlist_Types.GrainFree : $m$Cutlist_Types.GrainLength, banding: p.banding });
+  const fromPartSpec = (p) => ({ id: p.id, label: p.label, length: p.length, width: p.width, qty: p.qty, canRotate: p.grain === 0 /* GrainFree */, grain: (() => {
+    if (p.grain === 0 /* GrainFree */) {
+      return "free";
+    }
+    if (p.grain === 1 /* GrainLength */) {
+      return "length";
+    }
+    if (p.grain === 2 /* GrainWidth */) {
+      return "width";
+    }
+    $runtime.fail();
+  })(), banding: p.banding });
   const toSettings = (s) => ({ kerf: s.kerf, trim: s.trim, trimOffcuts: s.trimOffcuts, minOffcutDim: s.minOffcutDim, prioritizeCutSimplicity: s.prioritizeCutSimplicity });
   const fromPreset = (pr) => ({ id: pr.id, nameEn: pr.nameEn, nameFr: pr.nameFr, descEn: pr.descEn, descFr: pr.descFr, unit: (() => {
     if (pr.unit === 0 /* Metric */) {
@@ -13533,6 +15922,18 @@ const $m$Cutlist_Engine = (() => {
     }
     return $res;
   })() });
+  const fromPreset1D = (pr) => ({ id: pr.id, nameEn: pr.nameEn, nameFr: pr.nameFr, descEn: pr.descEn, descFr: pr.descFr, unit: (() => {
+    if (pr.unit === 0 /* Metric */) {
+      return "metric";
+    }
+    if (pr.unit === 1 /* Centimeters */) {
+      return "cm";
+    }
+    if (pr.unit === 2 /* Imperial */) {
+      return "imperial";
+    }
+    $runtime.fail();
+  })(), settings: pr.settings, stocks: pr.stocks, parts: pr.parts });
   const toJsOffcut$u = (unit, o) => ({ x: o.rect.x, y: o.rect.y, w: o.rect.w, h: o.rect.h, dimText: $m$Cutlist_Format.formatDimBare$u(unit, o.rect.w) + " × " + $m$Cutlist_Format.formatDim$u(unit, o.rect.h), reusable: o.reusable });
   const toJsOffcut = ($a0) => ($a1) => toJsOffcut$u($a0, $a1);
   const toJsPlaced$u = (unit, p) => ({ partId: p.partId, instanceIndex: p.instanceIndex, label: p.label, w: p.w, h: p.h, dimText: $m$Cutlist_Format.formatDimBare$u(unit, p.w) + " × " + $m$Cutlist_Format.formatDim$u(unit, p.h), rotated: p.rotated });
@@ -13618,14 +16019,72 @@ const $m$Cutlist_Engine = (() => {
       return $res;
     })(), unplaced: plan.unplaced };
   };
-  return { parseUnit: parseUnit, showUnit: showUnit, toStockSheet: toStockSheet, fromStockSheet: fromStockSheet, toPartSpec: toPartSpec, fromPartSpec: fromPartSpec, toSettings: toSettings, fromPreset: fromPreset, toJsOffcut: toJsOffcut, toJsPlaced: toJsPlaced, toJsSheet: toJsSheet, computePlanJs: computePlanJs, toJsOffcut$u: toJsOffcut$u, toJsPlaced$u: toJsPlaced$u, toJsSheet$u: toJsSheet$u };
+  const toJsCut1D$u = (unit, c) => ({ index: c.index, seqNum: c.seqNum, position: c.position, positionText: $m$Cutlist_Format.formatDim$u(unit, c.position), measure: c.measure, measureText: $m$Cutlist_Format.formatDim$u(unit, c.measure), label: c.label, isTrim: c.isTrim });
+  const toJsCut1D = ($a0) => ($a1) => toJsCut1D$u($a0, $a1);
+  const toJsPlaced1D$u = (unit, p) => ({ partId: p.partId, instanceIndex: p.instanceIndex, label: p.label, start: p.start, length: p.length, dimText: $m$Cutlist_Format.formatDim$u(unit, p.length) });
+  const toJsPlaced1D = ($a0) => ($a1) => toJsPlaced1D$u($a0, $a1);
+  const toJsBar1D$u = (unit, trimPref, b) => ({ barIndex: b.barIndex, stockId: b.stockId, stockLabel: b.stockLabel, length: b.length, dimText: $m$Cutlist_Format.formatDim$u(unit, b.length), trim: b.trim, cost: b.cost, isOffcut: b.isOffcut, leftover: b.leftover, leftoverText: $m$Cutlist_Format.formatDim$u(unit, b.leftover), reusable: b.reusable, efficiencyPct: b.efficiencyPct, efficiencyText: $m$Cutlist_Format.formatFixed1(b.efficiencyPct) + "%", partCount: b.parts.length, cutCount: b.cuts.length, svg: $m$Cutlist_Render1D.renderBar1DSvg$u(unit, trimPref, b), parts: (() => {
+    const $mf = toJsPlaced1D(unit);
+    const $arr = b.parts;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = $mf($arr[$i]);
+    }
+    return $res;
+  })(), cuts: (() => {
+    const $mf = toJsCut1D(unit);
+    const $arr = b.cuts;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = $mf($arr[$i]);
+    }
+    return $res;
+  })() });
+  const toJsBar1D = ($a0) => ($a1) => ($a2) => toJsBar1D$u($a0, $a1, $a2);
+  const computePlan1DJs = (inp) => {
+    const unit = inp.unit === "imperial" ? $m$Cutlist_Types.Imperial : inp.unit === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric;
+    const plan = $m$Cutlist_Solver1D.solve1D$u(inp.settings, inp.stocks, inp.parts);
+    return { strategy: plan.strategy, metrics: { barsUsed: plan.metrics.barsUsed, freshBarsUsed: plan.metrics.freshBarsUsed, offcutsUsed: plan.metrics.offcutsUsed, totalPartsRequested: plan.metrics.totalPartsRequested, totalPartsPlaced: plan.metrics.totalPartsPlaced, totalPartsUnplaced: plan.metrics.totalPartsUnplaced, efficiencyPct: plan.metrics.overallEfficiencyPct, efficiencyText: $m$Cutlist_Format.formatFixed1(plan.metrics.overallEfficiencyPct) + "%", usedLengthText: $m$Cutlist_Format.formatLinear$u(unit, plan.metrics.totalUsedLengthMm), wasteLengthText: $m$Cutlist_Format.formatLinear$u(unit, plan.metrics.totalWasteLengthMm), reusableOffcutText: $m$Cutlist_Format.formatLinear$u(unit, plan.metrics.totalReusableOffcutMm), totalCutCount: plan.metrics.totalCutCount, totalCost: plan.metrics.totalCost, totalCostText: $m$Cutlist_Format.formatFixed2(plan.metrics.totalCost) }, bars: (() => {
+      const $mf = toJsBar1D(unit)(inp.trimPrefix);
+      const $arr = plan.bars;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = $mf($arr[$i]);
+      }
+      return $res;
+    })(), unplaced: plan.unplaced };
+  };
+  const exportPdf2DJs$u = (inp, lang, projectName) => $m$Cutlist_Pdf.exportPlan2DPdf$u(inp.unit === "imperial" ? $m$Cutlist_Types.Imperial : inp.unit === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric, lang, projectName, $m$Cutlist_Solver.solve$u({ kerf: inp.settings.kerf, trim: inp.settings.trim, trimOffcuts: inp.settings.trimOffcuts, minOffcutDim: inp.settings.minOffcutDim, prioritizeCutSimplicity: inp.settings.prioritizeCutSimplicity }, (() => {
+    const $arr = inp.stocks;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = toStockSheet($arr[$i]);
+    }
+    return $res;
+  })(), (() => {
+    const $arr = inp.parts;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = toPartSpec($arr[$i]);
+    }
+    return $res;
+  })()));
+  const exportPdf2DJs = ($a0) => ($a1) => ($a2) => exportPdf2DJs$u($a0, $a1, $a2);
+  const exportPdf1DJs$u = (inp, lang, projectName) => $m$Cutlist_Pdf.exportPlan1DPdf$u(inp.unit === "imperial" ? $m$Cutlist_Types.Imperial : inp.unit === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric, lang, projectName, $m$Cutlist_Solver1D.solve1D$u(inp.settings, inp.stocks, inp.parts));
+  const exportPdf1DJs = ($a0) => ($a1) => ($a2) => exportPdf1DJs$u($a0, $a1, $a2);
+  return { parseUnit: parseUnit, showUnit: showUnit, toStockSheet: toStockSheet, fromStockSheet: fromStockSheet, toPartSpec: toPartSpec, fromPartSpec: fromPartSpec, toSettings: toSettings, fromPreset: fromPreset, fromPreset1D: fromPreset1D, toJsOffcut: toJsOffcut, toJsPlaced: toJsPlaced, toJsSheet: toJsSheet, computePlanJs: computePlanJs, toJsCut1D: toJsCut1D, toJsPlaced1D: toJsPlaced1D, toJsBar1D: toJsBar1D, computePlan1DJs: computePlan1DJs, exportPdf2DJs: exportPdf2DJs, exportPdf1DJs: exportPdf1DJs, toJsOffcut$u: toJsOffcut$u, toJsPlaced$u: toJsPlaced$u, toJsSheet$u: toJsSheet$u, toJsCut1D$u: toJsCut1D$u, toJsPlaced1D$u: toJsPlaced1D$u, toJsBar1D$u: toJsBar1D$u, exportPdf2DJs$u: exportPdf2DJs$u, exportPdf1DJs$u: exportPdf1DJs$u };
 })();
 
 const $m$Cutlist_App = (() => {
   const $foreign = (() => {
     // Shared browser DOM adapter for CutList (used by both Web `purjs` and Desktop `octopurs` + `purust --lib`).
-    // All 2D guillotine solving, unit math, SVG drafting, DXF generation, CSV parsing,
-    // and presets are executed by compiled PureScript.
+    // All 2D guillotine & 1D linear solving, unit math, SVG drafting, Vector PDF 1.4, DXF generation,
+    // CSV parsing, and presets are executed by compiled PureScript.
 
     const STORAGE_KEY = "frigo.cutlist.v1";
     const PROJECTS_KEY = "frigo.cutlist.projects.v1";
@@ -13633,9 +16092,11 @@ const $m$Cutlist_App = (() => {
 
     const I18N = {
       en: {
-        subtitle: "100% local 2D guillotine panel optimizer",
+        subtitle: "100% local 2D panel & 1D linear optimizer",
         noAccount: "No account · No subscription",
         desktopBadge: "100% offline · Native Rust engine",
+        mode2d: "2D Panels",
+        mode1d: "1D Linear",
         presets: "Presets",
         newProject: "New",
         projectPlaceholder: "Project name",
@@ -13643,7 +16104,11 @@ const $m$Cutlist_App = (() => {
         projectsBtn: "Projects",
         saveJson: "Export .json",
         loadJson: "Import .json",
-        printPdf: "Print / PDF",
+        exportPdf: "Export PDF",
+        printBtn: "Print",
+        pdfExportedToast: "Vector PDF exported",
+        pdfSavedToast: "Vector PDF saved",
+        pdfExportErrPrefix: "PDF export error:",
         feedbackBtn: "Feedback",
         updatesBtn: "Updates",
         proBtn: "Pro (soon)",
@@ -13661,15 +16126,20 @@ const $m$Cutlist_App = (() => {
         updatesCopyLink: "Copy link",
         updatesInstallErrPrefix: "Automatic install could not complete:",
         shopSettings: "Workshop settings",
+        shopSettings1D: "Linear workshop settings (1D)",
         kerf: "Blade kerf",
         trim: "Edge trim",
+        trim1d: "End trim (each end)",
         minOffcut: "Keep offcuts ≥",
         minOffcutTip: "Minimum length and width for a leftover piece to be highlighted green as reusable. Does not add any cutting margin.",
+        minOffcut1dTip: "Minimum length for a leftover piece of bar to be kept as reusable. Does not add any cutting margin.",
         priority: "Goal",
         minWaste: "Min waste",
         simplerCuts: "Fewer cuts",
         stockTitle: "Wood stock (sheets, lumber, offcuts)",
+        stockTitle1D: "Linear stock (bars, battens, offcuts)",
         addSheet: "+ Sheet / board",
+        addBar1D: "+ Bar / batten",
         addOffcut: "+ Offcut",
         stockLibEmpty: "No saved stock yet",
         stockLibPlaceholder: "Saved stocks",
@@ -13680,10 +16150,11 @@ const $m$Cutlist_App = (() => {
         stockResetBtn: "Clear (0)",
         stockResetTip: "Reset current project stock to zero (saved stocks stay safe)",
         stockManageBtn: "Manage",
+        stockModeMismatchWarn: "This saved stock is a 1D linear stock (no width). Switch to 1D Linear mode to load it.",
         applyCutBtn: "Apply cut to stock",
         applyCutTitle: "Update stock after cutting",
         applyCutIntro: "Review how this cut plan affects your current stock before applying:",
-        applyCutNoFinite: "All used sheets are set to unlimited quantity (∞), so no stock rows will be deducted.",
+        applyCutNoFinite: "All used stock items are set to unlimited quantity (∞), so no stock rows will be deducted.",
         applyCutDeductTitle: "Consumed stock (finite quantities)",
         applyCutRemain: "left",
         applyCutExhausted: "exhausted",
@@ -13695,6 +16166,7 @@ const $m$Cutlist_App = (() => {
         stockSaveModalTitle: "Save wood stock to library",
         stockSaveNameLabel: "Stock name",
         stockSavePlaceholder: "e.g. Shop plywood, Planed pine boards, 18mm offcuts",
+        stockSavePlaceholder1D: "e.g. 45x45 battens 2400mm, Oak moldings",
         stockSaveUpdate: "Update selected stock",
         stockSaveAsNew: "Save as new stock",
         stockSavedToast: "Stock saved to library",
@@ -13703,10 +16175,10 @@ const $m$Cutlist_App = (() => {
         stockClearedToast: "Project stock reset to zero (saved stocks kept)",
         stockDeletedToast: "Saved stock deleted",
         stockRenamedToast: "Saved stock renamed",
-        stockEmptyWarn: "Add at least one sheet, board, or offcut before saving a stock.",
+        stockEmptyWarn: "Add at least one stock item before saving a stock.",
         stockNameReqWarn: "Please enter a name for this stock.",
         stocksModalTitle: "Saved wood stocks",
-        stocksModalEmpty: "No saved stocks yet. Build your shop inventory (plywood sheets, solid lumber boards, offcuts) and click Save stock to reuse it across projects.",
+        stocksModalEmpty: "No saved stocks yet. Build your shop inventory (plywood sheets, solid lumber boards, battens, offcuts) and click Save stock to reuse it across projects.",
         projectsModalTitle: "Saved projects",
         projectsModalEmpty: "No saved projects yet. Click Save (Ctrl/Cmd+S) to keep the current project on disk and reopen or duplicate it anytime.",
         projectsSaveAs: "Save as copy...",
@@ -13726,6 +16198,7 @@ const $m$Cutlist_App = (() => {
         projectsDirLabel: "Local folder:",
         projectsBrowserHint: "Stored locally in this browser. Export .json for portable backups.",
         partsTitle: "Parts to cut",
+        partsTitle1D: "Linear pieces to cut",
         addPart: "+ Part",
         pasteCsv: "Paste CSV",
         colName: "Label",
@@ -13733,21 +16206,29 @@ const $m$Cutlist_App = (() => {
         colWid: "Width",
         colQty: "Qty",
         colPrice: "Cost",
+        colGrain: "Grain",
         colFlags: "Options",
         colBanding: "Banding",
+        grainFreeLabel: "↻ Free",
+        grainLengthLabel: "↔ Grain L",
+        grainWidthLabel: "↕ Grain W",
+        grainFreeTip: "Free grain: part may rotate 90 deg for better yield (click to lock grain)",
+        grainLengthTip: "Grain locked along Length: part Length follows sheet grain (click to switch to Width)",
+        grainWidthTip: "Grain locked along Width: part rotated 90 deg so its Width follows sheet grain (click to unlock)",
         grainTip: "Sheet or board has wood grain along Length",
         offcutTip: "Existing workshop offcut (prioritized first)",
-        rotTip: "Allow 90 deg rotation (unlock grain)",
         dupTip: "Duplicate row",
         delTip: "Delete row",
         qtyTip: "0 or blank = unlimited stock",
         mathTip: "Math expressions supported: e.g. 800 - 36 or (1200 - 3*18) / 2",
         unlimited: "∞",
         kpiSheets: "Sheets used",
+        kpiBars: "Bars used",
         kpiEff: "Yield",
         kpiCost: "Material cost",
         kpiBanding: "Edge banding",
         kpiCuts: "Through-cuts",
+        kpiCuts1D: "Crosscuts",
         kpiOffcuts: "Reusable offcuts",
         freshLabel: "fresh",
         offcutLabel: "offcut",
@@ -13758,15 +16239,21 @@ const $m$Cutlist_App = (() => {
         showGrain: "Grain",
         unplacedTitle: "Some parts could not be placed",
         emptyState: "Add at least one stock sheet or board and one part to generate a cut plan.",
+        emptyState1D: "Add at least one stock bar and one linear piece to generate a 1D cut plan.",
         sheetLabel: "Sheet",
+        barLabel: "Bar",
         downloadDxf: "DXF",
         addOffcutsBtn: "+ Save offcuts to stock",
+        addOffcut1DBtn: "+ Save offcut to stock",
         cutSeqTab: "Cut sequence",
         partsTab: "Parts on sheet",
+        partsTab1D: "Pieces on bar",
         offcutsTab: "Offcuts",
         cutColIdx: "#",
         cutColDir: "Cut",
         cutColFence: "Fence setting",
+        cutColStop1D: "Stop / Length",
+        cutColPos1D: "Position on bar",
         cutColSpan: "Length",
         cutColPanel: "Sub-panel",
         cutHoriz: "Rip (H)",
@@ -13776,6 +16263,8 @@ const $m$Cutlist_App = (() => {
         cutTrimBottom: "Trim bottom",
         cutTrimLeft: "Trim left",
         cutTrimRight: "Trim right",
+        cutTrimStart1D: "End trim (left)",
+        cutTrimEnd1D: "End trim (right)",
         hoverHint: "Click any cut to lock it on the diagram, or use ← / → right below the sheet.",
         stepperIdle: "Step through cuts:",
         stepperCut: "Cut",
@@ -13787,12 +16276,15 @@ const $m$Cutlist_App = (() => {
         scrapTag: "Scrap",
         rotatedTag: "Rotated",
         csvModalTitle: "Paste parts from CSV or spreadsheet",
-        csvModalHint: "One part per line: Label, Length, Width, Qty (comma, semicolon, or tab separated).",
-        csvPlaceholder: "Side Panel, 1600, 300, 2\nShelf, 764, 285, 5\nTop, 764, 300, 2",
+        csvModalHint: "One part per line: Label, Length, Width, Qty[, Grain: free/L/W] (comma, semicolon, or tab separated).",
+        csvPlaceholder: "Side Panel, 1600, 300, 2, L\nShelf, 764, 285, 5\nTop, 764, 300, 2, W",
+        csvModalHint1D: "One piece per line: Label, Length, Qty (or Length, Qty; comma, semicolon, or tab separated).",
+        csvPlaceholder1D: "Upright, 1180, 4\nRail, 760, 6\nBrace, 520, 4",
         csvCancel: "Cancel",
         csvImport: "Import parts",
         csvEmptyWarn: "No valid rows found. Check dimensions and format.",
         savedToast: "Exported .cutlist.json",
+        fileSavedToast: "File saved",
         newProjectToast: "New blank project created",
         offcutsAddedToast: "Reusable offcuts added to stock",
         invalidJsonToast: "Invalid project file",
@@ -13806,11 +16298,11 @@ const $m$Cutlist_App = (() => {
         grainBadge: "GRAIN",
         proModalTitle: "CutList Pro (One-Time License, No Subscription)",
         proModalIntro:
-          "The core 2D guillotine optimizer stays free, fast, and 100% local in your browser. A standalone offline Desktop app (Windows / Linux / macOS) is available with:",
+          "The core 2D and 1D optimizer stays free, fast, and 100% local in your browser. A standalone offline Desktop app (Windows / Linux / macOS) is available with:",
         proItems: [
           "100% offline workshop desktop app (Windows, Linux, macOS) with native Rust solver",
-          "Local disk project files and reusable named wood stocks (sheets, solid lumber, offcuts)",
-          "Printable shop sheets, step-by-step cut sequence, and DXF export",
+          "Local disk project files and reusable named wood stocks (sheets, solid lumber, battens, offcuts)",
+          "Lightweight direct vector PDF export, step-by-step cut sequence, and DXF export",
           "No account, no subscription, your files stay readable .json on your computer",
         ],
         proModalCta: "Missing something specific for your shop? Share feedback directly from the button next door.",
@@ -13822,16 +16314,21 @@ const $m$Cutlist_App = (() => {
         okBtn: "OK",
         cancelBtn: "Cancel",
         defaultNewName: "Untitled Project",
+        defaultNewName1D: "Untitled 1D Project",
         defaultNewSheet: "Plywood 18mm",
+        defaultNewBar1D: "Batten 45x45 (2.4m)",
         defaultNewPart: "Part 1",
+        defaultNewPart1D: "Piece 1",
         copySuffix: "(copy)",
         storageErrPrefix: "Storage error:",
         solverErrPrefix: "Solver error:",
       },
       fr: {
-        subtitle: "Optimiseur de découpe 2D guillotine 100 % local",
+        subtitle: "Optimiseur de découpe 2D panneaux & 1D barres, 100 % local",
         noAccount: "Sans compte · Sans abonnement",
         desktopBadge: "100 % hors ligne · Moteur natif Rust",
+        mode2d: "2D Panneaux",
+        mode1d: "1D Barres",
         presets: "Exemples",
         newProject: "Nouveau",
         projectPlaceholder: "Nom du projet",
@@ -13839,7 +16336,11 @@ const $m$Cutlist_App = (() => {
         projectsBtn: "Projets",
         saveJson: "Exporter .json",
         loadJson: "Importer .json",
-        printPdf: "Imprimer / PDF",
+        exportPdf: "Exporter PDF",
+        printBtn: "Imprimer",
+        pdfExportedToast: "PDF vectoriel exporté",
+        pdfSavedToast: "PDF vectoriel enregistré",
+        pdfExportErrPrefix: "Erreur d'export PDF :",
         feedbackBtn: "Avis",
         updatesBtn: "Mises à jour",
         proBtn: "Pro (bientôt)",
@@ -13857,29 +16358,35 @@ const $m$Cutlist_App = (() => {
         updatesCopyLink: "Copier le lien",
         updatesInstallErrPrefix: "L'installation automatique n'a pas pu aboutir :",
         shopSettings: "Réglages atelier",
+        shopSettings1D: "Réglages débit linéaire (1D)",
         kerf: "Trait de scie",
         trim: "Délignage",
+        trim1d: "Affranch. bouts (×2)",
         minOffcut: "Chute réutilisable ≥",
         minOffcutTip: "Dimension minimale (longueur et largeur) pour qu'un reste soit marqué en vert comme chute à conserver. N'ajoute aucune marge de coupe.",
+        minOffcut1dTip: "Longueur minimale pour qu'un reste de barre soit marqué en vert comme chute à conserver. N'ajoute aucune marge de coupe.",
         priority: "Priorité",
         minWaste: "Moins de chutes",
         simplerCuts: "Moins de coupes",
         stockTitle: "Stock bois (panneaux, massif, chutes)",
+        stockTitle1D: "Stock linéaire (barres, tasseaux, chutes)",
         addSheet: "+ Panneau / planche",
+        addBar1D: "+ Barre / tasseau",
         addOffcut: "+ Chute",
         stockLibEmpty: "Aucun stock enregistré",
         stockLibPlaceholder: "Stocks enregistrés",
         stockLoad: "Charger",
         stockLoadTip: "Remplacer le stock du projet par ce stock enregistré",
-        stockAppendTip: "Ajouter les planches/panneaux de ce stock au projet en cours",
+        stockAppendTip: "Ajouter les éléments de ce stock au projet en cours",
         stockSaveBtn: "Sauver stock",
         stockResetBtn: "Vider (0)",
         stockResetTip: "Remettre le stock du projet à zéro (les stocks enregistrés sont conservés)",
         stockManageBtn: "Gérer",
+        stockModeMismatchWarn: "Ce stock enregistré est un stock linéaire 1D (sans largeur). Passez en mode 1D Barres pour le charger.",
         applyCutBtn: "Appliquer au stock",
         applyCutTitle: "Mettre à jour le stock après découpe",
         applyCutIntro: "Vérifiez les modifications sur votre stock avant d'appliquer :",
-        applyCutNoFinite: "Tous les panneaux utilisés sont en quantité illimitée (∞), aucune ligne ne sera déduite.",
+        applyCutNoFinite: "Tous les éléments utilisés sont en quantité illimitée (∞), aucune ligne ne sera déduite.",
         applyCutDeductTitle: "Matière consommée (quantités finies)",
         applyCutRemain: "restant",
         applyCutExhausted: "épuisé",
@@ -13891,6 +16398,7 @@ const $m$Cutlist_App = (() => {
         stockSaveModalTitle: "Enregistrer un stock de bois",
         stockSaveNameLabel: "Nom du stock",
         stockSavePlaceholder: "Ex. Panneaux atelier, Pin massif raboté, Chutes CP 18 mm",
+        stockSavePlaceholder1D: "Ex. Tasseaux 45×45 2,40 m, Plinthes chêne",
         stockSaveUpdate: "Mettre à jour le stock sélectionné",
         stockSaveAsNew: "Enregistrer comme nouveau stock",
         stockSavedToast: "Stock enregistré dans la bibliothèque",
@@ -13899,10 +16407,10 @@ const $m$Cutlist_App = (() => {
         stockClearedToast: "Stock du projet remis à zéro (vos stocks enregistrés sont conservés)",
         stockDeletedToast: "Stock supprimé",
         stockRenamedToast: "Stock renommé",
-        stockEmptyWarn: "Ajoutez au moins un panneau, une planche ou une chute avant d'enregistrer un stock.",
+        stockEmptyWarn: "Ajoutez au moins un élément en stock avant d'enregistrer.",
         stockNameReqWarn: "Veuillez saisir un nom pour ce stock.",
         stocksModalTitle: "Bibliothèque de stocks bois",
-        stocksModalEmpty: "Aucun stock enregistré pour le moment. Saisissez vos panneaux, planches massif (surfaces capables) ou chutes puis cliquez sur « Sauver stock » pour les rappeler sur vos prochains projets.",
+        stocksModalEmpty: "Aucun stock enregistré pour le moment. Saisissez vos panneaux, planches massif, tasseaux ou chutes puis cliquez sur « Sauver stock » pour les rappeler sur vos prochains projets.",
         projectsModalTitle: "Projets enregistrés",
         projectsModalEmpty: "Aucun projet enregistré pour le moment. Cliquez sur « Enregistrer » (Ctrl/Cmd+S) pour conserver vos projets et les rouvrir ou les dupliquer comme base.",
         projectsSaveAs: "Enregistrer sous...",
@@ -13922,6 +16430,7 @@ const $m$Cutlist_App = (() => {
         projectsDirLabel: "Dossier local :",
         projectsBrowserHint: "Stockés localement dans votre navigateur. Exportez en .json pour sauvegarder un fichier.",
         partsTitle: "Pièces à découper",
+        partsTitle1D: "Pièces linéaires à débiter",
         addPart: "+ Pièce",
         pasteCsv: "Coller CSV",
         colName: "Nom",
@@ -13929,21 +16438,29 @@ const $m$Cutlist_App = (() => {
         colWid: "Largeur",
         colQty: "Qté",
         colPrice: "Prix",
+        colGrain: "Fil",
         colFlags: "Options",
         colBanding: "Chants",
+        grainFreeLabel: "↻ Libre",
+        grainLengthLabel: "↔ Fil L",
+        grainWidthLabel: "↕ Fil l",
+        grainFreeTip: "Fil libre : rotation 90° autorisée pour optimiser la découpe (cliquer pour verrouiller le fil)",
+        grainLengthTip: "Fil dans la Longueur : la longueur de la pièce suit le fil du panneau (cliquer pour basculer sur Largeur)",
+        grainWidthTip: "Fil dans la Largeur : la pièce est pivotée à 90° pour que sa largeur suive le fil du panneau (cliquer pour libérer)",
         grainTip: "Panneau ou planche avec sens du fil (le long de la longueur)",
         offcutTip: "Chute existante en stock (utilisée en priorité)",
-        rotTip: "Autoriser la rotation à 90° (fil libre)",
         dupTip: "Dupliquer",
         delTip: "Supprimer",
         qtyTip: "0 ou vide = stock illimité",
         mathTip: "Calculs directs acceptés : ex. 800 - 36 ou (1200 - 3*18) / 2",
         unlimited: "∞",
         kpiSheets: "Panneaux",
+        kpiBars: "Barres",
         kpiEff: "Rendement",
         kpiCost: "Coût matière",
         kpiBanding: "Chants à plaquer",
         kpiCuts: "Coupes traversantes",
+        kpiCuts1D: "Coupes",
         kpiOffcuts: "Chutes exploitables",
         freshLabel: "neuf",
         offcutLabel: "chute",
@@ -13954,15 +16471,21 @@ const $m$Cutlist_App = (() => {
         showGrain: "Sens du fil",
         unplacedTitle: "Certaines pièces n'ont pas pu être placées",
         emptyState: "Ajoutez au moins un panneau ou une planche en stock et une pièce pour générer un plan.",
+        emptyState1D: "Ajoutez au moins une barre ou un tasseau en stock et une pièce pour générer un plan 1D.",
         sheetLabel: "Panneau",
+        barLabel: "Barre",
         downloadDxf: "DXF",
         addOffcutsBtn: "+ Ajouter les chutes au stock",
+        addOffcut1DBtn: "+ Ajouter la chute au stock",
         cutSeqTab: "Ordre de coupe",
         partsTab: "Pièces",
+        partsTab1D: "Pièces sur barre",
         offcutsTab: "Chutes",
         cutColIdx: "#",
         cutColDir: "Coupe",
         cutColFence: "Réglage guide",
+        cutColStop1D: "Butée / Longueur",
+        cutColPos1D: "Position sur barre",
         cutColSpan: "Longueur",
         cutColPanel: "Sous-panneau",
         cutHoriz: "Long. (H)",
@@ -13972,6 +16495,8 @@ const $m$Cutlist_App = (() => {
         cutTrimBottom: "Délign. bas",
         cutTrimLeft: "Délign. gauche",
         cutTrimRight: "Délign. droit",
+        cutTrimStart1D: "Affranch. gauche",
+        cutTrimEnd1D: "Affranch. droit",
         hoverHint: "Cliquez sur une coupe pour la verrouiller sur le plan, ou utilisez ← / → juste sous le panneau.",
         stepperIdle: "Parcourir les coupes :",
         stepperCut: "Coupe",
@@ -13983,12 +16508,15 @@ const $m$Cutlist_App = (() => {
         scrapTag: "Perte",
         rotatedTag: "Pivotée",
         csvModalTitle: "Coller des pièces (CSV ou tableur)",
-        csvModalHint: "Une pièce par ligne : Nom, Longueur, Largeur, Quantité (virgule, point-virgule ou tabulation).",
-        csvPlaceholder: "Côté, 1600, 300, 2\nÉtagère, 764, 285, 5\nDessus, 764, 300, 2",
+        csvModalHint: "Une pièce par ligne : Nom, Longueur, Largeur, Quantité[, Fil : libre/L/l] (virgule, point-virgule ou tabulation).",
+        csvPlaceholder: "Côté, 1600, 300, 2, L\nÉtagère, 764, 285, 5\nDessus, 764, 300, 2, l",
+        csvModalHint1D: "Une pièce par ligne : Nom, Longueur, Quantité (ou Longueur, Quantité ; virgule, point-virgule ou tabulation).",
+        csvPlaceholder1D: "Montant, 1180, 4\nTraverse, 760, 6\nRenfort, 520, 4",
         csvCancel: "Annuler",
         csvImport: "Importer les pièces",
         csvEmptyWarn: "Aucune ligne valide détectée. Vérifiez les dimensions et le format.",
         savedToast: "Fichier .cutlist.json exporté",
+        fileSavedToast: "Fichier enregistré",
         newProjectToast: "Nouveau projet vierge créé",
         offcutsAddedToast: "Chutes réutilisables ajoutées au stock",
         invalidJsonToast: "Fichier projet invalide",
@@ -14002,11 +16530,11 @@ const $m$Cutlist_App = (() => {
         grainBadge: "FIL",
         proModalTitle: "CutList Bureau hors ligne (sans abonnement)",
         proModalIntro:
-          "Le cœur de CutList reste gratuit, rapide et 100 % local dans votre navigateur. Une version bureau hors ligne autonome (Windows, Linux, macOS) inclut :",
+          "Le cœur de CutList (2D et 1D) reste gratuit, rapide et 100 % local dans votre navigateur. Une version bureau hors ligne autonome (Windows, Linux, macOS) inclut :",
         proItems: [
           "Application bureau 100 % hors ligne (Windows, Linux, macOS) avec moteur natif Rust",
-          "Enregistrement local sur disque de vos projets et de vos stocks bois nommés (panneaux, massif, chutes)",
-          "Fiches atelier imprimables, ordre de coupe pas-à-pas et export DXF",
+          "Enregistrement local sur disque de vos projets et de vos stocks bois nommés (panneaux, massif, tasseaux, chutes)",
+          "Export PDF vectoriel direct très léger, ordre de coupe pas-à-pas et export DXF",
           "Sans compte et sans abonnement, vos fichiers restent en .json lisible sur votre ordinateur",
         ],
         proModalCta: "Il vous manque une fonction précise à l'atelier ? Partagez votre retour via le bouton Avis.",
@@ -14018,8 +16546,11 @@ const $m$Cutlist_App = (() => {
         okBtn: "Valider",
         cancelBtn: "Annuler",
         defaultNewName: "Nouveau projet",
+        defaultNewName1D: "Nouveau débit 1D",
         defaultNewSheet: "Contreplaqué 18 mm",
+        defaultNewBar1D: "Tasseau 45×45 (2,40 m)",
         defaultNewPart: "Pièce 1",
+        defaultNewPart1D: "Montant 1",
         copySuffix: "(copie)",
         storageErrPrefix: "Erreur de stockage :",
         solverErrPrefix: "Erreur du solveur :",
@@ -14030,8 +16561,12 @@ const $m$Cutlist_App = (() => {
       "No stock sheets configured": "Aucun panneau ou planche en stock configuré",
       "Stock sheet quantity exhausted": "Quantité de panneaux ou planches en stock épuisée",
       "Exceeds sheet length along locked grain direction": "Dépasse la longueur du panneau dans le sens du fil verrouillé",
+      "Exceeds sheet dimensions along locked grain direction": "Dépasse les dimensions utiles du panneau dans le sens du fil verrouillé",
       "Larger than usable area of all available stock sheets": "Plus grande que la zone utile de tous les panneaux disponibles",
       "Does not fit usable sheet bounds": "Ne rentre pas dans la zone utile du panneau",
+      "No stock bars configured": "Aucune barre ou tasseau en stock configuré",
+      "Stock bar quantity exhausted": "Quantité de barres ou tasseaux en stock épuisée",
+      "Exceeds usable length of all available stock bars": "Dépasse la longueur utile de toutes les barres disponibles",
     };
 
     function uid(prefix) {
@@ -14058,6 +16593,85 @@ const $m$Cutlist_App = (() => {
       return "metric";
     }
 
+    function normalizeMode(m) {
+      return m === "1d" ? "1d" : "2d";
+    }
+
+    function normalizeGrain(grain, canRotate) {
+      if (grain === "width" || grain === "length" || grain === "free") return grain;
+      return canRotate === false ? "length" : "free";
+    }
+
+    function normalizePart2D(p) {
+      const grain = normalizeGrain(p.grain, p.canRotate);
+      return {
+        id: String(p.id || uid("part")),
+        label: String(p.label || ""),
+        length: Number(p.length) || 0,
+        width: Number(p.width) || 0,
+        qty: Math.max(1, Number(p.qty) || 1),
+        canRotate: grain === "free",
+        grain,
+        banding: p.banding
+          ? {
+              top: Boolean(p.banding.top),
+              bottom: Boolean(p.banding.bottom),
+              left: Boolean(p.banding.left),
+              right: Boolean(p.banding.right),
+            }
+          : { top: false, bottom: false, left: false, right: false },
+      };
+    }
+
+    function normalizeStock2D(s) {
+      return {
+        id: String(s.id || uid(s.isOffcut ? "offcut" : "sheet")),
+        label: String(s.label || ""),
+        length: Number(s.length) || 0,
+        width: Number(s.width) || 0,
+        qty: Math.max(0, Number(s.qty) || 0),
+        cost: Number(s.cost) || 0,
+        hasGrain: Boolean(s.hasGrain),
+        isOffcut: Boolean(s.isOffcut),
+      };
+    }
+
+    function normalizeStock1D(s) {
+      return {
+        id: String(s.id || uid(s.isOffcut ? "offcut1d" : "bar")),
+        label: String(s.label || ""),
+        length: Number(s.length) || 0,
+        qty: Math.max(0, Number(s.qty) || 0),
+        cost: Number(s.cost) || 0,
+        isOffcut: Boolean(s.isOffcut),
+      };
+    }
+
+    function normalizePart1D(p) {
+      return {
+        id: String(p.id || uid("p1d")),
+        label: String(p.label || ""),
+        length: Number(p.length) || 0,
+        qty: Math.max(1, Number(p.qty) || 1),
+      };
+    }
+
+    function slugifyName(name) {
+      return (
+        String(name || "cutlist")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "") || "cutlist"
+      );
+    }
+
+    function formatByteSize(bytes, lang) {
+      const kb = Math.max(1, Math.round(bytes / 1024));
+      return lang === "fr" ? `${kb} Ko` : `${kb} KB`;
+    }
+
     function formatIsoDate(iso, lang) {
       if (!iso) return "";
       try {
@@ -14075,7 +16689,11 @@ const $m$Cutlist_App = (() => {
       }
     }
 
-    function downloadText(filename, content, mime) {
+    async function downloadText(filename, content, mime) {
+      if (globalThis.__CUTLIST_EXPORT__ && typeof globalThis.__CUTLIST_EXPORT__.saveTextFile === "function") {
+        const savedPath = await globalThis.__CUTLIST_EXPORT__.saveTextFile(filename, content);
+        return { desktop: true, path: String(savedPath || filename) };
+      }
       const blob = new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -14084,7 +16702,8 @@ const $m$Cutlist_App = (() => {
       document.body.appendChild(a);
       a.click();
       a.remove();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      return { desktop: false, path: filename };
     }
 
     // =============================================================================
@@ -14240,6 +16859,21 @@ const $m$Cutlist_App = (() => {
           api.computePlanAsync(inp)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
         });
 
+      const callCompute1D = (inp) =>
+        new Promise((resolve, reject) => {
+          api.computePlan1DAsync(inp)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
+        });
+
+      const callExportPdf2D = (inp, lang, projectName) =>
+        new Promise((resolve, reject) => {
+          api.exportPdf2DAsync(inp)(lang)(projectName)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
+        });
+
+      const callExportPdf1D = (inp, lang, projectName) =>
+        new Promise((resolve, reject) => {
+          api.exportPdf1DAsync(inp)(lang)(projectName)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
+        });
+
       const store = {
         listProjects: () =>
           new Promise((resolve, reject) => {
@@ -14280,9 +16914,50 @@ const $m$Cutlist_App = (() => {
       };
 
       const presets = api.getPresets(undefined);
+      const presets1d = api.getPresets1D(undefined);
 
-      function presetToState(preset, lang) {
+      function default1DBlock(unit) {
+        const base = presets1d[0];
+        if (base) {
+          return {
+            settings1d: { ...base.settings },
+            stocks1d: base.stocks.map(normalizeStock1D),
+            parts1d: base.parts.map(normalizePart1D),
+          };
+        }
+        const isImp = unit === "imperial";
         return {
+          settings1d: {
+            kerf: 32,
+            trim: 0,
+            trimOffcuts: false,
+            minOffcutDim: isImp ? 3048 : 3000,
+          },
+          stocks1d: [
+            {
+              id: uid("bar"),
+              label: isImp ? '2x4 Stud 8ft' : "Tasseau 45×45 (2,40 m)",
+              length: isImp ? 24384 : 24000,
+              qty: 0,
+              cost: 6,
+              isOffcut: false,
+            },
+          ],
+          parts1d: [
+            {
+              id: uid("p1d"),
+              label: "Piece 1",
+              length: isImp ? 9144 : 11800,
+              qty: 4,
+            },
+          ],
+        };
+      }
+
+      function presetToState(preset, lang, prev1d) {
+        const d1 = prev1d || default1DBlock(normalizeUnit(preset.unit));
+        return {
+          mode: "2d",
           lang: lang || "en",
           unit: normalizeUnit(preset.unit),
           projectName: lang === "fr" ? preset.nameFr : preset.nameEn,
@@ -14290,8 +16965,11 @@ const $m$Cutlist_App = (() => {
           activeStockId: "",
           dirty: false,
           settings: { ...preset.settings },
-          stocks: preset.stocks.map((s) => ({ ...s })),
-          parts: preset.parts.map((p) => ({ ...p, banding: { ...p.banding } })),
+          stocks: preset.stocks.map(normalizeStock2D),
+          parts: preset.parts.map(normalizePart2D),
+          settings1d: { ...d1.settings1d },
+          stocks1d: d1.stocks1d.map(normalizeStock1D),
+          parts1d: d1.parts1d.map(normalizePart1D),
           render: {
             showCuts: true,
             showOffcuts: true,
@@ -14299,17 +16977,48 @@ const $m$Cutlist_App = (() => {
             showGrain: true,
           },
           activeTabs: {},
+          activeTabs1d: {},
           selectedCuts: {},
         };
       }
 
-      function blankProjectState(lang, unit) {
+      function preset1DToState(preset, lang, prevState) {
+        const unit = normalizeUnit(preset.unit);
+        return {
+          mode: "1d",
+          lang: lang || "en",
+          unit,
+          projectName: lang === "fr" ? preset.nameFr : preset.nameEn,
+          activeProjectId: "",
+          activeStockId: "",
+          dirty: false,
+          settings: prevState?.settings ? { ...prevState.settings } : { ...presets[0].settings },
+          stocks: prevState?.stocks ? prevState.stocks.map(normalizeStock2D) : presets[0].stocks.map(normalizeStock2D),
+          parts: prevState?.parts ? prevState.parts.map(normalizePart2D) : presets[0].parts.map(normalizePart2D),
+          settings1d: { ...preset.settings },
+          stocks1d: preset.stocks.map(normalizeStock1D),
+          parts1d: preset.parts.map(normalizePart1D),
+          render: prevState?.render || {
+            showCuts: true,
+            showOffcuts: true,
+            showBanding: true,
+            showGrain: true,
+          },
+          activeTabs: {},
+          activeTabs1d: {},
+          selectedCuts: {},
+        };
+      }
+
+      function blankProjectState(lang, unit, mode) {
         const isImp = unit === "imperial";
         const dict = I18N[lang] || I18N.en;
+        const m = normalizeMode(mode);
         return {
+          mode: m,
           lang,
           unit,
-          projectName: dict.defaultNewName,
+          projectName: m === "1d" ? dict.defaultNewName1D : dict.defaultNewName,
           activeProjectId: "",
           activeStockId: "",
           dirty: true,
@@ -14340,7 +17049,32 @@ const $m$Cutlist_App = (() => {
               width: isImp ? 3048 : 4000,
               qty: 2,
               canRotate: true,
+              grain: "free",
               banding: { top: false, bottom: false, left: false, right: false },
+            },
+          ],
+          settings1d: {
+            kerf: 32,
+            trim: 0,
+            trimOffcuts: false,
+            minOffcutDim: isImp ? 3048 : 3000,
+          },
+          stocks1d: [
+            {
+              id: uid("bar"),
+              label: isImp ? '2x4 Stud 8ft' : dict.defaultNewBar1D,
+              length: isImp ? 24384 : 24000,
+              qty: 0,
+              cost: 6,
+              isOffcut: false,
+            },
+          ],
+          parts1d: [
+            {
+              id: uid("p1d"),
+              label: dict.defaultNewPart1D,
+              length: isImp ? 9144 : 10000,
+              qty: 4,
             },
           ],
           render: {
@@ -14350,6 +17084,7 @@ const $m$Cutlist_App = (() => {
             showGrain: true,
           },
           activeTabs: {},
+          activeTabs1d: {},
           selectedCuts: {},
         };
       }
@@ -14361,18 +17096,25 @@ const $m$Cutlist_App = (() => {
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.stocks) && Array.isArray(parsed.parts) && parsed.settings) {
+              const unit = normalizeUnit(parsed.unit);
+              const d1 = default1DBlock(unit);
               return {
+                mode: normalizeMode(parsed.mode),
                 lang: parsed.lang === "fr" ? "fr" : "en",
-                unit: normalizeUnit(parsed.unit),
+                unit,
                 projectName: parsed.projectName || (parsed.lang === "fr" ? "Mon projet" : "My Cutlist"),
                 activeProjectId: typeof parsed.activeProjectId === "string" ? parsed.activeProjectId : "",
                 activeStockId: typeof parsed.activeStockId === "string" ? parsed.activeStockId : "",
                 dirty: false,
                 settings: parsed.settings,
-                stocks: parsed.stocks,
-                parts: parsed.parts,
+                stocks: parsed.stocks.map(normalizeStock2D),
+                parts: parsed.parts.map(normalizePart2D),
+                settings1d: parsed.settings1d ? { ...d1.settings1d, ...parsed.settings1d } : d1.settings1d,
+                stocks1d: Array.isArray(parsed.stocks1d) ? parsed.stocks1d.map(normalizeStock1D) : d1.stocks1d,
+                parts1d: Array.isArray(parsed.parts1d) ? parsed.parts1d.map(normalizePart1D) : d1.parts1d,
                 render: parsed.render || { showCuts: true, showOffcuts: true, showBanding: true, showGrain: true },
                 activeTabs: {},
+                activeTabs1d: {},
                 selectedCuts: {},
               };
             }
@@ -14385,6 +17127,7 @@ const $m$Cutlist_App = (() => {
 
       let state = loadInitialState();
       let lastResult = null;
+      let lastResult1D = null;
       let lastSolveMs = 0;
       let solveSeq = 0;
       let savedProjects = [];
@@ -14424,6 +17167,7 @@ const $m$Cutlist_App = (() => {
           localStorage.setItem(
             STORAGE_KEY,
             JSON.stringify({
+              mode: state.mode,
               lang: state.lang,
               unit: state.unit,
               projectName: state.projectName,
@@ -14432,6 +17176,9 @@ const $m$Cutlist_App = (() => {
               settings: state.settings,
               stocks: state.stocks,
               parts: state.parts,
+              settings1d: state.settings1d,
+              stocks1d: state.stocks1d,
+              parts1d: state.parts1d,
               render: state.render,
             })
           );
@@ -14446,15 +17193,15 @@ const $m$Cutlist_App = (() => {
         el.textContent = msg;
         el.classList.add("visible");
         clearTimeout(el._timer);
-        el._timer = setTimeout(() => el.classList.remove("visible"), 2400);
+        el._timer = setTimeout(() => el.classList.remove("visible"), 3000);
       }
 
       function currentSolveInput() {
         return {
           unit: state.unit,
           settings: state.settings,
-          stocks: state.stocks,
-          parts: state.parts,
+          stocks: state.stocks.map(normalizeStock2D),
+          parts: state.parts.map(normalizePart2D),
           render: {
             ...state.render,
             trimPrefix: state.lang === "fr" ? "D" : "T",
@@ -14462,43 +17209,63 @@ const $m$Cutlist_App = (() => {
         };
       }
 
+      function currentSolve1DInput() {
+        return {
+          unit: state.unit,
+          trimPrefix: state.lang === "fr" ? "D" : "T",
+          settings: state.settings1d,
+          stocks: state.stocks1d.map(normalizeStock1D),
+          parts: state.parts1d.map(normalizePart1D),
+        };
+      }
+
       function buildProjectSummary() {
+        if (state.mode === "1d") {
+          const totalParts = state.parts1d.reduce((acc, p) => acc + Math.max(0, Number(p.qty) || 0), 0);
+          return `1D · ${totalParts} ${t("partsCount")} · ${state.stocks1d.length} ${t("stocksCount")}`;
+        }
         const totalParts = state.parts.reduce((acc, p) => acc + Math.max(0, Number(p.qty) || 0), 0);
         const totalStocks = state.stocks.length;
         return `${totalParts} ${t("partsCount")} · ${totalStocks} ${t("stocksCount")}`;
       }
 
-      function buildStockSummary(stocks) {
+      function buildStockSummary(stocks, mode) {
         const offcuts = stocks.filter((s) => s.isOffcut).length;
         const sheets = stocks.length - offcuts;
+        const prefix = mode === "1d" ? "1D · " : "";
         if (offcuts > 0 && sheets > 0) {
-          return `${sheets} + ${offcuts} ${t("offcutLabel")}`;
+          return `${prefix}${sheets} + ${offcuts} ${t("offcutLabel")}`;
         }
         if (offcuts > 0) {
-          return `${offcuts} ${t("offcutLabel")}`;
+          return `${prefix}${offcuts} ${t("offcutLabel")}`;
         }
-        return `${sheets} ${t("stocksCount")}`;
+        return `${prefix}${sheets} ${t("stocksCount")}`;
       }
 
       function serializeProjectPayload() {
         return JSON.stringify(
           {
             version: 1,
+            mode: state.mode,
             projectName: state.projectName,
             unit: state.unit,
             settings: state.settings,
             stocks: state.stocks,
             parts: state.parts,
+            settings1d: state.settings1d,
+            stocks1d: state.stocks1d,
+            parts1d: state.parts1d,
           },
           null,
           2
         );
       }
 
-      function serializeStockPayload(name, stocks) {
+      function serializeStockPayload(name, stocks, mode) {
         return JSON.stringify(
           {
             version: 1,
+            mode: normalizeMode(mode),
             name,
             unit: state.unit,
             stocks,
@@ -14519,6 +17286,33 @@ const $m$Cutlist_App = (() => {
           hasGrain: Boolean(s.hasGrain),
           isOffcut: Boolean(s.isOffcut),
         }));
+      }
+
+      function cloneStocks1DFreshIds(stocks) {
+        return stocks.map((s) => ({
+          id: uid(s.isOffcut ? "offcut1d" : "bar"),
+          label: String(s.label || ""),
+          length: Number(s.length) || 0,
+          qty: Number(s.qty) || 0,
+          cost: Number(s.cost) || 0,
+          isOffcut: Boolean(s.isOffcut),
+        }));
+      }
+
+      function grainVisual(grain) {
+        if (grain === "length") {
+          return { cls: "grain-btn grain-len", label: t("grainLengthLabel"), tip: t("grainLengthTip") };
+        }
+        if (grain === "width") {
+          return { cls: "grain-btn grain-wid", label: t("grainWidthLabel"), tip: t("grainWidthTip") };
+        }
+        return { cls: "grain-btn", label: t("grainFreeLabel"), tip: t("grainFreeTip") };
+      }
+
+      function nextGrainState(cur) {
+        if (cur === "free") return "length";
+        if (cur === "length") return "width";
+        return "free";
       }
 
       function cutStepBadge(c) {
@@ -14597,10 +17391,13 @@ const $m$Cutlist_App = (() => {
             return false;
           }
           const data = JSON.parse(loaded.payload);
-          if (!Array.isArray(data.stocks) || !Array.isArray(data.parts)) {
+          const has2d = Array.isArray(data.stocks) && Array.isArray(data.parts);
+          const has1d = Array.isArray(data.stocks1d) && Array.isArray(data.parts1d);
+          if (!has2d && !has1d) {
             throw new Error("Invalid project payload");
           }
           const baseName = loaded.entry.name || data.projectName || t("defaultNewName");
+          state.mode = normalizeMode(data.mode || (has1d && !has2d ? "1d" : "2d"));
           state.unit = normalizeUnit(data.unit);
           state.projectName = asCopy ? `${baseName} ${t("copySuffix")}` : baseName;
           state.activeProjectId = asCopy ? "" : loaded.entry.id;
@@ -14609,13 +17406,20 @@ const $m$Cutlist_App = (() => {
           if (data.settings) {
             state.settings = { ...state.settings, ...data.settings };
           }
-          state.stocks = data.stocks.map((s) => ({ ...s }));
-          state.parts = data.parts.map((p) => ({
-            ...p,
-            banding: p.banding ? { ...p.banding } : { top: false, bottom: false, left: false, right: false },
-          }));
+          if (has2d) {
+            state.stocks = data.stocks.map(normalizeStock2D);
+            state.parts = data.parts.map(normalizePart2D);
+          }
+          if (data.settings1d) {
+            state.settings1d = { ...state.settings1d, ...data.settings1d };
+          }
+          if (has1d) {
+            state.stocks1d = data.stocks1d.map(normalizeStock1D);
+            state.parts1d = data.parts1d.map(normalizePart1D);
+          }
           state.selectedCuts = {};
           state.activeTabs = {};
+          state.activeTabs1d = {};
           renderAll();
           showToast(asCopy ? t("projectsDuplicatedToast") : `${t("projectsOpenedToast")} : ${state.projectName}`);
           return true;
@@ -14632,14 +17436,31 @@ const $m$Cutlist_App = (() => {
           if (!loaded || !loaded.found) return false;
           const data = JSON.parse(loaded.payload);
           if (!Array.isArray(data.stocks)) return false;
-          const cloned = cloneStocksFreshIds(data.stocks);
-          if (mode === "append") {
-            state.stocks.push(...cloned);
-            showToast(`${t("stockAppendedToast")} (${loaded.entry.name})`);
+          const savedMode = normalizeMode(data.mode);
+          if (state.mode === "2d" && savedMode === "1d") {
+            showToast(t("stockModeMismatchWarn"));
+            return false;
+          }
+          if (state.mode === "1d") {
+            const cloned = cloneStocks1DFreshIds(data.stocks);
+            if (mode === "append") {
+              state.stocks1d.push(...cloned);
+              showToast(`${t("stockAppendedToast")} (${loaded.entry.name})`);
+            } else {
+              state.stocks1d = cloned;
+              state.activeStockId = loaded.entry.id;
+              showToast(`${t("stockLoadedToast")} (${loaded.entry.name})`);
+            }
           } else {
-            state.stocks = cloned;
-            state.activeStockId = loaded.entry.id;
-            showToast(`${t("stockLoadedToast")} (${loaded.entry.name})`);
+            const cloned = cloneStocksFreshIds(data.stocks);
+            if (mode === "append") {
+              state.stocks.push(...cloned);
+              showToast(`${t("stockAppendedToast")} (${loaded.entry.name})`);
+            } else {
+              state.stocks = cloned;
+              state.activeStockId = loaded.entry.id;
+              showToast(`${t("stockLoadedToast")} (${loaded.entry.name})`);
+            }
           }
           markDirty();
           renderSidebar();
@@ -14655,6 +17476,20 @@ const $m$Cutlist_App = (() => {
         persistState();
         const mySeq = ++solveSeq;
         const t0 = performance.now();
+        if (state.mode === "1d") {
+          callCompute1D(currentSolve1DInput())
+            .then((res) => {
+              if (mySeq !== solveSeq) return;
+              lastResult1D = res;
+              lastSolveMs = Math.max(0.1, performance.now() - t0);
+              renderOutputPane();
+            })
+            .catch((err) => {
+              if (mySeq !== solveSeq) return;
+              showToast(`${t("solverErrPrefix")} ${err.message}`);
+            });
+          return;
+        }
         callCompute(currentSolveInput())
           .then((res) => {
             if (mySeq !== solveSeq) return;
@@ -14668,16 +17503,34 @@ const $m$Cutlist_App = (() => {
           });
       }
 
-      function exportCurrentProjectJson() {
-        const slug =
-          (state.projectName || "cutlist")
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, "-")
-            .replace(/^-|-$/g, "") || "cutlist";
-        downloadText(`${slug}.cutlist.json`, serializeProjectPayload(), "application/json");
-        showToast(t("savedToast"));
+      async function exportCurrentProjectJson() {
+        const filename = `${slugifyName(state.projectName)}.cutlist.json`;
+        try {
+          const res = await downloadText(filename, serializeProjectPayload(), "application/json");
+          showToast(res.desktop ? `${t("fileSavedToast")} : ${res.path}` : t("savedToast"));
+        } catch (err) {
+          showToast(`${t("storageErrPrefix")} ${err.message}`);
+        }
+      }
+
+      async function exportCurrentPdf() {
+        const suffix = state.mode === "1d" ? "-1d" : "";
+        const filename = `${slugifyName(state.projectName)}${suffix}.pdf`;
+        try {
+          const pdfBytes =
+            state.mode === "1d"
+              ? await callExportPdf1D(currentSolve1DInput(), state.lang, state.projectName)
+              : await callExportPdf2D(currentSolveInput(), state.lang, state.projectName);
+          const sizeStr = formatByteSize(pdfBytes.length, state.lang);
+          const res = await downloadText(filename, pdfBytes, "application/pdf");
+          showToast(
+            res.desktop
+              ? `${t("pdfSavedToast")} (${sizeStr}) : ${res.path}`
+              : `${t("pdfExportedToast")} (${sizeStr}) : ${filename}`
+          );
+        } catch (err) {
+          showToast(`${t("pdfExportErrPrefix")} ${err.message}`);
+        }
       }
 
       function triggerImportJsonFile() {
@@ -14691,7 +17544,8 @@ const $m$Cutlist_App = (() => {
       function renderHeader() {
         const el = document.getElementById("app-header");
         if (!el) return;
-        const presetButtons = presets
+        const activePresets = state.mode === "1d" ? presets1d : presets;
+        const presetButtons = activePresets
           .map(
             (pr) =>
               `<button class="chip-btn" data-preset="${esc(pr.id)}" title="${esc(state.lang === "fr" ? pr.descFr : pr.descEn)}">${esc(
@@ -14709,6 +17563,10 @@ const $m$Cutlist_App = (() => {
               <div>
                 <div class="brand-row">
                   <h1>CutList</h1>
+                  <div class="mode-switch" role="group" aria-label="Optimization mode">
+                    <button class="${state.mode === "2d" ? "active" : ""}" data-mode="2d">${esc(t("mode2d"))}</button>
+                    <button class="${state.mode === "1d" ? "active" : ""}" data-mode="1d">${esc(t("mode1d"))}</button>
+                  </div>
                   <input class="project-name-input" id="project-name-input" type="text" value="${esc(state.projectName)}" placeholder="${esc(
           t("projectPlaceholder")
         )}" aria-label="${esc(t("projectPlaceholder"))}" />
@@ -14737,7 +17595,8 @@ const $m$Cutlist_App = (() => {
           state.dirty ? " •" : ""
         }</button>
               <button class="btn-secondary" id="btn-open-projects">${esc(t("projectsBtn"))} (${savedProjects.length})</button>
-              <button class="btn-primary" id="btn-print">${esc(t("printPdf"))}</button>
+              <button class="btn-primary" id="btn-export-pdf">${esc(t("exportPdf"))}</button>
+              <button class="btn-secondary" id="btn-print">${esc(t("printBtn"))}</button>
               <button class="btn-ghost" id="btn-feedback">${esc(t("feedbackBtn"))}</button>
               ${
                 api.isDesktop && globalThis.__CUTLIST_UPDATER__
@@ -14751,6 +17610,16 @@ const $m$Cutlist_App = (() => {
           </div>
         `;
 
+        el.querySelectorAll("[data-mode]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const nextMode = normalizeMode(btn.dataset.mode);
+            if (nextMode === state.mode) return;
+            state.mode = nextMode;
+            state.activeStockId = "";
+            renderAll();
+          });
+        });
+
         el.querySelector("#project-name-input")?.addEventListener("input", (ev) => {
           state.projectName = ev.target.value;
           const printHeading = document.querySelector(".print-header h1");
@@ -14762,17 +17631,29 @@ const $m$Cutlist_App = (() => {
         });
 
         el.querySelector("#btn-new-project")?.addEventListener("click", () => {
-          state = blankProjectState(state.lang, state.unit);
+          state = blankProjectState(state.lang, state.unit, state.mode);
           renderAll();
           showToast(t("newProjectToast"));
         });
 
         el.querySelectorAll("[data-preset]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            const found = presets.find((p) => p.id === btn.dataset.preset);
-            if (found) {
-              state = presetToState(found, state.lang);
-              renderAll();
+            if (state.mode === "1d") {
+              const found = presets1d.find((p) => p.id === btn.dataset.preset);
+              if (found) {
+                state = preset1DToState(found, state.lang, state);
+                renderAll();
+              }
+            } else {
+              const found = presets.find((p) => p.id === btn.dataset.preset);
+              if (found) {
+                state = presetToState(found, state.lang, {
+                  settings1d: state.settings1d,
+                  stocks1d: state.stocks1d,
+                  parts1d: state.parts1d,
+                });
+                renderAll();
+              }
             }
           });
         });
@@ -14806,17 +17687,27 @@ const $m$Cutlist_App = (() => {
           reader.onload = () => {
             try {
               const data = JSON.parse(String(reader.result));
-              if (!Array.isArray(data.stocks) || !Array.isArray(data.parts)) {
+              const has2d = Array.isArray(data.stocks) && Array.isArray(data.parts);
+              const has1d = Array.isArray(data.stocks1d) && Array.isArray(data.parts1d);
+              if (!has2d && !has1d) {
                 throw new Error("Invalid");
               }
+              state.mode = normalizeMode(data.mode || (has1d && !has2d ? "1d" : "2d"));
               state.unit = normalizeUnit(data.unit);
               state.projectName = data.projectName || file.name.replace(/\.cutlist\.json$/i, "").replace(/\.json$/i, "");
               state.activeProjectId = "";
               state.activeStockId = "";
               state.dirty = true;
               if (data.settings) state.settings = { ...state.settings, ...data.settings };
-              state.stocks = data.stocks;
-              state.parts = data.parts;
+              if (has2d) {
+                state.stocks = data.stocks.map(normalizeStock2D);
+                state.parts = data.parts.map(normalizePart2D);
+              }
+              if (data.settings1d) state.settings1d = { ...state.settings1d, ...data.settings1d };
+              if (has1d) {
+                state.stocks1d = data.stocks1d.map(normalizeStock1D);
+                state.parts1d = data.parts1d.map(normalizePart1D);
+              }
               renderAll();
             } catch (_) {
               showToast(t("invalidJsonToast"));
@@ -14825,6 +17716,7 @@ const $m$Cutlist_App = (() => {
           reader.readAsText(file);
         });
 
+        el.querySelector("#btn-export-pdf")?.addEventListener("click", exportCurrentPdf);
         el.querySelector("#btn-print")?.addEventListener("click", () => window.print());
         el.querySelector("#btn-feedback")?.addEventListener("click", openFeedbackModal);
         el.querySelector("#btn-updates")?.addEventListener("click", openUpdatesModal);
@@ -14881,7 +17773,11 @@ const $m$Cutlist_App = (() => {
         bar.querySelector("#btn-stock-save")?.addEventListener("click", openSaveStockModal);
 
         bar.querySelector("#btn-stock-reset")?.addEventListener("click", () => {
-          state.stocks = [];
+          if (state.mode === "1d") {
+            state.stocks1d = [];
+          } else {
+            state.stocks = [];
+          }
           state.activeStockId = "";
           markDirty();
           renderSidebar();
@@ -14892,9 +17788,299 @@ const $m$Cutlist_App = (() => {
         bar.querySelector("#btn-stock-manage")?.addEventListener("click", openManageStocksModal);
       }
 
+      function renderSidebar1D(el) {
+        const unitSuffix = unitSuffixFor(state.unit);
+        const fBare = (d) => api.formatDimBare(state.unit)(d);
+
+        const stockRows = state.stocks1d
+          .map(
+            (s, idx) => `
+          <tr data-stock1d-idx="${idx}" class="${s.isOffcut ? "row-offcut" : ""}">
+            <td><input class="in-text" type="text" data-sf1d="label" value="${esc(s.label)}" /></td>
+            <td><input class="in-dim" type="text" data-sf1d="length" value="${esc(fBare(s.length))}" title="${esc(t("mathTip"))}" /></td>
+            <td><input class="in-qty" type="number" min="0" data-sf1d="qty" value="${s.qty > 0 ? s.qty : ""}" placeholder="${esc(t("unlimited"))}" title="${esc(
+              t("qtyTip")
+            )}" /></td>
+            <td><input class="in-cost" type="number" min="0" step="0.5" data-sf1d="cost" value="${s.cost}" /></td>
+            <td class="cell-actions">
+              <button class="icon-toggle ${s.isOffcut ? "on-green" : ""}" data-s1dtoggle="isOffcut" title="${esc(t("offcutTip"))}">♻</button>
+              <button class="icon-del" data-s1ddel="${idx}" title="${esc(t("delTip"))}">×</button>
+            </td>
+          </tr>
+        `
+          )
+          .join("");
+
+        const partRows = state.parts1d
+          .map(
+            (p, idx) => `
+          <tr data-part1d-idx="${idx}">
+            <td><input class="in-text" type="text" data-pf1d="label" value="${esc(p.label)}" /></td>
+            <td><input class="in-dim" type="text" data-pf1d="length" value="${esc(fBare(p.length))}" title="${esc(t("mathTip"))}" /></td>
+            <td><input class="in-qty" type="number" min="1" data-pf1d="qty" value="${p.qty}" /></td>
+            <td class="cell-actions">
+              <button class="icon-dup" data-p1ddup="${idx}" title="${esc(t("dupTip"))}">⧉</button>
+              <button class="icon-del" data-p1ddel="${idx}" title="${esc(t("delTip"))}">×</button>
+            </td>
+          </tr>
+        `
+          )
+          .join("");
+
+        el.innerHTML = `
+          <section class="panel-card">
+            <div class="card-head">
+              <h2>${esc(t("shopSettings1D"))}</h2>
+            </div>
+            <div class="settings-grid">
+              <label>
+                <span>${esc(t("kerf"))} (${unitSuffix})</span>
+                <input class="in-dim" type="text" id="set1d-kerf" value="${esc(fBare(state.settings1d.kerf))}" />
+              </label>
+              <label>
+                <span>${esc(t("trim1d"))} (${unitSuffix})</span>
+                <input class="in-dim" type="text" id="set1d-trim" value="${esc(fBare(state.settings1d.trim))}" />
+              </label>
+              <label title="${esc(t("minOffcut1dTip"))}">
+                <span>${esc(t("minOffcut"))} (${unitSuffix})</span>
+                <input class="in-dim" type="text" id="set1d-min-offcut" value="${esc(fBare(state.settings1d.minOffcutDim))}" title="${esc(
+          t("minOffcut1dTip")
+        )}" />
+              </label>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <div class="card-head">
+              <h2>${esc(t("stockTitle1D"))}</h2>
+              <div class="head-btns">
+                <button class="btn-mini" id="btn-add-bar1d">${esc(t("addBar1D"))}</button>
+                <button class="btn-mini btn-mini-green" id="btn-add-offcut1d">${esc(t("addOffcut"))}</button>
+              </div>
+            </div>
+            <div class="stock-lib-bar" id="stock-lib-bar"></div>
+            <div class="table-wrap">
+              <table class="edit-table">
+                <thead>
+                  <tr>
+                    <th>${esc(t("colName"))}</th>
+                    <th>${esc(t("colLen"))}</th>
+                    <th>${esc(t("colQty"))}</th>
+                    <th>${esc(t("colPrice"))}</th>
+                    <th>${esc(t("colFlags"))}</th>
+                  </tr>
+                </thead>
+                <tbody>${stockRows}</tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <div class="card-head">
+              <h2>${esc(t("partsTitle1D"))}</h2>
+              <div class="head-btns">
+                <button class="btn-mini" id="btn-paste-csv">${esc(t("pasteCsv"))}</button>
+                <button class="btn-mini btn-mini-accent" id="btn-add-part1d">${esc(t("addPart"))}</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="edit-table">
+                <thead>
+                  <tr>
+                    <th>${esc(t("colName"))}</th>
+                    <th>${esc(t("colLen"))}</th>
+                    <th>${esc(t("colQty"))}</th>
+                    <th>${esc(t("colFlags"))}</th>
+                  </tr>
+                </thead>
+                <tbody>${partRows}</tbody>
+              </table>
+            </div>
+          </section>
+        `;
+
+        renderStockLibraryBar();
+
+        const bindDim1D = (selector, field) => {
+          const inp = el.querySelector(selector);
+          inp?.addEventListener("input", () => {
+            const parsed = api.parseDim(state.unit)(inp.value);
+            if (parsed >= 0) {
+              inp.classList.remove("invalid");
+              state.settings1d[field] = parsed;
+              markDirty();
+              recomputeAndRenderOutput();
+            } else {
+              inp.classList.add("invalid");
+            }
+          });
+          inp?.addEventListener("blur", () => {
+            if (!inp.classList.contains("invalid")) {
+              inp.value = api.formatDimBare(state.unit)(state.settings1d[field]);
+            }
+          });
+        };
+        bindDim1D("#set1d-kerf", "kerf");
+        bindDim1D("#set1d-trim", "trim");
+        bindDim1D("#set1d-min-offcut", "minOffcutDim");
+
+        el.querySelector("#btn-add-bar1d")?.addEventListener("click", () => {
+          const isImp = state.unit === "imperial";
+          state.stocks1d.push({
+            id: uid("bar"),
+            label: isImp ? '2x4 Stud 8ft' : t("defaultNewBar1D"),
+            length: isImp ? 24384 : 24000,
+            qty: 0,
+            cost: 6,
+            isOffcut: false,
+          });
+          markDirty();
+          renderSidebar();
+          recomputeAndRenderOutput();
+        });
+
+        el.querySelector("#btn-add-offcut1d")?.addEventListener("click", () => {
+          const isImp = state.unit === "imperial";
+          state.stocks1d.push({
+            id: uid("offcut1d"),
+            label: state.lang === "fr" ? "Chute barre" : "Linear Offcut",
+            length: isImp ? 12192 : 12000,
+            qty: 1,
+            cost: 0,
+            isOffcut: true,
+          });
+          markDirty();
+          renderSidebar();
+          recomputeAndRenderOutput();
+        });
+
+        el.querySelector("#btn-add-part1d")?.addEventListener("click", () => {
+          const isImp = state.unit === "imperial";
+          state.parts1d.push({
+            id: uid("p1d"),
+            label: `${state.lang === "fr" ? "Pièce" : "Piece"} ${state.parts1d.length + 1}`,
+            length: isImp ? 6096 : 8000,
+            qty: 2,
+          });
+          markDirty();
+          renderSidebar();
+          recomputeAndRenderOutput();
+        });
+
+        el.querySelector("#btn-paste-csv")?.addEventListener("click", openCsvModal);
+
+        el.querySelectorAll("tr[data-stock1d-idx]").forEach((tr) => {
+          const idx = Number(tr.dataset.stock1dIdx);
+          tr.querySelectorAll("[data-sf1d]").forEach((inp) => {
+            const field = inp.dataset.sf1d;
+            inp.addEventListener("input", () => {
+              const stock = state.stocks1d[idx];
+              if (!stock) return;
+              if (field === "label") {
+                stock.label = inp.value;
+              } else if (field === "length") {
+                const parsed = api.parseDim(state.unit)(inp.value);
+                if (parsed > 0) {
+                  inp.classList.remove("invalid");
+                  stock.length = parsed;
+                } else {
+                  inp.classList.add("invalid");
+                  return;
+                }
+              } else if (field === "qty") {
+                const n = parseInt(inp.value, 10);
+                stock.qty = Number.isFinite(n) && n > 0 ? n : 0;
+              } else if (field === "cost") {
+                const c = parseFloat(inp.value);
+                stock.cost = Number.isFinite(c) && c >= 0 ? c : 0;
+              }
+              markDirty();
+              recomputeAndRenderOutput();
+            });
+            if (field === "length") {
+              inp.addEventListener("blur", () => {
+                const stock = state.stocks1d[idx];
+                if (stock && !inp.classList.contains("invalid")) {
+                  inp.value = api.formatDimBare(state.unit)(stock.length);
+                }
+              });
+            }
+          });
+
+          tr.querySelector("[data-s1dtoggle]")?.addEventListener("click", () => {
+            state.stocks1d[idx].isOffcut = !state.stocks1d[idx].isOffcut;
+            markDirty();
+            renderSidebar();
+            recomputeAndRenderOutput();
+          });
+
+          tr.querySelector("[data-s1ddel]")?.addEventListener("click", () => {
+            state.stocks1d.splice(idx, 1);
+            markDirty();
+            renderSidebar();
+            recomputeAndRenderOutput();
+          });
+        });
+
+        el.querySelectorAll("tr[data-part1d-idx]").forEach((tr) => {
+          const idx = Number(tr.dataset.part1dIdx);
+          tr.querySelectorAll("[data-pf1d]").forEach((inp) => {
+            const field = inp.dataset.pf1d;
+            inp.addEventListener("input", () => {
+              const part = state.parts1d[idx];
+              if (!part) return;
+              if (field === "label") {
+                part.label = inp.value;
+              } else if (field === "length") {
+                const parsed = api.parseDim(state.unit)(inp.value);
+                if (parsed > 0) {
+                  inp.classList.remove("invalid");
+                  part.length = parsed;
+                } else {
+                  inp.classList.add("invalid");
+                  return;
+                }
+              } else if (field === "qty") {
+                const n = parseInt(inp.value, 10);
+                part.qty = Number.isFinite(n) && n >= 1 ? n : 1;
+              }
+              markDirty();
+              recomputeAndRenderOutput();
+            });
+            if (field === "length") {
+              inp.addEventListener("blur", () => {
+                const part = state.parts1d[idx];
+                if (part && !inp.classList.contains("invalid")) {
+                  inp.value = api.formatDimBare(state.unit)(part.length);
+                }
+              });
+            }
+          });
+
+          tr.querySelector("[data-p1ddup]")?.addEventListener("click", () => {
+            const orig = state.parts1d[idx];
+            state.parts1d.splice(idx + 1, 0, { ...orig, id: uid("p1d") });
+            markDirty();
+            renderSidebar();
+            recomputeAndRenderOutput();
+          });
+
+          tr.querySelector("[data-p1ddel]")?.addEventListener("click", () => {
+            state.parts1d.splice(idx, 1);
+            markDirty();
+            renderSidebar();
+            recomputeAndRenderOutput();
+          });
+        });
+      }
+
       function renderSidebar() {
         const el = document.getElementById("sidebar");
         if (!el) return;
+        if (state.mode === "1d") {
+          renderSidebar1D(el);
+          return;
+        }
         const unitSuffix = unitSuffixFor(state.unit);
         const fBare = (d) => api.formatDimBare(state.unit)(d);
 
@@ -14922,13 +18108,18 @@ const $m$Cutlist_App = (() => {
           .join("");
 
         const partRows = state.parts
-          .map(
-            (p, idx) => `
+          .map((p, idx) => {
+            const g = normalizeGrain(p.grain, p.canRotate);
+            const gv = grainVisual(g);
+            return `
           <tr data-part-idx="${idx}">
             <td><input class="in-text" type="text" data-pf="label" value="${esc(p.label)}" /></td>
             <td><input class="in-dim" type="text" data-pf="length" value="${esc(fBare(p.length))}" title="${esc(t("mathTip"))}" /></td>
             <td><input class="in-dim" type="text" data-pf="width" value="${esc(fBare(p.width))}" title="${esc(t("mathTip"))}" /></td>
             <td><input class="in-qty" type="number" min="1" data-pf="qty" value="${p.qty}" /></td>
+            <td>
+              <button class="${gv.cls}" data-pgrain="${idx}" title="${esc(gv.tip)}">${esc(gv.label)}</button>
+            </td>
             <td class="cell-banding">
               <div class="band-box" title="${esc(t("colBanding"))}">
                 <button class="band-edge band-top ${p.banding.top ? "on" : ""}" data-band="top" aria-label="Top edge"></button>
@@ -14938,13 +18129,12 @@ const $m$Cutlist_App = (() => {
               </div>
             </td>
             <td class="cell-actions">
-              <button class="icon-toggle ${p.canRotate ? "on" : ""}" data-ptoggle="canRotate" title="${esc(t("rotTip"))}">↻</button>
               <button class="icon-dup" data-pdup="${idx}" title="${esc(t("dupTip"))}">⧉</button>
               <button class="icon-del" data-pdel="${idx}" title="${esc(t("delTip"))}">×</button>
             </td>
           </tr>
-        `
-          )
+        `;
+          })
           .join("");
 
         el.innerHTML = `
@@ -15017,6 +18207,7 @@ const $m$Cutlist_App = (() => {
                     <th>${esc(t("colLen"))}</th>
                     <th>${esc(t("colWid"))}</th>
                     <th>${esc(t("colQty"))}</th>
+                    <th>${esc(t("colGrain"))}</th>
                     <th>${esc(t("colBanding"))}</th>
                     <th>${esc(t("colFlags"))}</th>
                   </tr>
@@ -15104,6 +18295,7 @@ const $m$Cutlist_App = (() => {
             width: isImp ? 3048 : 3000,
             qty: 1,
             canRotate: true,
+            grain: "free",
             banding: { top: false, bottom: false, left: false, right: false },
           });
           markDirty();
@@ -15216,14 +18408,19 @@ const $m$Cutlist_App = (() => {
             });
           });
 
-          tr.querySelectorAll("[data-ptoggle]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const field = btn.dataset.ptoggle;
-              state.parts[idx][field] = !state.parts[idx][field];
-              btn.classList.toggle("on", state.parts[idx][field]);
-              markDirty();
-              recomputeAndRenderOutput();
-            });
+          tr.querySelector("[data-pgrain]")?.addEventListener("click", (ev) => {
+            const part = state.parts[idx];
+            if (!part) return;
+            const cur = normalizeGrain(part.grain, part.canRotate);
+            const next = nextGrainState(cur);
+            part.grain = next;
+            part.canRotate = next === "free";
+            const gv = grainVisual(next);
+            ev.currentTarget.className = gv.cls;
+            ev.currentTarget.textContent = gv.label;
+            ev.currentTarget.title = gv.tip;
+            markDirty();
+            recomputeAndRenderOutput();
           });
 
           tr.querySelector("[data-pdup]")?.addEventListener("click", () => {
@@ -15292,9 +18489,217 @@ const $m$Cutlist_App = (() => {
         }
       }
 
+      function renderOutputPane1D(el) {
+        if (!lastResult1D) return;
+        const m = lastResult1D.metrics;
+        const effClass = m.efficiencyPct >= 80 ? "kpi-good" : m.efficiencyPct >= 60 ? "kpi-warn" : "kpi-low";
+
+        const barsDetail =
+          m.offcutsUsed > 0
+            ? `${m.freshBarsUsed} ${t("freshLabel")} + ${m.offcutsUsed} ${t("offcutLabel")}`
+            : `${m.totalPartsPlaced}/${m.totalPartsRequested} ${t("partsCount")}`;
+
+        const unplacedBanner =
+          lastResult1D.unplaced.length > 0
+            ? `
+          <div class="alert-banner">
+            <strong>${esc(t("unplacedTitle"))} (${m.totalPartsUnplaced}) :</strong>
+            <ul>
+              ${lastResult1D.unplaced
+                .map(
+                  (u) =>
+                    `<li><b>${esc(u.label)}</b> (${u.qty} × ${esc(api.formatDim(state.unit)(u.length))}) : ${esc(translateReason(u.reason))}</li>`
+                )
+                .join("")}
+            </ul>
+          </div>
+        `
+            : "";
+
+        const barsHtml =
+          lastResult1D.bars.length === 0
+            ? `<div class="empty-state">${esc(t("emptyState1D"))}</div>`
+            : lastResult1D.bars
+                .map((b) => {
+                  const tab = state.activeTabs1d[b.barIndex] || "cuts";
+                  const cutRows = b.cuts
+                    .map((c) => {
+                      const badge = c.isTrim ? `${state.lang === "fr" ? "D" : "T"}${c.seqNum}` : `#${c.seqNum}`;
+                      const kind = c.isTrim
+                        ? c.seqNum === 1
+                          ? t("cutTrimStart1D")
+                          : t("cutTrimEnd1D")
+                        : c.label;
+                      return `
+                    <tr class="${c.isTrim ? "cut-step-trim" : ""}">
+                      <td class="mono">${esc(badge)}</td>
+                      <td><span class="cut-pill ${c.isTrim ? "pill-trim" : "pill-v"}">${esc(kind)}</span></td>
+                      <td class="mono bold">${esc(c.measureText)}</td>
+                      <td class="mono muted">${esc(c.positionText)}</td>
+                    </tr>
+                  `;
+                    })
+                    .join("");
+
+                  const partsSummary = b.parts
+                    .map(
+                      (p) =>
+                        `<span class="part-pill">${esc(p.label)} <span class="mono">${esc(p.dimText)}</span></span>`
+                    )
+                    .join("");
+
+                  return `
+              <article class="sheet-card" data-bar1d-card="${b.barIndex}">
+                <div class="sheet-head">
+                  <div class="sheet-title">
+                    <span class="sheet-num">${esc(t("barLabel"))} #${b.barIndex}</span>
+                    <h3>${esc(b.stockLabel)}</h3>
+                    <span class="mono muted">${esc(b.dimText)}</span>
+                    ${b.isOffcut ? `<span class="tag-green">${esc(t("offcutBadge"))}</span>` : ""}
+                  </div>
+                  <div class="sheet-meta">
+                    <span class="eff-badge">${esc(b.efficiencyText)}</span>
+                    <span class="muted small">${b.partCount} ${esc(t("partsCount"))} · ${b.cutCount} ${esc(t("cutsCount"))}</span>
+                    ${
+                      b.reusable && b.leftover > 0
+                        ? `<button class="btn-mini btn-mini-green no-print" data-save-offcut1d="${b.barIndex}">${esc(t("addOffcut1DBtn"))} (${esc(
+                            b.leftoverText
+                          )})</button>`
+                        : ""
+                    }
+                  </div>
+                </div>
+
+                <div class="svg-stage">
+                  ${b.svg}
+                </div>
+
+                <div class="sheet-details">
+                  <div class="detail-tabs no-print">
+                    <button class="${tab === "cuts" ? "active" : ""}" data-tab1d-bar="${b.barIndex}" data-tab1d="cuts">${esc(t("cutSeqTab"))} (${b.cutCount})</button>
+                    <button class="${tab === "parts" ? "active" : ""}" data-tab1d-bar="${b.barIndex}" data-tab1d="parts">${esc(t("partsTab1D"))} (${b.partCount})</button>
+                  </div>
+
+                  <div class="tab-panel ${tab === "cuts" ? "open" : "print-show"}">
+                    <div class="cuts-scroll-wrap">
+                      <table class="cuts-table">
+                        <thead>
+                          <tr>
+                            <th>${esc(t("cutColIdx"))}</th>
+                            <th>${esc(t("cutColDir"))}</th>
+                            <th>${esc(t("cutColStop1D"))}</th>
+                            <th>${esc(t("cutColPos1D"))}</th>
+                          </tr>
+                        </thead>
+                        <tbody>${cutRows}</tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div class="tab-panel ${tab === "parts" ? "open" : ""}">
+                    <div class="pills-wrap">${partsSummary}</div>
+                  </div>
+                </div>
+              </article>
+            `;
+                })
+                .join("");
+
+        el.innerHTML = `
+          <div class="print-only print-header">
+            <h1>${esc(t("printTitle"))} (1D) · ${esc(state.projectName)}</h1>
+            <p>${esc(t("printSummary"))} : ${m.barsUsed} ${esc(t("kpiBars").toLowerCase())}, ${esc(m.efficiencyText)} ${esc(
+          t("kpiEff").toLowerCase()
+        )}, ${esc(t("kpiCuts1D"))} : ${m.totalCutCount}.</p>
+          </div>
+
+          <section class="kpi-grid kpi-grid-5">
+            <div class="kpi-card">
+              <span class="kpi-label">${esc(t("kpiBars"))}</span>
+              <strong class="kpi-val">${m.barsUsed}</strong>
+              <span class="kpi-sub">${esc(barsDetail)}</span>
+            </div>
+            <div class="kpi-card ${effClass}">
+              <span class="kpi-label">${esc(t("kpiEff"))}</span>
+              <strong class="kpi-val">${esc(m.efficiencyText)}</strong>
+              <span class="kpi-sub">${esc(m.usedLengthText)} / ${esc(m.wasteLengthText)}</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">${esc(t("kpiCost"))}</span>
+              <strong class="kpi-val">${esc(m.totalCostText)}</strong>
+              <span class="kpi-sub">${m.freshBarsUsed} ${esc(t("freshLabel"))}</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">${esc(t("kpiCuts1D"))}</span>
+              <strong class="kpi-val">${m.totalCutCount}</strong>
+              <span class="kpi-sub">${m.totalPartsPlaced} ${esc(t("partsCount"))}</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">${esc(t("kpiOffcuts"))}</span>
+              <strong class="kpi-val">${esc(m.reusableOffcutText)}</strong>
+              <span class="kpi-sub">≥ ${esc(api.formatDim(state.unit)(state.settings1d.minOffcutDim))}</span>
+            </div>
+          </section>
+
+          ${unplacedBanner}
+
+          <div class="overlay-bar no-print">
+            <div class="overlay-toggles">
+              <span class="group-label">${esc(t("mode1d"))}</span>
+            </div>
+            <div class="overlay-right">
+              ${
+                lastResult1D.bars.length > 0
+                  ? `<button class="btn-mini btn-mini-green" id="btn-apply-cut-stock">${esc(t("applyCutBtn"))}</button>`
+                  : ""
+              }
+              <span class="perf-pill mono" title="${esc(api.engineLabel || "PureScript")}">${esc(lastResult1D.strategy)} · ${lastSolveMs.toFixed(1)} ms</span>
+            </div>
+          </div>
+
+          <div class="sheets-stack">
+            ${barsHtml}
+          </div>
+        `;
+
+        el.querySelector("#btn-apply-cut-stock")?.addEventListener("click", openApplyCutModal);
+
+        el.querySelectorAll("[data-tab1d-bar]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.activeTabs1d[Number(btn.dataset.tab1dBar)] = btn.dataset.tab1d;
+            renderOutputPane();
+          });
+        });
+
+        el.querySelectorAll("[data-save-offcut1d]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const bIdx = Number(btn.dataset.saveOffcut1d);
+            const bar = lastResult1D.bars.find((b) => b.barIndex === bIdx);
+            if (!bar || !bar.reusable || bar.leftover <= 0) return;
+            state.stocks1d.unshift({
+              id: uid("offcut1d"),
+              label: `${bar.stockLabel} (${state.lang === "fr" ? "Chute" : "Offcut"})`,
+              length: bar.leftover,
+              qty: 1,
+              cost: 0,
+              isOffcut: true,
+            });
+            markDirty();
+            renderSidebar();
+            recomputeAndRenderOutput();
+            showToast(t("offcutsAddedToast"));
+          });
+        });
+      }
+
       function renderOutputPane() {
         const el = document.getElementById("output-pane");
-        if (!el || !lastResult) return;
+        if (!el) return;
+        if (state.mode === "1d") {
+          renderOutputPane1D(el);
+          return;
+        }
+        if (!lastResult) return;
         const m = lastResult.metrics;
         const effClass = m.efficiencyPct >= 75 ? "kpi-good" : m.efficiencyPct >= 55 ? "kpi-warn" : "kpi-low";
 
@@ -15560,11 +18965,18 @@ const $m$Cutlist_App = (() => {
 
         // DXF export
         el.querySelectorAll("[data-dl-dxf]").forEach((btn) => {
-          btn.addEventListener("click", () => {
+          btn.addEventListener("click", async () => {
             const sIdx = Number(btn.dataset.dlDxf);
             const sheet = lastResult.sheets.find((s) => s.sheetIndex === sIdx);
             if (sheet) {
-              downloadText(`cutlist-sheet-${sIdx}.dxf`, sheet.dxf, "application/dxf");
+              try {
+                const res = await downloadText(`cutlist-sheet-${sIdx}.dxf`, sheet.dxf, "application/dxf");
+                if (res.desktop) {
+                  showToast(`${t("fileSavedToast")} : ${res.path}`);
+                }
+              } catch (err) {
+                showToast(`${t("storageErrPrefix")} ${err.message}`);
+              }
             }
           });
         });
@@ -15641,7 +19053,9 @@ const $m$Cutlist_App = (() => {
       }
 
       function openSaveStockModal() {
-        if (state.stocks.length === 0) {
+        const is1D = state.mode === "1d";
+        const curStocks = is1D ? state.stocks1d : state.stocks;
+        if (curStocks.length === 0) {
           showToast(t("stockEmptyWarn"));
           return;
         }
@@ -15652,9 +19066,11 @@ const $m$Cutlist_App = (() => {
             <h3>${esc(t("stockSaveModalTitle"))}</h3>
             <label class="modal-field">
               <span>${esc(t("stockSaveNameLabel"))}</span>
-              <input type="text" id="stock-save-name" value="${esc(defaultName)}" placeholder="${esc(t("stockSavePlaceholder"))}" />
+              <input type="text" id="stock-save-name" value="${esc(defaultName)}" placeholder="${esc(
+            is1D ? t("stockSavePlaceholder1D") : t("stockSavePlaceholder")
+          )}" />
             </label>
-            <p class="muted small">${state.stocks.length} ${esc(t("stocksCount"))} (${esc(buildStockSummary(state.stocks))})</p>
+            <p class="muted small">${curStocks.length} ${esc(t("stocksCount"))} (${esc(buildStockSummary(curStocks, state.mode))})</p>
             <p class="modal-err" id="stock-save-err"></p>
             <div class="modal-actions">
               <button class="btn-secondary" id="stock-save-cancel">${esc(t("cancelBtn"))}</button>
@@ -15682,8 +19098,8 @@ const $m$Cutlist_App = (() => {
                 const saved = await store.saveStock({
                   id: targetId,
                   name,
-                  summary: buildStockSummary(state.stocks),
-                  payload: serializeStockPayload(name, state.stocks),
+                  summary: buildStockSummary(curStocks, state.mode),
+                  payload: serializeStockPayload(name, curStocks, state.mode),
                 });
                 state.activeStockId = saved.id;
                 persistState();
@@ -15855,15 +19271,18 @@ const $m$Cutlist_App = (() => {
       }
 
       function openApplyCutModal() {
-        if (!lastResult || lastResult.sheets.length === 0) return;
-        // Count consumption by stockId across sheets
+        const is1D = state.mode === "1d";
+        const usedUnits = is1D ? lastResult1D?.bars || [] : lastResult?.sheets || [];
+        if (usedUnits.length === 0) return;
+        const curStocks = is1D ? state.stocks1d : state.stocks;
+
         const usedByStockId = new Map();
-        lastResult.sheets.forEach((sh) => {
-          usedByStockId.set(sh.stockId, (usedByStockId.get(sh.stockId) || 0) + 1);
+        usedUnits.forEach((u) => {
+          usedByStockId.set(u.stockId, (usedByStockId.get(u.stockId) || 0) + 1);
         });
 
         const finiteChanges = [];
-        state.stocks.forEach((s) => {
+        curStocks.forEach((s) => {
           const used = usedByStockId.get(s.id) || 0;
           if (used > 0 && s.qty > 0) {
             const remaining = Math.max(0, s.qty - used);
@@ -15872,17 +19291,28 @@ const $m$Cutlist_App = (() => {
         });
 
         const allReusableOffcuts = [];
-        lastResult.sheets.forEach((sh) => {
-          sh.reusableOffcuts.forEach((o, i) => {
-            allReusableOffcuts.push({
-              label: `${sh.stockLabel} (${state.lang === "fr" ? "Chute" : "Offcut"} ${i + 1})`,
-              length: o.w,
-              width: o.h,
-              dimText: o.dimText,
-              hasGrain: sh.hasGrain,
+        if (is1D) {
+          usedUnits.forEach((b) => {
+            if (b.reusable && b.leftover > 0) {
+              allReusableOffcuts.push({
+                label: `${b.stockLabel} (${state.lang === "fr" ? "Chute" : "Offcut"})`,
+                length: b.leftover,
+              });
+            }
+          });
+        } else {
+          usedUnits.forEach((sh) => {
+            sh.reusableOffcuts.forEach((o, i) => {
+              allReusableOffcuts.push({
+                label: `${sh.stockLabel} (${state.lang === "fr" ? "Chute" : "Offcut"} ${i + 1})`,
+                length: o.w,
+                width: o.h,
+                dimText: o.dimText,
+                hasGrain: sh.hasGrain,
+              });
             });
           });
-        });
+        }
 
         const changesHtml =
           finiteChanges.length === 0
@@ -15941,7 +19371,7 @@ const $m$Cutlist_App = (() => {
               const libTargetId = modal.querySelector("#apply-cut-lib-target")?.value || "";
 
               const nextStocks = [];
-              state.stocks.forEach((s) => {
+              curStocks.forEach((s) => {
                 const used = usedByStockId.get(s.id) || 0;
                 if (used > 0 && s.qty > 0) {
                   const rem = s.qty - used;
@@ -15955,20 +19385,35 @@ const $m$Cutlist_App = (() => {
 
               if (addOffcuts) {
                 allReusableOffcuts.forEach((o) => {
-                  nextStocks.unshift({
-                    id: uid("offcut"),
-                    label: o.label,
-                    length: o.length,
-                    width: o.width,
-                    qty: 1,
-                    cost: 0,
-                    hasGrain: o.hasGrain,
-                    isOffcut: true,
-                  });
+                  if (is1D) {
+                    nextStocks.unshift({
+                      id: uid("offcut1d"),
+                      label: o.label,
+                      length: o.length,
+                      qty: 1,
+                      cost: 0,
+                      isOffcut: true,
+                    });
+                  } else {
+                    nextStocks.unshift({
+                      id: uid("offcut"),
+                      label: o.label,
+                      length: o.length,
+                      width: o.width,
+                      qty: 1,
+                      cost: 0,
+                      hasGrain: o.hasGrain,
+                      isOffcut: true,
+                    });
+                  }
                 });
               }
 
-              state.stocks = nextStocks;
+              if (is1D) {
+                state.stocks1d = nextStocks;
+              } else {
+                state.stocks = nextStocks;
+              }
               markDirty();
 
               if (libTargetId) {
@@ -15978,8 +19423,8 @@ const $m$Cutlist_App = (() => {
                     await store.saveStock({
                       id: targetEntry.id,
                       name: targetEntry.name,
-                      summary: buildStockSummary(state.stocks),
-                      payload: serializeStockPayload(targetEntry.name, state.stocks),
+                      summary: buildStockSummary(nextStocks, state.mode),
+                      payload: serializeStockPayload(targetEntry.name, nextStocks, state.mode),
                     });
                     savedStocks = await store.listStocks();
                   } catch (err) {
@@ -16222,11 +19667,12 @@ const $m$Cutlist_App = (() => {
       }
 
       function openCsvModal() {
+        const is1D = state.mode === "1d";
         showModal(
           `
             <h3>${esc(t("csvModalTitle"))}</h3>
-            <p class="muted small">${esc(t("csvModalHint"))}</p>
-            <textarea id="csv-textarea" rows="8" placeholder="${esc(t("csvPlaceholder"))}"></textarea>
+            <p class="muted small">${esc(is1D ? t("csvModalHint1D") : t("csvModalHint"))}</p>
+            <textarea id="csv-textarea" rows="8" placeholder="${esc(is1D ? t("csvPlaceholder1D") : t("csvPlaceholder"))}"></textarea>
             <p class="modal-err" id="csv-err"></p>
             <div class="modal-actions">
               <button class="btn-secondary" id="csv-cancel">${esc(t("csvCancel"))}</button>
@@ -16237,13 +19683,23 @@ const $m$Cutlist_App = (() => {
             modal.querySelector("#csv-cancel")?.addEventListener("click", close);
             modal.querySelector("#csv-confirm")?.addEventListener("click", () => {
               const raw = modal.querySelector("#csv-textarea")?.value || "";
-              const parsed = api.parseCsv(state.unit)(state.parts.length)(raw);
-              if (parsed.length === 0) {
-                const err = modal.querySelector("#csv-err");
-                if (err) err.textContent = t("csvEmptyWarn");
-                return;
+              if (is1D) {
+                const parsed = api.parseCsv1D(state.unit)(state.parts1d.length)(raw);
+                if (parsed.length === 0) {
+                  const err = modal.querySelector("#csv-err");
+                  if (err) err.textContent = t("csvEmptyWarn");
+                  return;
+                }
+                state.parts1d.push(...parsed.map(normalizePart1D));
+              } else {
+                const parsed = api.parseCsv(state.unit)(state.parts.length)(raw);
+                if (parsed.length === 0) {
+                  const err = modal.querySelector("#csv-err");
+                  if (err) err.textContent = t("csvEmptyWarn");
+                  return;
+                }
+                state.parts.push(...parsed.map(normalizePart2D));
               }
-              state.parts.push(...parsed);
               markDirty();
               close();
               renderSidebar();
@@ -16380,10 +19836,14 @@ const $m$Cutlist_App = (() => {
       }
 
       function openFeedbackModal() {
-        const m = lastResult?.metrics;
-        const summaryText = m
-          ? `${state.projectName} (${state.unit}): ${m.sheetsUsed} sheets, ${m.efficiencyText} yield, ${m.totalPartsPlaced}/${m.totalPartsRequested} parts, ${m.totalCutCount} cuts (${lastResult.strategy}).`
-          : state.projectName;
+        let summaryText = state.projectName;
+        if (state.mode === "1d" && lastResult1D?.metrics) {
+          const m = lastResult1D.metrics;
+          summaryText = `${state.projectName} (1D, ${state.unit}): ${m.barsUsed} bars, ${m.efficiencyText} yield, ${m.totalPartsPlaced}/${m.totalPartsRequested} parts, ${m.totalCutCount} cuts (${lastResult1D.strategy}).`;
+        } else if (lastResult?.metrics) {
+          const m = lastResult.metrics;
+          summaryText = `${state.projectName} (2D, ${state.unit}): ${m.sheetsUsed} sheets, ${m.efficiencyText} yield, ${m.totalPartsPlaced}/${m.totalPartsRequested} parts, ${m.totalCutCount} cuts (${lastResult.strategy}).`;
+        }
         showModal(
           `
             <h3>${esc(t("feedbackModalTitle"))}</h3>
@@ -16403,13 +19863,14 @@ const $m$Cutlist_App = (() => {
         );
       }
 
-      // Global keyboard shortcuts (Ctrl/Cmd+S to save, Left/Right arrows to step cuts)
+      // Global keyboard shortcuts (Ctrl/Cmd+S to save, Left/Right arrows to step cuts in 2D)
       window.addEventListener("keydown", (ev) => {
         if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "s") {
           ev.preventDefault();
           saveCurrentProject();
           return;
         }
+        if (state.mode !== "2d") return;
         const tag = (ev.target?.tagName || "").toLowerCase();
         if (tag === "input" || tag === "textarea" || tag === "select") return;
         if (!document.getElementById("csv-modal")?.hidden) return;
@@ -16448,6 +19909,14 @@ const $m$Main = (() => {
         $res[$i] = $m$Cutlist_Engine.fromPreset($arr[$i]);
       }
       return $res;
+    }, getPresets1D: (_unused9) => {
+      const $arr = $m$Cutlist_Solver1D.allPresets1D;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = $m$Cutlist_Engine.fromPreset1D($arr[$i]);
+      }
+      return $res;
     }, formatDim: (u) => (d) => $m$Cutlist_Format.formatDim$u(u === "imperial" ? $m$Cutlist_Types.Imperial : u === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric, d), formatDimBare: (u) => (d) => $m$Cutlist_Format.formatDimBare$u(u === "imperial" ? $m$Cutlist_Types.Imperial : u === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric, d), parseDim: (u) => (s) => {
       const $0 = $m$Cutlist_Format.parseDim$u(u === "imperial" ? $m$Cutlist_Types.Imperial : u === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric, s);
       if ($0 === $m$Data_Maybe.Nothing) {
@@ -16462,7 +19931,7 @@ const $m$Main = (() => {
         $res[$i] = $m$Cutlist_Engine.fromPartSpec($arr[$i]);
       }
       return $res;
-    }, computePlanAsync: (inp) => (onOk) => (_unused24) => onOk($m$Cutlist_Engine.computePlanJs(inp)), storage })();
+    }, parseCsv1D: (u) => (idx) => (raw) => $m$Cutlist_Solver1D.parseParts1DCsv$u(u === "imperial" ? $m$Cutlist_Types.Imperial : u === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric, idx, raw), computePlanAsync: (inp) => (onOk) => (_unused32) => onOk($m$Cutlist_Engine.computePlanJs(inp)), computePlan1DAsync: (inp) => (onOk) => (_unused37) => onOk($m$Cutlist_Engine.computePlan1DJs(inp)), exportPdf2DAsync: (inp) => (lang) => (name) => (onOk) => (_unused44) => onOk($m$Cutlist_Engine.exportPdf2DJs$u(inp, lang, name)), exportPdf1DAsync: (inp) => (lang) => (name) => (onOk) => (_unused51) => onOk($m$Cutlist_Engine.exportPdf1DJs$u(inp, lang, name)), storage })();
   };
   return { main: main };
 })();

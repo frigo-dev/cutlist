@@ -190,7 +190,6 @@ purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |m
 })))
 }
 
-#[inline]
 pub fn Data_Array_ST_Iterator_exhausted(mut a0: perceus_ptr::PerceusPtr<crate::Iterator>) -> crate::UnknownType {
 {
 static __PURUST_MODULE_VALUE: purust_core::module_values::Cell<purust_core::Func1<perceus_ptr::PerceusPtr<crate::Iterator>, crate::UnknownType>> = purust_core::module_values::Cell::new();
@@ -230,7 +229,65 @@ let __purust_caf_fn: &purust_core::Func1<perceus_ptr::PerceusPtr<crate::Iterator
 }
 }
 
+#[inline]
+pub fn Data_Array_ST_Iterator_pushWhile__st<'__st, '__fa>(mut purs_local_0: purust_core::Func1<crate::UnknownType, bool>, mut purs_local_1: &'__fa crate::Iterator, mut __purust_starr_vec_purs_local_2: &'__st mut std::vec::Vec<crate::UnknownType>) -> crate::UnknownType {
+    {
+    let mut __purust_lref_purs_local_3: crate::UnknownType = crate::mk_bool(false);
+    {
+    while ({
+    let mut purs_local_4 = __purust_lref_purs_local_3.clone();
+    crate::mk_bool(!((purs_local_4).into_bool()))
+}).unwrap_bool() {
+        ({
+    let mut purs_local_4_s1 = { match purs_local_1 { crate::Iterator::Iterator(_, ref f, ..) => f.clone(), _ => unreachable!() } };
+    {
+    let mut purs_local_5_s1 = {
+    let mut purs_local_5 = Purs_Control_Monad_ST_Internal::Control_Monad_ST_Internal_read_ref_now(&purs_local_4_s1);
+    /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(({ match purs_local_1 { crate::Iterator::Iterator(ref f, ..) => f.clone(), _ => unreachable!() } }).invoke((purs_local_5).into_int()))
+};
+    {
+    let mut purs_local_5_s1: perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> = (purs_local_5_s1).into_class_perceus::<Purs_Data_Maybe::Maybe>();
+    if (matches!((purs_local_5_s1).as_ref(), Purs_Data_Maybe::Maybe::Just(..)) && (purs_local_0).invoke({ match (purs_local_5_s1).as_ref() { Purs_Data_Maybe::Maybe::Just(ref f, ..) => f.clone(), _ => unreachable!() } })) {
+        {
+    { let __st_v: crate::UnknownType = { match purust_core::arc_try_unwrap_fast(purs_local_5_s1) { std::result::Result::Ok(Purs_Data_Maybe::Maybe::Just(__mf, ..)) => __mf, std::result::Result::Err(__rc) => match __rc.as_ref() { Purs_Data_Maybe::Maybe::Just(ref f, ..) => f.clone(), _ => unreachable!() }, _ => unreachable!() } }; __purust_starr_vec_purs_local_2.push(__st_v); };
+    {
+    ({
+    let mut purs_local_7 = Purs_Control_Monad_ST_Internal::Control_Monad_ST_Internal_read_now({ match purs_local_1 { crate::Iterator::Iterator(_, ref f, ..) => f.clone(), _ => unreachable!() } });
+    {
+    let mut purs_local_8 = Purs_Control_Monad_ST_Internal::Control_Monad_ST_Internal_read_now({ match purs_local_1 { crate::Iterator::Iterator(_, ref f, ..) => f.clone(), _ => unreachable!() } });
+    {
+    (Purs_Control_Monad_ST_Internal::Control_Monad_ST_Internal_write_now(crate::mk_int(((((purs_local_8).into_int()) as i32).wrapping_add((1) as i32) as i64)), { match purs_local_1 { crate::Iterator::Iterator(_, ref f, ..) => f.clone(), _ => unreachable!() } })).drop_fast();
+    /*pbx:Purs_Data_Maybe::Maybe*/purust_core::Value::box_shared(({ match purs_local_1 { crate::Iterator::Iterator(ref f, ..) => f.clone(), _ => unreachable!() } }).invoke((purs_local_7).into_int()))
+}
+}
+}).drop_fast();
+    crate::mk_unit(Data_Unit_unit())
+}
+}
+    } else {
+        {
+    { __purust_lref_purs_local_3 = crate::mk_bool(true); };
+    crate::mk_unit(Data_Unit_unit())
+}
+    }
+}
+}
+}).drop_fast();
+    }
+    crate::Value::Unit
+}
+}
+}
+
 pub fn Data_Array_ST_Iterator_pushWhile__eff(mut purs_local_0: purust_core::Func1<crate::UnknownType, bool>, mut purs_local_1: perceus_ptr::PerceusPtr<crate::Iterator>, mut purs_local_2: crate::UnknownType) -> crate::UnknownType {
+    '__purust_st_wblk_purs_local_2: {
+    let __st_c_0 = Purs_Data_Array_ST::purust_st_array(&purs_local_2);
+    {
+        let mut __st_g_0 = __st_c_0.lock();
+        if let std::option::Option::Some(__purust_starr_vec_purs_local_2) = __st_g_0.ensure_mut_boxed() {
+            break '__purust_st_wblk_purs_local_2 Data_Array_ST_Iterator_pushWhile__st(purs_local_0, purs_local_1.as_ref(), __purust_starr_vec_purs_local_2);
+        }
+    }
     {
     let mut __purust_lref_purs_local_3: crate::UnknownType = crate::mk_bool(false);
     { let crate::Iterator::Iterator(mut _owned_purs_local_1_0, mut _owned_purs_local_1_1) = purust_core::arc_unwrap_or_clone_fast(purs_local_1) else { unreachable!() }; {
@@ -278,8 +335,8 @@ pub fn Data_Array_ST_Iterator_pushWhile__eff(mut purs_local_0: purust_core::Func
 } }
 }
 }
+}
 
-#[inline]
 pub fn Data_Array_ST_Iterator_pushWhile(mut __eff_a_0: purust_core::Func1<crate::UnknownType, bool>, mut __eff_a_1: perceus_ptr::PerceusPtr<crate::Iterator>, mut __eff_a_2: crate::UnknownType) -> crate::UnknownType {
 purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _u: crate::UnknownType| -> crate::UnknownType {
     _u.drop_fast();

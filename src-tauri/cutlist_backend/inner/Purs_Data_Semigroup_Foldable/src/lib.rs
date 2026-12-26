@@ -85,6 +85,29 @@ pub struct Foldable1 {
 impl purust_core::PurustFreeze for Foldable1 { fn freeze_immortal(&self) { purust_core::PurustFreeze::freeze_immortal(&self.Foldable0); purust_core::PurustFreeze::freeze_immortal(&self.foldr1); purust_core::PurustFreeze::freeze_immortal(&self.foldl1); purust_core::PurustFreeze::freeze_immortal(&self.foldMap1); } }
 purust_core::purust_impl_perceus_adt!(Foldable1);
 
+#[inline(always)]
+fn Data_Semigroup_Foldable_traverse1___ho<__F2: Fn(crate::UnknownType) -> crate::UnknownType + Clone + Send + Sync + 'static>(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Foldable1>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Control_Apply::Apply>, mut purs_local_4_s1: __F2, mut purs_local_5_s1: crate::UnknownType) -> crate::UnknownType {
+{
+    let mut purs_local_2 = ((purs_local_1).Functor0).invoke(purust_core::Value::Unit);
+    let mut purs_local_3_s1 = purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
+    let mut purs_local_3 = _a0;
+    let mut purs_local_4 = _a1;
+    ((purs_local_1).apply).invoke(((((purs_local_1).Functor0).invoke(purust_core::Value::Unit)).map.clone()).invoke(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType { let _c0 = _a0; purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a1: crate::UnknownType| -> crate::UnknownType { (purust_core::Func2::Static(|mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
+    let mut purs_local_6 = _a1;
+    drop(_a0);
+    purs_local_6
+} as fn(crate::UnknownType, crate::UnknownType) -> crate::UnknownType))(_c0.clone(), _a1) }))) } as fn(crate::UnknownType) -> crate::UnknownType), purs_local_3), purs_local_4)
+})) });
+    ((purs_local_2).map).invoke(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType {
+    drop(_a0);
+    crate::mk_unit(Data_Unit_unit())
+} as fn(crate::UnknownType) -> crate::UnknownType), ((purs_local_0).foldMap1).invoke(purs_local_3_s1, purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType| -> crate::UnknownType {
+    let mut purs_local_6_s2 = _a0;
+    (purs_local_4_s1)(purs_local_6_s2)
+})), purs_local_5_s1))
+}
+}
+
 #[inline]
 pub fn Data_Semigroup_Foldable_foldr1(mut a0: perceus_ptr::PerceusPtr<crate::Foldable1>, mut a1: purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType>, mut a2: crate::UnknownType) -> crate::UnknownType {
     let __purust_arg_0: purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType> = a1;
@@ -284,7 +307,6 @@ pub fn Data_Semigroup_Foldable_mkFoldRight1(mut a0: crate::UnknownType) -> perce
 Data_Semigroup_Foldable_FoldRight1(purust_core::Func2::Static(|mut _a0: crate::UnknownType, mut _a1: purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType>| -> crate::UnknownType { (purust_core::Func2::Static(Data_Function_const))(_a0, purust_core::Value::Func2(_a1)) } as fn(crate::UnknownType, purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType>) -> crate::UnknownType), __purust_arg_0)
 }
 
-#[inline]
 pub fn Data_Semigroup_Foldable_foldr1Default(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Foldable1>, mut purs_local_2: purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType>, mut purs_local_3: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_1 = {
@@ -302,7 +324,6 @@ pub fn Data_Semigroup_Foldable_foldr1Default(mut purs_local_0: perceus_ptr::Perc
 }
 }
 
-#[inline]
 pub fn Data_Semigroup_Foldable_foldl1Default(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Foldable1>, mut purs_local_2: purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType>, mut purs_local_3: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_1 = {
@@ -354,30 +375,6 @@ pub fn Data_Semigroup_Foldable_fold1(mut a0: perceus_ptr::PerceusPtr<crate::Fold
 }).invoke(__purust_arg_0)
 }
 
-#[inline(always)]
-fn Data_Semigroup_Foldable_traverse1___ho<__F2: Fn(crate::UnknownType) -> crate::UnknownType + Clone + Send + Sync + 'static>(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Foldable1>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Control_Apply::Apply>, mut purs_local_4_s1: __F2, mut purs_local_5_s1: crate::UnknownType) -> crate::UnknownType {
-{
-    let mut purs_local_2 = ((purs_local_1).Functor0).invoke(purust_core::Value::Unit);
-    let mut purs_local_3_s1 = purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
-    let mut purs_local_3 = _a0;
-    let mut purs_local_4 = _a1;
-    ((purs_local_1).apply).invoke(((((purs_local_1).Functor0).invoke(purust_core::Value::Unit)).map.clone()).invoke(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType { let _c0 = _a0; purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a1: crate::UnknownType| -> crate::UnknownType { (purust_core::Func2::Static(|mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
-    let mut purs_local_6 = _a1;
-    drop(_a0);
-    purs_local_6
-} as fn(crate::UnknownType, crate::UnknownType) -> crate::UnknownType))(_c0.clone(), _a1) }))) } as fn(crate::UnknownType) -> crate::UnknownType), purs_local_3), purs_local_4)
-})) });
-    ((purs_local_2).map).invoke(purust_core::Func1::Static(|mut _a0: crate::UnknownType| -> crate::UnknownType {
-    drop(_a0);
-    crate::mk_unit(Data_Unit_unit())
-} as fn(crate::UnknownType) -> crate::UnknownType), ((purs_local_0).foldMap1).invoke(purs_local_3_s1, purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType| -> crate::UnknownType {
-    let mut purs_local_6_s2 = _a0;
-    (purs_local_4_s1)(purs_local_6_s2)
-})), purs_local_5_s1))
-}
-}
-
-#[inline]
 pub fn Data_Semigroup_Foldable_traverse1_(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Foldable1>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Control_Apply::Apply>, mut purs_local_4_s1: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut purs_local_5_s1: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_2 = ((purs_local_1).Functor0).invoke(purust_core::Value::Unit);
@@ -413,7 +410,6 @@ pub fn Data_Semigroup_Foldable_sequence1_(mut a0: perceus_ptr::PerceusPtr<crate:
 Data_Semigroup_Foldable_traverse1___ho(purs_local_0, purs_local_1, { move |mut purs_local_2: crate::UnknownType| -> crate::UnknownType { purs_local_2 } }, __purust_arg_0)
 }
 
-#[inline]
 pub fn Data_Semigroup_Foldable_maximum(mut a0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>, mut a1: perceus_ptr::PerceusPtr<crate::Foldable1>, mut a2: crate::UnknownType) -> crate::UnknownType {
     let __purust_arg_0: perceus_ptr::PerceusPtr<crate::Foldable1> = a1;
     let __purust_arg_1: crate::UnknownType = a2;
@@ -474,7 +470,6 @@ pub fn Data_Semigroup_Foldable_maximumBy(mut a0: perceus_ptr::PerceusPtr<crate::
 }).invoke(__purust_arg_0)
 }
 
-#[inline]
 pub fn Data_Semigroup_Foldable_minimum(mut a0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>, mut a1: perceus_ptr::PerceusPtr<crate::Foldable1>, mut a2: crate::UnknownType) -> crate::UnknownType {
     let __purust_arg_0: perceus_ptr::PerceusPtr<crate::Foldable1> = a1;
     let __purust_arg_1: crate::UnknownType = a2;
@@ -535,7 +530,6 @@ pub fn Data_Semigroup_Foldable_minimumBy(mut a0: perceus_ptr::PerceusPtr<crate::
 }).invoke(__purust_arg_0)
 }
 
-#[inline]
 pub fn Data_Semigroup_Foldable_intercalateMap(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Foldable1>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup>, mut purs_local_3_s1: crate::UnknownType, mut purs_local_4_s1: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut purs_local_5: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_2_s1 = purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2::Shared(std::sync::Arc::new({ let _f = (purust_core::Func3::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut _a1: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut _a2: crate::UnknownType| -> crate::UnknownType {
@@ -557,7 +551,6 @@ pub fn Data_Semigroup_Foldable_intercalateMap(mut purs_local_0: perceus_ptr::Per
 }
 }
 
-#[inline]
 pub fn Data_Semigroup_Foldable_intercalate(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Foldable1>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup>, mut purs_local_3_s1: crate::UnknownType, mut purs_local_4_s1: crate::UnknownType) -> crate::UnknownType {
 {
     let mut purs_local_2_s1 = purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2::Shared(std::sync::Arc::new({ let _f = (purust_core::Func3::Shared(std::sync::Arc::new(move |mut _a0: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut _a1: purust_core::Func1<crate::UnknownType, crate::UnknownType>, mut _a2: crate::UnknownType| -> crate::UnknownType {

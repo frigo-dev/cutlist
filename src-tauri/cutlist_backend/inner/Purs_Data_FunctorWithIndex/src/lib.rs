@@ -526,7 +526,6 @@ pub fn Data_FunctorWithIndex_functorWithIndexCoproduct(mut purs_local_0: perceus
 }
 }
 
-#[inline]
 pub fn Data_FunctorWithIndex_functorWithIndexCompose(mut purs_local_0: perceus_ptr::PerceusPtr<crate::FunctorWithIndex>, mut purs_local_2: perceus_ptr::PerceusPtr<crate::FunctorWithIndex>) -> perceus_ptr::PerceusPtr<crate::FunctorWithIndex> {
 {
     let mut purs_local_1 = ((purs_local_0).Functor0).invoke(purust_core::Value::Unit);

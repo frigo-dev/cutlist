@@ -104,7 +104,6 @@ pub fn Data_FoldableWithIndex_foldMapWithIndex(mut a0: perceus_ptr::PerceusPtr<c
 ((purs_local_0).foldMapWithIndex.clone()).invoke(__purust_arg_0, __purust_arg_1, __purust_arg_2)
 }
 
-#[inline]
 pub fn Data_FoldableWithIndex_foldMapWithIndexDefaultR(mut a0: perceus_ptr::PerceusPtr<crate::FoldableWithIndex>, mut a1: perceus_ptr::PerceusPtr<Purs_Data_Monoid::Monoid>, mut a2: purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType>, mut a3: crate::UnknownType) -> crate::UnknownType {
     let __purust_arg_0: purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType> = a2;
     let __purust_arg_1: crate::UnknownType = a3;
@@ -149,63 +148,12 @@ purust_core::adt_new(crate::FoldableWithIndex { foldrWithIndex: purust_core::Fun
     let mut __fl_acc: crate::UnknownType = purs_local_1;
     let __fl_arr = {
     let mut __map_arr = purs_local_2;
-    match &mut __map_arr {
-        purust_core::Value::EmptyArray => purust_core::Value::EmptyArray,
-        purust_core::Value::Array(__map_rc) => if let std::option::Option::Some(__map_vec) = perceus_ptr::PerceusPtr::get_mut(__map_rc) {
-            for (__map_i, __map_slot) in __map_vec.iter_mut().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = std::mem::replace(__map_slot, purust_core::Value::Unit);
-                std::mem::forget(std::mem::replace(__map_slot, /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1))));
-            }
-            __map_arr
-        } else {
-            {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_rc.len());
-            for (__map_i, __map_ref) in __map_rc.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = __map_ref.clone();
-                __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-            }
-                crate::mk_array(__map_out)
-            }
-        },
-        _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-            match purust_core::IntItemsRef::from(&__map_arr) {
-                purust_core::IntItemsRef::Ints32(__map_ints) => {
-        for (__map_i, &__map_el32) in __map_ints.iter().enumerate() { let __map_el: i64 = __map_el32 as i64;
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = crate::mk_int(__map_el);
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                }
-                purust_core::IntItemsRef::Ints(__map_ints) => {
-        for (__map_i, &__map_el) in __map_ints.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = crate::mk_int(__map_el);
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                }
-                purust_core::IntItemsRef::Numbers(__map_nums) => {
-        for (__map_i, &__map_el) in __map_nums.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = crate::mk_number(__map_el);
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                }
-                _ => {
-        for (__map_i, __map_el) in __map_arr.array_iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = __map_el;
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                }
-            }
-                crate::mk_array(__map_out)
-            })
-        }
-    }
+    let mut __map_fn = |__map_i: usize, __map_arg: crate::UnknownType| -> crate::UnknownType {
+        let mut __purust_arr_el0: i64 = __map_i as i64;
+        let mut __purust_arr_el1 = __map_arg;
+        /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1))
+    };
+    purust_core::__purust_map_boxed_cow_idx(__map_arr, &mut __map_fn)
 };
         let __fl_len = __fl_arr.array_len();
         for __fl_i in (0..__fl_len).rev() {
@@ -224,77 +172,18 @@ purust_core::adt_new(crate::FoldableWithIndex { foldrWithIndex: purust_core::Fun
     let mut __fl_acc: crate::UnknownType = purs_local_1_s1;
     let __fl_arr = {
     let mut __map_arr = purs_local_2_s1;
-    match &mut __map_arr {
-        purust_core::Value::EmptyArray => purust_core::Value::EmptyArray,
-        purust_core::Value::Array(__map_rc) => if let std::option::Option::Some(__map_vec) = perceus_ptr::PerceusPtr::get_mut(__map_rc) {
-            for (__map_i, __map_slot) in __map_vec.iter_mut().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = std::mem::replace(__map_slot, purust_core::Value::Unit);
-                std::mem::forget(std::mem::replace(__map_slot, /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1))));
-            }
-            __map_arr
-        } else {
-            {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_rc.len());
-            for (__map_i, __map_ref) in __map_rc.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-                let mut __purust_arr_el1 = __map_ref.clone();
-                __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-            }
-                crate::mk_array(__map_out)
-            }
-        },
-        _ => {
-            purust_core::cold_call(|| {
-                let mut __map_out: std::vec::Vec<crate::UnknownType> = std::vec::Vec::with_capacity(__map_arr.array_len());
-            match purust_core::IntItemsRef::from(&__map_arr) {
-                purust_core::IntItemsRef::Ints32(__map_ints) => {
-        for (__map_i, &__map_el32) in __map_ints.iter().enumerate() { let __map_el: i64 = __map_el32 as i64;
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = crate::mk_int(__map_el);
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                }
-                purust_core::IntItemsRef::Ints(__map_ints) => {
-        for (__map_i, &__map_el) in __map_ints.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = crate::mk_int(__map_el);
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                }
-                purust_core::IntItemsRef::Numbers(__map_nums) => {
-        for (__map_i, &__map_el) in __map_nums.iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = crate::mk_number(__map_el);
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                }
-                _ => {
-        for (__map_i, __map_el) in __map_arr.array_iter().enumerate() {
-            let mut __purust_arr_el0: i64 = __map_i as i64;
-            let mut __purust_arr_el1 = __map_el;
-            __map_out.push(/*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1)));
-        }
-                }
-            }
-                crate::mk_array(__map_out)
-            })
-        }
-    }
+    let mut __map_fn = |__map_i: usize, __map_arg: crate::UnknownType| -> crate::UnknownType {
+        let mut __purust_arr_el0: i64 = __map_i as i64;
+        let mut __purust_arr_el1 = __map_arg;
+        /*pbx:Purs_Data_Tuple::Tuple*/purust_core::Value::box_shared(Data_Tuple_Tuple(crate::mk_int(__purust_arr_el0), __purust_arr_el1))
+    };
+    purust_core::__purust_map_boxed_cow_idx(__map_arr, &mut __map_fn)
 };
-        if let std::option::Option::Some(__fl_slice) = __fl_arr.boxed_array_slice_now() {
-            for __fl_el in __fl_slice.iter() {
+        let __fl_cow = purust_core::__purust_boxed_slice_cow(&__fl_arr);
+        for __fl_el in __fl_cow.iter() {
             let mut purs_local_3_s1: crate::UnknownType = __fl_acc;
-                let purs_local_4_s1: &Purs_Data_Tuple::Tuple = (__fl_el).unwrap_class::<Purs_Data_Tuple::Tuple>();
-                __fl_acc = (purs_local_0_s1).invoke({ match purs_local_4_s1 { Purs_Data_Tuple::Tuple::Tuple(ref f, ..) => f.clone(), _ => unreachable!() } }, purs_local_3_s1, { match purs_local_4_s1 { Purs_Data_Tuple::Tuple::Tuple(_, ref f, ..) => f.clone(), _ => unreachable!() } });
-            }
-        } else {
-            for __fl_el in __fl_arr.array_iter() {
-            let mut purs_local_3_s1: crate::UnknownType = __fl_acc;
-                let __fl_adt_owned = (__fl_el).unwrap_class_perceus::<Purs_Data_Tuple::Tuple>();
-                let purs_local_4_s1: &Purs_Data_Tuple::Tuple = __fl_adt_owned.as_ref();
-                __fl_acc = (purs_local_0_s1).invoke({ match purs_local_4_s1 { Purs_Data_Tuple::Tuple::Tuple(ref f, ..) => f.clone(), _ => unreachable!() } }, purs_local_3_s1, { match purs_local_4_s1 { Purs_Data_Tuple::Tuple::Tuple(_, ref f, ..) => f.clone(), _ => unreachable!() } });
-            }
+            let purs_local_4_s1: &Purs_Data_Tuple::Tuple = (__fl_el).unwrap_class::<Purs_Data_Tuple::Tuple>();
+            __fl_acc = (purs_local_0_s1).invoke({ match purs_local_4_s1 { Purs_Data_Tuple::Tuple::Tuple(ref f, ..) => f.clone(), _ => unreachable!() } }, purs_local_3_s1, { match purs_local_4_s1 { Purs_Data_Tuple::Tuple::Tuple(_, ref f, ..) => f.clone(), _ => unreachable!() } });
         }
     __fl_acc
 }
@@ -1502,7 +1391,6 @@ pub fn Data_FoldableWithIndex_foldableWithIndexCompose(mut purs_local_0: perceus
 }
 }
 
-#[inline]
 pub fn Data_FoldableWithIndex_foldableWithIndexApp(mut purs_local_0: perceus_ptr::PerceusPtr<crate::FoldableWithIndex>) -> perceus_ptr::PerceusPtr<crate::FoldableWithIndex> {
 {
     let mut purs_local_1 = ((purs_local_0).Foldable0).invoke(purust_core::Value::Unit);
@@ -1556,7 +1444,6 @@ pub fn Data_FoldableWithIndex_foldableWithIndexApp(mut purs_local_0: perceus_ptr
 }
 }
 
-#[inline]
 pub fn Data_FoldableWithIndex_foldrWithIndexDefault(mut purs_local_0: perceus_ptr::PerceusPtr<crate::FoldableWithIndex>, mut purs_local_1: purust_core::Func3<crate::UnknownType, crate::UnknownType, crate::UnknownType, crate::UnknownType>, mut purs_local_2: crate::UnknownType, mut purs_local_3: crate::UnknownType) -> crate::UnknownType {
 (((purs_local_0).foldMapWithIndex).invoke({
     let mut purs_local_4_s1 = purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2::Static(|mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
@@ -1587,7 +1474,6 @@ pub fn Data_FoldableWithIndex_foldrWithIndexDefault(mut purs_local_0: perceus_pt
 }))); move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType, mut _a2: crate::UnknownType| -> crate::UnknownType { ((_f).invoke(_a0)).invoke(_a1, _a2) } }))); move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType { let _c0 = _a0; let _c1 = _a1; purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new({ let _f2 = _f.clone(); move |mut _a2: crate::UnknownType| -> crate::UnknownType { _f2(_c0.clone(), _c1.clone(), _a2) } }))) } })), purs_local_3)).call_func1(purs_local_2)
 }
 
-#[inline]
 pub fn Data_FoldableWithIndex_foldlWithIndexDefault(mut purs_local_0: perceus_ptr::PerceusPtr<crate::FoldableWithIndex>, mut purs_local_1: purust_core::Func3<crate::UnknownType, crate::UnknownType, crate::UnknownType, crate::UnknownType>, mut purs_local_2: crate::UnknownType, mut purs_local_3: crate::UnknownType) -> crate::UnknownType {
 (((purs_local_0).foldMapWithIndex).invoke({
     let mut purs_local_4_s1 = purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2::Static(|mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
@@ -1625,7 +1511,6 @@ pub fn Data_FoldableWithIndex_foldlWithIndexDefault(mut purs_local_0: perceus_pt
 }))); move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType { purust_core::Value::Func1({ let __p_fn = ((_f).invoke(_a0)); let __p_cap_0 = _a1; purust_core::Func1::Shared(std::sync::Arc::new(move |mut __p_rem_0: crate::UnknownType| -> crate::UnknownType { (__p_fn).invoke(__p_cap_0.clone(), __p_rem_0) })) }) } })), purs_local_3)).call_func1(purs_local_2)
 }
 
-#[inline]
 pub fn Data_FoldableWithIndex_foldMapWithIndexDefaultL(mut a0: perceus_ptr::PerceusPtr<crate::FoldableWithIndex>, mut a1: perceus_ptr::PerceusPtr<Purs_Data_Monoid::Monoid>, mut a2: purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType>, mut a3: crate::UnknownType) -> crate::UnknownType {
     let __purust_arg_0: purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType> = a2;
     let __purust_arg_1: crate::UnknownType = a3;
@@ -1658,7 +1543,6 @@ pub fn Data_FoldableWithIndex_foldMapWithIndexDefaultL(mut a0: perceus_ptr::Perc
 }).invoke(__purust_arg_0, __purust_arg_1)
 }
 
-#[inline]
 pub fn Data_FoldableWithIndex_foldWithIndexM(mut a0: perceus_ptr::PerceusPtr<crate::FoldableWithIndex>, mut a1: perceus_ptr::PerceusPtr<Purs_Control_Monad::Monad>, mut a2: purust_core::Func3<crate::UnknownType, crate::UnknownType, crate::UnknownType, crate::UnknownType>, mut a3: crate::UnknownType, mut a4: crate::UnknownType) -> crate::UnknownType {
     let __purust_arg_0: purust_core::Func3<crate::UnknownType, crate::UnknownType, crate::UnknownType, crate::UnknownType> = a2;
     let __purust_arg_1: crate::UnknownType = a3;
@@ -1786,7 +1670,6 @@ pub fn Data_FoldableWithIndex_forWithIndex_(mut purs_local_0: perceus_ptr::Perce
 Data_FoldableWithIndex_traverseWithIndex_(purs_local_0, purs_local_1, purs_local_4, purs_local_3)
 }
 
-#[inline]
 pub fn Data_FoldableWithIndex_surroundMapWithIndex(mut purs_local_0: perceus_ptr::PerceusPtr<crate::FoldableWithIndex>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup>, mut purs_local_2: crate::UnknownType, mut purs_local_3: purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType>, mut purs_local_4: crate::UnknownType) -> crate::UnknownType {
 (((purs_local_0).foldMapWithIndex).invoke({
     let mut purs_local_5_s1 = purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2::Static(|mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
@@ -1815,7 +1698,6 @@ pub fn Data_FoldableWithIndex_surroundMapWithIndex(mut purs_local_0: perceus_ptr
 }); move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType { let _c0 = _a0; let _c1 = _a1; purust_core::Value::Func1(purust_core::Func1::Shared(std::sync::Arc::new({ let _f2 = _f.clone(); move |mut _a2: crate::UnknownType| -> crate::UnknownType { _f2(_c0.clone(), _c1.clone(), _a2) } }))) } })), purs_local_4)).call_func1(purs_local_2)
 }
 
-#[inline]
 pub fn Data_FoldableWithIndex_allWithIndex(mut a0: perceus_ptr::PerceusPtr<crate::FoldableWithIndex>, mut a1: perceus_ptr::PerceusPtr<Purs_Data_HeytingAlgebra::HeytingAlgebra>, mut a2: purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType>, mut a3: crate::UnknownType) -> crate::UnknownType {
     let __purust_arg_0: purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType> = a2;
     let __purust_arg_1: crate::UnknownType = a3;
@@ -1862,7 +1744,6 @@ pub fn Data_FoldableWithIndex_allWithIndex(mut a0: perceus_ptr::PerceusPtr<crate
 }).invoke(__purust_arg_0, __purust_arg_1)
 }
 
-#[inline]
 pub fn Data_FoldableWithIndex_anyWithIndex(mut a0: perceus_ptr::PerceusPtr<crate::FoldableWithIndex>, mut a1: perceus_ptr::PerceusPtr<Purs_Data_HeytingAlgebra::HeytingAlgebra>, mut a2: purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType>, mut a3: crate::UnknownType) -> crate::UnknownType {
     let __purust_arg_0: purust_core::Func2<crate::UnknownType, crate::UnknownType, crate::UnknownType> = a2;
     let __purust_arg_1: crate::UnknownType = a3;
@@ -1909,7 +1790,6 @@ pub fn Data_FoldableWithIndex_anyWithIndex(mut a0: perceus_ptr::PerceusPtr<crate
 }).invoke(__purust_arg_0, __purust_arg_1)
 }
 
-#[inline]
 pub fn Data_FoldableWithIndex_findWithIndex(mut a0: perceus_ptr::PerceusPtr<crate::FoldableWithIndex>, mut a1: purust_core::Func2<crate::UnknownType, crate::UnknownType, bool>, mut a2: crate::UnknownType) -> perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> {
     let __purust_arg_0: crate::UnknownType = a2;
     let purs_local_0 = a0;
@@ -1935,7 +1815,6 @@ pub fn Data_FoldableWithIndex_findWithIndex(mut a0: perceus_ptr::PerceusPtr<crat
 }).invoke(__purust_arg_0)).into_class_perceus::<Purs_Data_Maybe::Maybe>()
 }
 
-#[inline]
 pub fn Data_FoldableWithIndex_findMapWithIndex(mut a0: perceus_ptr::PerceusPtr<crate::FoldableWithIndex>, mut a1: purust_core::Func2<crate::UnknownType, crate::UnknownType, perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe>>, mut a2: crate::UnknownType) -> perceus_ptr::PerceusPtr<Purs_Data_Maybe::Maybe> {
     let __purust_arg_0: crate::UnknownType = a2;
     let purs_local_0 = a0;

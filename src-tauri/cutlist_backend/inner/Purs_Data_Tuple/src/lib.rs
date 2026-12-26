@@ -69,7 +69,6 @@ pub fn Data_Tuple_Tuple(mut a0: crate::UnknownType, mut a1: crate::UnknownType) 
 (purust_core::Func2::Static(|mut a0: crate::UnknownType, mut a1: crate::UnknownType| -> perceus_ptr::PerceusPtr<crate::Tuple> { purust_core::adt_new(crate::Tuple::Tuple(a0, a1)) } as fn(crate::UnknownType, crate::UnknownType) -> perceus_ptr::PerceusPtr<crate::Tuple>)).invoke(a0, a1)
 }
 
-#[inline]
 pub fn Data_Tuple_showTuple(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Show::Show>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Show::Show>) -> perceus_ptr::PerceusPtr<Purs_Data_Show::Show> {
 purust_core::adt_new(Purs_Data_Show::Show { show: purust_core::Func1::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType| -> purust_core::PursString {
     let mut purs_local_2 = (_a0).into_class_perceus::<crate::Tuple>();
@@ -88,7 +87,6 @@ purust_core::adt_new(Purs_Data_Show::Show { show: purust_core::Func1::Shared(std
 })) })
 }
 
-#[inline]
 pub fn Data_Tuple_eqTuple(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>) -> perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq> {
 purust_core::adt_new(Purs_Data_Eq::Eq { eq: purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> bool {
     let mut purs_local_2 = (_a0).into_class_perceus::<crate::Tuple>();
@@ -97,7 +95,6 @@ purust_core::adt_new(Purs_Data_Eq::Eq { eq: purust_core::Func2::Shared(std::sync
 })) })
 }
 
-#[inline]
 pub fn Data_Tuple_ordTuple(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>, mut purs_local_2: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>) -> perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord> {
 {
     let mut purs_local_1 = ((purs_local_0).Eq0).invoke(purust_core::Value::Unit);
@@ -132,7 +129,6 @@ pub fn Data_Tuple_ordTuple(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_O
 }
 }
 
-#[inline]
 pub fn Data_Tuple_boundedTuple(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Bounded::Bounded>, mut purs_local_4: perceus_ptr::PerceusPtr<Purs_Data_Bounded::Bounded>) -> perceus_ptr::PerceusPtr<Purs_Data_Bounded::Bounded> {
 {
     let mut purs_local_1 = (purs_local_0).top.clone();
@@ -164,7 +160,6 @@ purust_core::adt_new(Purs_Control_Semigroupoid::Semigroupoid { compose: purust_c
 }).clone()
 }
 
-#[inline]
 pub fn Data_Tuple_semigroupTuple(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup>, mut purs_local_1: perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup>) -> perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup> {
 purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
     let mut purs_local_2 = (_a0).into_class_perceus::<crate::Tuple>();
@@ -173,7 +168,6 @@ purust_core::adt_new(Purs_Data_Semigroup::Semigroup { append: purust_core::Func2
 })) })
 }
 
-#[inline]
 pub fn Data_Tuple_monoidTuple(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Monoid::Monoid>, mut purs_local_3: perceus_ptr::PerceusPtr<Purs_Data_Monoid::Monoid>) -> perceus_ptr::PerceusPtr<Purs_Data_Monoid::Monoid> {
 {
     let mut purs_local_1 = (purs_local_0).mempty.clone();
@@ -343,7 +337,6 @@ purust_core::adt_new(Purs_Data_Functor_Invariant::Invariant { imap: purust_core:
 }).clone()
 }
 
-#[inline]
 pub fn Data_Tuple_applyTuple(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup>) -> perceus_ptr::PerceusPtr<Purs_Control_Apply::Apply> {
 purust_core::adt_new(Purs_Control_Apply::Apply { apply: purust_core::Func2::Shared(std::sync::Arc::new(move |mut _a0: crate::UnknownType, mut _a1: crate::UnknownType| -> crate::UnknownType {
     let mut purs_local_1 = (_a0).into_class_perceus::<crate::Tuple>();
@@ -355,7 +348,6 @@ purust_core::adt_new(Purs_Control_Apply::Apply { apply: purust_core::Func2::Shar
 } as fn(crate::UnknownType) -> perceus_ptr::PerceusPtr<Purs_Data_Functor::Functor>) })
 }
 
-#[inline]
 pub fn Data_Tuple_applicativeTuple(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Monoid::Monoid>) -> perceus_ptr::PerceusPtr<Purs_Control_Applicative::Applicative> {
 {
     let mut purs_local_1 = ((purs_local_0).Semigroup0).invoke(purust_core::Value::Unit);
@@ -382,7 +374,6 @@ pub fn Data_Tuple_applicativeTuple(mut purs_local_0: perceus_ptr::PerceusPtr<Pur
 }
 }
 
-#[inline]
 pub fn Data_Tuple_bindTuple(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Semigroup::Semigroup>) -> perceus_ptr::PerceusPtr<Purs_Control_Bind::Bind> {
 {
     let mut purs_local_1_s2 = purust_core::adt_new(Purs_Control_Apply::Apply { apply: {
@@ -543,7 +534,6 @@ purust_core::adt_new(Purs_Control_Lazy::Lazy { defer: purust_core::Func1::Shared
 })) })
 }
 
-#[inline]
 pub fn Data_Tuple_eq1Tuple(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>) -> perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq1> {
 purust_core::adt_new(Purs_Data_Eq::Eq1 { eq1: purust_core::Func3::Shared(std::sync::Arc::new(move |mut _a0: perceus_ptr::PerceusPtr<Purs_Data_Eq::Eq>, mut _a1: crate::UnknownType, mut _a2: crate::UnknownType| -> bool {
     let mut purs_local_1 = _a0;
@@ -553,7 +543,6 @@ purust_core::adt_new(Purs_Data_Eq::Eq1 { eq1: purust_core::Func3::Shared(std::sy
 })) })
 }
 
-#[inline]
 pub fn Data_Tuple_ord1Tuple(mut purs_local_0: perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord>) -> perceus_ptr::PerceusPtr<Purs_Data_Ord::Ord1> {
 {
     let mut purs_local_1 = ((purs_local_0).Eq0).invoke(purust_core::Value::Unit);
@@ -618,14 +607,8 @@ pub fn Data_Tuple_uncurry(mut purs_local_0: purust_core::Func2<crate::UnknownTyp
     Data_Tuple_uncurry__aborrow(purs_local_0, purs_local_1.as_ref())
 }
 
-#[inline]
 pub fn Data_Tuple_swap(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Tuple>) -> perceus_ptr::PerceusPtr<crate::Tuple> {
 { let mut purs_local_0 = purs_local_0; let _taken = purust_core::arc_get_mut_fast(&mut purs_local_0).and_then(|node| node.__purust_take()); match _taken { std::option::Option::Some(crate::Tuple::Tuple(mut _owned_purs_local_0_0, mut _owned_purs_local_0_1)) => { let _rebuilt = crate::Tuple::Tuple(_owned_purs_local_0_1, _owned_purs_local_0_0); std::mem::forget(std::mem::replace(purust_core::arc_get_mut_fast(&mut purs_local_0).unwrap(), _rebuilt)); purs_local_0 }, std::option::Option::None => { let __ct_v_0 = { match (purs_local_0).as_ref() { crate::Tuple::Tuple(_, ref f, ..) => f.clone(), _ => unreachable!() } }; let __ct_v_1 = { match (purs_local_0).as_ref() { crate::Tuple::Tuple(ref f, ..) => f.clone(), _ => unreachable!() } }; let mut _reused = purs_local_0; if let std::option::Option::Some(_slot) = purust_core::arc_get_mut_fast(&mut _reused) { if let crate::Tuple::Tuple(__ct_sf_0, __ct_sf_1) = _slot { std::mem::replace(__ct_sf_0, __ct_v_0).drop_fast(); std::mem::replace(__ct_sf_1, __ct_v_1).drop_fast(); } else { *_slot = crate::Tuple::Tuple(__ct_v_0, __ct_v_1); } _reused } else { purust_core::adt_new(crate::Tuple::Tuple(__ct_v_0, __ct_v_1)) } }, _ => unreachable!() } }
-}
-
-#[inline]
-fn Data_Tuple_swap__purust_reuse(mut purs_local_0: perceus_ptr::PerceusPtr<crate::Tuple>, mut __purust_cell: perceus_ptr::PerceusPtr<crate::Tuple>) -> perceus_ptr::PerceusPtr<crate::Tuple> {
-{ let crate::Tuple::Tuple(mut _owned_purs_local_0_0, mut _owned_purs_local_0_1) = purust_core::arc_unwrap_or_clone_fast(purs_local_0) else { unreachable!() }; Data_Tuple___purust_rebuild_Tuple(_owned_purs_local_0_1, _owned_purs_local_0_0, __purust_cell) }
 }
 
 

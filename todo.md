@@ -19,6 +19,7 @@
 - [x] **Itérations issues des premiers retours réels (L'Air du Bois, > 420 vues, 9 coups de cœur) :**
   - `v1.1` (retour Ry3873) : verrouillage d'une coupe au clic sur le SVG, barre pas-à-pas `← / →` collée sous le plan avec cote du guide, tableau d'ordre de coupe compact et défilant.
   - `v1.2` (retours mbh8358 & Mammouth) : séparation de la numérotation du délignage (`D1-D4` / `T1-T4` avec nom du bord) et des coupes principales (`#1+`), renommage de « Chute min. » en « Chute réutilisable ≥ » avec infobulle explicative.
+  - `v1.4.0` (retours terrain Atelier Eustache Linux & Ry3873 Windows) : mode **1D Barres / Tasseaux** complet (optimiseur 1D ExactFill/BFD/FFD, rendu SVG linéaire, presets 1D, CSV 1D, stocks/projets 1D), **export PDF vectoriel 1.4 direct** ultra léger (~8 à 40 Ko, accents WinAnsi, sauvegarde directe dans Téléchargements sur Desktop), **sens du fil explicite 3 états** (`↻ Libre` / `↔ Fil L` / `↕ Fil l` avec rétrocompatibilité `.cutlist.json`), et dégagement de la barre de défilement sur les boutons de chants.
 
 ---
 
