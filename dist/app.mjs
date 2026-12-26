@@ -16276,7 +16276,7 @@ const $m$Cutlist_App = (() => {
       function openUpdatesModal() {
         const updater = globalThis.__CUTLIST_UPDATER__;
         if (!updater) return;
-        const releaseUrl = "https://github.com/frigo-dev/cutlist/releases/latest";
+        const releaseUrl = "https://github.com/frigo-dev/cutlist-releases/releases/latest";
         let installedVer = "...";
         let phase = "idle"; // idle | checking | uptodate | offline | available | installing | error
         let statusData = null;
