@@ -45,6 +45,10 @@ CutList turns a list of boards, panels, offcuts, and parts into real workshop cu
 | **Web** | [cutlist.frigo-dev.workers.dev](https://cutlist.frigo-dev.workers.dev/) | Runs locally in your browser, nothing uploaded |
 | **Desktop** | [Latest Release](https://github.com/frigo-dev/cutlist-releases/releases/latest) | 100% offline native app (`.msi` / `.exe`, `.AppImage` / `.deb` / `.rpm`, `.dmg`) |
 
+> **First launch (unsigned beta installers):**
+> - **macOS (Apple Silicon / Gatekeeper):** drag `CutList.app` into `/Applications`, then run `xattr -cr /Applications/CutList.app` once in Terminal (or allow it in *System Settings -> Privacy & Security -> Open Anyway*).
+> - **Windows (SmartScreen):** click *More info -> Run anyway*.
+
 ## Build & Test
 
 Requires [`spago`](https://github.com/purescript/spago), [`purjs`](https://github.com/0x000000000000000000001/purjs), Node.js, and Rust (for Desktop builds/tests). Set `PURJS` / `OCTOPURS` if they are not on your `PATH`.
