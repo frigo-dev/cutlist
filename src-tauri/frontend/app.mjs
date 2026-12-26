@@ -4265,7 +4265,7 @@ const $m$Cutlist_App = (() => {
         el.innerHTML = `
           <div class="header-left">
             <div class="brand">
-              <span class="brand-mark" aria-hidden="true">⊞</span>
+              <img class="brand-logo" src="./icon.svg" alt="" aria-hidden="true" width="38" height="38" />
               <div>
                 <div class="brand-row">
                   <h1>CutList</h1>

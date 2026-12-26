@@ -18,6 +18,7 @@ mkdir -p "$ROOT_DIR/src-tauri/frontend"
 cp "$ROOT_DIR/desktop/web/index.html" "$ROOT_DIR/src-tauri/frontend/index.html"
 cp "$ROOT_DIR/desktop/web/tauri-transport.js" "$ROOT_DIR/src-tauri/frontend/tauri-transport.js"
 cp "$ROOT_DIR/web/styles.css" "$ROOT_DIR/src-tauri/frontend/styles.css"
+cp "$ROOT_DIR/web/icon.svg" "$ROOT_DIR/src-tauri/frontend/icon.svg"
 cp "$ROOT_DIR/desktop/.octopurs/public/browser.bundle.mjs" "$ROOT_DIR/src-tauri/frontend/app.mjs"
 
 # Guarantee zero external tracking scripts in the offline Desktop frontend

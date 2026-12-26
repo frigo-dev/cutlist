@@ -12,6 +12,7 @@ echo "[cutlist] Compiling PureScript bundle with purjs..."
 mkdir -p dist
 cp web/index.html dist/index.html
 cp web/styles.css dist/styles.css
+cp web/icon.svg dist/icon.svg
 cp output/Main/main.bundle.mjs dist/app.mjs
 
 echo "[cutlist] Built static site in $ROOT_DIR/dist/"
