@@ -12,13 +12,22 @@ pub fn dispatch_raw_frame(raw: &[u8]) -> Result<Vec<u8>, String> {
 }
 
 /// Single raw-binary IPC command bridging `globalThis.__OCTO_TRANSPORT__` directly into
-/// the embedded PureScript/Rust `cutlist_backend` crate (zero JSON/Serde, zero HTTP port).
+/// the embedded PureScript/Rust `cutlist_backend` crate (zero JSON/Serde on custom protocol,
+/// with automatic byte-array fallback if a WebView falls back to `postMessage`).
 #[tauri::command(async)]
 fn octo_dispatch(req: tauri::ipc::Request<'_>) -> Result<tauri::ipc::Response, String> {
-    let raw = match req.body() {
-        tauri::ipc::InvokeBody::Raw(bytes) => bytes,
-        tauri::ipc::InvokeBody::Json(_) => {
-            return Err("octo_dispatch expects raw binary Octo.Wire payload".to_string());
+    let owned_fallback: Vec<u8>;
+    let raw: &[u8] = match req.body() {
+        tauri::ipc::InvokeBody::Raw(bytes) => bytes.as_slice(),
+        tauri::ipc::InvokeBody::Json(val) => {
+            let Some(arr) = val.as_array() else {
+                return Err("octo_dispatch expects raw binary Octo.Wire payload".to_string());
+            };
+            owned_fallback = arr
+                .iter()
+                .map(|v| v.as_u64().unwrap_or(0) as u8)
+                .collect();
+            owned_fallback.as_slice()
         }
     };
     let out = dispatch_raw_frame(raw)?;
