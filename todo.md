@@ -1,65 +1,99 @@
-# `cutlist` : Plan d'exécution (Optimiseur de découpe 2D atelier, 100 % local)
+# `cutlist` : Plan d'exécution (Web + Desktop hors ligne via `purust --lib` & `octopurs`)
 
-> **Promesse :** Optimiseur de découpe 2D de panneaux (bois, contreplaqué, MDF, verre, tôle) **100 % navigateur, instantané, sans compte et sans abonnement**, conçu pour de vraies coupes traversantes (guillotine) à la scie sur table ou scie à format.
+> **Promesse :** Optimiseur de découpe 2D de panneaux et planches (bois massif, contreplaqué, MDF, mélaminé) **100 % local, rapide, sans compte et sans abonnement**, pensé pour de vraies coupes traversantes (guillotine) à l'atelier.
 >
-> **Stack :** PureScript compilé en un seul bundle ES2022+ via `purjs --spago --bundle-only`, zéro serveur, zéro Webpack/Vite, déploiement statique.
+> **Architecture cible :** Une seule base de code **PureScript**, déployée à la fois sur le Web (`purjs` sur `https://cutlist.frigo-dev.workers.dev`) et en application Desktop native hors ligne **Windows / Linux / macOS** via **Tauri 2 + `purust --lib` + `octopurs`** (bridge binaire in-process, zéro JSON/Serde, zéro code Tauri dans les compilateurs).
 
 ---
 
-## Étape 1 : Socle PureScript & Solveur guillotine 2D prouvé
+## Acquis : Version Web `v1.0` -> `v1.2` (en ligne et validée sur le terrain)
 
-- [x] Initialiser le projet `frigo/cutlist` (`spago.yaml`, dépendances, scripts build/test `purjs`).
-- [x] **`Cutlist.Types`** : modèle géométrique strict en entiers précis (dixièmes de mm, `0.1 mm`) pour zéro erreur d'arrondi flottant :
-  - Unités d'affichage/saisie : `mm` et `pouces` (fractions atelier).
-  - Panneaux de stock (taille, quantité ou illimité, prix unitaire, chutes existantes, sens du fil).
-  - Pièces à découper (étiquette, largeur, hauteur, quantité, rotation autorisée / sens du fil verrouillé, chants à plaquer sur les 4 bords : Haut/Bas/Gauche/Droite).
-  - Paramètres atelier : épaisseur de lame (*kerf*), délignage périphérique (*trim*), stratégie de coupe.
-  - Résultat complet : panneaux utilisés, pièces placées (coordonnées exactes + orientation), chutes restantes exploitables, séquence de coupes guillotine numérotées, pièces non placées, métriques (rendement %, surface utile/chutes, longueur totale de coupe, métrage de chants, coût matière).
-- [x] **`Cutlist.Solver`** : moteur de découpe guillotine 2D multi-stratégies 100 % pur :
-  - Coupes traversantes réelles (chaque découpe divise un rectangle en deux sous-rectangles en retranchant le *kerf*).
-  - Évaluation automatique de plusieurs combinaisons (ordres de tri des pièces x règles de sélection de rectangle libre x règles de séparation horizontale/verticale) pour retenir le meilleur plan (1. toutes les pièces placées, 2. moins de panneaux, 3. moins de surface achetée / coût, 4. plus grandes chutes réutilisables, 5. moins de coupes).
-  - Prise en compte des panneaux hétérogènes (priorité aux chutes existantes avant d'entamer un panneau neuf).
-  - Arbre de découpe guillotine converti en liste ordonnée d'étapes de coupe atelier.
-- [x] **Suite de tests automatisés (`Test.Main`)** exécutée via `purjs` + `node` :
-  - Invariants géométriques stricts vérifiés sur chaque plan : zéro chevauchement, zéro dépassement hors zone utile (`trim`), espacement minimal `>= kerf`, respect strict du sens du fil, conservation exacte des quantités (placées + non placées = demandées), cohérence des surfaces et des coupes guillotine.
-  - Jeux de test réalistes : bibliothèque complète, caisson cuisine avec chants et fil du bois, réutilisation de chutes, cas limites (pièce trop grande, `kerf = 0`, `trim > 0`, rotations interdites, panneaux mixtes).
+- [x] **Socle PureScript & Solveur guillotine 2D (`Cutlist.Types`, `Cutlist.Solver`) :**
+  - Cotes exactes en dixièmes de mm (`0.1 mm`), zéro erreur flottante, 96 stratégies guillotine 2D, priorité aux chutes existantes, trait de scie (*kerf*), délignage périphérique (*trim*), sens du fil verrouillable, chants à plaquer sur les 4 bords.
+  - Suite de 7 jeux de tests d'invariants géométriques (`Test.Main`) validée sous `purjs --strict`.
+- [x] **Interface Web atelier (`Cutlist.Render`, `Cutlist.Format`, `Cutlist.Export`, `Cutlist.Presets`, `Main`) :**
+  - Schéma SVG coté, calculs directs dans les champs de mesure (`+ - * /`, parenthèses, fractions en pouces), unités `mm / cm / pouces`, bilingue FR/EN, 3 exemples préchargés.
+  - Import CSV/TSV (copier-coller tableur), export DXF R12 (calques séparés), sauvegarde/import `.cutlist.json`, fiche atelier imprimable / PDF (`@media print`), ajout des chutes au stock.
+- [x] **Déploiement & mesure :**
+  - En ligne sur Cloudflare Workers Static Assets (`https://cutlist.frigo-dev.workers.dev`) avec Cloudflare Web Analytics.
+- [x] **Itérations issues des premiers retours réels (L'Air du Bois, > 420 vues, 9 coups de cœur) :**
+  - `v1.1` (retour Ry3873) : verrouillage d'une coupe au clic sur le SVG, barre pas-à-pas `← / →` collée sous le plan avec cote du guide, tableau d'ordre de coupe compact et défilant.
+  - `v1.2` (retours mbh8358 & Mammouth) : séparation de la numérotation du délignage (`D1-D4` / `T1-T4` avec nom du bord) et des coupes principales (`#1+`), renommage de « Chute min. » en « Chute réutilisable ≥ » avec infobulle explicative.
 
 ---
 
-## Étape 2 : Vertical slice interactif dans le navigateur (`purjs --bundle-only`)
+## Phase 1 : `purust --lib` + portabilité Windows (généraliste, dans `htdocs/purust/`)
 
-- [x] **`Cutlist.Render`** : générateur SVG pur (cotations lisibles, couleurs distinctes par dimension/étiquette, flèche de sens du fil, repères visuels des chants à plaquer, affichage des dimensions des chutes réutilisables, vue des traits de coupe).
-- [x] **`Cutlist.Presets`** : 3 projets d'exemple réalistes prêts en 1 clic (Bibliothèque 5 étagères, Caisson cuisine 60 cm, Bureau atelier avec chutes).
-- [x] **Persistance JSON** : sauvegarde locale `localStorage` + téléchargement/import de fichier `.cutlist.json` pour ne jamais perdre un projet.
-- [x] **UI navigateur (`Main` + FFI DOM léger + `index.html` / `styles.css`)** :
-  - Saisie fluide des panneaux et des pièces (ajout, duplication, suppression, toggle sens du fil et chants).
-  - Recalcul instantané à chaque modification + résumé chiffré en direct (panneaux, rendement %, coût, chants, longueur de coupe).
-  - Interface bilingue **EN / FR** (bascule FR/EN en 1 clic, français accentué vérifié).
-  - Bascule unités **mm / cm / pouces** en 1 clic, nom du projet éditable, bouton "Nouveau projet", modales Feedback & Pro (bientôt).
-- [ ] Vérification visuelle manuelle dans un vrai navigateur (desktop + mobile) sur `http://127.0.0.1:4188/`.
+*Objectif : permettre à n'importe quel projet Rust (Tauri, Axum, Bevy, PyO3, napi-rs, UniFFI...) d'embarquer directement des modules PureScript compilés par `purust`, sur Linux, macOS et Windows.*
 
----
-
-## Étape 3 : Fonctions "atelier" qui différencient vraiment
-
-- [x] **Guide de coupe étape par étape :** tableau listant les coupes traversantes numérotées avec réglage guide (*fence setting*) et surlignage sur le SVG au survol.
-- [x] **Vue impression / PDF atelier (`@media print`) :** mise en page propre prête à imprimer ou sauvegarder en PDF (1 panneau coté par page + liste des coupes + récapitulatif).
-- [x] **Import CSV / copier-coller tableur :** coller directement un tableau depuis Excel ou Google Sheets (`Nom, Longueur, Largeur, Quantité`).
-- [x] **Export DXF 2D :** fichier DXF R12 propre (calques séparés : `SHEET`, `TRIM`, `PARTS`, `CUTS`, `LABELS`) pour CNC et scies numériques.
-- [x] **Gestion des chutes réutilisables :** bouton "+ Ajouter chutes au stock" pour réutiliser les chutes dans le stock.
+- [x] **Mode librairie embarquable (`--lib` / `--lib-name <name>`) dans `purust` :**
+  - Génère un crate librairie Rust sans `src/main.rs` ni `#[global_allocator]` ni dépendance `mimalloc`, avec nettoyage automatique des fichiers `src/main.rs` / `src/lib.rs` obsolètes lors des bascules de mode.
+  - Expose `purust_init()` (idempotent via `std::sync::Once` avec initialisation automatique des tables `ValueEnum`), `purust_run(...)`, `purust_run_with_stack(...)` (utile sur les piles courtes Windows / Tokio) et `purust_run_aff(...)` (si `Effect.Aff` est lié).
+  - Active automatiquement `--threaded` (`Arc` + `Send + Sync`, zéro dépendance `tokio` pour du code synchrone) sauf si `--single-threaded` est demandé ; parité octet pour octet validée entre l'hôte JS (`bin/purust.js`) et le binaire natif (`bin/purust-native`), `test:cli` (6/6), `test:daemon` (6/6), `test:runtime` (27/27) et `check` (conventions/docs/module-map) verts.
+- [x] **Validation compilation Windows (`x86_64-pc-windows-msvc`) :**
+  - `cargo check --target x86_64-pc-windows-msvc` validé sur `perceus_ptr` (local + threaded), `purust_core`, `purust-node-fs` et 149 modules réels de CutList + stdlib.
+  - Portage Windows MSVC (`_localtime64_s`, `_mktime64`, `_mkgmtime64` sous `#[cfg(windows)]`) ajouté dans `purust-js-date` et `purust-now` (éliminant les symboles POSIX `localtime_r`/`mktime` non résolus à l'édition de liens Windows), suites de tests `purust-js-date` et `purust-now` vertes.
+- [x] **Test d'intégration réel sur `cutlist` :**
+  - Compilation de `Cutlist.Solver`, `Cutlist.Render`, `Cutlist.Export`, `Cutlist.Format`, `Cutlist.Presets`, `Node.FS.Sync` et `Effect.Now` avec `purust --lib --lib-name cutlist_core` et exécution depuis un hôte Rust externe multi-thread (`--release` : `sheets=1, placed=11, unplaced=0, firstMainCut=16000`, parité exacte avec `purjs`, 3,81 ms pour les 96 stratégies + SVG + DXF, 1 000 parses d'expressions en 5,83 ms).
 
 ---
 
-## Étape 4 : Packaging statique, bêta gratuite & test terrain
+## Phase 2 : `octopurs` transport pluggable & mode embarqué (généraliste, dans `htdocs/octopurs/`)
 
-- [x] Script de build `dist/` autonome (`index.html`, `styles.css`, `app.mjs`) vérifié en mode release strict (`purjs --release --strict --spago --bundle-only`).
-- [ ] Déploiement sur hébergement statique gratuit (Cloudflare Pages ou GitHub Pages).
-- [ ] Enregistrement d'une démo GIF/vidéo de 25 secondes montrant la vitesse et la fiche atelier imprimable.
-- [ ] Test terrain (bêta gratuite sans paywall d'abord) sur 3 à 5 lieux ciblés (`r/woodworking`, `r/BeginnerWoodWorking`, `r/cabinetry`, forums menuiserie FR) pour recueillir les vrais retours avant d'activer la version Pro one-shot.
+*Objectif : rendre le transport client <-> serveur d'`octopurs` injectable sans aucune dépendance ni surspécialisation Tauri dans le compilateur.*
+
+- [ ] **Séparer wire/dispatch et transport POSIX dans `octopurs/lib/src/Octo/Runtime.rs` :**
+  - Isoler les types et codecs binaires `Octo.Wire` + le dispatch `(op_id, payload) -> Result<Vec<u8>, String>` pour qu'ils compilent à 100 % sur Windows, Linux et macOS.
+  - Placer `std::os::unix`, `UnixStream`, `UnixListener` et `mmap` derrière `#[cfg(unix)]` (pour débloquer la compilation Windows du runtime Rust).
+- [ ] **Hook de transport pluggable côté navigateur (`lib/browser-ffi/Octo/Runtime.js`) :**
+  - Ajouter `globalThis.__OCTO_TRANSPORT__` (`call`, `callStream`, `onPush`), avec repli par défaut inchangé sur `fetch` / WebSocket / SSE pour le Web.
+- [ ] **Sortie librairie (`--lib` / `mode = "library"`) côté serveur Rust :**
+  - Générer la slice `@Rust` via `purust --lib` en exposant `octo_init()` et `octo_dispatch(op_id: i32, payload: Vec<u8>) -> Result<Vec<u8>, String>` (zéro port HTTP local, zéro sidecar).
+- [ ] **Exemple de référence externe (`examples/tauri-desktop` dans `octopurs`) :**
+  - Mini adaptateur (~30 lignes) branchant `globalThis.__OCTO_TRANSPORT__` sur `tauri::ipc::Request` / `Response` (payload binaire brut Tauri 2, zéro JSON/Serde).
 
 ---
 
-## Notes & métriques
+## Phase 3 : Fonctions métier atelier pour la version Desktop (demandes L'Air du Bois)
 
-- **Concurrents relevés :** CutList Optimizer (180 à 300 USD/an), OptiCutter (limites strictes en gratuit), MaxCut (desktop rigide), CutlistEvo / CutListCalc (alternatives communautaires).
-- **Positionnement envisagé après validation bêta :** cœur gratuit généreux (projets illimités locaux) + **licence Pro paiement unique (29 à 49 euros à vie)** pour export DXF, fiches atelier PDF multi-pages avancées, import CSV/batch et bibliothèques de matériaux/chutes.
+*Directement issues du cahier des charges exprimé par Ry3873 (Windows, vieux PC portable d'atelier hors ligne) et Atelier Eustache (Linux).*
+
+- [ ] **Bibliothèque de stocks de bois nommés (panneaux, massif / « surfaces capables », chutes) :**
+  - Créer, nommer, modifier et supprimer plusieurs stocks (ex. « Panneaux atelier », « Pin massif raboté », « Chutes contreplaqué 18 mm »).
+  - Rappeler un stock enregistré dans n'importe quel projet pour puiser dedans lors de l'optimisation.
+  - Bouton « Réinitialiser le stock » (repartir à zéro pour un nouveau projet sans effacer les stocks enregistrés).
+  - Option de mise à jour d'un stock après découpe (déduire les planches consommées et réinjecter les chutes réutilisables).
+- [ ] **Gestionnaire de projets locaux sur disque :**
+  - Enregistrer des projets nommés dans un vrai dossier local sur l'ordinateur (fichiers `.json` lisibles, zéro base opaque).
+  - Liste des projets récents / enregistrés : rouvrir en 1 clic, renommer, supprimer, ou **dupliquer comme base de départ** pour un nouveau projet.
+  - Export/import `.cutlist.json`, CSV et DXF via les boîtes de dialogue natives du système (avec repli Web `localStorage` / téléchargement pour garder une base de code unique).
+- [ ] **Garantie 100 % hors ligne :**
+  - Aucune requête réseau externe (désactiver le script Cloudflare Web Analytics dans le build Desktop), démarrage rapide sur matériel modeste.
+
+---
+
+## Phase 4 : Application Desktop Tauri 2 multi-OS & CI
+
+- [ ] **Intégration `src-tauri/` dans `frigo/cutlist` :**
+  - Frontend : bundle `purjs` (`@Browser`) avec l'adaptateur binaire `__OCTO_TRANSPORT__` (~15 lignes).
+  - Backend natif : modules PureScript (`@Rust`) compilés via `purust --lib` + `octopurs --lib` (solveur + stockage disque projets/stocks), reliés par une seule commande binaire `#[tauri::command]`.
+- [ ] **Finition Desktop :**
+  - Icône CutList multi-OS générée via `cargo tauri icon`, titre de fenêtre, raccourcis clavier atelier (`Ctrl/Cmd+S`, `Ctrl/Cmd+P`, flèches pas-à-pas), impression directe de la fiche atelier.
+  - Vérification locale sur macOS (poids du binaire, temps de démarrage, fonctionnement 100 % hors réseau).
+- [ ] **Pipeline de release multi-OS (`.github/workflows/release.yml` via `tauri-apps/tauri-action`) :**
+  - Windows (`windows-latest`) : installeur `.msi` / `.exe` (NSIS).
+  - Linux (`ubuntu-22.04`) : `.AppImage` (lancement direct sans installation) + `.deb` (Ubuntu / Debian / Mint).
+  - macOS (`macos-latest`) : `.dmg`.
+
+---
+
+## Phase 5 : Bêta terrain, rayonnement & monétisation
+
+- [ ] **Livraison bêta gratuite aux demandeurs de L'Air du Bois :**
+  - Partager les installeurs Windows (Ry3873) et Linux `.AppImage` / `.deb` (Atelier Eustache) sur le fil L'Air du Bois, noter la mention SmartScreen / Gatekeeper (binaires non signés en bêta), et corriger les frictions terrain.
+- [ ] **Partage technique (écosystème PureScript & Rust) :**
+  - Publier le retour d'expérience concret sur `purust --lib` + `octopurs` transport pluggable + Tauri 2 (une vraie app atelier Windows/Linux/macOS comme démonstration).
+- [ ] **Monétisation (si la bêta Desktop est validée par de vrais utilisateurs) :**
+  - Immatriculation micro-entreprise BNC (INPI, `formalites.entreprises.gouv.fr`) + page de paiement via Merchant of Record (Polar.sh ou Lemon Squeezy).
+  - Modèle envisagé : version Web gratuite + version Desktop hors ligne à **paiement unique** (sans abonnement, ex. 19 à 39 EUR selon retours).
+  - Financer la signature de code (Azure Trusted Signing Windows / Apple Developer notarization) dès que les premières ventes la couvrent.
