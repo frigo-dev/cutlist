@@ -38,18 +38,19 @@
 
 ---
 
-## Phase 2 : `octopurs` transport pluggable & mode embarqué (généraliste, dans `htdocs/octopurs/`)
+## Phase 2 : `octopurs` transport pluggable & mode librairie `--lib` (généraliste, dans `htdocs/octopurs/`)
 
 *Objectif : rendre le transport client <-> serveur d'`octopurs` injectable sans aucune dépendance ni surspécialisation Tauri dans le compilateur.*
 
-- [ ] **Séparer wire/dispatch et transport POSIX dans `octopurs/lib/src/Octo/Runtime.rs` :**
-  - Isoler les types et codecs binaires `Octo.Wire` + le dispatch `(op_id, payload) -> Result<Vec<u8>, String>` pour qu'ils compilent à 100 % sur Windows, Linux et macOS.
-  - Placer `std::os::unix`, `UnixStream`, `UnixListener` et `mmap` derrière `#[cfg(unix)]` (pour débloquer la compilation Windows du runtime Rust).
-- [ ] **Hook de transport pluggable côté navigateur (`lib/browser-ffi/Octo/Runtime.js`) :**
-  - Ajouter `globalThis.__OCTO_TRANSPORT__` (`call`, `callStream`, `onPush`), avec repli par défaut inchangé sur `fetch` / WebSocket / SSE pour le Web.
-- [ ] **Sortie librairie (`--lib` / `mode = "library"`) côté serveur Rust :**
-  - Générer la slice `@Rust` via `purust --lib` en exposant `octo_init()` et `octo_dispatch(op_id: i32, payload: Vec<u8>) -> Result<Vec<u8>, String>` (zéro port HTTP local, zéro sidecar).
-- [ ] **Exemple de référence externe (`examples/tauri-desktop` dans `octopurs`) :**
+- [x] **Portabilité Windows et dispatch in-process dans `octopurs/lib/src/Octo/Runtime.rs` :**
+  - `std::os::unix`, `UnixStream`, `UnixListener`, `mmap`/`munmap` et `ShmRing` isolés sous `#[cfg(unix)]`, `octo_shm_dir()` rendu portable via `std::env::temp_dir()`.
+  - Ajout de `dispatchEmbeddedImpl` et `dispatchEmbeddedStreamImpl` (in-process via `ReplySink::Channel`, zéro socket Unix, zéro serveur HTTP, capture des panics `PurustExceptionError`).
+- [x] **Hook de transport pluggable côté navigateur (`lib/browser-ffi/Octo/Runtime.js`) :**
+  - Ajout de `globalThis.__OCTO_TRANSPORT__` (`call`, `callStream`, `callForget`, `subscribePush`), avec repli par défaut inchangé sur `fetch` / WebSocket / SSE pour le Web.
+- [x] **Sortie librairie (`octopurs build --lib` / `--lib-name <name>` / `mode = "library"`) côté serveur Rust :**
+  - Compile la slice `@Rust` via `purust --lib` et génère une façade Cargo propre (`.octopurs/lib/rust/` ou `-o <dir>`) exposant `OCTO_SCHEMA_HASH`, `octo_init()`, `octo_dispatch(op_id, payload)`, `octo_dispatch_with_stack(...)` et `octo_dispatch_stream(...)`.
+  - Validé par les **32/32 suites `make test`** d'`octopurs` (dont le nouveau **Test 32** : bundle `@Browser` -> `__OCTO_TRANSPORT__` -> `octo_dispatch` unaire, `Octo.throw`/`catch`, `callStream`, 4 threads concurrents + `x86_64-pc-windows-msvc` cross-check) et documenté dans `octopurs/docs/architecture.md`.
+- [ ] **Exemple de référence externe (`examples/tauri-desktop` dans `octopurs`, optionnel) :**
   - Mini adaptateur (~30 lignes) branchant `globalThis.__OCTO_TRANSPORT__` sur `tauri::ipc::Request` / `Response` (payload binaire brut Tauri 2, zéro JSON/Serde).
 
 ---
