@@ -1,4 +1,19 @@
+use serde::Serialize;
 use tauri::Manager;
+#[cfg(desktop)]
+use tauri_plugin_updater::UpdaterExt;
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct UpdateStatus {
+    current_version: String,
+    available: bool,
+    version: String,
+    date: String,
+    body: String,
+    offline: bool,
+    error: String,
+}
 
 /// Unpacks `[op_id (i32 LE) || Octo.Wire payload]` and dispatches directly into
 /// the embedded PureScript/Rust `cutlist_backend` crate.
@@ -34,9 +49,106 @@ fn octo_dispatch(req: tauri::ipc::Request<'_>) -> Result<tauri::ipc::Response, S
     Ok(tauri::ipc::Response::new(out))
 }
 
+/// Returns the installed desktop app version (purely local, zero network).
+#[tauri::command]
+fn app_version(app: tauri::AppHandle) -> String {
+    app.package_info().version.to_string()
+}
+
+/// Explicitly checks GitHub Releases for a signed update ONLY when clicked by the user.
+/// Never runs at startup so offline workshop PCs stay 100% network-free.
+#[tauri::command]
+async fn check_update(app: tauri::AppHandle) -> UpdateStatus {
+    let current_version = app.package_info().version.to_string();
+    #[cfg(desktop)]
+    {
+        let updater = match app.updater() {
+            Ok(u) => u,
+            Err(err) => {
+                return UpdateStatus {
+                    current_version,
+                    available: false,
+                    version: String::new(),
+                    date: String::new(),
+                    body: String::new(),
+                    offline: true,
+                    error: err.to_string(),
+                };
+            }
+        };
+        match updater.check().await {
+            Ok(Some(update)) => UpdateStatus {
+                current_version,
+                available: true,
+                version: update.version,
+                date: update.date.map(|d| d.to_string()).unwrap_or_default(),
+                body: update.body.unwrap_or_default(),
+                offline: false,
+                error: String::new(),
+            },
+            Ok(None) => UpdateStatus {
+                current_version,
+                available: false,
+                version: String::new(),
+                date: String::new(),
+                body: String::new(),
+                offline: false,
+                error: String::new(),
+            },
+            Err(err) => UpdateStatus {
+                current_version,
+                available: false,
+                version: String::new(),
+                date: String::new(),
+                body: String::new(),
+                offline: true,
+                error: err.to_string(),
+            },
+        }
+    }
+    #[cfg(not(desktop))]
+    {
+        UpdateStatus {
+            current_version,
+            available: false,
+            version: String::new(),
+            date: String::new(),
+            body: String::new(),
+            offline: false,
+            error: "Updater is only supported on desktop builds".to_string(),
+        }
+    }
+}
+
+/// Downloads, cryptographically verifies (Ed25519), installs the update, and restarts CutList.
+#[tauri::command]
+async fn install_update(app: tauri::AppHandle) -> Result<bool, String> {
+    #[cfg(desktop)]
+    {
+        let updater = app.updater().map_err(|e| e.to_string())?;
+        let Some(update) = updater.check().await.map_err(|e| e.to_string())? else {
+            return Ok(false);
+        };
+        update
+            .download_and_install(|_, _| {}, || {})
+            .await
+            .map_err(|e| e.to_string())?;
+        app.restart();
+    }
+    #[cfg(not(desktop))]
+    {
+        let _ = app;
+        Err("Updater is only supported on desktop builds".to_string())
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    #[cfg(desktop)]
+    let builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
+
+    builder
         .setup(|app| {
             if std::env::var_os("CUTLIST_DATA_DIR").is_none() {
                 if let Ok(dir) = app.path().app_data_dir() {
@@ -47,7 +159,12 @@ pub fn run() {
             cutlist_backend::octo_init();
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![octo_dispatch])
+        .invoke_handler(tauri::generate_handler![
+            octo_dispatch,
+            app_version,
+            check_update,
+            install_update
+        ])
         .run(tauri::generate_context!())
         .expect("error while running CutList desktop application");
 }

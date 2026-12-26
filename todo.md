@@ -79,8 +79,9 @@
   - Frontend : bundle `purjs` (`@Browser`) avec l'adaptateur binaire `__OCTO_TRANSPORT__` (`desktop/web/tauri-transport.js`, 16 lignes).
   - Backend natif : modules PureScript (`@Rust`) compilés via `purust --lib` + `octopurs --lib` (`Cutlist.Solver`, `Cutlist.Render`, `Cutlist.Export`, `Cutlist.Desktop.Disk`), reliés par une seule commande binaire `#[tauri::command(async)] fn octo_dispatch` (`src-tauri/src/lib.rs`, 43 lignes).
 - [x] **Finition Desktop :**
-  - Icônes CutList multi-OS générées (`32x32.png`, `128x128.png`, `128x128@2x.png`, `icon.ico`, `icon.icns`), titre de fenêtre, raccourcis clavier atelier (`Ctrl/Cmd+S`, `Ctrl/Cmd+P`, flèches `← / →` pas-à-pas), surlignage instantané `0 ms` des coupes sans recalcul.
-  - Vérification locale complète sur macOS (binaire release `7.0 Mo`, `cargo test` verts, test E2E Node <-> Rust sur `Octo.Wire` + disque, et `cargo check --target x86_64-pc-windows-msvc` vert).
+  - Icônes CutList multi-OS générées (`32x32.png`, `128x128.png`, `128x128@2x.png`, `icon.ico`, `icon.icns`, logo vectoriel `web/icon.svg`), titre de fenêtre, raccourcis clavier atelier (`Ctrl/Cmd+S`, `Ctrl/Cmd+P`, flèches `← / →` pas-à-pas), surlignage instantané `0 ms` des coupes sans recalcul.
+  - Bouton manuel **« Mises à jour »** (`tauri-plugin-updater` avec signature Ed25519 via `TAURI_SIGNING_PRIVATE_KEY` et `latest.json` sur GitHub Releases, zéro appel réseau automatique au démarrage).
+  - Vérification locale complète sur macOS (`cargo test` verts, test E2E Node <-> Rust sur `Octo.Wire` + disque, `codesign --verify --deep --strict` validé en CI et `cargo check --target x86_64-pc-windows-msvc` vert).
 - [x] **Pipeline de release multi-OS (`.github/workflows/release.yml` via `tauri-apps/tauri-action`) :**
   - Windows (`windows-latest`) : installeur `.msi` / `-setup.exe` (NSIS).
   - Linux (`ubuntu-22.04`) : `.AppImage` (lancement direct sans installation) + `.deb` (Ubuntu / Debian / Mint).

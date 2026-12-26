@@ -13645,7 +13645,21 @@ const $m$Cutlist_App = (() => {
         loadJson: "Import .json",
         printPdf: "Print / PDF",
         feedbackBtn: "Feedback",
+        updatesBtn: "Updates",
         proBtn: "Pro (soon)",
+        updatesModalTitle: "Software updates",
+        updatesModalIntro: "CutList never checks the internet automatically at startup so your workshop stays 100% offline. Click below whenever you want to check for a new version.",
+        updatesInstalledLabel: "Installed version:",
+        updatesCheckBtn: "Check for updates",
+        updatesChecking: "Checking GitHub Releases...",
+        updatesUpToDate: "You are already running the latest version",
+        updatesOffline: "Offline or update server unreachable. You can keep working normally offline.",
+        updatesAvailablePrefix: "New version available:",
+        updatesInstallBtn: "Download & install (restarts app)",
+        updatesInstalling: "Downloading and verifying cryptographic signature...",
+        updatesManualHint: "Manual downloads (all OS):",
+        updatesCopyLink: "Copy link",
+        updatesInstallErrPrefix: "Automatic install could not complete:",
         shopSettings: "Workshop settings",
         kerf: "Blade kerf",
         trim: "Edge trim",
@@ -13827,7 +13841,21 @@ const $m$Cutlist_App = (() => {
         loadJson: "Importer .json",
         printPdf: "Imprimer / PDF",
         feedbackBtn: "Avis",
+        updatesBtn: "Mises à jour",
         proBtn: "Pro (bientôt)",
+        updatesModalTitle: "Mises à jour",
+        updatesModalIntro: "CutList ne fait aucune requête réseau au démarrage afin de rester 100 % hors ligne à l'atelier. Cliquez ci-dessous uniquement lorsque vous souhaitez vérifier s'il existe une nouvelle version.",
+        updatesInstalledLabel: "Version installée :",
+        updatesCheckBtn: "Vérifier les mises à jour",
+        updatesChecking: "Vérification en cours...",
+        updatesUpToDate: "Vous utilisez déjà la dernière version",
+        updatesOffline: "Hors connexion ou serveur de mises à jour inaccessible. Vous pouvez continuer à travailler normalement hors ligne.",
+        updatesAvailablePrefix: "Nouvelle version disponible :",
+        updatesInstallBtn: "Télécharger et installer (redémarrage auto)",
+        updatesInstalling: "Téléchargement et vérification de la signature en cours...",
+        updatesManualHint: "Téléchargement manuel (Windows / Linux / macOS) :",
+        updatesCopyLink: "Copier le lien",
+        updatesInstallErrPrefix: "L'installation automatique n'a pas pu aboutir :",
         shopSettings: "Réglages atelier",
         kerf: "Trait de scie",
         trim: "Délignage",
@@ -14711,7 +14739,13 @@ const $m$Cutlist_App = (() => {
               <button class="btn-secondary" id="btn-open-projects">${esc(t("projectsBtn"))} (${savedProjects.length})</button>
               <button class="btn-primary" id="btn-print">${esc(t("printPdf"))}</button>
               <button class="btn-ghost" id="btn-feedback">${esc(t("feedbackBtn"))}</button>
-              ${api.isDesktop ? "" : `<button class="btn-pro" id="btn-pro">${esc(t("proBtn"))}</button>`}
+              ${
+                api.isDesktop && globalThis.__CUTLIST_UPDATER__
+                  ? `<button class="btn-ghost" id="btn-updates">${esc(t("updatesBtn"))}</button>`
+                  : api.isDesktop
+                  ? ""
+                  : `<button class="btn-pro" id="btn-pro">${esc(t("proBtn"))}</button>`
+              }
               <input type="file" id="input-load-json" accept=".json,application/json" hidden />
             </div>
           </div>
@@ -14793,6 +14827,7 @@ const $m$Cutlist_App = (() => {
 
         el.querySelector("#btn-print")?.addEventListener("click", () => window.print());
         el.querySelector("#btn-feedback")?.addEventListener("click", openFeedbackModal);
+        el.querySelector("#btn-updates")?.addEventListener("click", openUpdatesModal);
         el.querySelector("#btn-pro")?.addEventListener("click", openProModal);
       }
 
@@ -16236,6 +16271,112 @@ const $m$Cutlist_App = (() => {
             modal.querySelector("#modal-close")?.addEventListener("click", close);
           }
         );
+      }
+
+      function openUpdatesModal() {
+        const updater = globalThis.__CUTLIST_UPDATER__;
+        if (!updater) return;
+        const releaseUrl = "https://github.com/frigo-dev/cutlist/releases/latest";
+        let installedVer = "...";
+        let phase = "idle"; // idle | checking | uptodate | offline | available | installing | error
+        let statusData = null;
+        let errText = "";
+
+        const renderBody = (modal, close) => {
+          const box = modal.querySelector(".modal-box");
+          if (!box) return;
+
+          let stateHtml = "";
+          if (phase === "checking") {
+            stateHtml = `<p class="small muted">${esc(t("updatesChecking"))}</p>`;
+          } else if (phase === "uptodate") {
+            stateHtml = `<div class="update-box update-ok"><strong>✓ ${esc(t("updatesUpToDate"))} (v${esc(installedVer)})</strong></div>`;
+          } else if (phase === "offline") {
+            stateHtml = `<div class="update-box update-muted">${esc(t("updatesOffline"))}</div>`;
+          } else if (phase === "available" && statusData) {
+            stateHtml = `
+              <div class="update-box update-avail">
+                <strong>${esc(t("updatesAvailablePrefix"))} v${esc(statusData.version)}</strong>
+                ${statusData.body ? `<pre class="summary-pre" style="margin:8px 0 0;max-height:160px;overflow:auto;">${esc(statusData.body)}</pre>` : ""}
+              </div>`;
+          } else if (phase === "installing") {
+            stateHtml = `<div class="update-box update-avail"><strong>${esc(t("updatesInstalling"))}</strong></div>`;
+          } else if (phase === "error") {
+            stateHtml = `<div class="update-box update-err">${esc(t("updatesInstallErrPrefix"))} ${esc(errText)}</div>`;
+          }
+
+          box.innerHTML = `
+            <h3>${esc(t("updatesModalTitle"))}</h3>
+            <p class="muted small">${esc(t("updatesModalIntro"))}</p>
+            <p class="small"><strong>${esc(t("updatesInstalledLabel"))}</strong> <span class="mono">v${esc(installedVer)}</span></p>
+            ${stateHtml}
+            <p class="muted small" style="margin-top:10px;">
+              ${esc(t("updatesManualHint"))} <span class="mono">${esc(releaseUrl)}</span>
+              <button class="btn-mini" id="btn-upd-copy-url" style="margin-left:6px;">${esc(t("updatesCopyLink"))}</button>
+            </p>
+            <div class="modal-actions" style="margin-top:14px;">
+              <button class="btn-secondary" id="btn-upd-close" ${phase === "installing" ? "disabled" : ""}>${esc(t("closeBtn"))}</button>
+              ${
+                phase === "available"
+                  ? `<button class="btn-primary" id="btn-upd-install">${esc(t("updatesInstallBtn"))}</button>`
+                  : `<button class="btn-primary" id="btn-upd-check" ${phase === "checking" || phase === "installing" ? "disabled" : ""}>${esc(t("updatesCheckBtn"))}</button>`
+              }
+            </div>
+          `;
+
+          box.querySelector("#btn-upd-close")?.addEventListener("click", close);
+          box.querySelector("#btn-upd-copy-url")?.addEventListener("click", () => {
+            navigator.clipboard?.writeText(releaseUrl).then(() => showToast(t("copiedToast"))).catch(() => {});
+          });
+
+          box.querySelector("#btn-upd-check")?.addEventListener("click", async () => {
+            phase = "checking";
+            errText = "";
+            renderBody(modal, close);
+            try {
+              const res = await updater.checkUpdate();
+              statusData = res;
+              if (res && res.currentVersion) installedVer = res.currentVersion;
+              if (res && res.available) {
+                phase = "available";
+              } else if (res && res.offline) {
+                phase = "offline";
+              } else {
+                phase = "uptodate";
+              }
+            } catch (err) {
+              phase = "offline";
+              errText = err?.message || String(err);
+            }
+            renderBody(modal, close);
+          });
+
+          box.querySelector("#btn-upd-install")?.addEventListener("click", async () => {
+            phase = "installing";
+            errText = "";
+            renderBody(modal, close);
+            try {
+              await updater.installUpdate();
+            } catch (err) {
+              phase = "error";
+              errText = err?.message || String(err);
+              renderBody(modal, close);
+            }
+          });
+        };
+
+        showModal("", (modal, close) => {
+          renderBody(modal, close);
+          updater
+            .getVersion()
+            .then((v) => {
+              if (typeof v === "string" && v.length > 0) {
+                installedVer = v;
+                if (!modal.hidden) renderBody(modal, close);
+              }
+            })
+            .catch(() => {});
+        });
       }
 
       function openFeedbackModal() {

@@ -1,16 +1,20 @@
-// Thin 16-line Tauri 2 raw-binary transport adapter for octopurs (`globalThis.__OCTO_TRANSPORT__`).
-// Packs `[opId (i32 LE) || Octo.Wire payload bytes]` directly into `invoke("octo_dispatch", frame)`
-// with zero JSON/Serde overhead and zero local HTTP port.
+// Thin Tauri 2 raw-binary transport adapter for octopurs (`globalThis.__OCTO_TRANSPORT__`)
+// plus explicit manual updater bridge (`globalThis.__CUTLIST_UPDATER__`, never called at startup).
 (function () {
+  function getInvoke() {
+    const invoke =
+      window.__TAURI__ &&
+      window.__TAURI__.core &&
+      window.__TAURI__.core.invoke;
+    if (!invoke) {
+      throw new Error("Tauri IPC bridge unavailable");
+    }
+    return invoke;
+  }
+
   globalThis.__OCTO_TRANSPORT__ = {
     async call(opId, payloadBytes) {
-      const invoke =
-        window.__TAURI__ &&
-        window.__TAURI__.core &&
-        window.__TAURI__.core.invoke;
-      if (!invoke) {
-        throw new Error("Tauri IPC bridge unavailable");
-      }
+      const invoke = getInvoke();
       const body =
         payloadBytes instanceof Uint8Array
           ? payloadBytes
@@ -20,6 +24,18 @@
       frame.set(body, 4);
       const res = await invoke("octo_dispatch", frame);
       return res instanceof Uint8Array ? res : new Uint8Array(res);
+    },
+  };
+
+  globalThis.__CUTLIST_UPDATER__ = {
+    getVersion() {
+      return getInvoke()("app_version");
+    },
+    checkUpdate() {
+      return getInvoke()("check_update");
+    },
+    installUpdate() {
+      return getInvoke()("install_update");
     },
   };
 })();
