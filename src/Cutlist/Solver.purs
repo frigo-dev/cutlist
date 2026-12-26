@@ -660,7 +660,7 @@ finalizeSheet :: CutSettings -> Int -> OpenSheet -> SheetPlan
 finalizeSheet settings idx sheet =
   let
     trimCuts = buildTrimCuts sheet.stock.length sheet.stock.width sheet.trim
-    interiorCuts = extractGuillotineCuts sheet.tree
+    interiorCuts = Array.mapWithIndex (\i c -> c { seqNum = i + 1 }) (extractGuillotineCuts sheet.tree)
     allCuts = Array.mapWithIndex (\i c -> c { index = i + 1 }) (trimCuts <> interiorCuts)
     offcuts = extractOffcuts settings.minOffcutDim sheet.tree
     grossArea = Int.toNumber sheet.stock.length * Int.toNumber sheet.stock.width
@@ -697,6 +697,7 @@ buildTrimCuts len wid trim =
     []
   else
     [ { index: 0
+      , seqNum: 1
       , orientation: Horizontal
       , position: trim
       , start: 0
@@ -707,6 +708,7 @@ buildTrimCuts len wid trim =
       , isTrim: true
       }
     , { index: 0
+      , seqNum: 2
       , orientation: Horizontal
       , position: wid - trim
       , start: 0
@@ -717,6 +719,7 @@ buildTrimCuts len wid trim =
       , isTrim: true
       }
     , { index: 0
+      , seqNum: 3
       , orientation: Vertical
       , position: trim
       , start: trim
@@ -727,6 +730,7 @@ buildTrimCuts len wid trim =
       , isTrim: true
       }
     , { index: 0
+      , seqNum: 4
       , orientation: Vertical
       , position: len - trim
       , start: trim
@@ -747,6 +751,7 @@ extractGuillotineCuts = case _ of
       step = case s.orientation of
         Horizontal ->
           { index: 0
+          , seqNum: 0
           , orientation: Horizontal
           , position: s.cutPos
           , start: s.bounds.x
@@ -758,6 +763,7 @@ extractGuillotineCuts = case _ of
           }
         Vertical ->
           { index: 0
+          , seqNum: 0
           , orientation: Vertical
           , position: s.cutPos
           , start: s.bounds.y

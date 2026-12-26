@@ -149,7 +149,8 @@ type Offcut =
 
 -- | A single through-cut (guillotine cut) in workshop execution order.
 type CutStep =
-  { index :: Int
+  { index :: Int -- Unique 1-based step ID across trim + interior cuts
+  , seqNum :: Int -- 1..4 for trim edges (top/bottom/left/right), 1..N for actual interior cuts
   , orientation :: CutOrientation
   , position :: Dim -- Offset from sheet origin (Y if Horizontal, X if Vertical)
   , start :: Dim -- Segment start along the cut axis (X if Horizontal, Y if Vertical)

@@ -19,7 +19,8 @@ const I18N = {
     shopSettings: "Workshop settings",
     kerf: "Blade kerf",
     trim: "Edge trim",
-    minOffcut: "Min offcut",
+    minOffcut: "Keep offcuts ≥",
+    minOffcutTip: "Minimum length and width for a leftover piece to be highlighted green as reusable. Does not add any cutting margin.",
     priority: "Goal",
     minWaste: "Min waste",
     simplerCuts: "Fewer cuts",
@@ -73,6 +74,10 @@ const I18N = {
     cutHoriz: "Rip (H)",
     cutVert: "Crosscut (V)",
     cutTrim: "Trim",
+    cutTrimTop: "Trim top",
+    cutTrimBottom: "Trim bottom",
+    cutTrimLeft: "Trim left",
+    cutTrimRight: "Trim right",
     hoverHint: "Click any cut to lock it on the diagram, or use ← / → right below the sheet.",
     stepperIdle: "Step through cuts:",
     stepperCut: "Cut",
@@ -133,7 +138,8 @@ const I18N = {
     shopSettings: "Réglages atelier",
     kerf: "Trait de scie",
     trim: "Délignage",
-    minOffcut: "Chute min.",
+    minOffcut: "Chute réutilisable ≥",
+    minOffcutTip: "Dimension minimale (longueur et largeur) pour qu'un reste soit marqué en vert comme chute à conserver. N'ajoute aucune marge de coupe.",
     priority: "Priorité",
     minWaste: "Moins de chutes",
     simplerCuts: "Moins de coupes",
@@ -187,6 +193,10 @@ const I18N = {
     cutHoriz: "Long. (H)",
     cutVert: "Trans. (V)",
     cutTrim: "Délign.",
+    cutTrimTop: "Délign. haut",
+    cutTrimBottom: "Délign. bas",
+    cutTrimLeft: "Délign. gauche",
+    cutTrimRight: "Délign. droit",
     hoverHint: "Cliquez sur une coupe pour la verrouiller sur le plan, ou utilisez ← / → juste sous le panneau.",
     stepperIdle: "Parcourir les coupes :",
     stepperCut: "Coupe",
@@ -426,8 +436,29 @@ export const mountApp = (api) => () => {
       settings: state.settings,
       stocks: state.stocks,
       parts: state.parts,
-      render: state.render,
+      render: {
+        ...state.render,
+        trimPrefix: state.lang === "fr" ? "D" : "T",
+      },
     };
+  }
+
+  function cutStepBadge(c) {
+    if (c.isTrim) {
+      return `${state.lang === "fr" ? "D" : "T"}${c.seqNum}`;
+    }
+    return `#${c.seqNum}`;
+  }
+
+  function cutKindLabel(c) {
+    if (c.isTrim) {
+      if (c.seqNum === 1) return t("cutTrimTop");
+      if (c.seqNum === 2) return t("cutTrimBottom");
+      if (c.seqNum === 3) return t("cutTrimLeft");
+      if (c.seqNum === 4) return t("cutTrimRight");
+      return t("cutTrim");
+    }
+    return c.orientation === "horizontal" ? t("cutHoriz") : t("cutVert");
   }
 
   function recomputeAndRenderOutput() {
@@ -653,9 +684,9 @@ export const mountApp = (api) => () => {
             <span>${esc(t("trim"))} (${unitSuffix})</span>
             <input class="in-dim" type="text" id="set-trim" value="${esc(fBare(state.settings.trim))}" />
           </label>
-          <label>
+          <label title="${esc(t("minOffcutTip"))}">
             <span>${esc(t("minOffcut"))} (${unitSuffix})</span>
-            <input class="in-dim" type="text" id="set-min-offcut" value="${esc(fBare(state.settings.minOffcutDim))}" />
+            <input class="in-dim" type="text" id="set-min-offcut" value="${esc(fBare(state.settings.minOffcutDim))}" title="${esc(t("minOffcutTip"))}" />
           </label>
           <label>
             <span>${esc(t("priority"))}</span>
@@ -972,9 +1003,9 @@ export const mountApp = (api) => () => {
                 .map(
                   (c) => `
                 <tr class="cut-step-row ${c.isTrim ? "cut-step-trim" : ""} ${selCutIdx === c.index ? "is-selected" : ""}" data-sheet-idx="${sh.sheetIndex}" data-cut-idx="${c.index}">
-                  <td class="mono">${c.index}</td>
+                  <td class="mono">${esc(cutStepBadge(c))}</td>
                   <td><span class="cut-pill ${c.isTrim ? "pill-trim" : c.orientation === "horizontal" ? "pill-h" : "pill-v"}">${esc(
-                    c.isTrim ? t("cutTrim") : c.orientation === "horizontal" ? t("cutHoriz") : t("cutVert")
+                    cutKindLabel(c)
                   )}</span></td>
                   <td class="mono bold">${esc(c.fenceText)}</td>
                   <td class="mono">${esc(c.spanText)}</td>
@@ -984,14 +1015,15 @@ export const mountApp = (api) => () => {
                 )
                 .join("");
 
+              const realCutCount = sh.cuts.filter((c) => !c.isTrim).length;
               const stepperStatusHtml = selCutObj
-                ? `<span class="stepper-badge">#${selCutObj.index} / ${sh.cutCount}</span>
+                ? `<span class="stepper-badge">${esc(cutStepBadge(selCutObj))}${selCutObj.isTrim ? "" : ` / ${realCutCount}`}</span>
                    <span class="cut-pill ${selCutObj.isTrim ? "pill-trim" : selCutObj.orientation === "horizontal" ? "pill-h" : "pill-v"}">${esc(
-                     selCutObj.isTrim ? t("cutTrim") : selCutObj.orientation === "horizontal" ? t("cutHoriz") : t("cutVert")
+                     cutKindLabel(selCutObj)
                    )}</span>
                    <span class="stepper-measure">${esc(t("stepperFence"))} : <strong class="mono">${esc(selCutObj.fenceText)}</strong></span>
                    <span class="mono muted small">(${esc(selCutObj.spanText)})</span>`
-                : `<span class="muted small">${esc(t("stepperIdle"))} 0 / ${sh.cutCount}</span>`;
+                : `<span class="muted small">${esc(t("stepperIdle"))} ${realCutCount} ${esc(t("cutsCount"))}</span>`;
 
               const partsSummary = sh.parts
                 .map(

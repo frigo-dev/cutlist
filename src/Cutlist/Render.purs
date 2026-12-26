@@ -35,6 +35,7 @@ type RenderOptions =
   , showBanding :: Boolean
   , showGrain :: Boolean
   , highlightCutIndex :: Int -- 0 = none, > 0 = highlight specific cut step
+  , trimPrefix :: String -- "T" (EN) or "D" (FR) for trim edge badges
   }
 
 defaultRenderOptions :: UnitSystem -> RenderOptions
@@ -45,6 +46,7 @@ defaultRenderOptions unit =
   , showBanding: true
   , showGrain: true
   , highlightCutIndex: 0
+  , trimPrefix: "T"
   }
 
 -- | Warm architectural palette (fill + stroke + ink) for distinct parts.
@@ -327,12 +329,13 @@ renderCut opts sx sy sw sh cut =
           <> "\" fill=\"#DC2626\" fill-opacity=\"0.08\" stroke=\"#DC2626\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" />"
       else
         ""
+    badgeText = if cut.isTrim then opts.trimPrefix <> show cut.seqNum else show cut.seqNum
     badge =
       if isHi then
-        "<circle cx=\"" <> num midX <> "\" cy=\"" <> num midY <> "\" r=\"10\" fill=\"#DC2626\" />"
+        "<circle cx=\"" <> num midX <> "\" cy=\"" <> num midY <> "\" r=\"11\" fill=\"#DC2626\" />"
           <> "<text x=\"" <> num midX <> "\" y=\"" <> num (midY + 3.5)
-          <> "\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" font-family=\"system-ui, sans-serif\" fill=\"#FFFFFF\">"
-          <> show cut.index <> "</text>"
+          <> "\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"system-ui, sans-serif\" fill=\"#FFFFFF\">"
+          <> escapeXml badgeText <> "</text>"
       else
         ""
   in

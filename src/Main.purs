@@ -74,6 +74,7 @@ type JsRenderFlags =
   , showOffcuts :: Boolean
   , showBanding :: Boolean
   , showGrain :: Boolean
+  , trimPrefix :: String
   }
 
 type JsPreset =
@@ -98,6 +99,7 @@ type JsSolveInput =
 
 type JsCutStep =
   { index :: Int
+  , seqNum :: Int
   , orientation :: String
   , position :: Int
   , positionText :: String
@@ -282,6 +284,7 @@ toJsSheet unit flags hiCut sheet =
         , showBanding = flags.showBanding
         , showGrain = flags.showGrain
         , highlightCutIndex = hiCut
+        , trimPrefix = flags.trimPrefix
         }
     jsOffcuts = map (toJsOffcut unit) sheet.offcuts
   in
@@ -332,6 +335,7 @@ toJsPlaced unit p =
 toJsCut :: UnitSystem -> CutStep -> JsCutStep
 toJsCut unit c =
   { index: c.index
+  , seqNum: c.seqNum
   , orientation: case c.orientation of
       Horizontal -> "horizontal"
       Vertical -> "vertical"
@@ -388,6 +392,7 @@ renderSheetHighlightJs inp sheetIdx hiCut =
         , showBanding = inp.render.showBanding
         , showGrain = inp.render.showGrain
         , highlightCutIndex = hiCut
+        , trimPrefix = inp.render.trimPrefix
         }
   in
     case Array.find (\s -> s.sheetIndex == sheetIdx) plan.sheets of

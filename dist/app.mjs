@@ -8987,6 +8987,27 @@ const $m$Cutlist_Format = (() => {
       return acc;
     }
   };
+  const parsePrimary = (toks) => {
+    const $0 = $m$Data_$$Array.unconsImpl((_unused0) => $m$Data_Maybe.Nothing, (x) => (xs) => ({ _1: { head: x, tail: xs } }), toks);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      if ($0._1.head.tag === 0 /* TokNum */) {
+        return { _1: { _1: $0._1.head._1, _2: $0._1.tail } };
+      }
+      if ($0._1.head.tag === 5 /* TokLParen */) {
+        const $1 = parseAddSub($0._1.tail);
+        if ($1 !== $m$Data_Maybe.Nothing) {
+          const $2 = $m$Data_$$Array.unconsImpl((_unused0) => $m$Data_Maybe.Nothing, (x) => (xs) => ({ _1: { head: x, tail: xs } }), $1._1._2);
+          if ($2 !== $m$Data_Maybe.Nothing && $2._1.head.tag === 6 /* TokRParen */) {
+            return { _1: { _1: $1._1._1, _2: $2._1.tail } };
+          }
+          return $m$Data_Maybe.Nothing;
+        }
+        return $m$Data_Maybe.Nothing;
+      }
+      return $m$Data_Maybe.Nothing;
+    }
+    return $m$Data_Maybe.Nothing;
+  };
   const parseUnary = (toks) => {
     const $0 = $m$Data_$$Array.unconsImpl((_unused0) => $m$Data_Maybe.Nothing, (x) => (xs) => ({ _1: { head: x, tail: xs } }), toks);
     if ($0 !== $m$Data_Maybe.Nothing) {
@@ -9076,27 +9097,6 @@ const $m$Cutlist_Format = (() => {
     const $0 = parseMulDiv(toks);
     if ($0 !== $m$Data_Maybe.Nothing) {
       return loopAddSub($0._1._1, $0._1._2);
-    }
-    return $m$Data_Maybe.Nothing;
-  };
-  const parsePrimary = (toks) => {
-    const $0 = $m$Data_$$Array.unconsImpl((_unused0) => $m$Data_Maybe.Nothing, (x) => (xs) => ({ _1: { head: x, tail: xs } }), toks);
-    if ($0 !== $m$Data_Maybe.Nothing) {
-      if ($0._1.head.tag === 0 /* TokNum */) {
-        return { _1: { _1: $0._1.head._1, _2: $0._1.tail } };
-      }
-      if ($0._1.head.tag === 5 /* TokLParen */) {
-        const $1 = parseAddSub($0._1.tail);
-        if ($1 !== $m$Data_Maybe.Nothing) {
-          const $2 = $m$Data_$$Array.unconsImpl((_unused0) => $m$Data_Maybe.Nothing, (x) => (xs) => ({ _1: { head: x, tail: xs } }), $1._1._2);
-          if ($2 !== $m$Data_Maybe.Nothing && $2._1.head.tag === 6 /* TokRParen */) {
-            return { _1: { _1: $1._1._1, _2: $2._1.tail } };
-          }
-          return $m$Data_Maybe.Nothing;
-        }
-        return $m$Data_Maybe.Nothing;
-      }
-      return $m$Data_Maybe.Nothing;
     }
     return $m$Data_Maybe.Nothing;
   };
@@ -9261,7 +9261,7 @@ const $m$Cutlist_Format = (() => {
   const formatPercent = (pct) => formatFixed1(pct) + "%";
   const formatMoney = (amt) => formatFixed2(amt);
   const escapeXml = (s) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;").replaceAll("'", "&#39;");
-  return { TokNum: TokNum, TokPlus: TokPlus, TokMinus: TokMinus, TokStar: TokStar, TokSlash: TokSlash, TokLParen: TokLParen, TokRParen: TokRParen, gcdInt: gcdInt, reduceFraction: reduceFraction, formatDimBare: formatDimBare, formatDim: formatDim, mergeMixedFractions: mergeMixedFractions, parseUnary: parseUnary, parseMulDiv: parseMulDiv, parseAddSub: parseAddSub, parsePrimary: parsePrimary, isNumChar: isNumChar, tokenizeExpr: tokenizeExpr, evalMathExpr: evalMathExpr, parseDim: parseDim, formatFixed2: formatFixed2, formatArea: formatArea, formatLinear: formatLinear, formatFixed1: formatFixed1, formatPercent: formatPercent, formatMoney: formatMoney, escapeXml: escapeXml, gcdInt$u: gcdInt$u, reduceFraction$u: reduceFraction$u, formatDimBare$u: formatDimBare$u, formatDim$u: formatDim$u, tokenizeExpr$u: tokenizeExpr$u, evalMathExpr$u: evalMathExpr$u, parseDim$u: parseDim$u, formatArea$u: formatArea$u, formatLinear$u: formatLinear$u };
+  return { TokNum: TokNum, TokPlus: TokPlus, TokMinus: TokMinus, TokStar: TokStar, TokSlash: TokSlash, TokLParen: TokLParen, TokRParen: TokRParen, gcdInt: gcdInt, reduceFraction: reduceFraction, formatDimBare: formatDimBare, formatDim: formatDim, mergeMixedFractions: mergeMixedFractions, parsePrimary: parsePrimary, parseUnary: parseUnary, parseMulDiv: parseMulDiv, parseAddSub: parseAddSub, isNumChar: isNumChar, tokenizeExpr: tokenizeExpr, evalMathExpr: evalMathExpr, parseDim: parseDim, formatFixed2: formatFixed2, formatArea: formatArea, formatLinear: formatLinear, formatFixed1: formatFixed1, formatPercent: formatPercent, formatMoney: formatMoney, escapeXml: escapeXml, gcdInt$u: gcdInt$u, reduceFraction$u: reduceFraction$u, formatDimBare$u: formatDimBare$u, formatDim$u: formatDim$u, tokenizeExpr$u: tokenizeExpr$u, evalMathExpr$u: evalMathExpr$u, parseDim$u: parseDim$u, formatArea$u: formatArea$u, formatLinear$u: formatLinear$u };
 })();
 
 const $m$Cutlist_Export = (() => {
@@ -9622,7 +9622,7 @@ const $m$Cutlist_Presets = (() => {
 })();
 
 const $m$Cutlist_Render = (() => {
-  const defaultRenderOptions = (unit) => ({ unit, showCuts: true, showOffcuts: true, showBanding: true, showGrain: true, highlightCutIndex: 0 });
+  const defaultRenderOptions = (unit) => ({ unit, showCuts: true, showOffcuts: true, showBanding: true, showGrain: true, highlightCutIndex: 0, trimPrefix: "T" });
   const palette = [{ fill: "#DCE8F5", stroke: "#3A6EA5", text: "#153252" }, { fill: "#F6E2C8", stroke: "#B56E27", text: "#54300B" }, { fill: "#D9EFE2", stroke: "#2E7D54", text: "#13422A" }, { fill: "#F3DCEF", stroke: "#9A4A8A", text: "#4C1D43" }, { fill: "#FBF0C4", stroke: "#AD861A", text: "#523D06" }, { fill: "#D9F0F0", stroke: "#267B82", text: "#103D40" }, { fill: "#FADBD6", stroke: "#B84A39", text: "#571E15" }, { fill: "#E5E0F7", stroke: "#6252A8", text: "#2B2252" }, { fill: "#E7EED5", stroke: "#638028", text: "#2E3D10" }, { fill: "#EBDCD2", stroke: "#8C5D42", text: "#422717" }];
   const swatchForPart = (partId) => {
     const $arr = partId.split("");
@@ -10000,6 +10000,7 @@ const $m$Cutlist_Render = (() => {
           })();
           const midX = (lineCoords.x1 + lineCoords.x2) / 2.0;
           const midY = (lineCoords.y1 + lineCoords.y2) / 2.0;
+          const badgeText = cut.isTrim ? opts.trimPrefix + ("" + cut.seqNum) : "" + cut.seqNum;
           return (() => {
             if (isHi) {
               return "<g class=\"cut-line cut-highlighted\" data-cut-index=\"";
@@ -10045,7 +10046,7 @@ const $m$Cutlist_Render = (() => {
             $runtime.fail();
           })() + "\" stroke-dasharray=\"6 3\" />" + (() => {
             if (isHi) {
-              return "<circle cx=\"" + num(midX) + "\" cy=\"" + num(midY) + "\" r=\"10\" fill=\"#DC2626\" /><text x=\"" + num(midX) + "\" y=\"" + num(midY + 3.5) + "\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" font-family=\"system-ui, sans-serif\" fill=\"#FFFFFF\">" + ("" + cut.index) + "</text>";
+              return "<circle cx=\"" + num(midX) + "\" cy=\"" + num(midY) + "\" r=\"11\" fill=\"#DC2626\" /><text x=\"" + num(midX) + "\" y=\"" + num(midY + 3.5) + "\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"system-ui, sans-serif\" fill=\"#FFFFFF\">" + $m$Cutlist_Format.escapeXml(badgeText) + "</text>";
             }
             if (!isHi) {
               return "";
@@ -12738,7 +12739,7 @@ const $m$Cutlist_Solver = (() => {
     if (trim <= 0) {
       return [];
     }
-    return [{ index: 0, orientation: $m$Cutlist_Types.Horizontal, position: trim, start: 0, end: len, span: len, region: { x: 0, y: 0, w: len, h: wid }, measureFromEdge: trim, isTrim: true }, { index: 0, orientation: $m$Cutlist_Types.Horizontal, position: wid - trim | 0, start: 0, end: len, span: len, region: { x: 0, y: trim, w: len, h: wid - trim | 0 }, measureFromEdge: wid - Math.imul(2, trim) | 0, isTrim: true }, { index: 0, orientation: $m$Cutlist_Types.Vertical, position: trim, start: trim, end: wid - trim | 0, span: wid - Math.imul(2, trim) | 0, region: { x: 0, y: trim, w: len, h: wid - Math.imul(2, trim) | 0 }, measureFromEdge: trim, isTrim: true }, { index: 0, orientation: $m$Cutlist_Types.Vertical, position: len - trim | 0, start: trim, end: wid - trim | 0, span: wid - Math.imul(2, trim) | 0, region: { x: trim, y: trim, w: len - trim | 0, h: wid - Math.imul(2, trim) | 0 }, measureFromEdge: len - Math.imul(2, trim) | 0, isTrim: true }];
+    return [{ index: 0, seqNum: 1, orientation: $m$Cutlist_Types.Horizontal, position: trim, start: 0, end: len, span: len, region: { x: 0, y: 0, w: len, h: wid }, measureFromEdge: trim, isTrim: true }, { index: 0, seqNum: 2, orientation: $m$Cutlist_Types.Horizontal, position: wid - trim | 0, start: 0, end: len, span: len, region: { x: 0, y: trim, w: len, h: wid - trim | 0 }, measureFromEdge: wid - Math.imul(2, trim) | 0, isTrim: true }, { index: 0, seqNum: 3, orientation: $m$Cutlist_Types.Vertical, position: trim, start: trim, end: wid - trim | 0, span: wid - Math.imul(2, trim) | 0, region: { x: 0, y: trim, w: len, h: wid - Math.imul(2, trim) | 0 }, measureFromEdge: trim, isTrim: true }, { index: 0, seqNum: 4, orientation: $m$Cutlist_Types.Vertical, position: len - trim | 0, start: trim, end: wid - trim | 0, span: wid - Math.imul(2, trim) | 0, region: { x: trim, y: trim, w: len - trim | 0, h: wid - Math.imul(2, trim) | 0 }, measureFromEdge: len - Math.imul(2, trim) | 0, isTrim: true }];
   };
   const buildTrimCuts = ($a0) => ($a1) => ($a2) => buildTrimCuts$u($a0, $a1, $a2);
   const extractGuillotineCuts = ($case_arg_0) => {
@@ -12751,10 +12752,10 @@ const $m$Cutlist_Solver = (() => {
     if ($case_arg_0.tag === 2 /* SplitNode */) {
       return [(() => {
         if ($case_arg_0._1.orientation === 0 /* Horizontal */) {
-          return { index: 0, orientation: $m$Cutlist_Types.Horizontal, position: $case_arg_0._1.cutPos, start: $case_arg_0._1.bounds.x, end: $case_arg_0._1.bounds.x + $case_arg_0._1.bounds.w | 0, span: $case_arg_0._1.bounds.w, region: $case_arg_0._1.bounds, measureFromEdge: $case_arg_0._1.cutPos - $case_arg_0._1.bounds.y | 0, isTrim: false };
+          return { index: 0, seqNum: 0, orientation: $m$Cutlist_Types.Horizontal, position: $case_arg_0._1.cutPos, start: $case_arg_0._1.bounds.x, end: $case_arg_0._1.bounds.x + $case_arg_0._1.bounds.w | 0, span: $case_arg_0._1.bounds.w, region: $case_arg_0._1.bounds, measureFromEdge: $case_arg_0._1.cutPos - $case_arg_0._1.bounds.y | 0, isTrim: false };
         }
         if ($case_arg_0._1.orientation === 1 /* Vertical */) {
-          return { index: 0, orientation: $m$Cutlist_Types.Vertical, position: $case_arg_0._1.cutPos, start: $case_arg_0._1.bounds.y, end: $case_arg_0._1.bounds.y + $case_arg_0._1.bounds.h | 0, span: $case_arg_0._1.bounds.h, region: $case_arg_0._1.bounds, measureFromEdge: $case_arg_0._1.cutPos - $case_arg_0._1.bounds.x | 0, isTrim: false };
+          return { index: 0, seqNum: 0, orientation: $m$Cutlist_Types.Vertical, position: $case_arg_0._1.cutPos, start: $case_arg_0._1.bounds.y, end: $case_arg_0._1.bounds.y + $case_arg_0._1.bounds.h | 0, span: $case_arg_0._1.bounds.h, region: $case_arg_0._1.bounds, measureFromEdge: $case_arg_0._1.cutPos - $case_arg_0._1.bounds.x | 0, isTrim: false };
         }
         $runtime.fail();
       })()].concat(extractGuillotineCuts($case_arg_0._1.first)).concat(extractGuillotineCuts($case_arg_0._1.second));
@@ -12778,13 +12779,23 @@ const $m$Cutlist_Solver = (() => {
   };
   const extractOffcuts = ($a0) => ($a1) => extractOffcuts$u($a0, $a1);
   const finalizeSheet$u = (settings, idx, sheet) => {
-    const $arr$i0 = buildTrimCuts$u(sheet.stock.length, sheet.stock.width, sheet.trim).concat(extractGuillotineCuts(sheet.tree));
+    const $arr$i0 = buildTrimCuts$u(sheet.stock.length, sheet.stock.width, sheet.trim).concat((() => {
+      const $arr = extractGuillotineCuts(sheet.tree);
+      const $len = $arr.length;
+      const $res1 = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const i$1 = $i;
+        const c = $arr[$i];
+        $res1[$i] = { end: c.end, index: c.index, isTrim: c.isTrim, measureFromEdge: c.measureFromEdge, orientation: c.orientation, position: c.position, region: c.region, seqNum: i$1 + 1 | 0, span: c.span, start: c.start };
+      }
+      return $res1;
+    })());
     const $len$i0 = $arr$i0.length;
     const $res = new Array($len$i0);
     for (let $i = 0; $i < $len$i0; $i = $i + 1) {
       const i$1 = $i;
       const c = $arr$i0[$i];
-      $res[$i] = { end: c.end, index: i$1 + 1 | 0, isTrim: c.isTrim, measureFromEdge: c.measureFromEdge, orientation: c.orientation, position: c.position, region: c.region, span: c.span, start: c.start };
+      $res[$i] = { end: c.end, index: i$1 + 1 | 0, isTrim: c.isTrim, measureFromEdge: c.measureFromEdge, orientation: c.orientation, position: c.position, region: c.region, seqNum: c.seqNum, span: c.span, start: c.start };
     }
     const allCuts = $res;
     const grossArea = sheet.stock.length * sheet.stock.width;
@@ -13380,7 +13391,8 @@ const $m$Main = (() => {
         shopSettings: "Workshop settings",
         kerf: "Blade kerf",
         trim: "Edge trim",
-        minOffcut: "Min offcut",
+        minOffcut: "Keep offcuts ≥",
+        minOffcutTip: "Minimum length and width for a leftover piece to be highlighted green as reusable. Does not add any cutting margin.",
         priority: "Goal",
         minWaste: "Min waste",
         simplerCuts: "Fewer cuts",
@@ -13434,6 +13446,10 @@ const $m$Main = (() => {
         cutHoriz: "Rip (H)",
         cutVert: "Crosscut (V)",
         cutTrim: "Trim",
+        cutTrimTop: "Trim top",
+        cutTrimBottom: "Trim bottom",
+        cutTrimLeft: "Trim left",
+        cutTrimRight: "Trim right",
         hoverHint: "Click any cut to lock it on the diagram, or use ← / → right below the sheet.",
         stepperIdle: "Step through cuts:",
         stepperCut: "Cut",
@@ -13494,7 +13510,8 @@ const $m$Main = (() => {
         shopSettings: "Réglages atelier",
         kerf: "Trait de scie",
         trim: "Délignage",
-        minOffcut: "Chute min.",
+        minOffcut: "Chute réutilisable ≥",
+        minOffcutTip: "Dimension minimale (longueur et largeur) pour qu'un reste soit marqué en vert comme chute à conserver. N'ajoute aucune marge de coupe.",
         priority: "Priorité",
         minWaste: "Moins de chutes",
         simplerCuts: "Moins de coupes",
@@ -13548,6 +13565,10 @@ const $m$Main = (() => {
         cutHoriz: "Long. (H)",
         cutVert: "Trans. (V)",
         cutTrim: "Délign.",
+        cutTrimTop: "Délign. haut",
+        cutTrimBottom: "Délign. bas",
+        cutTrimLeft: "Délign. gauche",
+        cutTrimRight: "Délign. droit",
         hoverHint: "Cliquez sur une coupe pour la verrouiller sur le plan, ou utilisez ← / → juste sous le panneau.",
         stepperIdle: "Parcourir les coupes :",
         stepperCut: "Coupe",
@@ -13787,8 +13808,29 @@ const $m$Main = (() => {
           settings: state.settings,
           stocks: state.stocks,
           parts: state.parts,
-          render: state.render,
+          render: {
+            ...state.render,
+            trimPrefix: state.lang === "fr" ? "D" : "T",
+          },
         };
+      }
+
+      function cutStepBadge(c) {
+        if (c.isTrim) {
+          return `${state.lang === "fr" ? "D" : "T"}${c.seqNum}`;
+        }
+        return `#${c.seqNum}`;
+      }
+
+      function cutKindLabel(c) {
+        if (c.isTrim) {
+          if (c.seqNum === 1) return t("cutTrimTop");
+          if (c.seqNum === 2) return t("cutTrimBottom");
+          if (c.seqNum === 3) return t("cutTrimLeft");
+          if (c.seqNum === 4) return t("cutTrimRight");
+          return t("cutTrim");
+        }
+        return c.orientation === "horizontal" ? t("cutHoriz") : t("cutVert");
       }
 
       function recomputeAndRenderOutput() {
@@ -14014,9 +14056,9 @@ const $m$Main = (() => {
                 <span>${esc(t("trim"))} (${unitSuffix})</span>
                 <input class="in-dim" type="text" id="set-trim" value="${esc(fBare(state.settings.trim))}" />
               </label>
-              <label>
+              <label title="${esc(t("minOffcutTip"))}">
                 <span>${esc(t("minOffcut"))} (${unitSuffix})</span>
-                <input class="in-dim" type="text" id="set-min-offcut" value="${esc(fBare(state.settings.minOffcutDim))}" />
+                <input class="in-dim" type="text" id="set-min-offcut" value="${esc(fBare(state.settings.minOffcutDim))}" title="${esc(t("minOffcutTip"))}" />
               </label>
               <label>
                 <span>${esc(t("priority"))}</span>
@@ -14333,9 +14375,9 @@ const $m$Main = (() => {
                     .map(
                       (c) => `
                     <tr class="cut-step-row ${c.isTrim ? "cut-step-trim" : ""} ${selCutIdx === c.index ? "is-selected" : ""}" data-sheet-idx="${sh.sheetIndex}" data-cut-idx="${c.index}">
-                      <td class="mono">${c.index}</td>
+                      <td class="mono">${esc(cutStepBadge(c))}</td>
                       <td><span class="cut-pill ${c.isTrim ? "pill-trim" : c.orientation === "horizontal" ? "pill-h" : "pill-v"}">${esc(
-                        c.isTrim ? t("cutTrim") : c.orientation === "horizontal" ? t("cutHoriz") : t("cutVert")
+                        cutKindLabel(c)
                       )}</span></td>
                       <td class="mono bold">${esc(c.fenceText)}</td>
                       <td class="mono">${esc(c.spanText)}</td>
@@ -14345,14 +14387,15 @@ const $m$Main = (() => {
                     )
                     .join("");
 
+                  const realCutCount = sh.cuts.filter((c) => !c.isTrim).length;
                   const stepperStatusHtml = selCutObj
-                    ? `<span class="stepper-badge">#${selCutObj.index} / ${sh.cutCount}</span>
+                    ? `<span class="stepper-badge">${esc(cutStepBadge(selCutObj))}${selCutObj.isTrim ? "" : ` / ${realCutCount}`}</span>
                        <span class="cut-pill ${selCutObj.isTrim ? "pill-trim" : selCutObj.orientation === "horizontal" ? "pill-h" : "pill-v"}">${esc(
-                         selCutObj.isTrim ? t("cutTrim") : selCutObj.orientation === "horizontal" ? t("cutHoriz") : t("cutVert")
+                         cutKindLabel(selCutObj)
                        )}</span>
                        <span class="stepper-measure">${esc(t("stepperFence"))} : <strong class="mono">${esc(selCutObj.fenceText)}</strong></span>
                        <span class="mono muted small">(${esc(selCutObj.spanText)})</span>`
-                    : `<span class="muted small">${esc(t("stepperIdle"))} 0 / ${sh.cutCount}</span>`;
+                    : `<span class="muted small">${esc(t("stepperIdle"))} ${realCutCount} ${esc(t("cutsCount"))}</span>`;
 
                   const partsSummary = sh.parts
                     .map(
@@ -14785,7 +14828,7 @@ const $m$Main = (() => {
     }
     return $res;
   })() });
-  const toJsCut$u = (unit, c) => ({ index: c.index, orientation: (() => {
+  const toJsCut$u = (unit, c) => ({ index: c.index, seqNum: c.seqNum, orientation: (() => {
     if (c.orientation === 0 /* Horizontal */) {
       return "horizontal";
     }
@@ -14808,7 +14851,7 @@ const $m$Main = (() => {
       $res$i0[$i] = $mf$i0($arr$i0[$i]);
     }
     const jsOffcuts = $res$i0;
-    return { sheetIndex: sheet.sheetIndex, stockId: sheet.stockId, stockLabel: sheet.stockLabel, length: sheet.length, width: sheet.width, dimText: $m$Cutlist_Format.formatDimBare$u(unit, sheet.length) + " × " + $m$Cutlist_Format.formatDim$u(unit, sheet.width), trim: sheet.trim, cost: sheet.cost, hasGrain: sheet.hasGrain, isOffcut: sheet.isOffcut, efficiencyPct: sheet.efficiencyPct, efficiencyText: $m$Cutlist_Format.formatFixed1(sheet.efficiencyPct) + "%", cutLengthText: $m$Cutlist_Format.formatLinear$u(unit, sheet.cutLength / 10.0), partCount: sheet.parts.length, cutCount: sheet.cuts.length, svg: $m$Cutlist_Render.renderSheetSvg$u({ highlightCutIndex: hiCut, showBanding: flags.showBanding, showCuts: flags.showCuts, showGrain: flags.showGrain, showOffcuts: flags.showOffcuts, unit }, sheet), dxf: $m$Cutlist_Export.exportSheetDxf$u(unit, sheet), parts: (() => {
+    return { sheetIndex: sheet.sheetIndex, stockId: sheet.stockId, stockLabel: sheet.stockLabel, length: sheet.length, width: sheet.width, dimText: $m$Cutlist_Format.formatDimBare$u(unit, sheet.length) + " × " + $m$Cutlist_Format.formatDim$u(unit, sheet.width), trim: sheet.trim, cost: sheet.cost, hasGrain: sheet.hasGrain, isOffcut: sheet.isOffcut, efficiencyPct: sheet.efficiencyPct, efficiencyText: $m$Cutlist_Format.formatFixed1(sheet.efficiencyPct) + "%", cutLengthText: $m$Cutlist_Format.formatLinear$u(unit, sheet.cutLength / 10.0), partCount: sheet.parts.length, cutCount: sheet.cuts.length, svg: $m$Cutlist_Render.renderSheetSvg$u({ highlightCutIndex: hiCut, showBanding: flags.showBanding, showCuts: flags.showCuts, showGrain: flags.showGrain, showOffcuts: flags.showOffcuts, trimPrefix: flags.trimPrefix, unit }, sheet), dxf: $m$Cutlist_Export.exportSheetDxf$u(unit, sheet), parts: (() => {
       const $mf = toJsPlaced(unit);
       const $arr = sheet.parts;
       const $len = $arr.length;
@@ -14892,7 +14935,7 @@ const $m$Main = (() => {
     })()).sheets;
     const $2 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (s) => s.sheetIndex === sheetIdx, $1);
     if ($2 !== $m$Data_Maybe.Nothing) {
-      return $m$Cutlist_Render.renderSheetSvg$u({ highlightCutIndex: hiCut, showBanding: inp.render.showBanding, showCuts: inp.render.showCuts, showGrain: inp.render.showGrain, showOffcuts: inp.render.showOffcuts, unit: $0 }, $1[$2._1]);
+      return $m$Cutlist_Render.renderSheetSvg$u({ highlightCutIndex: hiCut, showBanding: inp.render.showBanding, showCuts: inp.render.showCuts, showGrain: inp.render.showGrain, showOffcuts: inp.render.showOffcuts, trimPrefix: inp.render.trimPrefix, unit: $0 }, $1[$2._1]);
     }
     return "";
   };
