@@ -23,16 +23,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - platform: windows-latest
-            args: ""
-          - platform: ubuntu-22.04
-            args: ""
-          - platform: macos-latest
-            args: ""
+        platform: ${{ github.event_name == 'workflow_dispatch' && inputs.macos_only && fromJSON('["macos-latest"]') || fromJSON('["windows-latest","ubuntu-22.04","macos-latest"]') }}
 
     runs-on: ${{ matrix.platform }}
-    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.macos_only || matrix.platform == 'macos-latest' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -86,7 +79,6 @@ jobs:
             > - **macOS** (Apple Silicon / Gatekeeper) : glissez `CutList.app` dans `/Applications`, puis lancez une seule fois dans le Terminal : `xattr -cr /Applications/CutList.app` (Apple bloque désormais le clic droit « Ouvrir » sur les apps non notarisées).
           releaseDraft: true
           prerelease: false
-          args: ${{ matrix.args }}
 
       - name: Verify macOS bundle signature
         if: matrix.platform == 'macos-latest'
