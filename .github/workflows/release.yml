@@ -7,9 +7,14 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag name (e.g. v1.3.0-beta.1)"
+        description: "Release tag name (e.g. v1.3.0)"
         required: false
         default: "v1.3.0"
+      macos_only:
+        description: "Build only macOS DMG (fast hotfix)"
+        type: boolean
+        required: false
+        default: false
 
 jobs:
   publish-tauri:
@@ -27,6 +32,7 @@ jobs:
             args: ""
 
     runs-on: ${{ matrix.platform }}
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.macos_only || matrix.platform == 'macos-latest' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -75,7 +81,16 @@ jobs:
             - **Linux** : `.AppImage` (lancement direct sans installation) ou `.deb` (Ubuntu / Debian / Mint)
             - **macOS** : `.dmg`
 
-            > Note bêta : ces binaires ne sont pas encore signés numériquement (Windows SmartScreen : cliquez sur *Informations complémentaires -> Exécuter quand même* ; macOS : clic droit -> *Ouvrir*).
+            > Note bêta : ces binaires ne sont pas encore signés par un certificat payant.
+            > - **Windows** (SmartScreen) : cliquez sur *Informations complémentaires -> Exécuter quand même*.
+            > - **macOS** (Apple Silicon / Gatekeeper) : glissez `CutList.app` dans `/Applications`, puis lancez une seule fois dans le Terminal : `xattr -cr /Applications/CutList.app` (Apple bloque désormais le clic droit « Ouvrir » sur les apps non notarisées).
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}
+
+      - name: Verify macOS bundle signature
+        if: matrix.platform == 'macos-latest'
+        run: |
+          APP_PATH="src-tauri/target/release/bundle/macos/CutList.app"
+          test -d "$APP_PATH"
+          codesign --verify --deep --strict --verbose=2 "$APP_PATH"
