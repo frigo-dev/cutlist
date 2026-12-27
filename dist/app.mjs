@@ -16183,640 +16183,198 @@ const $m$Cutlist_Engine = (() => {
   return { parseUnit: parseUnit, showUnit: showUnit, toStockSheet: toStockSheet, fromStockSheet: fromStockSheet, toPartSpec: toPartSpec, fromPartSpec: fromPartSpec, toSettings: toSettings, fromPreset: fromPreset, fromPreset1D: fromPreset1D, toJsOffcut: toJsOffcut, toJsPlaced: toJsPlaced, toJsSheet: toJsSheet, computePlanJs: computePlanJs, toJsCut1D: toJsCut1D, toJsPlaced1D: toJsPlaced1D, toJsBar1D: toJsBar1D, computePlan1DJs: computePlan1DJs, exportPdf2DJs: exportPdf2DJs, exportPdf1DJs: exportPdf1DJs, applyCutToStock2D: applyCutToStock2D, applyCutToStock1D: applyCutToStock1D, toJsOffcut$u: toJsOffcut$u, toJsPlaced$u: toJsPlaced$u, toJsSheet$u: toJsSheet$u, toJsCut1D$u: toJsCut1D$u, toJsPlaced1D$u: toJsPlaced1D$u, toJsBar1D$u: toJsBar1D$u, exportPdf2DJs$u: exportPdf2DJs$u, exportPdf1DJs$u: exportPdf1DJs$u, applyCutToStock2D$u: applyCutToStock2D$u, applyCutToStock1D$u: applyCutToStock1D$u };
 })();
 
-const $m$Cutlist_App = (() => {
+const $m$Cutlist_UI_Dom = (() => {
   const $foreign = (() => {
-    // Shared browser DOM adapter for CutList (used by both Web `purjs` and Desktop `octopurs` + `purust --lib`).
-    // All 2D guillotine & 1D linear solving, unit math, SVG drafting, Vector PDF 1.4, DXF generation,
-    // CSV parsing, and presets are executed by compiled PureScript.
+    // Minimal generic browser DOM, storage, JSON, and platform-bridge FFI for Cutlist.UI.
+    // All application logic, state, translations, HTML views, and modals live in PureScript.
 
-    const STORAGE_KEY = "frigo.cutlist.v1";
-    const PROJECTS_KEY = "frigo.cutlist.projects.v1";
-    const STOCKS_KEY = "frigo.cutlist.stocks.v1";
-    const SUPPORTER_KEY = "frigo.cutlist.supporter.v1";
-    const KOFI_URL = "https://ko-fi.com/frigodev";
-    const DESKTOP_RELEASES_URL = "https://github.com/frigo-dev/cutlist-releases/releases/latest";
-    const SUPPORTER_CODES = new Set([
-      "FRIGO-MERCI",
-      "FRIGO-THANKS",
-      "ATELIER-MERCI",
-      "MERCI-ATELIER",
-      "CUTLIST-MERCI",
-      "WORKSHOP-THANKS",
-    ]);
+    const hasDocument = () => typeof document !== "undefined";
 
-    const I18N = {
-      en: {
-        subtitle: "100% local 2D panel & 1D linear optimizer",
-        noAccount: "No account · No subscription",
-        desktopBadge: "100% offline · Native Rust engine",
-        mode2d: "2D Panels",
-        mode1d: "1D Linear",
-        presets: "Presets",
-        newProject: "New",
-        projectPlaceholder: "Project name",
-        saveProject: "Save",
-        projectsBtn: "Projects",
-        saveJson: "Export .json",
-        loadJson: "Import .json",
-        exportPdf: "Export PDF",
-        printBtn: "Print",
-        pdfExportedToast: "Vector PDF exported",
-        pdfSavedToast: "Vector PDF saved",
-        pdfExportErrPrefix: "PDF export error:",
-        feedbackBtn: "Feedback",
-        updatesBtn: "Updates",
-        proBtn: "Desktop app",
-        supportBtn: "Support",
-        supportBtnTip: "CutList is free with no ads or subscription. Support the project on Ko-fi.",
-        supportModalTitle: "Support CutList",
-        supportModalIntro:
-          "CutList is 100% free, local, and built independently with no account, no ads, and no subscription. If it saves you time and material in the shop, a one-time tip on Ko-fi (no account needed) helps fund updates and Windows/macOS code-signing certificates.",
-        supportOpenKofi: "Open Ko-fi (ko-fi.com/frigodev)",
-        supportCopyLink: "Copy link",
-        supportOfflineNote: "Working offline in the shop? Copy or note ko-fi.com/frigodev to visit from your phone or another device.",
-        supportAlreadyTitle: "Already supported CutList?",
-        supportAlreadyHint: "Enter the thank-you code from your Ko-fi confirmation message to hide this button:",
-        supportCodePlaceholder: "e.g. FRIGO-THANKS",
-        supportUnlockBtn: "Hide button",
-        supportCodeInvalid: "Code not recognized. You receive it in the Ko-fi thank-you message right after tipping.",
-        supportThankYouToast: "Thank you so much for your support! The support button is now hidden.",
-        proDownloadBtn: "Download Desktop app",
-        updatesModalTitle: "Software updates",
-        updatesModalIntro: "CutList never checks the internet automatically at startup so your workshop stays 100% offline. Click below whenever you want to check for a new version.",
-        updatesInstalledLabel: "Installed version:",
-        updatesCheckBtn: "Check for updates",
-        updatesChecking: "Checking GitHub Releases...",
-        updatesUpToDate: "You are already running the latest version",
-        updatesOffline: "Offline or update server unreachable. You can keep working normally offline.",
-        updatesAvailablePrefix: "New version available:",
-        updatesInstallBtn: "Download & install (restarts app)",
-        updatesInstalling: "Downloading and verifying cryptographic signature...",
-        updatesManualHint: "Manual downloads (all OS):",
-        updatesCopyLink: "Copy link",
-        updatesInstallErrPrefix: "Automatic install could not complete:",
-        shopSettings: "Workshop settings",
-        shopSettings1D: "Linear workshop settings (1D)",
-        kerf: "Blade kerf",
-        trim: "Edge trim",
-        trim1d: "End trim (each end)",
-        minOffcut: "Keep offcuts ≥",
-        minOffcutTip: "Minimum length and width for a leftover piece to be highlighted green as reusable. Does not add any cutting margin.",
-        minOffcut1dTip: "Minimum length for a leftover piece of bar to be kept as reusable. Does not add any cutting margin.",
-        priority: "Goal",
-        minWaste: "Min waste",
-        simplerCuts: "Fewer cuts",
-        stockTitle: "Wood stock (sheets, lumber, offcuts)",
-        stockTitle1D: "Linear stock (bars, battens, offcuts)",
-        addSheet: "+ Sheet / board",
-        addBar1D: "+ Bar / batten",
-        addOffcut: "+ Offcut",
-        stockLibEmpty: "No saved stock yet",
-        stockLibPlaceholder: "Saved stocks",
-        stockLoad: "Load",
-        stockLoadTip: "Replace current project stock with selected saved stock",
-        stockAppendTip: "Add selected saved stock items to current project stock",
-        stockSaveBtn: "Save stock",
-        stockResetBtn: "Clear (0)",
-        stockResetTip: "Reset current project stock to zero (saved stocks stay safe)",
-        stockManageBtn: "Manage",
-        stockModeMismatchWarn: "This saved stock is a 1D linear stock (no width). Switch to 1D Linear mode to load it.",
-        applyCutBtn: "Apply cut to stock",
-        applyCutTitle: "Update stock after cutting",
-        applyCutIntro: "Review how this cut plan affects your current stock before applying:",
-        applyCutNoFinite: "All used stock items are set to unlimited quantity (∞), so no stock rows will be deducted.",
-        applyCutDeductTitle: "Consumed stock (finite quantities)",
-        applyCutRemain: "left",
-        applyCutExhausted: "exhausted",
-        applyCutAddOffcuts: "Add reusable offcuts to stock",
-        applyCutSaveLibLabel: "Also save updated stock to library:",
-        applyCutSaveLibNone: "Current project only (do not overwrite library)",
-        applyCutConfirm: "Apply update",
-        applyCutDoneToast: "Stock updated after cutting",
-        stockSaveModalTitle: "Save wood stock to library",
-        stockSaveNameLabel: "Stock name",
-        stockSavePlaceholder: "e.g. Shop plywood, Planed pine boards, 18mm offcuts",
-        stockSavePlaceholder1D: "e.g. 45x45 battens 2400mm, Oak moldings",
-        stockSaveUpdate: "Update selected stock",
-        stockSaveAsNew: "Save as new stock",
-        stockSavedToast: "Stock saved to library",
-        stockLoadedToast: "Saved stock loaded into project",
-        stockAppendedToast: "Saved stock items added to project",
-        stockClearedToast: "Project stock reset to zero (saved stocks kept)",
-        stockDeletedToast: "Saved stock deleted",
-        stockRenamedToast: "Saved stock renamed",
-        stockEmptyWarn: "Add at least one stock item before saving a stock.",
-        stockNameReqWarn: "Please enter a name for this stock.",
-        stocksModalTitle: "Saved wood stocks",
-        stocksModalEmpty: "No saved stocks yet. Build your shop inventory (plywood sheets, solid lumber boards, battens, offcuts) and click Save stock to reuse it across projects.",
-        projectsModalTitle: "Saved projects",
-        projectsModalEmpty: "No saved projects yet. Click Save (Ctrl/Cmd+S) to keep the current project on disk and reopen or duplicate it anytime.",
-        projectsSaveAs: "Save as copy...",
-        projectsSaveAsPlaceholder: "New project name",
-        projectsSearchPlaceholder: "Filter projects...",
-        projectsOpen: "Open",
-        projectsDuplicate: "Use as base",
-        projectsRename: "Rename",
-        projectsDelete: "Delete",
-        projectsConfirmDelete: "Confirm?",
-        projectsActiveTag: "Active",
-        projectsSavedToast: "Project saved",
-        projectsOpenedToast: "Project opened",
-        projectsDuplicatedToast: "Opened as a new copy (original untouched)",
-        projectsDeletedToast: "Project deleted",
-        projectsRenamedToast: "Project renamed",
-        projectsDirLabel: "Local folder:",
-        projectsBrowserHint: "Stored locally in this browser. Export .json for portable backups.",
-        partsTitle: "Parts to cut",
-        partsTitle1D: "Linear pieces to cut",
-        addPart: "+ Part",
-        pasteCsv: "Paste CSV",
-        colName: "Label",
-        colLen: "Length",
-        colWid: "Width",
-        colQty: "Qty",
-        colPrice: "Cost",
-        colGrain: "Grain",
-        colFlags: "Options",
-        colBanding: "Banding",
-        grainFreeLabel: "↻ Free",
-        grainLengthLabel: "↔ Grain L",
-        grainWidthLabel: "↕ Grain W",
-        grainFreeTip: "Free grain: part may rotate 90 deg for better yield (click to lock grain)",
-        grainLengthTip: "Grain locked along Length: part Length follows sheet grain (click to switch to Width)",
-        grainWidthTip: "Grain locked along Width: part rotated 90 deg so its Width follows sheet grain (click to unlock)",
-        grainTip: "Sheet or board has wood grain along Length",
-        offcutTip: "Existing workshop offcut (prioritized first)",
-        dupTip: "Duplicate row",
-        delTip: "Delete row",
-        qtyTip: "0 or blank = unlimited stock",
-        mathTip: "Math expressions supported: e.g. 800 - 36 or (1200 - 3*18) / 2",
-        unlimited: "∞",
-        kpiSheets: "Sheets used",
-        kpiBars: "Bars used",
-        kpiEff: "Yield",
-        kpiCost: "Material cost",
-        kpiBanding: "Edge banding",
-        kpiCuts: "Through-cuts",
-        kpiCuts1D: "Crosscuts",
-        kpiOffcuts: "Reusable offcuts",
-        freshLabel: "fresh",
-        offcutLabel: "offcut",
-        viewOverlays: "Display",
-        showCuts: "Cut lines",
-        showOffcuts: "Offcuts",
-        showBanding: "Edge banding",
-        showGrain: "Grain",
-        unplacedTitle: "Some parts could not be placed",
-        emptyState: "Add at least one stock sheet or board and one part to generate a cut plan.",
-        emptyState1D: "Add at least one stock bar and one linear piece to generate a 1D cut plan.",
-        sheetLabel: "Sheet",
-        barLabel: "Bar",
-        downloadDxf: "DXF",
-        addOffcutsBtn: "+ Save offcuts to stock",
-        addOffcut1DBtn: "+ Save offcut to stock",
-        cutSeqTab: "Cut sequence",
-        partsTab: "Parts on sheet",
-        partsTab1D: "Pieces on bar",
-        offcutsTab: "Offcuts",
-        cutColIdx: "#",
-        cutColDir: "Cut",
-        cutColFence: "Fence setting",
-        cutColStop1D: "Stop / Length",
-        cutColPos1D: "Position on bar",
-        cutColSpan: "Length",
-        cutColPanel: "Sub-panel",
-        cutHoriz: "Rip (H)",
-        cutVert: "Crosscut (V)",
-        cutTrim: "Trim",
-        cutTrimTop: "Trim top",
-        cutTrimBottom: "Trim bottom",
-        cutTrimLeft: "Trim left",
-        cutTrimRight: "Trim right",
-        cutTrimStart1D: "End trim (left)",
-        cutTrimEnd1D: "End trim (right)",
-        hoverHint: "Click any cut to lock it on the diagram, or use ← / → right below the sheet.",
-        stepperIdle: "Step through cuts:",
-        stepperCut: "Cut",
-        stepperFence: "Fence",
-        stepperPrev: "Previous cut",
-        stepperNext: "Next cut",
-        stepperClear: "Clear",
-        reusableTag: "Reusable",
-        scrapTag: "Scrap",
-        rotatedTag: "Rotated",
-        csvModalTitle: "Paste parts from CSV or spreadsheet",
-        csvModalHint: "One part per line: Label, Length, Width, Qty[, Grain: free/L/W] (comma, semicolon, or tab separated).",
-        csvPlaceholder: "Side Panel, 1600, 300, 2, L\nShelf, 764, 285, 5\nTop, 764, 300, 2, W",
-        csvModalHint1D: "One piece per line: Label, Length, Qty (or Length, Qty; comma, semicolon, or tab separated).",
-        csvPlaceholder1D: "Upright, 1180, 4\nRail, 760, 6\nBrace, 520, 4",
-        csvCancel: "Cancel",
-        csvImport: "Import parts",
-        csvEmptyWarn: "No valid rows found. Check dimensions and format.",
-        savedToast: "Exported .cutlist.json",
-        fileSavedToast: "File saved",
-        newProjectToast: "New blank project created",
-        offcutsAddedToast: "Reusable offcuts added to stock",
-        invalidJsonToast: "Invalid project file",
-        copiedToast: "Copied to clipboard",
-        printTitle: "Workshop Cut List",
-        printSummary: "Project summary",
-        partsCount: "parts",
-        cutsCount: "cuts",
-        stocksCount: "items",
-        offcutBadge: "OFFCUT",
-        grainBadge: "GRAIN",
-        proModalTitle: "CutList Pro (One-Time License, No Subscription)",
-        proModalIntro:
-          "The core 2D and 1D optimizer stays free, fast, and 100% local in your browser. A standalone offline Desktop app (Windows / Linux / macOS) is available with:",
-        proItems: [
-          "100% offline workshop desktop app (Windows, Linux, macOS) with native Rust solver",
-          "Local disk project files and reusable named wood stocks (sheets, solid lumber, battens, offcuts)",
-          "Lightweight direct vector PDF export, step-by-step cut sequence, and DXF export",
-          "No account, no subscription, your files stay readable .json on your computer",
-        ],
-        proModalCta: "Missing something specific for your shop? Share feedback directly from the button next door.",
-        feedbackModalTitle: "Workshop feedback",
-        feedbackModalBody:
-          "CutList is built independently for real shops. What frustrated you, or what single feature is missing for your next project?",
-        copySummaryBtn: "Copy project summary",
-        closeBtn: "Close",
-        okBtn: "OK",
-        cancelBtn: "Cancel",
-        defaultNewName: "Untitled Project",
-        defaultNewName1D: "Untitled 1D Project",
-        defaultNewSheet: "Plywood 18mm",
-        defaultNewBar1D: "Batten 45x45 (2.4m)",
-        defaultNewPart: "Part 1",
-        defaultNewPart1D: "Piece 1",
-        copySuffix: "(copy)",
-        storageErrPrefix: "Storage error:",
-        solverErrPrefix: "Solver error:",
-      },
-      fr: {
-        subtitle: "Optimiseur de découpe 2D panneaux & 1D barres, 100 % local",
-        noAccount: "Sans compte · Sans abonnement",
-        desktopBadge: "100 % hors ligne · Moteur natif Rust",
-        mode2d: "2D Panneaux",
-        mode1d: "1D Barres",
-        presets: "Exemples",
-        newProject: "Nouveau",
-        projectPlaceholder: "Nom du projet",
-        saveProject: "Enregistrer",
-        projectsBtn: "Projets",
-        saveJson: "Exporter .json",
-        loadJson: "Importer .json",
-        exportPdf: "Exporter PDF",
-        printBtn: "Imprimer",
-        pdfExportedToast: "PDF vectoriel exporté",
-        pdfSavedToast: "PDF vectoriel enregistré",
-        pdfExportErrPrefix: "Erreur d'export PDF :",
-        feedbackBtn: "Avis",
-        updatesBtn: "Mises à jour",
-        proBtn: "Version bureau",
-        supportBtn: "Soutenir",
-        supportBtnTip: "CutList est gratuit, sans pub et sans abonnement. Soutenir le projet sur Ko-fi.",
-        supportModalTitle: "Soutenir CutList",
-        supportModalIntro:
-          "CutList est 100 % gratuit, local et développé de façon indépendante (sans compte, sans pub, sans abonnement). S'il vous fait gagner du temps et du bois à l'atelier, un petit coup de pouce ponctuel sur Ko-fi (sans créer de compte) aide à financer les mises à jour et les certificats de signature Windows/macOS.",
-        supportOpenKofi: "Soutenir sur Ko-fi (ko-fi.com/frigodev)",
-        supportCopyLink: "Copier le lien",
-        supportOfflineNote: "Hors connexion à l'atelier ? Notez ou copiez ko-fi.com/frigodev pour y accéder depuis votre téléphone.",
-        supportAlreadyTitle: "Vous avez déjà soutenu CutList ?",
-        supportAlreadyHint: "Entrez le code de remerciement reçu dans le message Ko-fi pour masquer ce bouton :",
-        supportCodePlaceholder: "ex. FRIGO-MERCI",
-        supportUnlockBtn: "Masquer le bouton",
-        supportCodeInvalid: "Code non reconnu : il s'affiche dans le message de remerciement Ko-fi juste après votre soutien.",
-        supportThankYouToast: "Merci beaucoup pour votre soutien ! Le bouton est maintenant masqué.",
-        proDownloadBtn: "Télécharger la version bureau",
-        updatesModalTitle: "Mises à jour",
-        updatesModalIntro: "CutList ne fait aucune requête réseau au démarrage afin de rester 100 % hors ligne à l'atelier. Cliquez ci-dessous uniquement lorsque vous souhaitez vérifier s'il existe une nouvelle version.",
-        updatesInstalledLabel: "Version installée :",
-        updatesCheckBtn: "Vérifier les mises à jour",
-        updatesChecking: "Vérification en cours...",
-        updatesUpToDate: "Vous utilisez déjà la dernière version",
-        updatesOffline: "Hors connexion ou serveur de mises à jour inaccessible. Vous pouvez continuer à travailler normalement hors ligne.",
-        updatesAvailablePrefix: "Nouvelle version disponible :",
-        updatesInstallBtn: "Télécharger et installer (redémarrage auto)",
-        updatesInstalling: "Téléchargement et vérification de la signature en cours...",
-        updatesManualHint: "Téléchargement manuel (Windows / Linux / macOS) :",
-        updatesCopyLink: "Copier le lien",
-        updatesInstallErrPrefix: "L'installation automatique n'a pas pu aboutir :",
-        shopSettings: "Réglages atelier",
-        shopSettings1D: "Réglages débit linéaire (1D)",
-        kerf: "Trait de scie",
-        trim: "Délignage",
-        trim1d: "Affranch. bouts (×2)",
-        minOffcut: "Chute réutilisable ≥",
-        minOffcutTip: "Dimension minimale (longueur et largeur) pour qu'un reste soit marqué en vert comme chute à conserver. N'ajoute aucune marge de coupe.",
-        minOffcut1dTip: "Longueur minimale pour qu'un reste de barre soit marqué en vert comme chute à conserver. N'ajoute aucune marge de coupe.",
-        priority: "Priorité",
-        minWaste: "Moins de chutes",
-        simplerCuts: "Moins de coupes",
-        stockTitle: "Stock bois (panneaux, massif, chutes)",
-        stockTitle1D: "Stock linéaire (barres, tasseaux, chutes)",
-        addSheet: "+ Panneau / planche",
-        addBar1D: "+ Barre / tasseau",
-        addOffcut: "+ Chute",
-        stockLibEmpty: "Aucun stock enregistré",
-        stockLibPlaceholder: "Stocks enregistrés",
-        stockLoad: "Charger",
-        stockLoadTip: "Remplacer le stock du projet par ce stock enregistré",
-        stockAppendTip: "Ajouter les éléments de ce stock au projet en cours",
-        stockSaveBtn: "Sauver stock",
-        stockResetBtn: "Vider (0)",
-        stockResetTip: "Remettre le stock du projet à zéro (les stocks enregistrés sont conservés)",
-        stockManageBtn: "Gérer",
-        stockModeMismatchWarn: "Ce stock enregistré est un stock linéaire 1D (sans largeur). Passez en mode 1D Barres pour le charger.",
-        applyCutBtn: "Appliquer au stock",
-        applyCutTitle: "Mettre à jour le stock après découpe",
-        applyCutIntro: "Vérifiez les modifications sur votre stock avant d'appliquer :",
-        applyCutNoFinite: "Tous les éléments utilisés sont en quantité illimitée (∞), aucune ligne ne sera déduite.",
-        applyCutDeductTitle: "Matière consommée (quantités finies)",
-        applyCutRemain: "restant",
-        applyCutExhausted: "épuisé",
-        applyCutAddOffcuts: "Réinjecter les chutes réutilisables dans le stock",
-        applyCutSaveLibLabel: "Mettre aussi à jour un stock enregistré :",
-        applyCutSaveLibNone: "Projet courant uniquement (ne pas modifier la bibliothèque)",
-        applyCutConfirm: "Appliquer",
-        applyCutDoneToast: "Stock mis à jour après découpe",
-        stockSaveModalTitle: "Enregistrer un stock de bois",
-        stockSaveNameLabel: "Nom du stock",
-        stockSavePlaceholder: "Ex. Panneaux atelier, Pin massif raboté, Chutes CP 18 mm",
-        stockSavePlaceholder1D: "Ex. Tasseaux 45×45 2,40 m, Plinthes chêne",
-        stockSaveUpdate: "Mettre à jour le stock sélectionné",
-        stockSaveAsNew: "Enregistrer comme nouveau stock",
-        stockSavedToast: "Stock enregistré dans la bibliothèque",
-        stockLoadedToast: "Stock enregistré chargé dans le projet",
-        stockAppendedToast: "Stock ajouté au projet en cours",
-        stockClearedToast: "Stock du projet remis à zéro (vos stocks enregistrés sont conservés)",
-        stockDeletedToast: "Stock supprimé",
-        stockRenamedToast: "Stock renommé",
-        stockEmptyWarn: "Ajoutez au moins un élément en stock avant d'enregistrer.",
-        stockNameReqWarn: "Veuillez saisir un nom pour ce stock.",
-        stocksModalTitle: "Bibliothèque de stocks bois",
-        stocksModalEmpty: "Aucun stock enregistré pour le moment. Saisissez vos panneaux, planches massif, tasseaux ou chutes puis cliquez sur « Sauver stock » pour les rappeler sur vos prochains projets.",
-        projectsModalTitle: "Projets enregistrés",
-        projectsModalEmpty: "Aucun projet enregistré pour le moment. Cliquez sur « Enregistrer » (Ctrl/Cmd+S) pour conserver vos projets et les rouvrir ou les dupliquer comme base.",
-        projectsSaveAs: "Enregistrer sous...",
-        projectsSaveAsPlaceholder: "Nom de la copie du projet",
-        projectsSearchPlaceholder: "Filtrer les projets...",
-        projectsOpen: "Ouvrir",
-        projectsDuplicate: "Dupliquer comme base",
-        projectsRename: "Renommer",
-        projectsDelete: "Supprimer",
-        projectsConfirmDelete: "Confirmer ?",
-        projectsActiveTag: "Ouvert",
-        projectsSavedToast: "Projet enregistré",
-        projectsOpenedToast: "Projet ouvert",
-        projectsDuplicatedToast: "Copie ouverte comme nouveau projet (original intact)",
-        projectsDeletedToast: "Projet supprimé",
-        projectsRenamedToast: "Projet renommé",
-        projectsDirLabel: "Dossier local :",
-        projectsBrowserHint: "Stockés localement dans votre navigateur. Exportez en .json pour sauvegarder un fichier.",
-        partsTitle: "Pièces à découper",
-        partsTitle1D: "Pièces linéaires à débiter",
-        addPart: "+ Pièce",
-        pasteCsv: "Coller CSV",
-        colName: "Nom",
-        colLen: "Longueur",
-        colWid: "Largeur",
-        colQty: "Qté",
-        colPrice: "Prix",
-        colGrain: "Fil",
-        colFlags: "Options",
-        colBanding: "Chants",
-        grainFreeLabel: "↻ Libre",
-        grainLengthLabel: "↔ Fil L",
-        grainWidthLabel: "↕ Fil l",
-        grainFreeTip: "Fil libre : rotation 90° autorisée pour optimiser la découpe (cliquer pour verrouiller le fil)",
-        grainLengthTip: "Fil dans la Longueur : la longueur de la pièce suit le fil du panneau (cliquer pour basculer sur Largeur)",
-        grainWidthTip: "Fil dans la Largeur : la pièce est pivotée à 90° pour que sa largeur suive le fil du panneau (cliquer pour libérer)",
-        grainTip: "Panneau ou planche avec sens du fil (le long de la longueur)",
-        offcutTip: "Chute existante en stock (utilisée en priorité)",
-        dupTip: "Dupliquer",
-        delTip: "Supprimer",
-        qtyTip: "0 ou vide = stock illimité",
-        mathTip: "Calculs directs acceptés : ex. 800 - 36 ou (1200 - 3*18) / 2",
-        unlimited: "∞",
-        kpiSheets: "Panneaux",
-        kpiBars: "Barres",
-        kpiEff: "Rendement",
-        kpiCost: "Coût matière",
-        kpiBanding: "Chants à plaquer",
-        kpiCuts: "Coupes traversantes",
-        kpiCuts1D: "Coupes",
-        kpiOffcuts: "Chutes exploitables",
-        freshLabel: "neuf",
-        offcutLabel: "chute",
-        viewOverlays: "Affichage",
-        showCuts: "Traits de coupe",
-        showOffcuts: "Chutes",
-        showBanding: "Chants",
-        showGrain: "Sens du fil",
-        unplacedTitle: "Certaines pièces n'ont pas pu être placées",
-        emptyState: "Ajoutez au moins un panneau ou une planche en stock et une pièce pour générer un plan.",
-        emptyState1D: "Ajoutez au moins une barre ou un tasseau en stock et une pièce pour générer un plan 1D.",
-        sheetLabel: "Panneau",
-        barLabel: "Barre",
-        downloadDxf: "DXF",
-        addOffcutsBtn: "+ Ajouter les chutes au stock",
-        addOffcut1DBtn: "+ Ajouter la chute au stock",
-        cutSeqTab: "Ordre de coupe",
-        partsTab: "Pièces",
-        partsTab1D: "Pièces sur barre",
-        offcutsTab: "Chutes",
-        cutColIdx: "#",
-        cutColDir: "Coupe",
-        cutColFence: "Réglage guide",
-        cutColStop1D: "Butée / Longueur",
-        cutColPos1D: "Position sur barre",
-        cutColSpan: "Longueur",
-        cutColPanel: "Sous-panneau",
-        cutHoriz: "Long. (H)",
-        cutVert: "Trans. (V)",
-        cutTrim: "Délign.",
-        cutTrimTop: "Délign. haut",
-        cutTrimBottom: "Délign. bas",
-        cutTrimLeft: "Délign. gauche",
-        cutTrimRight: "Délign. droit",
-        cutTrimStart1D: "Affranch. gauche",
-        cutTrimEnd1D: "Affranch. droit",
-        hoverHint: "Cliquez sur une coupe pour la verrouiller sur le plan, ou utilisez ← / → juste sous le panneau.",
-        stepperIdle: "Parcourir les coupes :",
-        stepperCut: "Coupe",
-        stepperFence: "Guide",
-        stepperPrev: "Coupe précédente",
-        stepperNext: "Coupe suivante",
-        stepperClear: "Effacer",
-        reusableTag: "Réutilisable",
-        scrapTag: "Perte",
-        rotatedTag: "Pivotée",
-        csvModalTitle: "Coller des pièces (CSV ou tableur)",
-        csvModalHint: "Une pièce par ligne : Nom, Longueur, Largeur, Quantité[, Fil : libre/L/l] (virgule, point-virgule ou tabulation).",
-        csvPlaceholder: "Côté, 1600, 300, 2, L\nÉtagère, 764, 285, 5\nDessus, 764, 300, 2, l",
-        csvModalHint1D: "Une pièce par ligne : Nom, Longueur, Quantité (ou Longueur, Quantité ; virgule, point-virgule ou tabulation).",
-        csvPlaceholder1D: "Montant, 1180, 4\nTraverse, 760, 6\nRenfort, 520, 4",
-        csvCancel: "Annuler",
-        csvImport: "Importer les pièces",
-        csvEmptyWarn: "Aucune ligne valide détectée. Vérifiez les dimensions et le format.",
-        savedToast: "Fichier .cutlist.json exporté",
-        fileSavedToast: "Fichier enregistré",
-        newProjectToast: "Nouveau projet vierge créé",
-        offcutsAddedToast: "Chutes réutilisables ajoutées au stock",
-        invalidJsonToast: "Fichier projet invalide",
-        copiedToast: "Résumé copié dans le presse-papiers",
-        printTitle: "Fiche de découpe atelier",
-        printSummary: "Récapitulatif du projet",
-        partsCount: "pièces",
-        cutsCount: "coupes",
-        stocksCount: "lignes",
-        offcutBadge: "CHUTE",
-        grainBadge: "FIL",
-        proModalTitle: "CutList Bureau hors ligne (sans abonnement)",
-        proModalIntro:
-          "Le cœur de CutList (2D et 1D) reste gratuit, rapide et 100 % local dans votre navigateur. Une version bureau hors ligne autonome (Windows, Linux, macOS) inclut :",
-        proItems: [
-          "Application bureau 100 % hors ligne (Windows, Linux, macOS) avec moteur natif Rust",
-          "Enregistrement local sur disque de vos projets et de vos stocks bois nommés (panneaux, massif, tasseaux, chutes)",
-          "Export PDF vectoriel direct très léger, ordre de coupe pas-à-pas et export DXF",
-          "Sans compte et sans abonnement, vos fichiers restent en .json lisible sur votre ordinateur",
-        ],
-        proModalCta: "Il vous manque une fonction précise à l'atelier ? Partagez votre retour via le bouton Avis.",
-        feedbackModalTitle: "Votre avis compte",
-        feedbackModalBody:
-          "CutList est développé de façon indépendante pour de vrais ateliers. Qu'est-ce qui vous a gêné ou quelle fonction manque pour votre prochain meuble ?",
-        copySummaryBtn: "Copier le résumé du projet",
-        closeBtn: "Fermer",
-        okBtn: "Valider",
-        cancelBtn: "Annuler",
-        defaultNewName: "Nouveau projet",
-        defaultNewName1D: "Nouveau débit 1D",
-        defaultNewSheet: "Contreplaqué 18 mm",
-        defaultNewBar1D: "Tasseau 45×45 (2,40 m)",
-        defaultNewPart: "Pièce 1",
-        defaultNewPart1D: "Montant 1",
-        copySuffix: "(copie)",
-        storageErrPrefix: "Erreur de stockage :",
-        solverErrPrefix: "Erreur du solveur :",
-      },
+    const getByIdImpl = (nothing) => (just) => (id) => () => {
+      const el = document.getElementById(id);
+      return el ? just(el) : nothing;
     };
 
-    const UNPLACED_FR = {
-      "No stock sheets configured": "Aucun panneau ou planche en stock configuré",
-      "Stock sheet quantity exhausted": "Quantité de panneaux ou planches en stock épuisée",
-      "Exceeds sheet length along locked grain direction": "Dépasse la longueur du panneau dans le sens du fil verrouillé",
-      "Exceeds sheet dimensions along locked grain direction": "Dépasse les dimensions utiles du panneau dans le sens du fil verrouillé",
-      "Larger than usable area of all available stock sheets": "Plus grande que la zone utile de tous les panneaux disponibles",
-      "Does not fit usable sheet bounds": "Ne rentre pas dans la zone utile du panneau",
-      "No stock bars configured": "Aucune barre ou tasseau en stock configuré",
-      "Stock bar quantity exhausted": "Quantité de barres ou tasseaux en stock épuisée",
-      "Exceeds usable length of all available stock bars": "Dépasse la longueur utile de toutes les barres disponibles",
+    const queryImpl = (nothing) => (just) => (root) => (sel) => () => {
+      const el = root.querySelector(sel);
+      return el ? just(el) : nothing;
     };
 
-    function uid(prefix) {
-      return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-    }
+    const queryDocImpl = (nothing) => (just) => (sel) => () => {
+      const el = document.querySelector(sel);
+      return el ? just(el) : nothing;
+    };
 
-    function esc(s) {
-      return String(s ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
+    const queryAll = (root) => (sel) => () => Array.from(root.querySelectorAll(sel));
 
-    function unitSuffixFor(unit) {
-      if (unit === "imperial") return '"';
-      if (unit === "cm") return "cm";
-      return "mm";
-    }
+    const setHtml = (el) => (html) => () => {
+      el.innerHTML = html;
+    };
 
-    function normalizeUnit(u) {
-      if (u === "imperial") return "imperial";
-      if (u === "cm") return "cm";
-      return "metric";
-    }
+    const setText = (el) => (txt) => () => {
+      el.textContent = txt;
+    };
 
-    function normalizeMode(m) {
-      return m === "1d" ? "1d" : "2d";
-    }
+    const getValue = (el) => () => String(el.value ?? "");
 
-    function normalizeGrain(grain, canRotate) {
-      if (grain === "width" || grain === "length" || grain === "free") return grain;
-      return canRotate === false ? "length" : "free";
-    }
+    const setValue = (el) => (val) => () => {
+      el.value = val;
+    };
 
-    function normalizePart2D(p) {
-      const grain = normalizeGrain(p.grain, p.canRotate);
-      return {
-        id: String(p.id || uid("part")),
-        label: String(p.label || ""),
-        length: Number(p.length) || 0,
-        width: Number(p.width) || 0,
-        qty: Math.max(1, Number(p.qty) || 1),
-        canRotate: grain === "free",
-        grain,
-        banding: p.banding
-          ? {
-              top: Boolean(p.banding.top),
-              bottom: Boolean(p.banding.bottom),
-              left: Boolean(p.banding.left),
-              right: Boolean(p.banding.right),
-            }
-          : { top: false, bottom: false, left: false, right: false },
-      };
-    }
+    const getChecked = (el) => () => Boolean(el.checked);
 
-    function normalizeStock2D(s) {
-      return {
-        id: String(s.id || uid(s.isOffcut ? "offcut" : "sheet")),
-        label: String(s.label || ""),
-        length: Number(s.length) || 0,
-        width: Number(s.width) || 0,
-        qty: Math.max(0, Number(s.qty) || 0),
-        cost: Number(s.cost) || 0,
-        hasGrain: Boolean(s.hasGrain),
-        isOffcut: Boolean(s.isOffcut),
-      };
-    }
+    const setHidden = (el) => (flag) => () => {
+      el.hidden = flag;
+    };
 
-    function normalizeStock1D(s) {
-      return {
-        id: String(s.id || uid(s.isOffcut ? "offcut1d" : "bar")),
-        label: String(s.label || ""),
-        length: Number(s.length) || 0,
-        qty: Math.max(0, Number(s.qty) || 0),
-        cost: Number(s.cost) || 0,
-        isOffcut: Boolean(s.isOffcut),
-      };
-    }
+    const getHidden = (el) => () => Boolean(el.hidden);
 
-    function normalizePart1D(p) {
-      return {
-        id: String(p.id || uid("p1d")),
-        label: String(p.label || ""),
-        length: Number(p.length) || 0,
-        qty: Math.max(1, Number(p.qty) || 1),
-      };
-    }
+    const setClassName = (el) => (cls) => () => {
+      el.className = cls;
+    };
 
-    function slugifyName(name) {
-      return (
-        String(name || "cutlist")
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, "") || "cutlist"
-      );
-    }
+    const setTitle = (el) => (tip) => () => {
+      el.title = tip;
+    };
 
-    function formatByteSize(bytes, lang) {
-      const kb = Math.max(1, Math.round(bytes / 1024));
-      return lang === "fr" ? `${kb} Ko` : `${kb} KB`;
-    }
+    const classAdd = (el) => (cls) => () => {
+      el.classList.add(cls);
+    };
 
-    function formatIsoDate(iso, lang) {
+    const classRemove = (el) => (cls) => () => {
+      el.classList.remove(cls);
+    };
+
+    const classToggle = (el) => (cls) => (flag) => () => {
+      el.classList.toggle(cls, flag);
+    };
+
+    const classHas = (el) => (cls) => () => Boolean(el.classList.contains(cls));
+
+    const getData = (el) => (key) => () => {
+      const ds = el.dataset;
+      return ds && ds[key] !== undefined ? String(ds[key]) : "";
+    };
+
+    const focusSelect = (el) => () => {
+      el.focus?.();
+      el.select?.();
+    };
+
+    const focusEnd = (el) => (pos) => () => {
+      el.focus?.();
+      el.setSelectionRange?.(pos, pos);
+    };
+
+    const clickEl = (el) => () => {
+      el.click?.();
+    };
+
+    const scrollNearest = (el) => () => {
+      el.scrollIntoView?.({ block: "nearest" });
+    };
+
+    const scrollCardIntoView = (el) => () => {
+      const rect = el.getBoundingClientRect?.();
+      if (rect && (rect.top < 56 || rect.top > window.innerHeight * 0.65)) {
+        el.scrollIntoView?.({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    const onClick = (el) => (cb) => () => {
+      el.addEventListener("click", () => cb());
+    };
+
+    const onClickBackdrop = (el) => (cls) => (cb) => () => {
+      el.addEventListener("click", (ev) => {
+        if (ev.target && ev.target.classList && ev.target.classList.contains(cls)) {
+          cb();
+        }
+      });
+    };
+
+    const onInput = (el) => (cb) => () => {
+      el.addEventListener("input", (ev) => cb(String(ev.target?.value ?? el.value ?? ""))());
+    };
+
+    const onChange = (el) => (cb) => () => {
+      el.addEventListener("change", (ev) => cb(String(ev.target?.value ?? el.value ?? ""))());
+    };
+
+    const onChangeChecked = (el) => (cb) => () => {
+      el.addEventListener("change", () => cb(Boolean(el.checked))());
+    };
+
+    const onBlur = (el) => (cb) => () => {
+      el.addEventListener("blur", () => cb());
+    };
+
+    const onMouseEnter = (el) => (cb) => () => {
+      el.addEventListener("mouseenter", () => cb());
+    };
+
+    const onMouseLeave = (el) => (cb) => () => {
+      el.addEventListener("mouseleave", () => cb());
+    };
+
+    const onEnterKey = (el) => (cb) => () => {
+      el.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault?.();
+          cb();
+        }
+      });
+    };
+
+    const onFileText = (el) => (cb) => () => {
+      el.addEventListener("change", (ev) => {
+        const file = ev.target?.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => cb(String(file.name || ""))(String(reader.result ?? ""))();
+        reader.readAsText(file);
+      });
+    };
+
+    const onWindowKeydown = (cb) => () => {
+      window.addEventListener("keydown", (ev) => {
+        const mod = Boolean(ev.metaKey || ev.ctrlKey);
+        const key = String(ev.key || "");
+        const tag = String(ev.target?.tagName || "").toLowerCase();
+        if (cb(mod)(key)(tag)()) {
+          ev.preventDefault?.();
+        }
+      });
+    };
+
+    const storageGetImpl = (nothing) => (just) => (key) => () => {
+      try {
+        const v = localStorage.getItem(key);
+        return v === null || v === undefined ? nothing : just(String(v));
+      } catch (_) {
+        return nothing;
+      }
+    };
+
+    const storageSet = (key) => (val) => () => {
+      try {
+        localStorage.setItem(key, val);
+      } catch (_) {
+        // ignore storage quota errors
+      }
+    };
+
+    const defaultBrowserLang = () =>
+      (typeof navigator !== "undefined" && String(navigator.language || "").toLowerCase().startsWith("fr"))
+        ? "fr"
+        : "en";
+
+    const nowMs = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+    const nowIso = () => new Date().toISOString();
+    const genUid = (prefix) => () =>
+      `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+
+    const formatIsoDate = (iso) => (lang) => {
       if (!iso) return "";
       try {
         const d = new Date(iso);
@@ -16831,3277 +16389,16728 @@ const $m$Cutlist_App = (() => {
       } catch (_) {
         return iso;
       }
-    }
-
-    async function downloadText(filename, content, mime) {
-      if (globalThis.__CUTLIST_EXPORT__ && typeof globalThis.__CUTLIST_EXPORT__.saveTextFile === "function") {
-        const savedPath = await globalThis.__CUTLIST_EXPORT__.saveTextFile(filename, content);
-        return { desktop: true, path: String(savedPath || filename) };
-      }
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      return { desktop: false, path: filename };
-    }
-
-    // =============================================================================
-    // Default browser `localStorage` persistence backend (used by Web `Main.purs`)
-    // =============================================================================
-
-    function readBucket(storageKey) {
-      try {
-        const raw = localStorage.getItem(storageKey);
-        if (!raw) return {};
-        const parsed = JSON.parse(raw);
-        return parsed && typeof parsed === "object" ? parsed : {};
-      } catch (_) {
-        return {};
-      }
-    }
-
-    function writeBucket(storageKey, mapObj) {
-      localStorage.setItem(storageKey, JSON.stringify(mapObj));
-    }
-
-    function listBucketEntries(storageKey) {
-      const bucket = readBucket(storageKey);
-      return Object.values(bucket)
-        .map((item) => ({
-          id: String(item.id || ""),
-          name: String(item.name || ""),
-          updatedAt: String(item.updatedAt || ""),
-          summary: String(item.summary || ""),
-        }))
-        .filter((e) => e.id.length > 0)
-        .sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
-    }
-
-    function loadBucketEntry(storageKey, id) {
-      const bucket = readBucket(storageKey);
-      const item = bucket[id];
-      if (!item) {
-        return {
-          found: false,
-          entry: { id: "", name: "", updatedAt: "", summary: "" },
-          payload: "",
-        };
-      }
-      return {
-        found: true,
-        entry: {
-          id: String(item.id || id),
-          name: String(item.name || ""),
-          updatedAt: String(item.updatedAt || ""),
-          summary: String(item.summary || ""),
-        },
-        payload: String(item.payload || ""),
-      };
-    }
-
-    function saveBucketEntry(storageKey, prefix, inp) {
-      const bucket = readBucket(storageKey);
-      const id = inp.id && inp.id.trim().length > 0 ? inp.id.trim() : uid(prefix);
-      const updatedAt = new Date().toISOString();
-      const entry = {
-        id,
-        name: String(inp.name || "").trim() || id,
-        updatedAt,
-        summary: String(inp.summary || ""),
-      };
-      bucket[id] = { ...entry, payload: String(inp.payload || "") };
-      writeBucket(storageKey, bucket);
-      return entry;
-    }
-
-    function deleteBucketEntry(storageKey, id) {
-      const bucket = readBucket(storageKey);
-      if (!(id in bucket)) return false;
-      delete bucket[id];
-      writeBucket(storageKey, bucket);
-      return true;
-    }
-
-    const makeBrowserStorage = () => ({
-      listProjects: (onOk) => (onErr) => () => {
-        try {
-          onOk(listBucketEntries(PROJECTS_KEY))();
-        } catch (e) {
-          onErr(String(e))();
-        }
-      },
-      loadProject: (id) => (onOk) => (onErr) => () => {
-        try {
-          onOk(loadBucketEntry(PROJECTS_KEY, id))();
-        } catch (e) {
-          onErr(String(e))();
-        }
-      },
-      saveProject: (inp) => (onOk) => (onErr) => () => {
-        try {
-          onOk(saveBucketEntry(PROJECTS_KEY, "proj", inp))();
-        } catch (e) {
-          onErr(String(e))();
-        }
-      },
-      deleteProject: (id) => (onOk) => (onErr) => () => {
-        try {
-          onOk(deleteBucketEntry(PROJECTS_KEY, id))();
-        } catch (e) {
-          onErr(String(e))();
-        }
-      },
-      listStocks: (onOk) => (onErr) => () => {
-        try {
-          onOk(listBucketEntries(STOCKS_KEY))();
-        } catch (e) {
-          onErr(String(e))();
-        }
-      },
-      loadStock: (id) => (onOk) => (onErr) => () => {
-        try {
-          onOk(loadBucketEntry(STOCKS_KEY, id))();
-        } catch (e) {
-          onErr(String(e))();
-        }
-      },
-      saveStock: (inp) => (onOk) => (onErr) => () => {
-        try {
-          onOk(saveBucketEntry(STOCKS_KEY, "stk", inp))();
-        } catch (e) {
-          onErr(String(e))();
-        }
-      },
-      deleteStock: (id) => (onOk) => (onErr) => () => {
-        try {
-          onOk(deleteBucketEntry(STOCKS_KEY, id))();
-        } catch (e) {
-          onErr(String(e))();
-        }
-      },
-      getDataDir: (onOk) => (_onErr) => () => {
-        onOk("")();
-      },
-    });
-
-    // =============================================================================
-    // Shared CutList UI (mounts identically on Web and Desktop)
-    // =============================================================================
-
-    const mountApp = (api) => () => {
-      if (typeof document === "undefined") {
-        return;
-      }
-
-      const callCompute = (inp) =>
-        new Promise((resolve, reject) => {
-          api.computePlanAsync(inp)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
-        });
-
-      const callCompute1D = (inp) =>
-        new Promise((resolve, reject) => {
-          api.computePlan1DAsync(inp)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
-        });
-
-      const callExportPdf2D = (inp, lang, projectName) =>
-        new Promise((resolve, reject) => {
-          api.exportPdf2DAsync(inp)(lang)(projectName)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
-        });
-
-      const callExportPdf1D = (inp, lang, projectName) =>
-        new Promise((resolve, reject) => {
-          api.exportPdf1DAsync(inp)(lang)(projectName)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
-        });
-
-      const store = {
-        listProjects: () =>
-          new Promise((resolve, reject) => {
-            api.storage.listProjects((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
-          }),
-        loadProject: (id) =>
-          new Promise((resolve, reject) => {
-            api.storage.loadProject(id)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
-          }),
-        saveProject: (inp) =>
-          new Promise((resolve, reject) => {
-            api.storage.saveProject(inp)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
-          }),
-        deleteProject: (id) =>
-          new Promise((resolve, reject) => {
-            api.storage.deleteProject(id)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
-          }),
-        listStocks: () =>
-          new Promise((resolve, reject) => {
-            api.storage.listStocks((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
-          }),
-        loadStock: (id) =>
-          new Promise((resolve, reject) => {
-            api.storage.loadStock(id)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
-          }),
-        saveStock: (inp) =>
-          new Promise((resolve, reject) => {
-            api.storage.saveStock(inp)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
-          }),
-        deleteStock: (id) =>
-          new Promise((resolve, reject) => {
-            api.storage.deleteStock(id)((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
-          }),
-        getDataDir: () =>
-          new Promise((resolve, reject) => {
-            api.storage.getDataDir((res) => () => resolve(res))((err) => () => reject(new Error(err)))();
-          }),
-      };
-
-      const presets = api.getPresets(undefined);
-      const presets1d = api.getPresets1D(undefined);
-
-      function default1DBlock(unit) {
-        const base = presets1d[0];
-        if (base) {
-          return {
-            settings1d: { ...base.settings },
-            stocks1d: base.stocks.map(normalizeStock1D),
-            parts1d: base.parts.map(normalizePart1D),
-          };
-        }
-        const isImp = unit === "imperial";
-        return {
-          settings1d: {
-            kerf: 32,
-            trim: 0,
-            trimOffcuts: false,
-            minOffcutDim: isImp ? 3048 : 3000,
-          },
-          stocks1d: [
-            {
-              id: uid("bar"),
-              label: isImp ? '2x4 Stud 8ft' : "Tasseau 45×45 (2,40 m)",
-              length: isImp ? 24384 : 24000,
-              qty: 0,
-              cost: 6,
-              isOffcut: false,
-            },
-          ],
-          parts1d: [
-            {
-              id: uid("p1d"),
-              label: "Piece 1",
-              length: isImp ? 9144 : 11800,
-              qty: 4,
-            },
-          ],
-        };
-      }
-
-      function presetToState(preset, lang, prev1d) {
-        const d1 = prev1d || default1DBlock(normalizeUnit(preset.unit));
-        return {
-          mode: "2d",
-          lang: lang || "en",
-          unit: normalizeUnit(preset.unit),
-          projectName: lang === "fr" ? preset.nameFr : preset.nameEn,
-          activeProjectId: "",
-          activeStockId: "",
-          dirty: false,
-          settings: { ...preset.settings },
-          stocks: preset.stocks.map(normalizeStock2D),
-          parts: preset.parts.map(normalizePart2D),
-          settings1d: { ...d1.settings1d },
-          stocks1d: d1.stocks1d.map(normalizeStock1D),
-          parts1d: d1.parts1d.map(normalizePart1D),
-          render: {
-            showCuts: true,
-            showOffcuts: true,
-            showBanding: true,
-            showGrain: true,
-          },
-          activeTabs: {},
-          activeTabs1d: {},
-          selectedCuts: {},
-        };
-      }
-
-      function preset1DToState(preset, lang, prevState) {
-        const unit = normalizeUnit(preset.unit);
-        return {
-          mode: "1d",
-          lang: lang || "en",
-          unit,
-          projectName: lang === "fr" ? preset.nameFr : preset.nameEn,
-          activeProjectId: "",
-          activeStockId: "",
-          dirty: false,
-          settings: prevState?.settings ? { ...prevState.settings } : { ...presets[0].settings },
-          stocks: prevState?.stocks ? prevState.stocks.map(normalizeStock2D) : presets[0].stocks.map(normalizeStock2D),
-          parts: prevState?.parts ? prevState.parts.map(normalizePart2D) : presets[0].parts.map(normalizePart2D),
-          settings1d: { ...preset.settings },
-          stocks1d: preset.stocks.map(normalizeStock1D),
-          parts1d: preset.parts.map(normalizePart1D),
-          render: prevState?.render || {
-            showCuts: true,
-            showOffcuts: true,
-            showBanding: true,
-            showGrain: true,
-          },
-          activeTabs: {},
-          activeTabs1d: {},
-          selectedCuts: {},
-        };
-      }
-
-      function blankProjectState(lang, unit, mode) {
-        const isImp = unit === "imperial";
-        const dict = I18N[lang] || I18N.en;
-        const m = normalizeMode(mode);
-        return {
-          mode: m,
-          lang,
-          unit,
-          projectName: m === "1d" ? dict.defaultNewName1D : dict.defaultNewName,
-          activeProjectId: "",
-          activeStockId: "",
-          dirty: true,
-          settings: {
-            kerf: 32,
-            trim: 0,
-            trimOffcuts: false,
-            minOffcutDim: isImp ? 1524 : 1500,
-            prioritizeCutSimplicity: false,
-          },
-          stocks: [
-            {
-              id: uid("sheet"),
-              label: isImp ? 'Plywood 3/4" (4x8)' : dict.defaultNewSheet,
-              length: isImp ? 24384 : 24400,
-              width: isImp ? 12192 : 12200,
-              qty: 0,
-              cost: 60,
-              hasGrain: true,
-              isOffcut: false,
-            },
-          ],
-          parts: [
-            {
-              id: uid("part"),
-              label: dict.defaultNewPart,
-              length: isImp ? 6096 : 8000,
-              width: isImp ? 3048 : 4000,
-              qty: 2,
-              canRotate: true,
-              grain: "free",
-              banding: { top: false, bottom: false, left: false, right: false },
-            },
-          ],
-          settings1d: {
-            kerf: 32,
-            trim: 0,
-            trimOffcuts: false,
-            minOffcutDim: isImp ? 3048 : 3000,
-          },
-          stocks1d: [
-            {
-              id: uid("bar"),
-              label: isImp ? '2x4 Stud 8ft' : dict.defaultNewBar1D,
-              length: isImp ? 24384 : 24000,
-              qty: 0,
-              cost: 6,
-              isOffcut: false,
-            },
-          ],
-          parts1d: [
-            {
-              id: uid("p1d"),
-              label: dict.defaultNewPart1D,
-              length: isImp ? 9144 : 10000,
-              qty: 4,
-            },
-          ],
-          render: {
-            showCuts: true,
-            showOffcuts: true,
-            showBanding: true,
-            showGrain: true,
-          },
-          activeTabs: {},
-          activeTabs1d: {},
-          selectedCuts: {},
-        };
-      }
-
-      function loadInitialState() {
-        const defaultLang = (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en";
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.stocks) && Array.isArray(parsed.parts) && parsed.settings) {
-              const unit = normalizeUnit(parsed.unit);
-              const d1 = default1DBlock(unit);
-              return {
-                mode: normalizeMode(parsed.mode),
-                lang: parsed.lang === "fr" ? "fr" : "en",
-                unit,
-                projectName: parsed.projectName || (parsed.lang === "fr" ? "Mon projet" : "My Cutlist"),
-                activeProjectId: typeof parsed.activeProjectId === "string" ? parsed.activeProjectId : "",
-                activeStockId: typeof parsed.activeStockId === "string" ? parsed.activeStockId : "",
-                dirty: false,
-                settings: parsed.settings,
-                stocks: parsed.stocks.map(normalizeStock2D),
-                parts: parsed.parts.map(normalizePart2D),
-                settings1d: parsed.settings1d ? { ...d1.settings1d, ...parsed.settings1d } : d1.settings1d,
-                stocks1d: Array.isArray(parsed.stocks1d) ? parsed.stocks1d.map(normalizeStock1D) : d1.stocks1d,
-                parts1d: Array.isArray(parsed.parts1d) ? parsed.parts1d.map(normalizePart1D) : d1.parts1d,
-                render: parsed.render || { showCuts: true, showOffcuts: true, showBanding: true, showGrain: true },
-                activeTabs: {},
-                activeTabs1d: {},
-                selectedCuts: {},
-              };
-            }
-          }
-        } catch (_) {
-          // Ignore corrupt storage
-        }
-        return presetToState(presets[0], defaultLang);
-      }
-
-      let state = loadInitialState();
-      let lastResult = null;
-      let lastResult1D = null;
-      let lastSolveMs = 0;
-      let solveSeq = 0;
-      let savedProjects = [];
-      let savedStocks = [];
-      let dataDir = "";
-
-      const t = (key) => (I18N[state.lang] || I18N.en)[key] || key;
-
-      function translateReason(reason) {
-        if (state.lang === "fr" && UNPLACED_FR[reason]) {
-          return UNPLACED_FR[reason];
-        }
-        return reason;
-      }
-
-      function markDirty() {
-        if (!state.dirty) {
-          state.dirty = true;
-          updateSaveButtonBadge();
-        }
-      }
-
-      function updateSaveButtonBadge() {
-        const btn = document.getElementById("btn-save-project");
-        if (btn) {
-          btn.textContent = `${t("saveProject")}${state.dirty ? " •" : ""}`;
-          btn.classList.toggle("is-dirty", Boolean(state.dirty));
-        }
-        const projBtn = document.getElementById("btn-open-projects");
-        if (projBtn) {
-          projBtn.textContent = `${t("projectsBtn")} (${savedProjects.length})`;
-        }
-      }
-
-      function persistState() {
-        try {
-          localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify({
-              mode: state.mode,
-              lang: state.lang,
-              unit: state.unit,
-              projectName: state.projectName,
-              activeProjectId: state.activeProjectId,
-              activeStockId: state.activeStockId,
-              settings: state.settings,
-              stocks: state.stocks,
-              parts: state.parts,
-              settings1d: state.settings1d,
-              stocks1d: state.stocks1d,
-              parts1d: state.parts1d,
-              render: state.render,
-            })
-          );
-        } catch (_) {
-          // Ignore storage quota errors
-        }
-      }
-
-      function showToast(msg) {
-        const el = document.getElementById("toast");
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add("visible");
-        clearTimeout(el._timer);
-        el._timer = setTimeout(() => el.classList.remove("visible"), 3000);
-      }
-
-      function currentSolveInput() {
-        return {
-          unit: state.unit,
-          settings: state.settings,
-          stocks: state.stocks.map(normalizeStock2D),
-          parts: state.parts.map(normalizePart2D),
-          render: {
-            ...state.render,
-            trimPrefix: state.lang === "fr" ? "D" : "T",
-          },
-        };
-      }
-
-      function currentSolve1DInput() {
-        return {
-          unit: state.unit,
-          trimPrefix: state.lang === "fr" ? "D" : "T",
-          settings: state.settings1d,
-          stocks: state.stocks1d.map(normalizeStock1D),
-          parts: state.parts1d.map(normalizePart1D),
-        };
-      }
-
-      function buildProjectSummary() {
-        if (state.mode === "1d") {
-          const totalParts = state.parts1d.reduce((acc, p) => acc + Math.max(0, Number(p.qty) || 0), 0);
-          return `1D · ${totalParts} ${t("partsCount")} · ${state.stocks1d.length} ${t("stocksCount")}`;
-        }
-        const totalParts = state.parts.reduce((acc, p) => acc + Math.max(0, Number(p.qty) || 0), 0);
-        const totalStocks = state.stocks.length;
-        return `${totalParts} ${t("partsCount")} · ${totalStocks} ${t("stocksCount")}`;
-      }
-
-      function buildStockSummary(stocks, mode) {
-        const offcuts = stocks.filter((s) => s.isOffcut).length;
-        const sheets = stocks.length - offcuts;
-        const prefix = mode === "1d" ? "1D · " : "";
-        if (offcuts > 0 && sheets > 0) {
-          return `${prefix}${sheets} + ${offcuts} ${t("offcutLabel")}`;
-        }
-        if (offcuts > 0) {
-          return `${prefix}${offcuts} ${t("offcutLabel")}`;
-        }
-        return `${prefix}${sheets} ${t("stocksCount")}`;
-      }
-
-      function serializeProjectPayload() {
-        return JSON.stringify(
-          {
-            version: 1,
-            mode: state.mode,
-            projectName: state.projectName,
-            unit: state.unit,
-            settings: state.settings,
-            stocks: state.stocks,
-            parts: state.parts,
-            settings1d: state.settings1d,
-            stocks1d: state.stocks1d,
-            parts1d: state.parts1d,
-          },
-          null,
-          2
-        );
-      }
-
-      function serializeStockPayload(name, stocks, mode) {
-        return JSON.stringify(
-          {
-            version: 1,
-            mode: normalizeMode(mode),
-            name,
-            unit: state.unit,
-            stocks,
-          },
-          null,
-          2
-        );
-      }
-
-      function cloneStocksFreshIds(stocks) {
-        return stocks.map((s) => ({
-          id: uid(s.isOffcut ? "offcut" : "sheet"),
-          label: String(s.label || ""),
-          length: Number(s.length) || 0,
-          width: Number(s.width) || 0,
-          qty: Number(s.qty) || 0,
-          cost: Number(s.cost) || 0,
-          hasGrain: Boolean(s.hasGrain),
-          isOffcut: Boolean(s.isOffcut),
-        }));
-      }
-
-      function cloneStocks1DFreshIds(stocks) {
-        return stocks.map((s) => ({
-          id: uid(s.isOffcut ? "offcut1d" : "bar"),
-          label: String(s.label || ""),
-          length: Number(s.length) || 0,
-          qty: Number(s.qty) || 0,
-          cost: Number(s.cost) || 0,
-          isOffcut: Boolean(s.isOffcut),
-        }));
-      }
-
-      function grainVisual(grain) {
-        if (grain === "length") {
-          return { cls: "grain-btn grain-len", label: t("grainLengthLabel"), tip: t("grainLengthTip") };
-        }
-        if (grain === "width") {
-          return { cls: "grain-btn grain-wid", label: t("grainWidthLabel"), tip: t("grainWidthTip") };
-        }
-        return { cls: "grain-btn", label: t("grainFreeLabel"), tip: t("grainFreeTip") };
-      }
-
-      function nextGrainState(cur) {
-        if (cur === "free") return "length";
-        if (cur === "length") return "width";
-        return "free";
-      }
-
-      function cutStepBadge(c) {
-        if (c.isTrim) {
-          return `${state.lang === "fr" ? "D" : "T"}${c.seqNum}`;
-        }
-        return `#${c.seqNum}`;
-      }
-
-      function cutKindLabel(c) {
-        if (c.isTrim) {
-          if (c.seqNum === 1) return t("cutTrimTop");
-          if (c.seqNum === 2) return t("cutTrimBottom");
-          if (c.seqNum === 3) return t("cutTrimLeft");
-          if (c.seqNum === 4) return t("cutTrimRight");
-          return t("cutTrim");
-        }
-        return c.orientation === "horizontal" ? t("cutHoriz") : t("cutVert");
-      }
-
-      async function refreshLibraries() {
-        try {
-          const [projs, stks, dir] = await Promise.all([
-            store.listProjects(),
-            store.listStocks(),
-            store.getDataDir(),
-          ]);
-          savedProjects = Array.isArray(projs) ? projs : [];
-          savedStocks = Array.isArray(stks) ? stks : [];
-          dataDir = typeof dir === "string" ? dir : "";
-          if (state.activeStockId && !savedStocks.some((s) => s.id === state.activeStockId)) {
-            state.activeStockId = "";
-          }
-          if (state.activeProjectId && !savedProjects.some((p) => p.id === state.activeProjectId)) {
-            state.activeProjectId = "";
-          }
-          updateSaveButtonBadge();
-          renderStockLibraryBar();
-        } catch (err) {
-          showToast(`${t("storageErrPrefix")} ${err.message}`);
-        }
-      }
-
-      async function saveCurrentProject(asNewName) {
-        const targetName =
-          typeof asNewName === "string" && asNewName.trim().length > 0
-            ? asNewName.trim()
-            : (state.projectName || "").trim() || t("defaultNewName");
-        const targetId = typeof asNewName === "string" ? "" : state.activeProjectId || "";
-        state.projectName = targetName;
-        try {
-          const saved = await store.saveProject({
-            id: targetId,
-            name: targetName,
-            summary: buildProjectSummary(),
-            payload: serializeProjectPayload(),
-          });
-          state.activeProjectId = saved.id;
-          state.dirty = false;
-          persistState();
-          savedProjects = await store.listProjects();
-          renderHeader();
-          showToast(`${t("projectsSavedToast")} : ${saved.name}`);
-          return saved;
-        } catch (err) {
-          showToast(`${t("storageErrPrefix")} ${err.message}`);
-          return null;
-        }
-      }
-
-      async function openSavedProject(id, asCopy) {
-        try {
-          const loaded = await store.loadProject(id);
-          if (!loaded || !loaded.found) {
-            showToast(t("invalidJsonToast"));
-            return false;
-          }
-          const data = JSON.parse(loaded.payload);
-          const has2d = Array.isArray(data.stocks) && Array.isArray(data.parts);
-          const has1d = Array.isArray(data.stocks1d) && Array.isArray(data.parts1d);
-          if (!has2d && !has1d) {
-            throw new Error("Invalid project payload");
-          }
-          const baseName = loaded.entry.name || data.projectName || t("defaultNewName");
-          state.mode = normalizeMode(data.mode || (has1d && !has2d ? "1d" : "2d"));
-          state.unit = normalizeUnit(data.unit);
-          state.projectName = asCopy ? `${baseName} ${t("copySuffix")}` : baseName;
-          state.activeProjectId = asCopy ? "" : loaded.entry.id;
-          state.activeStockId = "";
-          state.dirty = Boolean(asCopy);
-          if (data.settings) {
-            state.settings = { ...state.settings, ...data.settings };
-          }
-          if (has2d) {
-            state.stocks = data.stocks.map(normalizeStock2D);
-            state.parts = data.parts.map(normalizePart2D);
-          }
-          if (data.settings1d) {
-            state.settings1d = { ...state.settings1d, ...data.settings1d };
-          }
-          if (has1d) {
-            state.stocks1d = data.stocks1d.map(normalizeStock1D);
-            state.parts1d = data.parts1d.map(normalizePart1D);
-          }
-          state.selectedCuts = {};
-          state.activeTabs = {};
-          state.activeTabs1d = {};
-          renderAll();
-          showToast(asCopy ? t("projectsDuplicatedToast") : `${t("projectsOpenedToast")} : ${state.projectName}`);
-          return true;
-        } catch (_) {
-          showToast(t("invalidJsonToast"));
-          return false;
-        }
-      }
-
-      async function loadSavedStockIntoProject(stockId, mode) {
-        if (!stockId) return false;
-        try {
-          const loaded = await store.loadStock(stockId);
-          if (!loaded || !loaded.found) return false;
-          const data = JSON.parse(loaded.payload);
-          if (!Array.isArray(data.stocks)) return false;
-          const savedMode = normalizeMode(data.mode);
-          if (state.mode === "2d" && savedMode === "1d") {
-            showToast(t("stockModeMismatchWarn"));
-            return false;
-          }
-          if (state.mode === "1d") {
-            const cloned = cloneStocks1DFreshIds(data.stocks);
-            if (mode === "append") {
-              state.stocks1d.push(...cloned);
-              showToast(`${t("stockAppendedToast")} (${loaded.entry.name})`);
-            } else {
-              state.stocks1d = cloned;
-              state.activeStockId = loaded.entry.id;
-              showToast(`${t("stockLoadedToast")} (${loaded.entry.name})`);
-            }
-          } else {
-            const cloned = cloneStocksFreshIds(data.stocks);
-            if (mode === "append") {
-              state.stocks.push(...cloned);
-              showToast(`${t("stockAppendedToast")} (${loaded.entry.name})`);
-            } else {
-              state.stocks = cloned;
-              state.activeStockId = loaded.entry.id;
-              showToast(`${t("stockLoadedToast")} (${loaded.entry.name})`);
-            }
-          }
-          markDirty();
-          renderSidebar();
-          recomputeAndRenderOutput();
-          return true;
-        } catch (err) {
-          showToast(`${t("storageErrPrefix")} ${err.message}`);
-          return false;
-        }
-      }
-
-      function recomputeAndRenderOutput() {
-        persistState();
-        const mySeq = ++solveSeq;
-        const t0 = performance.now();
-        if (state.mode === "1d") {
-          callCompute1D(currentSolve1DInput())
-            .then((res) => {
-              if (mySeq !== solveSeq) return;
-              lastResult1D = res;
-              lastSolveMs = Math.max(0.1, performance.now() - t0);
-              renderOutputPane();
-            })
-            .catch((err) => {
-              if (mySeq !== solveSeq) return;
-              showToast(`${t("solverErrPrefix")} ${err.message}`);
-            });
-          return;
-        }
-        callCompute(currentSolveInput())
-          .then((res) => {
-            if (mySeq !== solveSeq) return;
-            lastResult = res;
-            lastSolveMs = Math.max(0.1, performance.now() - t0);
-            renderOutputPane();
-          })
-          .catch((err) => {
-            if (mySeq !== solveSeq) return;
-            showToast(`${t("solverErrPrefix")} ${err.message}`);
-          });
-      }
-
-      async function exportCurrentProjectJson() {
-        const filename = `${slugifyName(state.projectName)}.cutlist.json`;
-        try {
-          const res = await downloadText(filename, serializeProjectPayload(), "application/json");
-          showToast(res.desktop ? `${t("fileSavedToast")} : ${res.path}` : t("savedToast"));
-        } catch (err) {
-          showToast(`${t("storageErrPrefix")} ${err.message}`);
-        }
-      }
-
-      async function exportCurrentPdf() {
-        const suffix = state.mode === "1d" ? "-1d" : "";
-        const filename = `${slugifyName(state.projectName)}${suffix}.pdf`;
-        try {
-          const pdfBytes =
-            state.mode === "1d"
-              ? await callExportPdf1D(currentSolve1DInput(), state.lang, state.projectName)
-              : await callExportPdf2D(currentSolveInput(), state.lang, state.projectName);
-          const sizeStr = formatByteSize(pdfBytes.length, state.lang);
-          const res = await downloadText(filename, pdfBytes, "application/pdf");
-          showToast(
-            res.desktop
-              ? `${t("pdfSavedToast")} (${sizeStr}) : ${res.path}`
-              : `${t("pdfExportedToast")} (${sizeStr}) : ${filename}`
-          );
-        } catch (err) {
-          showToast(`${t("pdfExportErrPrefix")} ${err.message}`);
-        }
-      }
-
-      function triggerImportJsonFile() {
-        const fileInput = document.getElementById("input-load-json");
-        if (fileInput) {
-          fileInput.value = "";
-          fileInput.click();
-        }
-      }
-
-      function renderHeader() {
-        const el = document.getElementById("app-header");
-        if (!el) return;
-        const activePresets = state.mode === "1d" ? presets1d : presets;
-        const presetButtons = activePresets
-          .map(
-            (pr) =>
-              `<button class="chip-btn" data-preset="${esc(pr.id)}" title="${esc(state.lang === "fr" ? pr.descFr : pr.descEn)}">${esc(
-                state.lang === "fr" ? pr.nameFr : pr.nameEn
-              )}</button>`
-          )
-          .join("");
-
-        const badgeText = api.isDesktop ? t("desktopBadge") : t("noAccount");
-
-        el.innerHTML = `
-          <div class="header-left">
-            <div class="brand">
-              <img class="brand-logo" src="./icon.svg" alt="" aria-hidden="true" width="38" height="38" />
-              <div>
-                <div class="brand-row">
-                  <h1>CutList</h1>
-                  <div class="mode-switch" role="group" aria-label="Optimization mode">
-                    <button class="${state.mode === "2d" ? "active" : ""}" data-mode="2d">${esc(t("mode2d"))}</button>
-                    <button class="${state.mode === "1d" ? "active" : ""}" data-mode="1d">${esc(t("mode1d"))}</button>
-                  </div>
-                  <input class="project-name-input" id="project-name-input" type="text" value="${esc(state.projectName)}" placeholder="${esc(
-          t("projectPlaceholder")
-        )}" aria-label="${esc(t("projectPlaceholder"))}" />
-                </div>
-                <p class="brand-sub">${esc(t("subtitle"))} · <span class="badge-soft">${esc(badgeText)}</span></p>
-              </div>
-            </div>
-          </div>
-          <div class="header-right">
-            <div class="preset-group">
-              <button class="chip-btn chip-new" id="btn-new-project">+ ${esc(t("newProject"))}</button>
-              <span class="group-label">${esc(t("presets"))}:</span>
-              ${presetButtons}
-            </div>
-            <div class="segmented" role="group" aria-label="Unit system">
-              <button class="${state.unit === "metric" ? "active" : ""}" data-unit="metric">mm</button>
-              <button class="${state.unit === "cm" ? "active" : ""}" data-unit="cm">cm</button>
-              <button class="${state.unit === "imperial" ? "active" : ""}" data-unit="imperial">in</button>
-            </div>
-            <div class="segmented" role="group" aria-label="Language">
-              <button class="${state.lang === "en" ? "active" : ""}" data-lang="en">EN</button>
-              <button class="${state.lang === "fr" ? "active" : ""}" data-lang="fr">FR</button>
-            </div>
-            <div class="header-actions">
-              <button class="btn-secondary ${state.dirty ? "is-dirty" : ""}" id="btn-save-project" title="Ctrl/Cmd+S">${esc(t("saveProject"))}${
-          state.dirty ? " •" : ""
-        }</button>
-              <button class="btn-secondary" id="btn-open-projects">${esc(t("projectsBtn"))} (${savedProjects.length})</button>
-              <button class="btn-primary" id="btn-export-pdf">${esc(t("exportPdf"))}</button>
-              <button class="btn-secondary" id="btn-print">${esc(t("printBtn"))}</button>
-              <button class="btn-ghost" id="btn-feedback">${esc(t("feedbackBtn"))}</button>
-              ${
-                api.isDesktop && globalThis.__CUTLIST_UPDATER__
-                  ? `<button class="btn-ghost" id="btn-updates">${esc(t("updatesBtn"))}</button>`
-                  : api.isDesktop
-                  ? ""
-                  : `<button class="btn-pro" id="btn-pro">${esc(t("proBtn"))}</button>`
-              }
-              ${isSupporter() ? "" : `<button class="btn-support" id="btn-support" title="${esc(t("supportBtnTip"))}">♥ ${esc(t("supportBtn"))}</button>`}
-              <input type="file" id="input-load-json" accept=".json,application/json" hidden />
-            </div>
-          </div>
-        `;
-
-        el.querySelectorAll("[data-mode]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const nextMode = normalizeMode(btn.dataset.mode);
-            if (nextMode === state.mode) return;
-            state.mode = nextMode;
-            state.activeStockId = "";
-            renderAll();
-          });
-        });
-
-        el.querySelector("#project-name-input")?.addEventListener("input", (ev) => {
-          state.projectName = ev.target.value;
-          const printHeading = document.querySelector(".print-header h1");
-          if (printHeading) {
-            printHeading.textContent = `${t("printTitle")} · ${state.projectName}`;
-          }
-          markDirty();
-          persistState();
-        });
-
-        el.querySelector("#btn-new-project")?.addEventListener("click", () => {
-          state = blankProjectState(state.lang, state.unit, state.mode);
-          renderAll();
-          showToast(t("newProjectToast"));
-        });
-
-        el.querySelectorAll("[data-preset]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            if (state.mode === "1d") {
-              const found = presets1d.find((p) => p.id === btn.dataset.preset);
-              if (found) {
-                state = preset1DToState(found, state.lang, state);
-                renderAll();
-              }
-            } else {
-              const found = presets.find((p) => p.id === btn.dataset.preset);
-              if (found) {
-                state = presetToState(found, state.lang, {
-                  settings1d: state.settings1d,
-                  stocks1d: state.stocks1d,
-                  parts1d: state.parts1d,
-                });
-                renderAll();
-              }
-            }
-          });
-        });
-
-        el.querySelectorAll("[data-unit]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.unit = normalizeUnit(btn.dataset.unit);
-            markDirty();
-            renderAll();
-          });
-        });
-
-        el.querySelectorAll("[data-lang]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.lang = btn.dataset.lang;
-            renderAll();
-          });
-        });
-
-        el.querySelector("#btn-save-project")?.addEventListener("click", () => {
-          saveCurrentProject();
-        });
-
-        el.querySelector("#btn-open-projects")?.addEventListener("click", openProjectsModal);
-
-        const fileInput = el.querySelector("#input-load-json");
-        fileInput?.addEventListener("change", (ev) => {
-          const file = ev.target.files?.[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            try {
-              const data = JSON.parse(String(reader.result));
-              const has2d = Array.isArray(data.stocks) && Array.isArray(data.parts);
-              const has1d = Array.isArray(data.stocks1d) && Array.isArray(data.parts1d);
-              if (!has2d && !has1d) {
-                throw new Error("Invalid");
-              }
-              state.mode = normalizeMode(data.mode || (has1d && !has2d ? "1d" : "2d"));
-              state.unit = normalizeUnit(data.unit);
-              state.projectName = data.projectName || file.name.replace(/\.cutlist\.json$/i, "").replace(/\.json$/i, "");
-              state.activeProjectId = "";
-              state.activeStockId = "";
-              state.dirty = true;
-              if (data.settings) state.settings = { ...state.settings, ...data.settings };
-              if (has2d) {
-                state.stocks = data.stocks.map(normalizeStock2D);
-                state.parts = data.parts.map(normalizePart2D);
-              }
-              if (data.settings1d) state.settings1d = { ...state.settings1d, ...data.settings1d };
-              if (has1d) {
-                state.stocks1d = data.stocks1d.map(normalizeStock1D);
-                state.parts1d = data.parts1d.map(normalizePart1D);
-              }
-              renderAll();
-            } catch (_) {
-              showToast(t("invalidJsonToast"));
-            }
-          };
-          reader.readAsText(file);
-        });
-
-        el.querySelector("#btn-export-pdf")?.addEventListener("click", exportCurrentPdf);
-        el.querySelector("#btn-print")?.addEventListener("click", () => window.print());
-        el.querySelector("#btn-feedback")?.addEventListener("click", openFeedbackModal);
-        el.querySelector("#btn-updates")?.addEventListener("click", openUpdatesModal);
-        el.querySelector("#btn-pro")?.addEventListener("click", openProModal);
-        el.querySelector("#btn-support")?.addEventListener("click", openSupportModal);
-      }
-
-      function isSupporter() {
-        try {
-          return localStorage.getItem(SUPPORTER_KEY) === "1";
-        } catch (_) {
-          return false;
-        }
-      }
-
-      function markSupporter() {
-        try {
-          localStorage.setItem(SUPPORTER_KEY, "1");
-        } catch (_) {
-          // ignore storage errors
-        }
-      }
-
-      function openExternalLink(url) {
-        if (globalThis.__CUTLIST_EXTERNAL__ && typeof globalThis.__CUTLIST_EXTERNAL__.openUrl === "function") {
-          globalThis.__CUTLIST_EXTERNAL__.openUrl(url).catch(() => {
-            navigator.clipboard?.writeText(url).then(() => showToast(t("copiedToast"))).catch(() => {});
-          });
-          return;
-        }
-        if (typeof window.open === "function") {
-          window.open(url, "_blank", "noopener,noreferrer");
-        }
-      }
-
-      function renderStockLibraryBar() {
-        const bar = document.getElementById("stock-lib-bar");
-        if (!bar) return;
-
-        const optionsHtml =
-          savedStocks.length === 0
-            ? `<option value="">${esc(t("stockLibEmpty"))}</option>`
-            : `<option value="">${esc(t("stockLibPlaceholder"))} (${savedStocks.length})</option>` +
-              savedStocks
-                .map(
-                  (s) =>
-                    `<option value="${esc(s.id)}" ${state.activeStockId === s.id ? "selected" : ""}>${esc(s.name)}${
-                      s.summary ? ` (${esc(s.summary)})` : ""
-                    }</option>`
-                )
-                .join("");
-
-        bar.innerHTML = `
-          <div class="stock-lib-row">
-            <select class="stock-lib-select" id="stock-lib-select" ${savedStocks.length === 0 ? "disabled" : ""}>
-              ${optionsHtml}
-            </select>
-            <button class="btn-mini" id="btn-stock-load" title="${esc(t("stockLoadTip"))}" ${savedStocks.length === 0 ? "disabled" : ""}>${esc(
-          t("stockLoad")
-        )}</button>
-            <button class="btn-mini" id="btn-stock-append" title="${esc(t("stockAppendTip"))}" ${savedStocks.length === 0 ? "disabled" : ""}>+</button>
-          </div>
-          <div class="stock-lib-actions">
-            <button class="btn-mini btn-mini-accent" id="btn-stock-save">${esc(t("stockSaveBtn"))}</button>
-            <button class="btn-mini" id="btn-stock-reset" title="${esc(t("stockResetTip"))}">${esc(t("stockResetBtn"))}</button>
-            <button class="btn-mini" id="btn-stock-manage">${esc(t("stockManageBtn"))} (${savedStocks.length})</button>
-          </div>
-        `;
-
-        const sel = bar.querySelector("#stock-lib-select");
-        const getSelectedId = () => sel?.value || "";
-
-        bar.querySelector("#btn-stock-load")?.addEventListener("click", () => {
-          const id = getSelectedId();
-          if (id) loadSavedStockIntoProject(id, "replace");
-        });
-
-        bar.querySelector("#btn-stock-append")?.addEventListener("click", () => {
-          const id = getSelectedId();
-          if (id) loadSavedStockIntoProject(id, "append");
-        });
-
-        bar.querySelector("#btn-stock-save")?.addEventListener("click", openSaveStockModal);
-
-        bar.querySelector("#btn-stock-reset")?.addEventListener("click", () => {
-          if (state.mode === "1d") {
-            state.stocks1d = [];
-          } else {
-            state.stocks = [];
-          }
-          state.activeStockId = "";
-          markDirty();
-          renderSidebar();
-          recomputeAndRenderOutput();
-          showToast(t("stockClearedToast"));
-        });
-
-        bar.querySelector("#btn-stock-manage")?.addEventListener("click", openManageStocksModal);
-      }
-
-      function renderSidebar1D(el) {
-        const unitSuffix = unitSuffixFor(state.unit);
-        const fBare = (d) => api.formatDimBare(state.unit)(d);
-
-        const stockRows = state.stocks1d
-          .map(
-            (s, idx) => `
-          <tr data-stock1d-idx="${idx}" class="${s.isOffcut ? "row-offcut" : ""}">
-            <td><input class="in-text" type="text" data-sf1d="label" value="${esc(s.label)}" /></td>
-            <td><input class="in-dim" type="text" data-sf1d="length" value="${esc(fBare(s.length))}" title="${esc(t("mathTip"))}" /></td>
-            <td><input class="in-qty" type="number" min="0" data-sf1d="qty" value="${s.qty > 0 ? s.qty : ""}" placeholder="${esc(t("unlimited"))}" title="${esc(
-              t("qtyTip")
-            )}" /></td>
-            <td><input class="in-cost" type="number" min="0" step="0.5" data-sf1d="cost" value="${s.cost}" /></td>
-            <td class="cell-actions">
-              <button class="icon-toggle ${s.isOffcut ? "on-green" : ""}" data-s1dtoggle="isOffcut" title="${esc(t("offcutTip"))}">♻</button>
-              <button class="icon-del" data-s1ddel="${idx}" title="${esc(t("delTip"))}">×</button>
-            </td>
-          </tr>
-        `
-          )
-          .join("");
-
-        const partRows = state.parts1d
-          .map(
-            (p, idx) => `
-          <tr data-part1d-idx="${idx}">
-            <td><input class="in-text" type="text" data-pf1d="label" value="${esc(p.label)}" /></td>
-            <td><input class="in-dim" type="text" data-pf1d="length" value="${esc(fBare(p.length))}" title="${esc(t("mathTip"))}" /></td>
-            <td><input class="in-qty" type="number" min="1" data-pf1d="qty" value="${p.qty}" /></td>
-            <td class="cell-actions">
-              <button class="icon-dup" data-p1ddup="${idx}" title="${esc(t("dupTip"))}">⧉</button>
-              <button class="icon-del" data-p1ddel="${idx}" title="${esc(t("delTip"))}">×</button>
-            </td>
-          </tr>
-        `
-          )
-          .join("");
-
-        el.innerHTML = `
-          <section class="panel-card">
-            <div class="card-head">
-              <h2>${esc(t("shopSettings1D"))}</h2>
-            </div>
-            <div class="settings-grid">
-              <label>
-                <span>${esc(t("kerf"))} (${unitSuffix})</span>
-                <input class="in-dim" type="text" id="set1d-kerf" value="${esc(fBare(state.settings1d.kerf))}" />
-              </label>
-              <label>
-                <span>${esc(t("trim1d"))} (${unitSuffix})</span>
-                <input class="in-dim" type="text" id="set1d-trim" value="${esc(fBare(state.settings1d.trim))}" />
-              </label>
-              <label title="${esc(t("minOffcut1dTip"))}">
-                <span>${esc(t("minOffcut"))} (${unitSuffix})</span>
-                <input class="in-dim" type="text" id="set1d-min-offcut" value="${esc(fBare(state.settings1d.minOffcutDim))}" title="${esc(
-          t("minOffcut1dTip")
-        )}" />
-              </label>
-            </div>
-          </section>
-
-          <section class="panel-card">
-            <div class="card-head">
-              <h2>${esc(t("stockTitle1D"))}</h2>
-              <div class="head-btns">
-                <button class="btn-mini" id="btn-add-bar1d">${esc(t("addBar1D"))}</button>
-                <button class="btn-mini btn-mini-green" id="btn-add-offcut1d">${esc(t("addOffcut"))}</button>
-              </div>
-            </div>
-            <div class="stock-lib-bar" id="stock-lib-bar"></div>
-            <div class="table-wrap">
-              <table class="edit-table">
-                <thead>
-                  <tr>
-                    <th>${esc(t("colName"))}</th>
-                    <th>${esc(t("colLen"))}</th>
-                    <th>${esc(t("colQty"))}</th>
-                    <th>${esc(t("colPrice"))}</th>
-                    <th>${esc(t("colFlags"))}</th>
-                  </tr>
-                </thead>
-                <tbody>${stockRows}</tbody>
-              </table>
-            </div>
-          </section>
-
-          <section class="panel-card">
-            <div class="card-head">
-              <h2>${esc(t("partsTitle1D"))}</h2>
-              <div class="head-btns">
-                <button class="btn-mini" id="btn-paste-csv">${esc(t("pasteCsv"))}</button>
-                <button class="btn-mini btn-mini-accent" id="btn-add-part1d">${esc(t("addPart"))}</button>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table class="edit-table">
-                <thead>
-                  <tr>
-                    <th>${esc(t("colName"))}</th>
-                    <th>${esc(t("colLen"))}</th>
-                    <th>${esc(t("colQty"))}</th>
-                    <th>${esc(t("colFlags"))}</th>
-                  </tr>
-                </thead>
-                <tbody>${partRows}</tbody>
-              </table>
-            </div>
-          </section>
-        `;
-
-        renderStockLibraryBar();
-
-        const bindDim1D = (selector, field) => {
-          const inp = el.querySelector(selector);
-          inp?.addEventListener("input", () => {
-            const parsed = api.parseDim(state.unit)(inp.value);
-            if (parsed >= 0) {
-              inp.classList.remove("invalid");
-              state.settings1d[field] = parsed;
-              markDirty();
-              recomputeAndRenderOutput();
-            } else {
-              inp.classList.add("invalid");
-            }
-          });
-          inp?.addEventListener("blur", () => {
-            if (!inp.classList.contains("invalid")) {
-              inp.value = api.formatDimBare(state.unit)(state.settings1d[field]);
-            }
-          });
-        };
-        bindDim1D("#set1d-kerf", "kerf");
-        bindDim1D("#set1d-trim", "trim");
-        bindDim1D("#set1d-min-offcut", "minOffcutDim");
-
-        el.querySelector("#btn-add-bar1d")?.addEventListener("click", () => {
-          const isImp = state.unit === "imperial";
-          state.stocks1d.push({
-            id: uid("bar"),
-            label: isImp ? '2x4 Stud 8ft' : t("defaultNewBar1D"),
-            length: isImp ? 24384 : 24000,
-            qty: 0,
-            cost: 6,
-            isOffcut: false,
-          });
-          markDirty();
-          renderSidebar();
-          recomputeAndRenderOutput();
-        });
-
-        el.querySelector("#btn-add-offcut1d")?.addEventListener("click", () => {
-          const isImp = state.unit === "imperial";
-          state.stocks1d.push({
-            id: uid("offcut1d"),
-            label: state.lang === "fr" ? "Chute barre" : "Linear Offcut",
-            length: isImp ? 12192 : 12000,
-            qty: 1,
-            cost: 0,
-            isOffcut: true,
-          });
-          markDirty();
-          renderSidebar();
-          recomputeAndRenderOutput();
-        });
-
-        el.querySelector("#btn-add-part1d")?.addEventListener("click", () => {
-          const isImp = state.unit === "imperial";
-          state.parts1d.push({
-            id: uid("p1d"),
-            label: `${state.lang === "fr" ? "Pièce" : "Piece"} ${state.parts1d.length + 1}`,
-            length: isImp ? 6096 : 8000,
-            qty: 2,
-          });
-          markDirty();
-          renderSidebar();
-          recomputeAndRenderOutput();
-        });
-
-        el.querySelector("#btn-paste-csv")?.addEventListener("click", openCsvModal);
-
-        el.querySelectorAll("tr[data-stock1d-idx]").forEach((tr) => {
-          const idx = Number(tr.dataset.stock1dIdx);
-          tr.querySelectorAll("[data-sf1d]").forEach((inp) => {
-            const field = inp.dataset.sf1d;
-            inp.addEventListener("input", () => {
-              const stock = state.stocks1d[idx];
-              if (!stock) return;
-              if (field === "label") {
-                stock.label = inp.value;
-              } else if (field === "length") {
-                const parsed = api.parseDim(state.unit)(inp.value);
-                if (parsed > 0) {
-                  inp.classList.remove("invalid");
-                  stock.length = parsed;
-                } else {
-                  inp.classList.add("invalid");
-                  return;
-                }
-              } else if (field === "qty") {
-                const n = parseInt(inp.value, 10);
-                stock.qty = Number.isFinite(n) && n > 0 ? n : 0;
-              } else if (field === "cost") {
-                const c = parseFloat(inp.value);
-                stock.cost = Number.isFinite(c) && c >= 0 ? c : 0;
-              }
-              markDirty();
-              recomputeAndRenderOutput();
-            });
-            if (field === "length") {
-              inp.addEventListener("blur", () => {
-                const stock = state.stocks1d[idx];
-                if (stock && !inp.classList.contains("invalid")) {
-                  inp.value = api.formatDimBare(state.unit)(stock.length);
-                }
-              });
-            }
-          });
-
-          tr.querySelector("[data-s1dtoggle]")?.addEventListener("click", () => {
-            state.stocks1d[idx].isOffcut = !state.stocks1d[idx].isOffcut;
-            markDirty();
-            renderSidebar();
-            recomputeAndRenderOutput();
-          });
-
-          tr.querySelector("[data-s1ddel]")?.addEventListener("click", () => {
-            state.stocks1d.splice(idx, 1);
-            markDirty();
-            renderSidebar();
-            recomputeAndRenderOutput();
-          });
-        });
-
-        el.querySelectorAll("tr[data-part1d-idx]").forEach((tr) => {
-          const idx = Number(tr.dataset.part1dIdx);
-          tr.querySelectorAll("[data-pf1d]").forEach((inp) => {
-            const field = inp.dataset.pf1d;
-            inp.addEventListener("input", () => {
-              const part = state.parts1d[idx];
-              if (!part) return;
-              if (field === "label") {
-                part.label = inp.value;
-              } else if (field === "length") {
-                const parsed = api.parseDim(state.unit)(inp.value);
-                if (parsed > 0) {
-                  inp.classList.remove("invalid");
-                  part.length = parsed;
-                } else {
-                  inp.classList.add("invalid");
-                  return;
-                }
-              } else if (field === "qty") {
-                const n = parseInt(inp.value, 10);
-                part.qty = Number.isFinite(n) && n >= 1 ? n : 1;
-              }
-              markDirty();
-              recomputeAndRenderOutput();
-            });
-            if (field === "length") {
-              inp.addEventListener("blur", () => {
-                const part = state.parts1d[idx];
-                if (part && !inp.classList.contains("invalid")) {
-                  inp.value = api.formatDimBare(state.unit)(part.length);
-                }
-              });
-            }
-          });
-
-          tr.querySelector("[data-p1ddup]")?.addEventListener("click", () => {
-            const orig = state.parts1d[idx];
-            state.parts1d.splice(idx + 1, 0, { ...orig, id: uid("p1d") });
-            markDirty();
-            renderSidebar();
-            recomputeAndRenderOutput();
-          });
-
-          tr.querySelector("[data-p1ddel]")?.addEventListener("click", () => {
-            state.parts1d.splice(idx, 1);
-            markDirty();
-            renderSidebar();
-            recomputeAndRenderOutput();
-          });
-        });
-      }
-
-      function renderSidebar() {
-        const el = document.getElementById("sidebar");
-        if (!el) return;
-        if (state.mode === "1d") {
-          renderSidebar1D(el);
-          return;
-        }
-        const unitSuffix = unitSuffixFor(state.unit);
-        const fBare = (d) => api.formatDimBare(state.unit)(d);
-
-        const stockRows = state.stocks
-          .map(
-            (s, idx) => `
-          <tr data-stock-idx="${idx}" class="${s.isOffcut ? "row-offcut" : ""}">
-            <td>
-              <input class="in-text" type="text" data-sf="label" value="${esc(s.label)}" />
-            </td>
-            <td><input class="in-dim" type="text" data-sf="length" value="${esc(fBare(s.length))}" title="${esc(t("mathTip"))}" /></td>
-            <td><input class="in-dim" type="text" data-sf="width" value="${esc(fBare(s.width))}" title="${esc(t("mathTip"))}" /></td>
-            <td><input class="in-qty" type="number" min="0" data-sf="qty" value="${s.qty > 0 ? s.qty : ""}" placeholder="${esc(t("unlimited"))}" title="${esc(
-              t("qtyTip")
-            )}" /></td>
-            <td><input class="in-cost" type="number" min="0" step="0.5" data-sf="cost" value="${s.cost}" /></td>
-            <td class="cell-actions">
-              <button class="icon-toggle ${s.hasGrain ? "on" : ""}" data-stoggle="hasGrain" title="${esc(t("grainTip"))}">▤</button>
-              <button class="icon-toggle ${s.isOffcut ? "on-green" : ""}" data-stoggle="isOffcut" title="${esc(t("offcutTip"))}">♻</button>
-              <button class="icon-del" data-sdel="${idx}" title="${esc(t("delTip"))}">×</button>
-            </td>
-          </tr>
-        `
-          )
-          .join("");
-
-        const partRows = state.parts
-          .map((p, idx) => {
-            const g = normalizeGrain(p.grain, p.canRotate);
-            const gv = grainVisual(g);
-            return `
-          <tr data-part-idx="${idx}">
-            <td><input class="in-text" type="text" data-pf="label" value="${esc(p.label)}" /></td>
-            <td><input class="in-dim" type="text" data-pf="length" value="${esc(fBare(p.length))}" title="${esc(t("mathTip"))}" /></td>
-            <td><input class="in-dim" type="text" data-pf="width" value="${esc(fBare(p.width))}" title="${esc(t("mathTip"))}" /></td>
-            <td><input class="in-qty" type="number" min="1" data-pf="qty" value="${p.qty}" /></td>
-            <td>
-              <button class="${gv.cls}" data-pgrain="${idx}" title="${esc(gv.tip)}">${esc(gv.label)}</button>
-            </td>
-            <td class="cell-banding">
-              <div class="band-box" title="${esc(t("colBanding"))}">
-                <button class="band-edge band-top ${p.banding.top ? "on" : ""}" data-band="top" aria-label="Top edge"></button>
-                <button class="band-edge band-right ${p.banding.right ? "on" : ""}" data-band="right" aria-label="Right edge"></button>
-                <button class="band-edge band-bottom ${p.banding.bottom ? "on" : ""}" data-band="bottom" aria-label="Bottom edge"></button>
-                <button class="band-edge band-left ${p.banding.left ? "on" : ""}" data-band="left" aria-label="Left edge"></button>
-              </div>
-            </td>
-            <td class="cell-actions">
-              <button class="icon-dup" data-pdup="${idx}" title="${esc(t("dupTip"))}">⧉</button>
-              <button class="icon-del" data-pdel="${idx}" title="${esc(t("delTip"))}">×</button>
-            </td>
-          </tr>
-        `;
-          })
-          .join("");
-
-        el.innerHTML = `
-          <section class="panel-card">
-            <div class="card-head">
-              <h2>${esc(t("shopSettings"))}</h2>
-            </div>
-            <div class="settings-grid">
-              <label>
-                <span>${esc(t("kerf"))} (${unitSuffix})</span>
-                <input class="in-dim" type="text" id="set-kerf" value="${esc(fBare(state.settings.kerf))}" />
-              </label>
-              <label>
-                <span>${esc(t("trim"))} (${unitSuffix})</span>
-                <input class="in-dim" type="text" id="set-trim" value="${esc(fBare(state.settings.trim))}" />
-              </label>
-              <label title="${esc(t("minOffcutTip"))}">
-                <span>${esc(t("minOffcut"))} (${unitSuffix})</span>
-                <input class="in-dim" type="text" id="set-min-offcut" value="${esc(fBare(state.settings.minOffcutDim))}" title="${esc(t("minOffcutTip"))}" />
-              </label>
-              <label>
-                <span>${esc(t("priority"))}</span>
-                <select id="set-priority">
-                  <option value="waste" ${!state.settings.prioritizeCutSimplicity ? "selected" : ""}>${esc(t("minWaste"))}</option>
-                  <option value="cuts" ${state.settings.prioritizeCutSimplicity ? "selected" : ""}>${esc(t("simplerCuts"))}</option>
-                </select>
-              </label>
-            </div>
-          </section>
-
-          <section class="panel-card">
-            <div class="card-head">
-              <h2>${esc(t("stockTitle"))}</h2>
-              <div class="head-btns">
-                <button class="btn-mini" id="btn-add-sheet">${esc(t("addSheet"))}</button>
-                <button class="btn-mini btn-mini-green" id="btn-add-offcut">${esc(t("addOffcut"))}</button>
-              </div>
-            </div>
-            <div class="stock-lib-bar" id="stock-lib-bar"></div>
-            <div class="table-wrap">
-              <table class="edit-table">
-                <thead>
-                  <tr>
-                    <th>${esc(t("colName"))}</th>
-                    <th>${esc(t("colLen"))}</th>
-                    <th>${esc(t("colWid"))}</th>
-                    <th>${esc(t("colQty"))}</th>
-                    <th>${esc(t("colPrice"))}</th>
-                    <th>${esc(t("colFlags"))}</th>
-                  </tr>
-                </thead>
-                <tbody>${stockRows}</tbody>
-              </table>
-            </div>
-          </section>
-
-          <section class="panel-card">
-            <div class="card-head">
-              <h2>${esc(t("partsTitle"))}</h2>
-              <div class="head-btns">
-                <button class="btn-mini" id="btn-paste-csv">${esc(t("pasteCsv"))}</button>
-                <button class="btn-mini btn-mini-accent" id="btn-add-part">${esc(t("addPart"))}</button>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table class="edit-table">
-                <thead>
-                  <tr>
-                    <th>${esc(t("colName"))}</th>
-                    <th>${esc(t("colLen"))}</th>
-                    <th>${esc(t("colWid"))}</th>
-                    <th>${esc(t("colQty"))}</th>
-                    <th>${esc(t("colGrain"))}</th>
-                    <th>${esc(t("colBanding"))}</th>
-                    <th>${esc(t("colFlags"))}</th>
-                  </tr>
-                </thead>
-                <tbody>${partRows}</tbody>
-              </table>
-            </div>
-          </section>
-        `;
-
-        renderStockLibraryBar();
-
-        // Bind shop settings (live recompute without re-rendering sidebar so focus stays intact)
-        const bindDimSetting = (selector, field) => {
-          const inp = el.querySelector(selector);
-          inp?.addEventListener("input", () => {
-            const parsed = api.parseDim(state.unit)(inp.value);
-            if (parsed >= 0) {
-              inp.classList.remove("invalid");
-              state.settings[field] = parsed;
-              markDirty();
-              recomputeAndRenderOutput();
-            } else {
-              inp.classList.add("invalid");
-            }
-          });
-          inp?.addEventListener("blur", () => {
-            if (!inp.classList.contains("invalid")) {
-              inp.value = api.formatDimBare(state.unit)(state.settings[field]);
-            }
-          });
-        };
-        bindDimSetting("#set-kerf", "kerf");
-        bindDimSetting("#set-trim", "trim");
-        bindDimSetting("#set-min-offcut", "minOffcutDim");
-
-        el.querySelector("#set-priority")?.addEventListener("change", (ev) => {
-          state.settings.prioritizeCutSimplicity = ev.target.value === "cuts";
-          markDirty();
-          recomputeAndRenderOutput();
-        });
-
-        // Add stock / offcut
-        el.querySelector("#btn-add-sheet")?.addEventListener("click", () => {
-          const isImp = state.unit === "imperial";
-          state.stocks.push({
-            id: uid("sheet"),
-            label: isImp ? 'Plywood 3/4" (4x8)' : state.lang === "fr" ? "Contreplaqué 18 mm" : "Plywood 18mm",
-            length: isImp ? 24384 : 24400,
-            width: isImp ? 12192 : 12200,
-            qty: 0,
-            cost: 60,
-            hasGrain: true,
-            isOffcut: false,
-          });
-          markDirty();
-          renderSidebar();
-          recomputeAndRenderOutput();
-        });
-
-        el.querySelector("#btn-add-offcut")?.addEventListener("click", () => {
-          const isImp = state.unit === "imperial";
-          state.stocks.push({
-            id: uid("offcut"),
-            label: state.lang === "fr" ? "Chute atelier" : "Shop Offcut",
-            length: isImp ? 12192 : 10000,
-            width: isImp ? 6096 : 6000,
-            qty: 1,
-            cost: 0,
-            hasGrain: false,
-            isOffcut: true,
-          });
-          markDirty();
-          renderSidebar();
-          recomputeAndRenderOutput();
-        });
-
-        // Add part / CSV modal
-        el.querySelector("#btn-add-part")?.addEventListener("click", () => {
-          const isImp = state.unit === "imperial";
-          state.parts.push({
-            id: uid("part"),
-            label: `${state.lang === "fr" ? "Pièce" : "Part"} ${state.parts.length + 1}`,
-            length: isImp ? 6096 : 6000,
-            width: isImp ? 3048 : 3000,
-            qty: 1,
-            canRotate: true,
-            grain: "free",
-            banding: { top: false, bottom: false, left: false, right: false },
-          });
-          markDirty();
-          renderSidebar();
-          recomputeAndRenderOutput();
-        });
-
-        el.querySelector("#btn-paste-csv")?.addEventListener("click", openCsvModal);
-
-        // Stock row listeners
-        el.querySelectorAll("tr[data-stock-idx]").forEach((tr) => {
-          const idx = Number(tr.dataset.stockIdx);
-          tr.querySelectorAll("[data-sf]").forEach((inp) => {
-            const field = inp.dataset.sf;
-            inp.addEventListener("input", () => {
-              const stock = state.stocks[idx];
-              if (!stock) return;
-              if (field === "label") {
-                stock.label = inp.value;
-              } else if (field === "length" || field === "width") {
-                const parsed = api.parseDim(state.unit)(inp.value);
-                if (parsed > 0) {
-                  inp.classList.remove("invalid");
-                  stock[field] = parsed;
-                } else {
-                  inp.classList.add("invalid");
-                  return;
-                }
-              } else if (field === "qty") {
-                const n = parseInt(inp.value, 10);
-                stock.qty = Number.isFinite(n) && n > 0 ? n : 0;
-              } else if (field === "cost") {
-                const c = parseFloat(inp.value);
-                stock.cost = Number.isFinite(c) && c >= 0 ? c : 0;
-              }
-              markDirty();
-              recomputeAndRenderOutput();
-            });
-            if (field === "length" || field === "width") {
-              inp.addEventListener("blur", () => {
-                const stock = state.stocks[idx];
-                if (stock && !inp.classList.contains("invalid")) {
-                  inp.value = api.formatDimBare(state.unit)(stock[field]);
-                }
-              });
-            }
-          });
-
-          tr.querySelectorAll("[data-stoggle]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const field = btn.dataset.stoggle;
-              state.stocks[idx][field] = !state.stocks[idx][field];
-              markDirty();
-              renderSidebar();
-              recomputeAndRenderOutput();
-            });
-          });
-
-          tr.querySelector("[data-sdel]")?.addEventListener("click", () => {
-            state.stocks.splice(idx, 1);
-            markDirty();
-            renderSidebar();
-            recomputeAndRenderOutput();
-          });
-        });
-
-        // Part row listeners
-        el.querySelectorAll("tr[data-part-idx]").forEach((tr) => {
-          const idx = Number(tr.dataset.partIdx);
-          tr.querySelectorAll("[data-pf]").forEach((inp) => {
-            const field = inp.dataset.pf;
-            inp.addEventListener("input", () => {
-              const part = state.parts[idx];
-              if (!part) return;
-              if (field === "label") {
-                part.label = inp.value;
-              } else if (field === "length" || field === "width") {
-                const parsed = api.parseDim(state.unit)(inp.value);
-                if (parsed > 0) {
-                  inp.classList.remove("invalid");
-                  part[field] = parsed;
-                } else {
-                  inp.classList.add("invalid");
-                  return;
-                }
-              } else if (field === "qty") {
-                const n = parseInt(inp.value, 10);
-                part.qty = Number.isFinite(n) && n >= 1 ? n : 1;
-              }
-              markDirty();
-              recomputeAndRenderOutput();
-            });
-            if (field === "length" || field === "width") {
-              inp.addEventListener("blur", () => {
-                const part = state.parts[idx];
-                if (part && !inp.classList.contains("invalid")) {
-                  inp.value = api.formatDimBare(state.unit)(part[field]);
-                }
-              });
-            }
-          });
-
-          tr.querySelectorAll("[data-band]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const edge = btn.dataset.band;
-              state.parts[idx].banding[edge] = !state.parts[idx].banding[edge];
-              btn.classList.toggle("on", state.parts[idx].banding[edge]);
-              markDirty();
-              recomputeAndRenderOutput();
-            });
-          });
-
-          tr.querySelector("[data-pgrain]")?.addEventListener("click", (ev) => {
-            const part = state.parts[idx];
-            if (!part) return;
-            const cur = normalizeGrain(part.grain, part.canRotate);
-            const next = nextGrainState(cur);
-            part.grain = next;
-            part.canRotate = next === "free";
-            const gv = grainVisual(next);
-            ev.currentTarget.className = gv.cls;
-            ev.currentTarget.textContent = gv.label;
-            ev.currentTarget.title = gv.tip;
-            markDirty();
-            recomputeAndRenderOutput();
-          });
-
-          tr.querySelector("[data-pdup]")?.addEventListener("click", () => {
-            const orig = state.parts[idx];
-            state.parts.splice(idx + 1, 0, {
-              ...orig,
-              id: uid("part"),
-              banding: { ...orig.banding },
-            });
-            markDirty();
-            renderSidebar();
-            recomputeAndRenderOutput();
-          });
-
-          tr.querySelector("[data-pdel]")?.addEventListener("click", () => {
-            state.parts.splice(idx, 1);
-            markDirty();
-            renderSidebar();
-            recomputeAndRenderOutput();
-          });
-        });
-      }
-
-      function showCutOverlayOnStage(rootEl, sIdx, cIdx) {
-        const stage = rootEl.querySelector(`[data-svg-stage="${sIdx}"]`);
-        const sheet = lastResult?.sheets.find((s) => s.sheetIndex === sIdx);
-        if (!stage || !sheet) return;
-        const layer = stage.querySelector(".cut-highlight-layer");
-        if (!layer) return;
-        if (cIdx > 0) {
-          const cutObj = sheet.cuts.find((c) => c.index === cIdx);
-          layer.innerHTML = cutObj ? cutObj.highlightOverlay : "";
-        } else {
-          layer.innerHTML = "";
-        }
-      }
-
-      function stepSheetCut(sIdx, dir, scrollToDiagram) {
-        const el = document.getElementById("output-pane");
-        const sheet = lastResult?.sheets.find((s) => s.sheetIndex === sIdx);
-        if (!el || !sheet || sheet.cutCount === 0) return;
-        const cur = Number(state.selectedCuts?.[sIdx] || 0);
-        let next = 0;
-        if (dir === "next") {
-          next = cur >= sheet.cutCount ? 1 : cur + 1;
-        } else if (dir === "prev") {
-          next = cur <= 1 ? sheet.cutCount : cur - 1;
-        } else if (typeof dir === "number") {
-          next = dir;
-        } else {
-          next = 0;
-        }
-        state.selectedCuts = state.selectedCuts || {};
-        state.selectedCuts[sIdx] = next;
-        renderOutputPane();
-        if (next > 0) {
-          const activeRow = el.querySelector(`.cut-step-row[data-sheet-idx="${sIdx}"][data-cut-idx="${next}"]`);
-          activeRow?.scrollIntoView?.({ block: "nearest" });
-          if (scrollToDiagram) {
-            const card = el.querySelector(`[data-sheet-card="${sIdx}"]`);
-            const rect = card?.getBoundingClientRect?.();
-            if (rect && (rect.top < 56 || rect.top > window.innerHeight * 0.65)) {
-              card.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-          }
-        }
-      }
-
-      function renderOutputPane1D(el) {
-        if (!lastResult1D) return;
-        const m = lastResult1D.metrics;
-        const effClass = m.efficiencyPct >= 80 ? "kpi-good" : m.efficiencyPct >= 60 ? "kpi-warn" : "kpi-low";
-
-        const barsDetail =
-          m.offcutsUsed > 0
-            ? `${m.freshBarsUsed} ${t("freshLabel")} + ${m.offcutsUsed} ${t("offcutLabel")}`
-            : `${m.totalPartsPlaced}/${m.totalPartsRequested} ${t("partsCount")}`;
-
-        const unplacedBanner =
-          lastResult1D.unplaced.length > 0
-            ? `
-          <div class="alert-banner">
-            <strong>${esc(t("unplacedTitle"))} (${m.totalPartsUnplaced}) :</strong>
-            <ul>
-              ${lastResult1D.unplaced
-                .map(
-                  (u) =>
-                    `<li><b>${esc(u.label)}</b> (${u.qty} × ${esc(api.formatDim(state.unit)(u.length))}) : ${esc(translateReason(u.reason))}</li>`
-                )
-                .join("")}
-            </ul>
-          </div>
-        `
-            : "";
-
-        const barsHtml =
-          lastResult1D.bars.length === 0
-            ? `<div class="empty-state">${esc(t("emptyState1D"))}</div>`
-            : lastResult1D.bars
-                .map((b) => {
-                  const tab = state.activeTabs1d[b.barIndex] || "cuts";
-                  const cutRows = b.cuts
-                    .map((c) => {
-                      const badge = c.isTrim ? `${state.lang === "fr" ? "D" : "T"}${c.seqNum}` : `#${c.seqNum}`;
-                      const kind = c.isTrim
-                        ? c.seqNum === 1
-                          ? t("cutTrimStart1D")
-                          : t("cutTrimEnd1D")
-                        : c.label;
-                      return `
-                    <tr class="${c.isTrim ? "cut-step-trim" : ""}">
-                      <td class="mono">${esc(badge)}</td>
-                      <td><span class="cut-pill ${c.isTrim ? "pill-trim" : "pill-v"}">${esc(kind)}</span></td>
-                      <td class="mono bold">${esc(c.measureText)}</td>
-                      <td class="mono muted">${esc(c.positionText)}</td>
-                    </tr>
-                  `;
-                    })
-                    .join("");
-
-                  const partsSummary = b.parts
-                    .map(
-                      (p) =>
-                        `<span class="part-pill">${esc(p.label)} <span class="mono">${esc(p.dimText)}</span></span>`
-                    )
-                    .join("");
-
-                  return `
-              <article class="sheet-card" data-bar1d-card="${b.barIndex}">
-                <div class="sheet-head">
-                  <div class="sheet-title">
-                    <span class="sheet-num">${esc(t("barLabel"))} #${b.barIndex}</span>
-                    <h3>${esc(b.stockLabel)}</h3>
-                    <span class="mono muted">${esc(b.dimText)}</span>
-                    ${b.isOffcut ? `<span class="tag-green">${esc(t("offcutBadge"))}</span>` : ""}
-                  </div>
-                  <div class="sheet-meta">
-                    <span class="eff-badge">${esc(b.efficiencyText)}</span>
-                    <span class="muted small">${b.partCount} ${esc(t("partsCount"))} · ${b.cutCount} ${esc(t("cutsCount"))}</span>
-                    ${
-                      b.reusable && b.leftover > 0
-                        ? `<button class="btn-mini btn-mini-green no-print" data-save-offcut1d="${b.barIndex}">${esc(t("addOffcut1DBtn"))} (${esc(
-                            b.leftoverText
-                          )})</button>`
-                        : ""
-                    }
-                  </div>
-                </div>
-
-                <div class="svg-stage">
-                  ${b.svg}
-                </div>
-
-                <div class="sheet-details">
-                  <div class="detail-tabs no-print">
-                    <button class="${tab === "cuts" ? "active" : ""}" data-tab1d-bar="${b.barIndex}" data-tab1d="cuts">${esc(t("cutSeqTab"))} (${b.cutCount})</button>
-                    <button class="${tab === "parts" ? "active" : ""}" data-tab1d-bar="${b.barIndex}" data-tab1d="parts">${esc(t("partsTab1D"))} (${b.partCount})</button>
-                  </div>
-
-                  <div class="tab-panel ${tab === "cuts" ? "open" : "print-show"}">
-                    <div class="cuts-scroll-wrap">
-                      <table class="cuts-table">
-                        <thead>
-                          <tr>
-                            <th>${esc(t("cutColIdx"))}</th>
-                            <th>${esc(t("cutColDir"))}</th>
-                            <th>${esc(t("cutColStop1D"))}</th>
-                            <th>${esc(t("cutColPos1D"))}</th>
-                          </tr>
-                        </thead>
-                        <tbody>${cutRows}</tbody>
-                      </table>
-                    </div>
-                  </div>
-
-                  <div class="tab-panel ${tab === "parts" ? "open" : ""}">
-                    <div class="pills-wrap">${partsSummary}</div>
-                  </div>
-                </div>
-              </article>
-            `;
-                })
-                .join("");
-
-        el.innerHTML = `
-          <div class="print-only print-header">
-            <h1>${esc(t("printTitle"))} (1D) · ${esc(state.projectName)}</h1>
-            <p>${esc(t("printSummary"))} : ${m.barsUsed} ${esc(t("kpiBars").toLowerCase())}, ${esc(m.efficiencyText)} ${esc(
-          t("kpiEff").toLowerCase()
-        )}, ${esc(t("kpiCuts1D"))} : ${m.totalCutCount}.</p>
-          </div>
-
-          <section class="kpi-grid kpi-grid-5">
-            <div class="kpi-card">
-              <span class="kpi-label">${esc(t("kpiBars"))}</span>
-              <strong class="kpi-val">${m.barsUsed}</strong>
-              <span class="kpi-sub">${esc(barsDetail)}</span>
-            </div>
-            <div class="kpi-card ${effClass}">
-              <span class="kpi-label">${esc(t("kpiEff"))}</span>
-              <strong class="kpi-val">${esc(m.efficiencyText)}</strong>
-              <span class="kpi-sub">${esc(m.usedLengthText)} / ${esc(m.wasteLengthText)}</span>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">${esc(t("kpiCost"))}</span>
-              <strong class="kpi-val">${esc(m.totalCostText)}</strong>
-              <span class="kpi-sub">${m.freshBarsUsed} ${esc(t("freshLabel"))}</span>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">${esc(t("kpiCuts1D"))}</span>
-              <strong class="kpi-val">${m.totalCutCount}</strong>
-              <span class="kpi-sub">${m.totalPartsPlaced} ${esc(t("partsCount"))}</span>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">${esc(t("kpiOffcuts"))}</span>
-              <strong class="kpi-val">${esc(m.reusableOffcutText)}</strong>
-              <span class="kpi-sub">≥ ${esc(api.formatDim(state.unit)(state.settings1d.minOffcutDim))}</span>
-            </div>
-          </section>
-
-          ${unplacedBanner}
-
-          <div class="overlay-bar no-print">
-            <div class="overlay-toggles">
-              <span class="group-label">${esc(t("mode1d"))}</span>
-            </div>
-            <div class="overlay-right">
-              ${
-                lastResult1D.bars.length > 0
-                  ? `<button class="btn-mini btn-mini-green" id="btn-apply-cut-stock">${esc(t("applyCutBtn"))}</button>`
-                  : ""
-              }
-              <span class="perf-pill mono" title="${esc(api.engineLabel || "PureScript")}">${esc(lastResult1D.strategy)} · ${lastSolveMs.toFixed(1)} ms</span>
-            </div>
-          </div>
-
-          <div class="sheets-stack">
-            ${barsHtml}
-          </div>
-        `;
-
-        el.querySelector("#btn-apply-cut-stock")?.addEventListener("click", openApplyCutModal);
-
-        el.querySelectorAll("[data-tab1d-bar]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.activeTabs1d[Number(btn.dataset.tab1dBar)] = btn.dataset.tab1d;
-            renderOutputPane();
-          });
-        });
-
-        el.querySelectorAll("[data-save-offcut1d]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const bIdx = Number(btn.dataset.saveOffcut1d);
-            const bar = lastResult1D.bars.find((b) => b.barIndex === bIdx);
-            if (!bar || !bar.reusable || bar.leftover <= 0) return;
-            state.stocks1d.unshift({
-              id: uid("offcut1d"),
-              label: `${bar.stockLabel} (${state.lang === "fr" ? "Chute" : "Offcut"})`,
-              length: bar.leftover,
-              qty: 1,
-              cost: 0,
-              isOffcut: true,
-            });
-            markDirty();
-            renderSidebar();
-            recomputeAndRenderOutput();
-            showToast(t("offcutsAddedToast"));
-          });
-        });
-      }
-
-      function renderOutputPane() {
-        const el = document.getElementById("output-pane");
-        if (!el) return;
-        if (state.mode === "1d") {
-          renderOutputPane1D(el);
-          return;
-        }
-        if (!lastResult) return;
-        const m = lastResult.metrics;
-        const effClass = m.efficiencyPct >= 75 ? "kpi-good" : m.efficiencyPct >= 55 ? "kpi-warn" : "kpi-low";
-
-        const sheetsDetail =
-          m.offcutsUsed > 0
-            ? `${m.freshSheetsUsed} ${t("freshLabel")} + ${m.offcutsUsed} ${t("offcutLabel")}`
-            : `${m.totalPartsPlaced}/${m.totalPartsRequested} ${t("partsCount")}`;
-
-        const unplacedBanner =
-          lastResult.unplaced.length > 0
-            ? `
-          <div class="alert-banner">
-            <strong>${esc(t("unplacedTitle"))} (${m.totalPartsUnplaced}) :</strong>
-            <ul>
-              ${lastResult.unplaced
-                .map(
-                  (u) =>
-                    `<li><b>${esc(u.label)}</b> (${u.qty} × ${esc(api.formatDimBare(state.unit)(u.length))} × ${esc(
-                      api.formatDim(state.unit)(u.width)
-                    )}) : ${esc(translateReason(u.reason))}</li>`
-                )
-                .join("")}
-            </ul>
-          </div>
-        `
-            : "";
-
-        const sheetsHtml =
-          lastResult.sheets.length === 0
-            ? `<div class="empty-state">${esc(t("emptyState"))}</div>`
-            : lastResult.sheets
-                .map((sh) => {
-                  const tab = state.activeTabs[sh.sheetIndex] || "cuts";
-                  const rawSel = Number(state.selectedCuts?.[sh.sheetIndex] || 0);
-                  const selCutIdx = rawSel >= 1 && rawSel <= sh.cutCount ? rawSel : 0;
-                  if (state.selectedCuts && rawSel !== selCutIdx) {
-                    state.selectedCuts[sh.sheetIndex] = selCutIdx;
-                  }
-                  const selCutObj = selCutIdx > 0 ? sh.cuts.find((c) => c.index === selCutIdx) : null;
-
-                  const cutRows = sh.cuts
-                    .map(
-                      (c) => `
-                    <tr class="cut-step-row ${c.isTrim ? "cut-step-trim" : ""} ${selCutIdx === c.index ? "is-selected" : ""}" data-sheet-idx="${sh.sheetIndex}" data-cut-idx="${c.index}">
-                      <td class="mono">${esc(cutStepBadge(c))}</td>
-                      <td><span class="cut-pill ${c.isTrim ? "pill-trim" : c.orientation === "horizontal" ? "pill-h" : "pill-v"}">${esc(
-                        cutKindLabel(c)
-                      )}</span></td>
-                      <td class="mono bold">${esc(c.fenceText)}</td>
-                      <td class="mono">${esc(c.spanText)}</td>
-                      <td class="mono muted">${esc(c.regionText)}</td>
-                    </tr>
-                  `
-                    )
-                    .join("");
-
-                  const realCutCount = sh.cuts.filter((c) => !c.isTrim).length;
-                  const stepperStatusHtml = selCutObj
-                    ? `<span class="stepper-badge">${esc(cutStepBadge(selCutObj))}${selCutObj.isTrim ? "" : ` / ${realCutCount}`}</span>
-                       <span class="cut-pill ${selCutObj.isTrim ? "pill-trim" : selCutObj.orientation === "horizontal" ? "pill-h" : "pill-v"}">${esc(
-                         cutKindLabel(selCutObj)
-                       )}</span>
-                       <span class="stepper-measure">${esc(t("stepperFence"))} : <strong class="mono">${esc(selCutObj.fenceText)}</strong></span>
-                       <span class="mono muted small">(${esc(selCutObj.spanText)})</span>`
-                    : `<span class="muted small">${esc(t("stepperIdle"))} ${realCutCount} ${esc(t("cutsCount"))}</span>`;
-
-                  const partsSummary = sh.parts
-                    .map(
-                      (p) =>
-                        `<span class="part-pill">${esc(p.label)} <span class="mono">${esc(p.dimText)}</span>${
-                          p.rotated ? ` <em>(${esc(t("rotatedTag"))})</em>` : ""
-                        }</span>`
-                    )
-                    .join("");
-
-                  const offcutsSummary =
-                    sh.offcuts.length === 0
-                      ? `<p class="muted">-</p>`
-                      : sh.offcuts
-                          .map(
-                            (o) =>
-                              `<span class="offcut-pill ${o.reusable ? "is-reusable" : ""}">${esc(o.dimText)} <em>${esc(
-                                o.reusable ? t("reusableTag") : t("scrapTag")
-                              )}</em></span>`
-                          )
-                          .join("");
-
-                  return `
-              <article class="sheet-card" data-sheet-card="${sh.sheetIndex}">
-                <div class="sheet-head">
-                  <div class="sheet-title">
-                    <span class="sheet-num">${esc(t("sheetLabel"))} #${sh.sheetIndex}</span>
-                    <h3>${esc(sh.stockLabel)}</h3>
-                    <span class="mono muted">${esc(sh.dimText)}</span>
-                    ${sh.isOffcut ? `<span class="tag-green">${esc(t("offcutBadge"))}</span>` : ""}
-                    ${sh.hasGrain ? `<span class="tag-wood">${esc(t("grainBadge"))}</span>` : ""}
-                  </div>
-                  <div class="sheet-meta">
-                    <span class="eff-badge">${esc(sh.efficiencyText)}</span>
-                    <span class="muted small">${sh.partCount} ${esc(t("partsCount"))} · ${sh.cutCount} ${esc(t("cutsCount"))}</span>
-                    ${
-                      sh.reusableOffcuts.length > 0
-                        ? `<button class="btn-mini btn-mini-green no-print" data-save-offcuts="${sh.sheetIndex}">${esc(t("addOffcutsBtn"))}</button>`
-                        : ""
-                    }
-                    <button class="btn-mini no-print" data-dl-dxf="${sh.sheetIndex}">${esc(t("downloadDxf"))}</button>
-                  </div>
-                </div>
-
-                <div class="svg-stage" data-svg-stage="${sh.sheetIndex}">
-                  ${sh.svg}
-                </div>
-
-                ${
-                  sh.cutCount > 0
-                    ? `<div class="cut-stepper no-print" data-stepper-sheet="${sh.sheetIndex}">
-                        <div class="stepper-controls">
-                          <button class="btn-mini" data-step-dir="prev" data-step-sheet="${sh.sheetIndex}" title="${esc(t("stepperPrev"))}">←</button>
-                          <button class="btn-mini" data-step-dir="next" data-step-sheet="${sh.sheetIndex}" title="${esc(t("stepperNext"))}">→</button>
-                        </div>
-                        <div class="stepper-info" data-stepper-info="${sh.sheetIndex}">
-                          ${stepperStatusHtml}
-                        </div>
-                        ${
-                          selCutIdx > 0
-                            ? `<button class="btn-mini" data-step-dir="clear" data-step-sheet="${sh.sheetIndex}">${esc(t("stepperClear"))}</button>`
-                            : ""
-                        }
-                      </div>`
-                    : ""
-                }
-
-                <div class="sheet-details">
-                  <div class="detail-tabs no-print">
-                    <button class="${tab === "cuts" ? "active" : ""}" data-tab-sheet="${sh.sheetIndex}" data-tab="cuts">${esc(t("cutSeqTab"))} (${sh.cutCount})</button>
-                    <button class="${tab === "parts" ? "active" : ""}" data-tab-sheet="${sh.sheetIndex}" data-tab="parts">${esc(t("partsTab"))} (${sh.partCount})</button>
-                    <button class="${tab === "offcuts" ? "active" : ""}" data-tab-sheet="${sh.sheetIndex}" data-tab="offcuts">${esc(t("offcutsTab"))} (${sh.reusableOffcuts.length}/${sh.offcuts.length})</button>
-                  </div>
-
-                  <div class="tab-panel ${tab === "cuts" ? "open" : "print-show"}">
-                    <p class="hint-line no-print">${esc(t("hoverHint"))}</p>
-                    <div class="cuts-scroll-wrap">
-                      <table class="cuts-table">
-                        <thead>
-                          <tr>
-                            <th>${esc(t("cutColIdx"))}</th>
-                            <th>${esc(t("cutColDir"))}</th>
-                            <th>${esc(t("cutColFence"))}</th>
-                            <th>${esc(t("cutColSpan"))}</th>
-                            <th>${esc(t("cutColPanel"))}</th>
-                          </tr>
-                        </thead>
-                        <tbody>${cutRows}</tbody>
-                      </table>
-                    </div>
-                  </div>
-
-                  <div class="tab-panel ${tab === "parts" ? "open" : ""}">
-                    <div class="pills-wrap">${partsSummary}</div>
-                  </div>
-
-                  <div class="tab-panel ${tab === "offcuts" ? "open" : ""}">
-                    <div class="pills-wrap">${offcutsSummary}</div>
-                  </div>
-                </div>
-              </article>
-            `;
-                })
-                .join("");
-
-        el.innerHTML = `
-          <div class="print-only print-header">
-            <h1>${esc(t("printTitle"))} · ${esc(state.projectName)}</h1>
-            <p>${esc(t("printSummary"))} : ${m.sheetsUsed} ${esc(t("kpiSheets").toLowerCase())}, ${esc(m.efficiencyText)} ${esc(
-          t("kpiEff").toLowerCase()
-        )}, ${esc(t("kpiBanding"))} : ${esc(m.totalEdgeBandingText)}, ${esc(t("kpiCuts"))} : ${m.totalCutCount} (${esc(m.totalCutLengthText)}).</p>
-          </div>
-
-          <section class="kpi-grid">
-            <div class="kpi-card">
-              <span class="kpi-label">${esc(t("kpiSheets"))}</span>
-              <strong class="kpi-val">${m.sheetsUsed}</strong>
-              <span class="kpi-sub">${esc(sheetsDetail)}</span>
-            </div>
-            <div class="kpi-card ${effClass}">
-              <span class="kpi-label">${esc(t("kpiEff"))}</span>
-              <strong class="kpi-val">${esc(m.efficiencyText)}</strong>
-              <span class="kpi-sub">${esc(m.usedAreaText)} / ${esc(m.wasteAreaText)}</span>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">${esc(t("kpiCost"))}</span>
-              <strong class="kpi-val">${esc(m.totalCostText)}</strong>
-              <span class="kpi-sub">${m.freshSheetsUsed} ${esc(t("freshLabel"))}</span>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">${esc(t("kpiBanding"))}</span>
-              <strong class="kpi-val">${esc(m.totalEdgeBandingText)}</strong>
-              <span class="kpi-sub">${esc(t("colBanding"))}</span>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">${esc(t("kpiCuts"))}</span>
-              <strong class="kpi-val">${m.totalCutCount}</strong>
-              <span class="kpi-sub">${esc(m.totalCutLengthText)}</span>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">${esc(t("kpiOffcuts"))}</span>
-              <strong class="kpi-val">${esc(m.reusableOffcutAreaText)}</strong>
-              <span class="kpi-sub">≥ ${esc(api.formatDim(state.unit)(state.settings.minOffcutDim))}</span>
-            </div>
-          </section>
-
-          ${unplacedBanner}
-
-          <div class="overlay-bar no-print">
-            <div class="overlay-toggles">
-              <span class="group-label">${esc(t("viewOverlays"))} :</span>
-              <label class="chk-pill"><input type="checkbox" data-render="showCuts" ${state.render.showCuts ? "checked" : ""} /> ${esc(t("showCuts"))}</label>
-              <label class="chk-pill"><input type="checkbox" data-render="showOffcuts" ${state.render.showOffcuts ? "checked" : ""} /> ${esc(t("showOffcuts"))}</label>
-              <label class="chk-pill"><input type="checkbox" data-render="showBanding" ${state.render.showBanding ? "checked" : ""} /> ${esc(t("showBanding"))}</label>
-              <label class="chk-pill"><input type="checkbox" data-render="showGrain" ${state.render.showGrain ? "checked" : ""} /> ${esc(t("showGrain"))}</label>
-            </div>
-            <div class="overlay-right">
-              ${
-                lastResult.sheets.length > 0
-                  ? `<button class="btn-mini btn-mini-green" id="btn-apply-cut-stock">${esc(t("applyCutBtn"))}</button>`
-                  : ""
-              }
-              <span class="perf-pill mono" title="${esc(api.engineLabel || "PureScript")}">${esc(lastResult.strategy)} · ${lastSolveMs.toFixed(1)} ms</span>
-            </div>
-          </div>
-
-          <div class="sheets-stack">
-            ${sheetsHtml}
-          </div>
-        `;
-
-        // Re-apply currently pinned cut overlays cleanly inside each SVG's highlight layer
-        lastResult.sheets.forEach((sh) => {
-          const sel = Number(state.selectedCuts?.[sh.sheetIndex] || 0);
-          if (sel > 0) {
-            showCutOverlayOnStage(el, sh.sheetIndex, sel);
-          }
-        });
-
-        // Apply cut plan to stock button
-        el.querySelector("#btn-apply-cut-stock")?.addEventListener("click", openApplyCutModal);
-
-        // Overlay toggles
-        el.querySelectorAll("[data-render]").forEach((chk) => {
-          chk.addEventListener("change", () => {
-            state.render[chk.dataset.render] = chk.checked;
-            recomputeAndRenderOutput();
-          });
-        });
-
-        // Sheet detail tabs
-        el.querySelectorAll("[data-tab-sheet]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.activeTabs[Number(btn.dataset.tabSheet)] = btn.dataset.tab;
-            renderOutputPane();
-          });
-        });
-
-        // DXF export
-        el.querySelectorAll("[data-dl-dxf]").forEach((btn) => {
-          btn.addEventListener("click", async () => {
-            const sIdx = Number(btn.dataset.dlDxf);
-            const sheet = lastResult.sheets.find((s) => s.sheetIndex === sIdx);
-            if (sheet) {
-              try {
-                const res = await downloadText(`cutlist-sheet-${sIdx}.dxf`, sheet.dxf, "application/dxf");
-                if (res.desktop) {
-                  showToast(`${t("fileSavedToast")} : ${res.path}`);
-                }
-              } catch (err) {
-                showToast(`${t("storageErrPrefix")} ${err.message}`);
-              }
-            }
-          });
-        });
-
-        // Save reusable offcuts back into shop stock
-        el.querySelectorAll("[data-save-offcuts]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const sIdx = Number(btn.dataset.saveOffcuts);
-            const sheet = lastResult.sheets.find((s) => s.sheetIndex === sIdx);
-            if (!sheet) return;
-            sheet.reusableOffcuts.forEach((o, i) => {
-              state.stocks.unshift({
-                id: uid("offcut"),
-                label: `${sheet.stockLabel} (${state.lang === "fr" ? "Chute" : "Offcut"} ${i + 1})`,
-                length: o.w,
-                width: o.h,
-                qty: 1,
-                cost: 0,
-                hasGrain: sheet.hasGrain,
-                isOffcut: true,
-              });
-            });
-            markDirty();
-            renderSidebar();
-            recomputeAndRenderOutput();
-            showToast(t("offcutsAddedToast"));
-          });
-        });
-
-        // Stepper arrows
-        el.querySelectorAll("[data-step-dir]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const sIdx = Number(btn.dataset.stepSheet);
-            stepSheetCut(sIdx, btn.dataset.stepDir, false);
-          });
-        });
-
-        // Click to pin & instant 0ms hover preview via pre-rendered PureScript highlightOverlay
-        el.querySelectorAll(".cut-step-row").forEach((row) => {
-          const sIdx = Number(row.dataset.sheetIdx);
-          const cIdx = Number(row.dataset.cutIdx);
-          row.addEventListener("click", () => {
-            const cur = Number(state.selectedCuts?.[sIdx] || 0);
-            const next = cur === cIdx ? 0 : cIdx;
-            stepSheetCut(sIdx, next, true);
-          });
-          row.addEventListener("mouseenter", () => {
-            showCutOverlayOnStage(el, sIdx, cIdx);
-          });
-          row.addEventListener("mouseleave", () => {
-            const pinned = Number(state.selectedCuts?.[sIdx] || 0);
-            showCutOverlayOnStage(el, sIdx, pinned);
-          });
-        });
-      }
-
-      // ===========================================================================
-      // Modals (zero window.prompt / window.confirm for seamless Web & Tauri UX)
-      // ===========================================================================
-
-      function showModal(innerHtml, wireFn, extraClass) {
-        const modal = document.getElementById("csv-modal");
-        if (!modal) return;
-        modal.innerHTML = `<div class="modal-backdrop"><div class="modal-box ${extraClass || ""}">${innerHtml}</div></div>`;
-        modal.hidden = false;
-        const close = () => {
-          modal.hidden = true;
-          modal.innerHTML = "";
-        };
-        modal.querySelector(".modal-backdrop")?.addEventListener("click", (ev) => {
-          if (ev.target.classList.contains("modal-backdrop")) close();
-        });
-        wireFn(modal, close);
-      }
-
-      function openSaveStockModal() {
-        const is1D = state.mode === "1d";
-        const curStocks = is1D ? state.stocks1d : state.stocks;
-        if (curStocks.length === 0) {
-          showToast(t("stockEmptyWarn"));
-          return;
-        }
-        const existing = savedStocks.find((s) => s.id === state.activeStockId);
-        const defaultName = existing ? existing.name : `${state.projectName || "Stock"}`;
-        showModal(
-          `
-            <h3>${esc(t("stockSaveModalTitle"))}</h3>
-            <label class="modal-field">
-              <span>${esc(t("stockSaveNameLabel"))}</span>
-              <input type="text" id="stock-save-name" value="${esc(defaultName)}" placeholder="${esc(
-            is1D ? t("stockSavePlaceholder1D") : t("stockSavePlaceholder")
-          )}" />
-            </label>
-            <p class="muted small">${curStocks.length} ${esc(t("stocksCount"))} (${esc(buildStockSummary(curStocks, state.mode))})</p>
-            <p class="modal-err" id="stock-save-err"></p>
-            <div class="modal-actions">
-              <button class="btn-secondary" id="stock-save-cancel">${esc(t("cancelBtn"))}</button>
-              ${
-                existing
-                  ? `<button class="btn-secondary" id="stock-save-new">${esc(t("stockSaveAsNew"))}</button>
-                     <button class="btn-primary" id="stock-save-update">${esc(t("stockSaveUpdate"))}</button>`
-                  : `<button class="btn-primary" id="stock-save-new">${esc(t("stockSaveBtn"))}</button>`
-              }
-            </div>
-          `,
-          (modal, close) => {
-            const nameInp = modal.querySelector("#stock-save-name");
-            const errEl = modal.querySelector("#stock-save-err");
-            nameInp?.focus();
-            nameInp?.select();
-
-            const doSave = async (targetId) => {
-              const name = (nameInp?.value || "").trim();
-              if (!name) {
-                if (errEl) errEl.textContent = t("stockNameReqWarn");
-                return;
-              }
-              try {
-                const saved = await store.saveStock({
-                  id: targetId,
-                  name,
-                  summary: buildStockSummary(curStocks, state.mode),
-                  payload: serializeStockPayload(name, curStocks, state.mode),
-                });
-                state.activeStockId = saved.id;
-                persistState();
-                savedStocks = await store.listStocks();
-                renderStockLibraryBar();
-                close();
-                showToast(`${t("stockSavedToast")} : ${saved.name}`);
-              } catch (err) {
-                if (errEl) errEl.textContent = `${t("storageErrPrefix")} ${err.message}`;
-              }
-            };
-
-            modal.querySelector("#stock-save-cancel")?.addEventListener("click", close);
-            modal.querySelector("#stock-save-update")?.addEventListener("click", () => doSave(existing.id));
-            modal.querySelector("#stock-save-new")?.addEventListener("click", () => doSave(""));
-          }
-        );
-      }
-
-      function openManageStocksModal() {
-        let renameId = "";
-        let confirmDelId = "";
-
-        const renderList = (modal, close) => {
-          const listHtml =
-            savedStocks.length === 0
-              ? `<p class="muted small empty-list-msg">${esc(t("stocksModalEmpty"))}</p>`
-              : `<div class="lib-list">
-                  ${savedStocks
-                    .map((s) => {
-                      const isRenaming = renameId === s.id;
-                      const isDelConfirm = confirmDelId === s.id;
-                      return `
-                      <div class="lib-row" data-stk-row="${esc(s.id)}">
-                        <div class="lib-row-main">
-                          ${
-                            isRenaming
-                              ? `<div class="inline-rename">
-                                  <input type="text" class="in-text" data-rename-input="${esc(s.id)}" value="${esc(s.name)}" />
-                                  <button class="btn-mini btn-mini-accent" data-rename-ok="${esc(s.id)}">${esc(t("okBtn"))}</button>
-                                  <button class="btn-mini" data-rename-cancel>${esc(t("cancelBtn"))}</button>
-                                </div>`
-                              : `<div class="lib-row-title">
-                                  <strong>${esc(s.name)}</strong>
-                                  ${state.activeStockId === s.id ? `<span class="tag-green">${esc(t("projectsActiveTag"))}</span>` : ""}
-                                </div>
-                                <div class="lib-row-meta muted small">${esc(s.summary)}${s.updatedAt ? ` · ${esc(formatIsoDate(s.updatedAt, state.lang))}` : ""}</div>`
-                          }
-                        </div>
-                        <div class="lib-row-actions">
-                          <button class="btn-mini btn-mini-accent" data-stk-load="${esc(s.id)}">${esc(t("stockLoad"))}</button>
-                          <button class="btn-mini" data-stk-append="${esc(s.id)}" title="${esc(t("stockAppendTip"))}">+</button>
-                          <button class="btn-mini" data-stk-rename="${esc(s.id)}">${esc(t("projectsRename"))}</button>
-                          <button class="btn-mini ${isDelConfirm ? "btn-mini-danger" : ""}" data-stk-del="${esc(s.id)}">${esc(
-                        isDelConfirm ? t("projectsConfirmDelete") : t("projectsDelete")
-                      )}</button>
-                        </div>
-                      </div>`;
-                    })
-                    .join("")}
-                </div>`;
-
-          const box = modal.querySelector(".modal-box");
-          if (!box) return;
-          box.innerHTML = `
-            <div class="modal-head">
-              <h3>${esc(t("stocksModalTitle"))} (${savedStocks.length})</h3>
-              <button class="btn-mini btn-mini-accent" id="stk-modal-save-cur">${esc(t("stockSaveBtn"))}</button>
-            </div>
-            ${listHtml}
-            <div class="modal-actions" style="margin-top: 14px;">
-              <button class="btn-primary" id="stk-modal-close">${esc(t("closeBtn"))}</button>
-            </div>
-          `;
-
-          box.querySelector("#stk-modal-close")?.addEventListener("click", close);
-          box.querySelector("#stk-modal-save-cur")?.addEventListener("click", () => {
-            close();
-            openSaveStockModal();
-          });
-
-          box.querySelectorAll("[data-stk-load]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              await loadSavedStockIntoProject(btn.dataset.stkLoad, "replace");
-              close();
-            });
-          });
-
-          box.querySelectorAll("[data-stk-append]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              await loadSavedStockIntoProject(btn.dataset.stkAppend, "append");
-              close();
-            });
-          });
-
-          box.querySelectorAll("[data-stk-rename]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              renameId = btn.dataset.stkRename;
-              confirmDelId = "";
-              renderList(modal, close);
-              const inp = modal.querySelector(`[data-rename-input="${renameId}"]`);
-              inp?.focus();
-              inp?.select();
-            });
-          });
-
-          box.querySelector("[data-rename-cancel]")?.addEventListener("click", () => {
-            renameId = "";
-            renderList(modal, close);
-          });
-
-          box.querySelectorAll("[data-rename-ok]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              const id = btn.dataset.renameOk;
-              const inp = modal.querySelector(`[data-rename-input="${id}"]`);
-              const newName = (inp?.value || "").trim();
-              if (!newName) return;
-              try {
-                const loaded = await store.loadStock(id);
-                if (loaded && loaded.found) {
-                  const data = JSON.parse(loaded.payload);
-                  data.name = newName;
-                  await store.saveStock({
-                    id,
-                    name: newName,
-                    summary: loaded.entry.summary,
-                    payload: JSON.stringify(data, null, 2),
-                  });
-                  savedStocks = await store.listStocks();
-                  renderStockLibraryBar();
-                  showToast(t("stockRenamedToast"));
-                }
-              } catch (err) {
-                showToast(`${t("storageErrPrefix")} ${err.message}`);
-              }
-              renameId = "";
-              renderList(modal, close);
-            });
-          });
-
-          box.querySelectorAll("[data-stk-del]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              const id = btn.dataset.stkDel;
-              if (confirmDelId !== id) {
-                confirmDelId = id;
-                renameId = "";
-                renderList(modal, close);
-                return;
-              }
-              try {
-                await store.deleteStock(id);
-                if (state.activeStockId === id) {
-                  state.activeStockId = "";
-                  persistState();
-                }
-                savedStocks = await store.listStocks();
-                renderStockLibraryBar();
-                showToast(t("stockDeletedToast"));
-              } catch (err) {
-                showToast(`${t("storageErrPrefix")} ${err.message}`);
-              }
-              confirmDelId = "";
-              renderList(modal, close);
-            });
-          });
-        };
-
-        showModal("", renderList, "modal-wide");
-      }
-
-      function openApplyCutModal() {
-        const is1D = state.mode === "1d";
-        const usedUnits = is1D ? lastResult1D?.bars || [] : lastResult?.sheets || [];
-        if (usedUnits.length === 0) return;
-        const curStocks = is1D ? state.stocks1d : state.stocks;
-
-        const usedByStockId = new Map();
-        usedUnits.forEach((u) => {
-          usedByStockId.set(u.stockId, (usedByStockId.get(u.stockId) || 0) + 1);
-        });
-
-        const finiteChanges = [];
-        curStocks.forEach((s) => {
-          const used = usedByStockId.get(s.id) || 0;
-          if (used > 0 && s.qty > 0) {
-            const remaining = Math.max(0, s.qty - used);
-            finiteChanges.push({ stock: s, used, remaining });
-          }
-        });
-
-        const allReusableOffcuts = [];
-        if (is1D) {
-          usedUnits.forEach((b) => {
-            if (b.reusable && b.leftover > 0) {
-              allReusableOffcuts.push({
-                label: `${b.stockLabel} (${state.lang === "fr" ? "Chute" : "Offcut"})`,
-                length: b.leftover,
-              });
-            }
-          });
-        } else {
-          usedUnits.forEach((sh) => {
-            sh.reusableOffcuts.forEach((o, i) => {
-              allReusableOffcuts.push({
-                label: `${sh.stockLabel} (${state.lang === "fr" ? "Chute" : "Offcut"} ${i + 1})`,
-                length: o.w,
-                width: o.h,
-                dimText: o.dimText,
-                hasGrain: sh.hasGrain,
-              });
-            });
-          });
-        }
-
-        const changesHtml =
-          finiteChanges.length === 0
-            ? `<p class="muted small">${esc(t("applyCutNoFinite"))}</p>`
-            : `<p class="small bold" style="margin: 8px 0 4px;">${esc(t("applyCutDeductTitle"))} :</p>
-               <ul class="pro-list">
-                 ${finiteChanges
-                   .map(
-                     (ch) =>
-                       `<li><strong>−${ch.used}</strong> × ${esc(ch.stock.label)} (${
-                         ch.remaining > 0 ? `${ch.remaining} ${esc(t("applyCutRemain"))}` : `<em>${esc(t("applyCutExhausted"))}</em>`
-                       })</li>`
-                   )
-                   .join("")}
-               </ul>`;
-
-        const libOptionsHtml =
-          savedStocks.length > 0
-            ? `<label class="modal-field" style="margin-top: 10px;">
-                 <span>${esc(t("applyCutSaveLibLabel"))}</span>
-                 <select id="apply-cut-lib-target">
-                   <option value="">${esc(t("applyCutSaveLibNone"))}</option>
-                   ${savedStocks
-                     .map(
-                       (s) =>
-                         `<option value="${esc(s.id)}" ${state.activeStockId === s.id ? "selected" : ""}>${esc(s.name)}</option>`
-                     )
-                     .join("")}
-                 </select>
-               </label>`
-            : "";
-
-        showModal(
-          `
-            <h3>${esc(t("applyCutTitle"))}</h3>
-            <p class="muted small">${esc(t("applyCutIntro"))}</p>
-            ${changesHtml}
-            ${
-              allReusableOffcuts.length > 0
-                ? `<label class="chk-pill" style="margin-top: 10px;">
-                     <input type="checkbox" id="apply-cut-add-offcuts" checked />
-                     <span>${esc(t("applyCutAddOffcuts"))} (${allReusableOffcuts.length})</span>
-                   </label>`
-                : ""
-            }
-            ${libOptionsHtml}
-            <div class="modal-actions" style="margin-top: 14px;">
-              <button class="btn-secondary" id="apply-cut-cancel">${esc(t("cancelBtn"))}</button>
-              <button class="btn-primary" id="apply-cut-confirm">${esc(t("applyCutConfirm"))}</button>
-            </div>
-          `,
-          (modal, close) => {
-            modal.querySelector("#apply-cut-cancel")?.addEventListener("click", close);
-            modal.querySelector("#apply-cut-confirm")?.addEventListener("click", async () => {
-              const addOffcuts = Boolean(modal.querySelector("#apply-cut-add-offcuts")?.checked);
-              const libTargetId = modal.querySelector("#apply-cut-lib-target")?.value || "";
-              const offcutWord = state.lang === "fr" ? "Chute" : "Offcut";
-
-              const existingIds = new Set(curStocks.map((s) => s.id));
-              const computed = is1D
-                ? api.applyCutToStock1D(addOffcuts)(offcutWord)(curStocks)(usedUnits)
-                : api.applyCutToStock2D(addOffcuts)(offcutWord)(curStocks)(usedUnits);
-              const nextStocks = computed.map((s) =>
-                existingIds.has(s.id) ? { ...s } : { ...s, id: uid(is1D ? "offcut1d" : "offcut") }
-              );
-
-              if (is1D) {
-                state.stocks1d = nextStocks;
-              } else {
-                state.stocks = nextStocks;
-              }
-              markDirty();
-
-              if (libTargetId) {
-                const targetEntry = savedStocks.find((s) => s.id === libTargetId);
-                if (targetEntry) {
-                  try {
-                    await store.saveStock({
-                      id: targetEntry.id,
-                      name: targetEntry.name,
-                      summary: buildStockSummary(nextStocks, state.mode),
-                      payload: serializeStockPayload(targetEntry.name, nextStocks, state.mode),
-                    });
-                    savedStocks = await store.listStocks();
-                  } catch (err) {
-                    showToast(`${t("storageErrPrefix")} ${err.message}`);
-                  }
-                }
-              }
-
-              close();
-              renderSidebar();
-              recomputeAndRenderOutput();
-              showToast(t("applyCutDoneToast"));
-            });
-          }
-        );
-      }
-
-      function openProjectsModal() {
-        let filterText = "";
-        let renameId = "";
-        let confirmDelId = "";
-        let showSaveAs = false;
-
-        const renderBody = (modal, close) => {
-          const box = modal.querySelector(".modal-box");
-          if (!box) return;
-
-          const q = filterText.trim().toLowerCase();
-          const filtered = q
-            ? savedProjects.filter((p) => p.name.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q))
-            : savedProjects;
-
-          const dirBanner = dataDir
-            ? `<p class="dir-banner mono small"><strong>${esc(t("projectsDirLabel"))}</strong> ${esc(dataDir)}</p>`
-            : `<p class="muted small" style="margin: 0 0 10px;">${esc(t("projectsBrowserHint"))}</p>`;
-
-          const saveAsBar = showSaveAs
-            ? `<div class="save-as-bar">
-                 <input type="text" class="in-text" id="proj-save-as-input" value="${esc(state.projectName)} ${esc(t("copySuffix"))}" placeholder="${esc(
-                t("projectsSaveAsPlaceholder")
-              )}" />
-                 <button class="btn-mini btn-mini-accent" id="proj-save-as-ok">${esc(t("okBtn"))}</button>
-                 <button class="btn-mini" id="proj-save-as-cancel">${esc(t("cancelBtn"))}</button>
-               </div>`
-            : "";
-
-          const listHtml =
-            filtered.length === 0
-              ? `<p class="muted small empty-list-msg">${esc(t("projectsModalEmpty"))}</p>`
-              : `<div class="lib-list">
-                  ${filtered
-                    .map((p) => {
-                      const isRenaming = renameId === p.id;
-                      const isDelConfirm = confirmDelId === p.id;
-                      const isActive = state.activeProjectId === p.id;
-                      return `
-                      <div class="lib-row ${isActive ? "is-active" : ""}">
-                        <div class="lib-row-main">
-                          ${
-                            isRenaming
-                              ? `<div class="inline-rename">
-                                  <input type="text" class="in-text" data-proj-rename-input="${esc(p.id)}" value="${esc(p.name)}" />
-                                  <button class="btn-mini btn-mini-accent" data-proj-rename-ok="${esc(p.id)}">${esc(t("okBtn"))}</button>
-                                  <button class="btn-mini" data-proj-rename-cancel>${esc(t("cancelBtn"))}</button>
-                                </div>`
-                              : `<div class="lib-row-title">
-                                  <strong>${esc(p.name)}</strong>
-                                  ${isActive ? `<span class="tag-green">${esc(t("projectsActiveTag"))}</span>` : ""}
-                                </div>
-                                <div class="lib-row-meta muted small">${esc(p.summary)}${p.updatedAt ? ` · ${esc(formatIsoDate(p.updatedAt, state.lang))}` : ""}</div>`
-                          }
-                        </div>
-                        <div class="lib-row-actions">
-                          <button class="btn-mini btn-mini-accent" data-proj-open="${esc(p.id)}">${esc(t("projectsOpen"))}</button>
-                          <button class="btn-mini" data-proj-dup="${esc(p.id)}">${esc(t("projectsDuplicate"))}</button>
-                          <button class="btn-mini" data-proj-rename="${esc(p.id)}">${esc(t("projectsRename"))}</button>
-                          <button class="btn-mini ${isDelConfirm ? "btn-mini-danger" : ""}" data-proj-del="${esc(p.id)}">${esc(
-                        isDelConfirm ? t("projectsConfirmDelete") : t("projectsDelete")
-                      )}</button>
-                        </div>
-                      </div>`;
-                    })
-                    .join("")}
-                </div>`;
-
-          box.innerHTML = `
-            <div class="modal-head">
-              <h3>${esc(t("projectsModalTitle"))} (${savedProjects.length})</h3>
-              <div class="head-btns">
-                <button class="btn-mini btn-mini-accent" id="proj-modal-save-as">${esc(t("projectsSaveAs"))}</button>
-                <button class="btn-mini" id="proj-modal-export">${esc(t("saveJson"))}</button>
-                <button class="btn-mini" id="proj-modal-import">${esc(t("loadJson"))}</button>
-              </div>
-            </div>
-            ${dirBanner}
-            ${saveAsBar}
-            ${
-              savedProjects.length >= 4
-                ? `<input type="text" class="in-text proj-search-input" id="proj-search-input" value="${esc(filterText)}" placeholder="${esc(
-                    t("projectsSearchPlaceholder")
-                  )}" />`
-                : ""
-            }
-            ${listHtml}
-            <div class="modal-actions" style="margin-top: 14px;">
-              <button class="btn-primary" id="proj-modal-close">${esc(t("closeBtn"))}</button>
-            </div>
-          `;
-
-          box.querySelector("#proj-modal-close")?.addEventListener("click", close);
-          box.querySelector("#proj-modal-export")?.addEventListener("click", exportCurrentProjectJson);
-          box.querySelector("#proj-modal-import")?.addEventListener("click", () => {
-            close();
-            triggerImportJsonFile();
-          });
-
-          box.querySelector("#proj-modal-save-as")?.addEventListener("click", () => {
-            showSaveAs = !showSaveAs;
-            renderBody(modal, close);
-            const inp = box.querySelector("#proj-save-as-input");
-            inp?.focus();
-            inp?.select();
-          });
-
-          box.querySelector("#proj-save-as-cancel")?.addEventListener("click", () => {
-            showSaveAs = false;
-            renderBody(modal, close);
-          });
-
-          box.querySelector("#proj-save-as-ok")?.addEventListener("click", async () => {
-            const inp = box.querySelector("#proj-save-as-input");
-            const val = (inp?.value || "").trim();
-            if (!val) return;
-            await saveCurrentProject(val);
-            showSaveAs = false;
-            renderBody(modal, close);
-          });
-
-          box.querySelector("#proj-search-input")?.addEventListener("input", (ev) => {
-            filterText = ev.target.value;
-            renderBody(modal, close);
-            const inp = box.querySelector("#proj-search-input");
-            if (inp) {
-              inp.focus();
-              inp.setSelectionRange(filterText.length, filterText.length);
-            }
-          });
-
-          box.querySelectorAll("[data-proj-open]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              const ok = await openSavedProject(btn.dataset.projOpen, false);
-              if (ok) close();
-            });
-          });
-
-          box.querySelectorAll("[data-proj-dup]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              const ok = await openSavedProject(btn.dataset.projDup, true);
-              if (ok) close();
-            });
-          });
-
-          box.querySelectorAll("[data-proj-rename]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              renameId = btn.dataset.projRename;
-              confirmDelId = "";
-              renderBody(modal, close);
-              const inp = box.querySelector(`[data-proj-rename-input="${renameId}"]`);
-              inp?.focus();
-              inp?.select();
-            });
-          });
-
-          box.querySelector("[data-proj-rename-cancel]")?.addEventListener("click", () => {
-            renameId = "";
-            renderBody(modal, close);
-          });
-
-          box.querySelectorAll("[data-proj-rename-ok]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              const id = btn.dataset.projRenameOk;
-              const inp = box.querySelector(`[data-proj-rename-input="${id}"]`);
-              const newName = (inp?.value || "").trim();
-              if (!newName) return;
-              try {
-                const loaded = await store.loadProject(id);
-                if (loaded && loaded.found) {
-                  const data = JSON.parse(loaded.payload);
-                  data.projectName = newName;
-                  await store.saveProject({
-                    id,
-                    name: newName,
-                    summary: loaded.entry.summary,
-                    payload: JSON.stringify(data, null, 2),
-                  });
-                  if (state.activeProjectId === id) {
-                    state.projectName = newName;
-                    renderHeader();
-                  }
-                  savedProjects = await store.listProjects();
-                  updateSaveButtonBadge();
-                  showToast(t("projectsRenamedToast"));
-                }
-              } catch (err) {
-                showToast(`${t("storageErrPrefix")} ${err.message}`);
-              }
-              renameId = "";
-              renderBody(modal, close);
-            });
-          });
-
-          box.querySelectorAll("[data-proj-del]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              const id = btn.dataset.projDel;
-              if (confirmDelId !== id) {
-                confirmDelId = id;
-                renameId = "";
-                renderBody(modal, close);
-                return;
-              }
-              try {
-                await store.deleteProject(id);
-                if (state.activeProjectId === id) {
-                  state.activeProjectId = "";
-                  persistState();
-                }
-                savedProjects = await store.listProjects();
-                updateSaveButtonBadge();
-                showToast(t("projectsDeletedToast"));
-              } catch (err) {
-                showToast(`${t("storageErrPrefix")} ${err.message}`);
-              }
-              confirmDelId = "";
-              renderBody(modal, close);
-            });
-          });
-        };
-
-        showModal("", renderBody, "modal-wide");
-      }
-
-      function openCsvModal() {
-        const is1D = state.mode === "1d";
-        showModal(
-          `
-            <h3>${esc(t("csvModalTitle"))}</h3>
-            <p class="muted small">${esc(is1D ? t("csvModalHint1D") : t("csvModalHint"))}</p>
-            <textarea id="csv-textarea" rows="8" placeholder="${esc(is1D ? t("csvPlaceholder1D") : t("csvPlaceholder"))}"></textarea>
-            <p class="modal-err" id="csv-err"></p>
-            <div class="modal-actions">
-              <button class="btn-secondary" id="csv-cancel">${esc(t("csvCancel"))}</button>
-              <button class="btn-primary" id="csv-confirm">${esc(t("csvImport"))}</button>
-            </div>
-          `,
-          (modal, close) => {
-            modal.querySelector("#csv-cancel")?.addEventListener("click", close);
-            modal.querySelector("#csv-confirm")?.addEventListener("click", () => {
-              const raw = modal.querySelector("#csv-textarea")?.value || "";
-              if (is1D) {
-                const parsed = api.parseCsv1D(state.unit)(state.parts1d.length)(raw);
-                if (parsed.length === 0) {
-                  const err = modal.querySelector("#csv-err");
-                  if (err) err.textContent = t("csvEmptyWarn");
-                  return;
-                }
-                state.parts1d.push(...parsed.map(normalizePart1D));
-              } else {
-                const parsed = api.parseCsv(state.unit)(state.parts.length)(raw);
-                if (parsed.length === 0) {
-                  const err = modal.querySelector("#csv-err");
-                  if (err) err.textContent = t("csvEmptyWarn");
-                  return;
-                }
-                state.parts.push(...parsed.map(normalizePart2D));
-              }
-              markDirty();
-              close();
-              renderSidebar();
-              recomputeAndRenderOutput();
-            });
-          }
-        );
-      }
-
-      function openProModal() {
-        const items = (I18N[state.lang] || I18N.en).proItems || [];
-        showModal(
-          `
-            <h3>${esc(t("proModalTitle"))}</h3>
-            <p class="small">${esc(t("proModalIntro"))}</p>
-            <ul class="pro-list">
-              ${items.map((item) => `<li>${esc(item)}</li>`).join("")}
-            </ul>
-            <p class="muted small">${esc(t("proModalCta"))}</p>
-            <div class="modal-actions">
-              <button class="btn-secondary" id="modal-close">${esc(t("closeBtn"))}</button>
-              <button class="btn-primary" id="btn-download-desktop">${esc(t("proDownloadBtn"))}</button>
-            </div>
-          `,
-          (modal, close) => {
-            modal.querySelector("#modal-close")?.addEventListener("click", close);
-            modal.querySelector("#btn-download-desktop")?.addEventListener("click", () => {
-              openExternalLink(DESKTOP_RELEASES_URL);
-            });
-          }
-        );
-      }
-
-      function openSupportModal() {
-        showModal(
-          `
-            <h3>♥ ${esc(t("supportModalTitle"))}</h3>
-            <p class="small">${esc(t("supportModalIntro"))}</p>
-            <div class="support-cta-row">
-              <button class="btn-kofi" id="btn-open-kofi">♥ ${esc(t("supportOpenKofi"))}</button>
-              <button class="btn-secondary" id="btn-copy-kofi">${esc(t("supportCopyLink"))}</button>
-            </div>
-            <p class="muted small">${esc(t("supportOfflineNote"))}</p>
-            <hr class="support-divider" />
-            <p class="small bold" style="margin:0 0 4px;">${esc(t("supportAlreadyTitle"))}</p>
-            <p class="muted small" style="margin:0;">${esc(t("supportAlreadyHint"))}</p>
-            <div class="support-code-row">
-              <input type="text" id="support-code-input" placeholder="${esc(t("supportCodePlaceholder"))}" autocomplete="off" />
-              <button class="btn-secondary" id="btn-unlock-support">${esc(t("supportUnlockBtn"))}</button>
-            </div>
-            <p class="modal-err" id="support-code-err"></p>
-            <div class="modal-actions" style="margin-top:12px;">
-              <button class="btn-ghost" id="modal-close">${esc(t("closeBtn"))}</button>
-            </div>
-          `,
-          (modal, close) => {
-            modal.querySelector("#btn-open-kofi")?.addEventListener("click", () => {
-              openExternalLink(KOFI_URL);
-            });
-            modal.querySelector("#btn-copy-kofi")?.addEventListener("click", () => {
-              navigator.clipboard?.writeText(KOFI_URL).then(() => showToast(t("copiedToast"))).catch(() => {});
-            });
-            const tryUnlock = () => {
-              const raw = (modal.querySelector("#support-code-input")?.value || "").trim().toUpperCase().replace(/\s+/g, "-");
-              const errEl = modal.querySelector("#support-code-err");
-              if (!SUPPORTER_CODES.has(raw)) {
-                if (errEl) errEl.textContent = t("supportCodeInvalid");
-                return;
-              }
-              markSupporter();
-              close();
-              renderHeader();
-              showToast(t("supportThankYouToast"));
-            };
-            modal.querySelector("#btn-unlock-support")?.addEventListener("click", tryUnlock);
-            modal.querySelector("#support-code-input")?.addEventListener("keydown", (ev) => {
-              if (ev.key === "Enter") {
-                ev.preventDefault();
-                tryUnlock();
-              }
-            });
-            modal.querySelector("#modal-close")?.addEventListener("click", close);
-          }
-        );
-      }
-
-      function openUpdatesModal() {
-        const updater = globalThis.__CUTLIST_UPDATER__;
-        if (!updater) return;
-        const releaseUrl = "https://github.com/frigo-dev/cutlist-releases/releases/latest";
-        let installedVer = "...";
-        let phase = "idle"; // idle | checking | uptodate | offline | available | installing | error
-        let statusData = null;
-        let errText = "";
-
-        const renderBody = (modal, close) => {
-          const box = modal.querySelector(".modal-box");
-          if (!box) return;
-
-          let stateHtml = "";
-          if (phase === "checking") {
-            stateHtml = `<p class="small muted">${esc(t("updatesChecking"))}</p>`;
-          } else if (phase === "uptodate") {
-            stateHtml = `<div class="update-box update-ok"><strong>✓ ${esc(t("updatesUpToDate"))} (v${esc(installedVer)})</strong></div>`;
-          } else if (phase === "offline") {
-            stateHtml = `<div class="update-box update-muted">${esc(t("updatesOffline"))}</div>`;
-          } else if (phase === "available" && statusData) {
-            stateHtml = `
-              <div class="update-box update-avail">
-                <strong>${esc(t("updatesAvailablePrefix"))} v${esc(statusData.version)}</strong>
-                ${statusData.body ? `<pre class="summary-pre" style="margin:8px 0 0;max-height:160px;overflow:auto;">${esc(statusData.body)}</pre>` : ""}
-              </div>`;
-          } else if (phase === "installing") {
-            stateHtml = `<div class="update-box update-avail"><strong>${esc(t("updatesInstalling"))}</strong></div>`;
-          } else if (phase === "error") {
-            stateHtml = `<div class="update-box update-err">${esc(t("updatesInstallErrPrefix"))} ${esc(errText)}</div>`;
-          }
-
-          box.innerHTML = `
-            <h3>${esc(t("updatesModalTitle"))}</h3>
-            <p class="muted small">${esc(t("updatesModalIntro"))}</p>
-            <p class="small"><strong>${esc(t("updatesInstalledLabel"))}</strong> <span class="mono">v${esc(installedVer)}</span></p>
-            ${stateHtml}
-            <p class="muted small" style="margin-top:10px;">
-              ${esc(t("updatesManualHint"))} <span class="mono">${esc(releaseUrl)}</span>
-              <button class="btn-mini" id="btn-upd-copy-url" style="margin-left:6px;">${esc(t("updatesCopyLink"))}</button>
-            </p>
-            <div class="modal-actions" style="margin-top:14px;">
-              <button class="btn-secondary" id="btn-upd-close" ${phase === "installing" ? "disabled" : ""}>${esc(t("closeBtn"))}</button>
-              ${
-                phase === "available"
-                  ? `<button class="btn-primary" id="btn-upd-install">${esc(t("updatesInstallBtn"))}</button>`
-                  : `<button class="btn-primary" id="btn-upd-check" ${phase === "checking" || phase === "installing" ? "disabled" : ""}>${esc(t("updatesCheckBtn"))}</button>`
-              }
-            </div>
-          `;
-
-          box.querySelector("#btn-upd-close")?.addEventListener("click", close);
-          box.querySelector("#btn-upd-copy-url")?.addEventListener("click", () => {
-            navigator.clipboard?.writeText(releaseUrl).then(() => showToast(t("copiedToast"))).catch(() => {});
-          });
-
-          box.querySelector("#btn-upd-check")?.addEventListener("click", async () => {
-            phase = "checking";
-            errText = "";
-            renderBody(modal, close);
-            try {
-              const res = await updater.checkUpdate();
-              statusData = res;
-              if (res && res.currentVersion) installedVer = res.currentVersion;
-              if (res && res.available) {
-                phase = "available";
-              } else if (res && res.offline) {
-                phase = "offline";
-              } else {
-                phase = "uptodate";
-              }
-            } catch (err) {
-              phase = "offline";
-              errText = err?.message || String(err);
-            }
-            renderBody(modal, close);
-          });
-
-          box.querySelector("#btn-upd-install")?.addEventListener("click", async () => {
-            phase = "installing";
-            errText = "";
-            renderBody(modal, close);
-            try {
-              await updater.installUpdate();
-            } catch (err) {
-              phase = "error";
-              errText = err?.message || String(err);
-              renderBody(modal, close);
-            }
-          });
-        };
-
-        showModal("", (modal, close) => {
-          renderBody(modal, close);
-          updater
-            .getVersion()
-            .then((v) => {
-              if (typeof v === "string" && v.length > 0) {
-                installedVer = v;
-                if (!modal.hidden) renderBody(modal, close);
-              }
-            })
-            .catch(() => {});
-        });
-      }
-
-      function openFeedbackModal() {
-        let summaryText = state.projectName;
-        if (state.mode === "1d" && lastResult1D?.metrics) {
-          const m = lastResult1D.metrics;
-          summaryText = `${state.projectName} (1D, ${state.unit}): ${m.barsUsed} bars, ${m.efficiencyText} yield, ${m.totalPartsPlaced}/${m.totalPartsRequested} parts, ${m.totalCutCount} cuts (${lastResult1D.strategy}).`;
-        } else if (lastResult?.metrics) {
-          const m = lastResult.metrics;
-          summaryText = `${state.projectName} (2D, ${state.unit}): ${m.sheetsUsed} sheets, ${m.efficiencyText} yield, ${m.totalPartsPlaced}/${m.totalPartsRequested} parts, ${m.totalCutCount} cuts (${lastResult.strategy}).`;
-        }
-        showModal(
-          `
-            <h3>${esc(t("feedbackModalTitle"))}</h3>
-            <p class="small">${esc(t("feedbackModalBody"))}</p>
-            <pre class="summary-pre mono">${esc(summaryText)}</pre>
-            <div class="modal-actions">
-              <button class="btn-secondary" id="btn-copy-summary">${esc(t("copySummaryBtn"))}</button>
-              <button class="btn-primary" id="modal-close">${esc(t("closeBtn"))}</button>
-            </div>
-          `,
-          (modal, close) => {
-            modal.querySelector("#btn-copy-summary")?.addEventListener("click", () => {
-              navigator.clipboard?.writeText(summaryText).then(() => showToast(t("copiedToast"))).catch(() => {});
-            });
-            modal.querySelector("#modal-close")?.addEventListener("click", close);
-          }
-        );
-      }
-
-      // Global keyboard shortcuts (Ctrl/Cmd+S to save, Left/Right arrows to step cuts in 2D)
-      window.addEventListener("keydown", (ev) => {
-        if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "s") {
-          ev.preventDefault();
-          saveCurrentProject();
-          return;
-        }
-        if (state.mode !== "2d") return;
-        const tag = (ev.target?.tagName || "").toLowerCase();
-        if (tag === "input" || tag === "textarea" || tag === "select") return;
-        if (!document.getElementById("csv-modal")?.hidden) return;
-        if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
-          const firstSheet = lastResult?.sheets?.[0];
-          if (firstSheet && firstSheet.cutCount > 0) {
-            ev.preventDefault();
-            stepSheetCut(firstSheet.sheetIndex, ev.key === "ArrowRight" ? "next" : "prev", false);
-          }
-        }
-      });
-
-      function renderAll() {
-        renderHeader();
-        renderSidebar();
-        recomputeAndRenderOutput();
-      }
-
-      renderAll();
-      refreshLibraries();
     };
 
-    return { makeBrowserStorage: makeBrowserStorage, mountApp: mountApp };
+    const formatFixed1 = (n) => Number(n).toFixed(1);
+
+    const showToast = (msg) => () => {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("visible");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("visible"), 3000);
+    };
+
+    const printPage = () => {
+      window.print?.();
+    };
+
+    const copyToClipboard = (txt) => (onOk) => () => {
+      navigator.clipboard?.writeText(txt).then(() => onOk()).catch(() => {});
+    };
+
+    const openExternalUrl = (url) => (onFallback) => () => {
+      if (globalThis.__CUTLIST_EXTERNAL__ && typeof globalThis.__CUTLIST_EXTERNAL__.openUrl === "function") {
+        globalThis.__CUTLIST_EXTERNAL__.openUrl(url).catch(() => onFallback());
+        return;
+      }
+      if (typeof window.open === "function") {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    };
+
+    const downloadTextFile = (filename) => (content) => (mime) => (onOk) => (onErr) => () => {
+      if (globalThis.__CUTLIST_EXPORT__ && typeof globalThis.__CUTLIST_EXPORT__.saveTextFile === "function") {
+        Promise.resolve(globalThis.__CUTLIST_EXPORT__.saveTextFile(filename, content))
+          .then((savedPath) => onOk(true)(String(savedPath || filename))())
+          .catch((err) => onErr(String(err?.message || err))());
+        return;
+      }
+      try {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        onOk(false)(filename)();
+      } catch (err) {
+        onErr(String(err?.message || err))();
+      }
+    };
+
+    const hasUpdater = () => Boolean(globalThis.__CUTLIST_UPDATER__);
+
+    const updaterGetVersion = (onOk) => () => {
+      const u = globalThis.__CUTLIST_UPDATER__;
+      if (!u) return;
+      Promise.resolve(u.getVersion())
+        .then((v) => {
+          if (typeof v === "string" && v.length > 0) onOk(v)();
+        })
+        .catch(() => {});
+    };
+
+    const updaterCheck = (onOk) => (onErr) => () => {
+      const u = globalThis.__CUTLIST_UPDATER__;
+      if (!u) return;
+      Promise.resolve(u.checkUpdate())
+        .then((res) =>
+          onOk({
+            currentVersion: String(res?.currentVersion || ""),
+            available: Boolean(res?.available),
+            version: String(res?.version || ""),
+            body: String(res?.body || ""),
+            offline: Boolean(res?.offline),
+          })()
+        )
+        .catch((err) => onErr(String(err?.message || err))());
+    };
+
+    const updaterInstall = (onErr) => () => {
+      const u = globalThis.__CUTLIST_UPDATER__;
+      if (!u) return;
+      Promise.resolve(u.installUpdate()).catch((err) => onErr(String(err?.message || err))());
+    };
+
+    // Tiny generic JSON inspection helpers (allows 100% of decoding/normalization to live in PureScript)
+    const jsonParseImpl = (nothing) => (just) => (raw) => {
+      try {
+        return just(JSON.parse(raw));
+      } catch (_) {
+        return nothing;
+      }
+    };
+
+    const jsonFieldImpl = (nothing) => (just) => (obj) => (key) =>
+      obj && typeof obj === "object" && !Array.isArray(obj) && Object.prototype.hasOwnProperty.call(obj, key) && obj[key] !== undefined && obj[key] !== null
+        ? just(obj[key])
+        : nothing;
+
+    const jsonAsStringImpl = (nothing) => (just) => (v) =>
+      typeof v === "string" ? just(v) : nothing;
+
+    const jsonAsNumberImpl = (nothing) => (just) => (v) => {
+      const n = typeof v === "number" ? v : Number(v);
+      return Number.isFinite(n) ? just(n) : nothing;
+    };
+
+    const jsonAsBooleanImpl = (nothing) => (just) => (v) =>
+      typeof v === "boolean" ? just(v) : nothing;
+
+    const jsonAsArrayImpl = (nothing) => (just) => (v) =>
+      Array.isArray(v) ? just(v) : nothing;
+
+    const jsonObjValues = (v) =>
+      v && typeof v === "object" && !Array.isArray(v) ? Object.values(v) : [];
+
+    const jsonObjEntries = (v) =>
+      v && typeof v === "object" && !Array.isArray(v)
+        ? Object.entries(v).map(([key, value]) => ({ key, value }))
+        : [];
+
+    const jsonStringifyPretty = (v) => JSON.stringify(v, null, 2);
+    const jsonSetField = (obj) => (key) => (val) => ({ ...(obj && typeof obj === "object" ? obj : {}), [key]: val });
+    const jsonQuote = (s) => JSON.stringify(String(s ?? ""));
+
+    return { hasDocument: hasDocument, getByIdImpl: getByIdImpl, queryImpl: queryImpl, queryDocImpl: queryDocImpl, queryAll: queryAll, setHtml: setHtml, setText: setText, getValue: getValue, setValue: setValue, getChecked: getChecked, setHidden: setHidden, getHidden: getHidden, setClassName: setClassName, setTitle: setTitle, classAdd: classAdd, classRemove: classRemove, classToggle: classToggle, classHas: classHas, getData: getData, focusSelect: focusSelect, focusEnd: focusEnd, clickEl: clickEl, scrollNearest: scrollNearest, scrollCardIntoView: scrollCardIntoView, onClick: onClick, onClickBackdrop: onClickBackdrop, onInput: onInput, onChange: onChange, onChangeChecked: onChangeChecked, onBlur: onBlur, onMouseEnter: onMouseEnter, onMouseLeave: onMouseLeave, onEnterKey: onEnterKey, onFileText: onFileText, onWindowKeydown: onWindowKeydown, storageGetImpl: storageGetImpl, storageSet: storageSet, defaultBrowserLang: defaultBrowserLang, nowMs: nowMs, nowIso: nowIso, genUid: genUid, formatIsoDate: formatIsoDate, formatFixed1: formatFixed1, showToast: showToast, printPage: printPage, copyToClipboard: copyToClipboard, openExternalUrl: openExternalUrl, downloadTextFile: downloadTextFile, hasUpdater: hasUpdater, updaterGetVersion: updaterGetVersion, updaterCheck: updaterCheck, updaterInstall: updaterInstall, jsonParseImpl: jsonParseImpl, jsonFieldImpl: jsonFieldImpl, jsonAsStringImpl: jsonAsStringImpl, jsonAsNumberImpl: jsonAsNumberImpl, jsonAsBooleanImpl: jsonAsBooleanImpl, jsonAsArrayImpl: jsonAsArrayImpl, jsonObjValues: jsonObjValues, jsonObjEntries: jsonObjEntries, jsonStringifyPretty: jsonStringifyPretty, jsonSetField: jsonSetField, jsonQuote: jsonQuote };
   })();
-  return { makeBrowserStorage: $foreign.makeBrowserStorage, mountApp: $foreign.mountApp };
+  const getById = /*#__PURE__*/ $foreign.getByIdImpl($m$Data_Maybe.Nothing)($m$Data_Maybe.Just);
+  const query = /*#__PURE__*/ $foreign.queryImpl($m$Data_Maybe.Nothing)($m$Data_Maybe.Just);
+  const queryDoc = /*#__PURE__*/ $foreign.queryDocImpl($m$Data_Maybe.Nothing)($m$Data_Maybe.Just);
+  const storageGet = /*#__PURE__*/ $foreign.storageGetImpl($m$Data_Maybe.Nothing)($m$Data_Maybe.Just);
+  const jsonParse = /*#__PURE__*/ $foreign.jsonParseImpl($m$Data_Maybe.Nothing)($m$Data_Maybe.Just);
+  const jsonField = /*#__PURE__*/ $foreign.jsonFieldImpl($m$Data_Maybe.Nothing)($m$Data_Maybe.Just);
+  const jsonAsString = /*#__PURE__*/ $foreign.jsonAsStringImpl($m$Data_Maybe.Nothing)($m$Data_Maybe.Just);
+  const jsonAsNumber = /*#__PURE__*/ $foreign.jsonAsNumberImpl($m$Data_Maybe.Nothing)($m$Data_Maybe.Just);
+  const jsonAsBoolean = /*#__PURE__*/ $foreign.jsonAsBooleanImpl($m$Data_Maybe.Nothing)($m$Data_Maybe.Just);
+  const jsonAsArray = /*#__PURE__*/ $foreign.jsonAsArrayImpl($m$Data_Maybe.Nothing)($m$Data_Maybe.Just);
+  return { getById: getById, query: query, queryDoc: queryDoc, storageGet: storageGet, jsonParse: jsonParse, jsonField: jsonField, jsonAsString: jsonAsString, jsonAsNumber: jsonAsNumber, jsonAsBoolean: jsonAsBoolean, jsonAsArray: jsonAsArray, classAdd: $foreign.classAdd, classHas: $foreign.classHas, classRemove: $foreign.classRemove, classToggle: $foreign.classToggle, clickEl: $foreign.clickEl, copyToClipboard: $foreign.copyToClipboard, defaultBrowserLang: $foreign.defaultBrowserLang, downloadTextFile: $foreign.downloadTextFile, focusEnd: $foreign.focusEnd, focusSelect: $foreign.focusSelect, formatFixed1: $foreign.formatFixed1, formatIsoDate: $foreign.formatIsoDate, genUid: $foreign.genUid, getByIdImpl: $foreign.getByIdImpl, getChecked: $foreign.getChecked, getData: $foreign.getData, getHidden: $foreign.getHidden, getValue: $foreign.getValue, hasDocument: $foreign.hasDocument, hasUpdater: $foreign.hasUpdater, jsonAsArrayImpl: $foreign.jsonAsArrayImpl, jsonAsBooleanImpl: $foreign.jsonAsBooleanImpl, jsonAsNumberImpl: $foreign.jsonAsNumberImpl, jsonAsStringImpl: $foreign.jsonAsStringImpl, jsonFieldImpl: $foreign.jsonFieldImpl, jsonObjEntries: $foreign.jsonObjEntries, jsonObjValues: $foreign.jsonObjValues, jsonParseImpl: $foreign.jsonParseImpl, jsonQuote: $foreign.jsonQuote, jsonSetField: $foreign.jsonSetField, jsonStringifyPretty: $foreign.jsonStringifyPretty, nowIso: $foreign.nowIso, nowMs: $foreign.nowMs, onBlur: $foreign.onBlur, onChange: $foreign.onChange, onChangeChecked: $foreign.onChangeChecked, onClick: $foreign.onClick, onClickBackdrop: $foreign.onClickBackdrop, onEnterKey: $foreign.onEnterKey, onFileText: $foreign.onFileText, onInput: $foreign.onInput, onMouseEnter: $foreign.onMouseEnter, onMouseLeave: $foreign.onMouseLeave, onWindowKeydown: $foreign.onWindowKeydown, openExternalUrl: $foreign.openExternalUrl, printPage: $foreign.printPage, queryAll: $foreign.queryAll, queryDocImpl: $foreign.queryDocImpl, queryImpl: $foreign.queryImpl, scrollCardIntoView: $foreign.scrollCardIntoView, scrollNearest: $foreign.scrollNearest, setClassName: $foreign.setClassName, setHidden: $foreign.setHidden, setHtml: $foreign.setHtml, setText: $foreign.setText, setTitle: $foreign.setTitle, setValue: $foreign.setValue, showToast: $foreign.showToast, storageGetImpl: $foreign.storageGetImpl, storageSet: $foreign.storageSet, updaterCheck: $foreign.updaterCheck, updaterGetVersion: $foreign.updaterGetVersion, updaterInstall: $foreign.updaterInstall };
+})();
+
+const $m$Cutlist_UI_I18n = (() => {
+  const En = 0 /* En */;
+  const Fr = 1 /* Fr */;
+  const eqLang = { eq: ($x) => ($y) => {
+    if ($x === 0 /* En */) {
+      return $y === 0 /* En */;
+    }
+    return $x === 1 /* Fr */ && $y === 1 /* Fr */;
+  } };
+  const kofiUrl = "https://ko-fi.com/frigodev";
+  const desktopReleasesUrl = "https://github.com/frigo-dev/cutlist-releases/releases/latest";
+  const parseLang = (s) => {
+    if (s === "fr") {
+      return Fr;
+    }
+    return En;
+  };
+  const showLang = ($clause0) => {
+    if ($clause0 === 1 /* Fr */) {
+      return "fr";
+    }
+    if ($clause0 === 0 /* En */) {
+      return "en";
+    }
+    $runtime.fail();
+  };
+  const enTranslations = { subtitle: "100% local 2D panel & 1D linear optimizer", noAccount: "No account · No subscription", desktopBadge: "100% offline · Native Rust engine", mode2d: "2D Panels", mode1d: "1D Linear", presets: "Presets", newProject: "New", projectPlaceholder: "Project name", saveProject: "Save", projectsBtn: "Projects", saveJson: "Export .json", loadJson: "Import .json", exportPdf: "Export PDF", printBtn: "Print", pdfExportedToast: "Vector PDF exported", pdfSavedToast: "Vector PDF saved", pdfExportErrPrefix: "PDF export error:", feedbackBtn: "Feedback", updatesBtn: "Updates", proBtn: "Desktop app", supportBtn: "Support", supportBtnTip: "CutList is free with no ads or subscription. Support the project on Ko-fi.", supportModalTitle: "Support CutList", supportModalIntro: "CutList is 100% free, local, and built independently with no account, no ads, and no subscription. If it saves you time and material in the shop, a one-time tip on Ko-fi (no account needed) helps fund updates and Windows/macOS code-signing certificates.", supportOpenKofi: "Open Ko-fi (ko-fi.com/frigodev)", supportCopyLink: "Copy link", supportOfflineNote: "Working offline in the shop? Copy or note ko-fi.com/frigodev to visit from your phone or another device.", supportAlreadyTitle: "Already supported CutList?", supportAlreadyHint: "Enter the thank-you code from your Ko-fi confirmation message to hide this button:", supportCodePlaceholder: "e.g. FRIGO-THANKS", supportUnlockBtn: "Hide button", supportCodeInvalid: "Code not recognized. You receive it in the Ko-fi thank-you message right after tipping.", supportThankYouToast: "Thank you so much for your support! The support button is now hidden.", proDownloadBtn: "Download Desktop app", updatesModalTitle: "Software updates", updatesModalIntro: "CutList never checks the internet automatically at startup so your workshop stays 100% offline. Click below whenever you want to check for a new version.", updatesInstalledLabel: "Installed version:", updatesCheckBtn: "Check for updates", updatesChecking: "Checking GitHub Releases...", updatesUpToDate: "You are already running the latest version", updatesOffline: "Offline or update server unreachable. You can keep working normally offline.", updatesAvailablePrefix: "New version available:", updatesInstallBtn: "Download & install (restarts app)", updatesInstalling: "Downloading and verifying cryptographic signature...", updatesManualHint: "Manual downloads (all OS):", updatesCopyLink: "Copy link", updatesInstallErrPrefix: "Automatic install could not complete:", shopSettings: "Workshop settings", shopSettings1D: "Linear workshop settings (1D)", kerf: "Blade kerf", trim: "Edge trim", trim1d: "End trim (each end)", minOffcut: "Keep offcuts ≥", minOffcutTip: "Minimum length and width for a leftover piece to be highlighted green as reusable. Does not add any cutting margin.", minOffcut1dTip: "Minimum length for a leftover piece of bar to be kept as reusable. Does not add any cutting margin.", priority: "Goal", minWaste: "Min waste", simplerCuts: "Fewer cuts", stockTitle: "Wood stock (sheets, lumber, offcuts)", stockTitle1D: "Linear stock (bars, battens, offcuts)", addSheet: "+ Sheet / board", addBar1D: "+ Bar / batten", addOffcut: "+ Offcut", stockLibEmpty: "No saved stock yet", stockLibPlaceholder: "Saved stocks", stockLoad: "Load", stockLoadTip: "Replace current project stock with selected saved stock", stockAppendTip: "Add selected saved stock items to current project stock", stockSaveBtn: "Save stock", stockResetBtn: "Clear (0)", stockResetTip: "Reset current project stock to zero (saved stocks stay safe)", stockManageBtn: "Manage", stockModeMismatchWarn: "This saved stock is a 1D linear stock (no width). Switch to 1D Linear mode to load it.", applyCutBtn: "Apply cut to stock", applyCutTitle: "Update stock after cutting", applyCutIntro: "Review how this cut plan affects your current stock before applying:", applyCutNoFinite: "All used stock items are set to unlimited quantity (∞), so no stock rows will be deducted.", applyCutDeductTitle: "Consumed stock (finite quantities)", applyCutRemain: "left", applyCutExhausted: "exhausted", applyCutAddOffcuts: "Add reusable offcuts to stock", applyCutSaveLibLabel: "Also save updated stock to library:", applyCutSaveLibNone: "Current project only (do not overwrite library)", applyCutConfirm: "Apply update", applyCutDoneToast: "Stock updated after cutting", stockSaveModalTitle: "Save wood stock to library", stockSaveNameLabel: "Stock name", stockSavePlaceholder: "e.g. Shop plywood, Planed pine boards, 18mm offcuts", stockSavePlaceholder1D: "e.g. 45x45 battens 2400mm, Oak moldings", stockSaveUpdate: "Update selected stock", stockSaveAsNew: "Save as new stock", stockSavedToast: "Stock saved to library", stockLoadedToast: "Saved stock loaded into project", stockAppendedToast: "Saved stock items added to project", stockClearedToast: "Project stock reset to zero (saved stocks kept)", stockDeletedToast: "Saved stock deleted", stockRenamedToast: "Saved stock renamed", stockEmptyWarn: "Add at least one stock item before saving a stock.", stockNameReqWarn: "Please enter a name for this stock.", stocksModalTitle: "Saved wood stocks", stocksModalEmpty: "No saved stocks yet. Build your shop inventory (plywood sheets, solid lumber boards, battens, offcuts) and click Save stock to reuse it across projects.", projectsModalTitle: "Saved projects", projectsModalEmpty: "No saved projects yet. Click Save (Ctrl/Cmd+S) to keep the current project on disk and reopen or duplicate it anytime.", projectsSaveAs: "Save as copy...", projectsSaveAsPlaceholder: "New project name", projectsSearchPlaceholder: "Filter projects...", projectsOpen: "Open", projectsDuplicate: "Use as base", projectsRename: "Rename", projectsDelete: "Delete", projectsConfirmDelete: "Confirm?", projectsActiveTag: "Active", projectsSavedToast: "Project saved", projectsOpenedToast: "Project opened", projectsDuplicatedToast: "Opened as a new copy (original untouched)", projectsDeletedToast: "Project deleted", projectsRenamedToast: "Project renamed", projectsDirLabel: "Local folder:", projectsBrowserHint: "Stored locally in this browser. Export .json for portable backups.", partsTitle: "Parts to cut", partsTitle1D: "Linear pieces to cut", addPart: "+ Part", pasteCsv: "Paste CSV", colName: "Label", colLen: "Length", colWid: "Width", colQty: "Qty", colPrice: "Cost", colGrain: "Grain", colFlags: "Options", colBanding: "Banding", grainFreeLabel: "↻ Free", grainLengthLabel: "↔ Grain L", grainWidthLabel: "↕ Grain W", grainFreeTip: "Free grain: part may rotate 90 deg for better yield (click to lock grain)", grainLengthTip: "Grain locked along Length: part Length follows sheet grain (click to switch to Width)", grainWidthTip: "Grain locked along Width: part rotated 90 deg so its Width follows sheet grain (click to unlock)", grainTip: "Sheet or board has wood grain along Length", offcutTip: "Existing workshop offcut (prioritized first)", dupTip: "Duplicate row", delTip: "Delete row", qtyTip: "0 or blank = unlimited stock", mathTip: "Math expressions supported: e.g. 800 - 36 or (1200 - 3*18) / 2", unlimited: "∞", kpiSheets: "Sheets used", kpiBars: "Bars used", kpiEff: "Yield", kpiCost: "Material cost", kpiBanding: "Edge banding", kpiCuts: "Through-cuts", kpiCuts1D: "Crosscuts", kpiOffcuts: "Reusable offcuts", freshLabel: "fresh", offcutLabel: "offcut", viewOverlays: "Display", showCuts: "Cut lines", showOffcuts: "Offcuts", showBanding: "Edge banding", showGrain: "Grain", unplacedTitle: "Some parts could not be placed", emptyState: "Add at least one stock sheet or board and one part to generate a cut plan.", emptyState1D: "Add at least one stock bar and one linear piece to generate a 1D cut plan.", sheetLabel: "Sheet", barLabel: "Bar", downloadDxf: "DXF", addOffcutsBtn: "+ Save offcuts to stock", addOffcut1DBtn: "+ Save offcut to stock", cutSeqTab: "Cut sequence", partsTab: "Parts on sheet", partsTab1D: "Pieces on bar", offcutsTab: "Offcuts", cutColIdx: "#", cutColDir: "Cut", cutColFence: "Fence setting", cutColStop1D: "Stop / Length", cutColPos1D: "Position on bar", cutColSpan: "Length", cutColPanel: "Sub-panel", cutHoriz: "Rip (H)", cutVert: "Crosscut (V)", cutTrim: "Trim", cutTrimTop: "Trim top", cutTrimBottom: "Trim bottom", cutTrimLeft: "Trim left", cutTrimRight: "Trim right", cutTrimStart1D: "End trim (left)", cutTrimEnd1D: "End trim (right)", hoverHint: "Click any cut to lock it on the diagram, or use ← / → right below the sheet.", stepperIdle: "Step through cuts:", stepperCut: "Cut", stepperFence: "Fence", stepperPrev: "Previous cut", stepperNext: "Next cut", stepperClear: "Clear", reusableTag: "Reusable", scrapTag: "Scrap", rotatedTag: "Rotated", csvModalTitle: "Paste parts from CSV or spreadsheet", csvModalHint: "One part per line: Label, Length, Width, Qty[, Grain: free/L/W] (comma, semicolon, or tab separated).", csvPlaceholder: "Side Panel, 1600, 300, 2, L\nShelf, 764, 285, 5\nTop, 764, 300, 2, W", csvModalHint1D: "One piece per line: Label, Length, Qty (or Length, Qty; comma, semicolon, or tab separated).", csvPlaceholder1D: "Upright, 1180, 4\nRail, 760, 6\nBrace, 520, 4", csvCancel: "Cancel", csvImport: "Import parts", csvEmptyWarn: "No valid rows found. Check dimensions and format.", savedToast: "Exported .cutlist.json", fileSavedToast: "File saved", newProjectToast: "New blank project created", offcutsAddedToast: "Reusable offcuts added to stock", invalidJsonToast: "Invalid project file", copiedToast: "Copied to clipboard", printTitle: "Workshop Cut List", printSummary: "Project summary", partsCount: "parts", cutsCount: "cuts", stocksCount: "items", offcutBadge: "OFFCUT", grainBadge: "GRAIN", proModalTitle: "CutList Pro (One-Time License, No Subscription)", proModalIntro: "The core 2D and 1D optimizer stays free, fast, and 100% local in your browser. A standalone offline Desktop app (Windows / Linux / macOS) is available with:", proItems: ["100% offline workshop desktop app (Windows, Linux, macOS) with native Rust solver", "Local disk project files and reusable named wood stocks (sheets, solid lumber, battens, offcuts)", "Lightweight direct vector PDF export, step-by-step cut sequence, and DXF export", "No account, no subscription, your files stay readable .json on your computer"], proModalCta: "Missing something specific for your shop? Share feedback directly from the button next door.", feedbackModalTitle: "Workshop feedback", feedbackModalBody: "CutList is built independently for real shops. What frustrated you, or what single feature is missing for your next project?", copySummaryBtn: "Copy project summary", closeBtn: "Close", okBtn: "OK", cancelBtn: "Cancel", defaultNewName: "Untitled Project", defaultNewName1D: "Untitled 1D Project", defaultNewSheet: "Plywood 18mm", defaultNewBar1D: "Batten 45x45 (2.4m)", defaultNewPart: "Part 1", defaultNewPart1D: "Piece 1", copySuffix: "(copy)", storageErrPrefix: "Storage error:", solverErrPrefix: "Solver error:" };
+  const frTranslations = { subtitle: "Optimiseur de découpe 2D panneaux & 1D barres, 100 % local", noAccount: "Sans compte · Sans abonnement", desktopBadge: "100 % hors ligne · Moteur natif Rust", mode2d: "2D Panneaux", mode1d: "1D Barres", presets: "Exemples", newProject: "Nouveau", projectPlaceholder: "Nom du projet", saveProject: "Enregistrer", projectsBtn: "Projets", saveJson: "Exporter .json", loadJson: "Importer .json", exportPdf: "Exporter PDF", printBtn: "Imprimer", pdfExportedToast: "PDF vectoriel exporté", pdfSavedToast: "PDF vectoriel enregistré", pdfExportErrPrefix: "Erreur d'export PDF :", feedbackBtn: "Avis", updatesBtn: "Mises à jour", proBtn: "Version bureau", supportBtn: "Soutenir", supportBtnTip: "CutList est gratuit, sans pub et sans abonnement. Soutenir le projet sur Ko-fi.", supportModalTitle: "Soutenir CutList", supportModalIntro: "CutList est 100 % gratuit, local et développé de façon indépendante (sans compte, sans pub, sans abonnement). S'il vous fait gagner du temps et du bois à l'atelier, un petit coup de pouce ponctuel sur Ko-fi (sans créer de compte) aide à financer les mises à jour et les certificats de signature Windows/macOS.", supportOpenKofi: "Soutenir sur Ko-fi (ko-fi.com/frigodev)", supportCopyLink: "Copier le lien", supportOfflineNote: "Hors connexion à l'atelier ? Notez ou copiez ko-fi.com/frigodev pour y accéder depuis votre téléphone.", supportAlreadyTitle: "Vous avez déjà soutenu CutList ?", supportAlreadyHint: "Entrez le code de remerciement reçu dans le message Ko-fi pour masquer ce bouton :", supportCodePlaceholder: "ex. FRIGO-MERCI", supportUnlockBtn: "Masquer le bouton", supportCodeInvalid: "Code non reconnu : il s'affiche dans le message de remerciement Ko-fi juste après votre soutien.", supportThankYouToast: "Merci beaucoup pour votre soutien ! Le bouton est maintenant masqué.", proDownloadBtn: "Télécharger la version bureau", updatesModalTitle: "Mises à jour", updatesModalIntro: "CutList ne fait aucune requête réseau au démarrage afin de rester 100 % hors ligne à l'atelier. Cliquez ci-dessous uniquement lorsque vous souhaitez vérifier s'il existe une nouvelle version.", updatesInstalledLabel: "Version installée :", updatesCheckBtn: "Vérifier les mises à jour", updatesChecking: "Vérification en cours...", updatesUpToDate: "Vous utilisez déjà la dernière version", updatesOffline: "Hors connexion ou serveur de mises à jour inaccessible. Vous pouvez continuer à travailler normalement hors ligne.", updatesAvailablePrefix: "Nouvelle version disponible :", updatesInstallBtn: "Télécharger et installer (redémarrage auto)", updatesInstalling: "Téléchargement et vérification de la signature en cours...", updatesManualHint: "Téléchargement manuel (Windows / Linux / macOS) :", updatesCopyLink: "Copier le lien", updatesInstallErrPrefix: "L'installation automatique n'a pas pu aboutir :", shopSettings: "Réglages atelier", shopSettings1D: "Réglages débit linéaire (1D)", kerf: "Trait de scie", trim: "Délignage", trim1d: "Affranch. bouts (×2)", minOffcut: "Chute réutilisable ≥", minOffcutTip: "Dimension minimale (longueur et largeur) pour qu'un reste soit marqué en vert comme chute à conserver. N'ajoute aucune marge de coupe.", minOffcut1dTip: "Longueur minimale pour qu'un reste de barre soit marqué en vert comme chute à conserver. N'ajoute aucune marge de coupe.", priority: "Priorité", minWaste: "Moins de chutes", simplerCuts: "Moins de coupes", stockTitle: "Stock bois (panneaux, massif, chutes)", stockTitle1D: "Stock linéaire (barres, tasseaux, chutes)", addSheet: "+ Panneau / planche", addBar1D: "+ Barre / tasseau", addOffcut: "+ Chute", stockLibEmpty: "Aucun stock enregistré", stockLibPlaceholder: "Stocks enregistrés", stockLoad: "Charger", stockLoadTip: "Remplacer le stock du projet par ce stock enregistré", stockAppendTip: "Ajouter les éléments de ce stock au projet en cours", stockSaveBtn: "Sauver stock", stockResetBtn: "Vider (0)", stockResetTip: "Remettre le stock du projet à zéro (les stocks enregistrés sont conservés)", stockManageBtn: "Gérer", stockModeMismatchWarn: "Ce stock enregistré est un stock linéaire 1D (sans largeur). Passez en mode 1D Barres pour le charger.", applyCutBtn: "Appliquer au stock", applyCutTitle: "Mettre à jour le stock après découpe", applyCutIntro: "Vérifiez les modifications sur votre stock avant d'appliquer :", applyCutNoFinite: "Tous les éléments utilisés sont en quantité illimitée (∞), aucune ligne ne sera déduite.", applyCutDeductTitle: "Matière consommée (quantités finies)", applyCutRemain: "restant", applyCutExhausted: "épuisé", applyCutAddOffcuts: "Réinjecter les chutes réutilisables dans le stock", applyCutSaveLibLabel: "Mettre aussi à jour un stock enregistré :", applyCutSaveLibNone: "Projet courant uniquement (ne pas modifier la bibliothèque)", applyCutConfirm: "Appliquer", applyCutDoneToast: "Stock mis à jour après découpe", stockSaveModalTitle: "Enregistrer un stock de bois", stockSaveNameLabel: "Nom du stock", stockSavePlaceholder: "Ex. Panneaux atelier, Pin massif raboté, Chutes CP 18 mm", stockSavePlaceholder1D: "Ex. Tasseaux 45×45 2,40 m, Plinthes chêne", stockSaveUpdate: "Mettre à jour le stock sélectionné", stockSaveAsNew: "Enregistrer comme nouveau stock", stockSavedToast: "Stock enregistré dans la bibliothèque", stockLoadedToast: "Stock enregistré chargé dans le projet", stockAppendedToast: "Stock ajouté au projet en cours", stockClearedToast: "Stock du projet remis à zéro (vos stocks enregistrés sont conservés)", stockDeletedToast: "Stock supprimé", stockRenamedToast: "Stock renommé", stockEmptyWarn: "Ajoutez au moins un élément en stock avant d'enregistrer.", stockNameReqWarn: "Veuillez saisir un nom pour ce stock.", stocksModalTitle: "Bibliothèque de stocks bois", stocksModalEmpty: "Aucun stock enregistré pour le moment. Saisissez vos panneaux, planches massif, tasseaux ou chutes puis cliquez sur « Sauver stock » pour les rappeler sur vos prochains projets.", projectsModalTitle: "Projets enregistrés", projectsModalEmpty: "Aucun projet enregistré pour le moment. Cliquez sur « Enregistrer » (Ctrl/Cmd+S) pour conserver vos projets et les rouvrir ou les dupliquer comme base.", projectsSaveAs: "Enregistrer sous...", projectsSaveAsPlaceholder: "Nom de la copie du projet", projectsSearchPlaceholder: "Filtrer les projets...", projectsOpen: "Ouvrir", projectsDuplicate: "Dupliquer comme base", projectsRename: "Renommer", projectsDelete: "Supprimer", projectsConfirmDelete: "Confirmer ?", projectsActiveTag: "Ouvert", projectsSavedToast: "Projet enregistré", projectsOpenedToast: "Projet ouvert", projectsDuplicatedToast: "Copie ouverte comme nouveau projet (original intact)", projectsDeletedToast: "Projet supprimé", projectsRenamedToast: "Projet renommé", projectsDirLabel: "Dossier local :", projectsBrowserHint: "Stockés localement dans votre navigateur. Exportez en .json pour sauvegarder un fichier.", partsTitle: "Pièces à découper", partsTitle1D: "Pièces linéaires à débiter", addPart: "+ Pièce", pasteCsv: "Coller CSV", colName: "Nom", colLen: "Longueur", colWid: "Largeur", colQty: "Qté", colPrice: "Prix", colGrain: "Fil", colFlags: "Options", colBanding: "Chants", grainFreeLabel: "↻ Libre", grainLengthLabel: "↔ Fil L", grainWidthLabel: "↕ Fil l", grainFreeTip: "Fil libre : rotation 90° autorisée pour optimiser la découpe (cliquer pour verrouiller le fil)", grainLengthTip: "Fil dans la Longueur : la longueur de la pièce suit le fil du panneau (cliquer pour basculer sur Largeur)", grainWidthTip: "Fil dans la Largeur : la pièce est pivotée à 90° pour que sa largeur suive le fil du panneau (cliquer pour libérer)", grainTip: "Panneau ou planche avec sens du fil (le long de la longueur)", offcutTip: "Chute existante en stock (utilisée en priorité)", dupTip: "Dupliquer", delTip: "Supprimer", qtyTip: "0 ou vide = stock illimité", mathTip: "Calculs directs acceptés : ex. 800 - 36 ou (1200 - 3*18) / 2", unlimited: "∞", kpiSheets: "Panneaux", kpiBars: "Barres", kpiEff: "Rendement", kpiCost: "Coût matière", kpiBanding: "Chants à plaquer", kpiCuts: "Coupes traversantes", kpiCuts1D: "Coupes", kpiOffcuts: "Chutes exploitables", freshLabel: "neuf", offcutLabel: "chute", viewOverlays: "Affichage", showCuts: "Traits de coupe", showOffcuts: "Chutes", showBanding: "Chants", showGrain: "Sens du fil", unplacedTitle: "Certaines pièces n'ont pas pu être placées", emptyState: "Ajoutez au moins un panneau ou une planche en stock et une pièce pour générer un plan.", emptyState1D: "Ajoutez au moins une barre ou un tasseau en stock et une pièce pour générer un plan 1D.", sheetLabel: "Panneau", barLabel: "Barre", downloadDxf: "DXF", addOffcutsBtn: "+ Ajouter les chutes au stock", addOffcut1DBtn: "+ Ajouter la chute au stock", cutSeqTab: "Ordre de coupe", partsTab: "Pièces", partsTab1D: "Pièces sur barre", offcutsTab: "Chutes", cutColIdx: "#", cutColDir: "Coupe", cutColFence: "Réglage guide", cutColStop1D: "Butée / Longueur", cutColPos1D: "Position sur barre", cutColSpan: "Longueur", cutColPanel: "Sous-panneau", cutHoriz: "Long. (H)", cutVert: "Trans. (V)", cutTrim: "Délign.", cutTrimTop: "Délign. haut", cutTrimBottom: "Délign. bas", cutTrimLeft: "Délign. gauche", cutTrimRight: "Délign. droit", cutTrimStart1D: "Affranch. gauche", cutTrimEnd1D: "Affranch. droit", hoverHint: "Cliquez sur une coupe pour la verrouiller sur le plan, ou utilisez ← / → juste sous le panneau.", stepperIdle: "Parcourir les coupes :", stepperCut: "Coupe", stepperFence: "Guide", stepperPrev: "Coupe précédente", stepperNext: "Coupe suivante", stepperClear: "Effacer", reusableTag: "Réutilisable", scrapTag: "Perte", rotatedTag: "Pivotée", csvModalTitle: "Coller des pièces (CSV ou tableur)", csvModalHint: "Une pièce par ligne : Nom, Longueur, Largeur, Quantité[, Fil : libre/L/l] (virgule, point-virgule ou tabulation).", csvPlaceholder: "Côté, 1600, 300, 2, L\nÉtagère, 764, 285, 5\nDessus, 764, 300, 2, l", csvModalHint1D: "Une pièce par ligne : Nom, Longueur, Quantité (ou Longueur, Quantité ; virgule, point-virgule ou tabulation).", csvPlaceholder1D: "Montant, 1180, 4\nTraverse, 760, 6\nRenfort, 520, 4", csvCancel: "Annuler", csvImport: "Importer les pièces", csvEmptyWarn: "Aucune ligne valide détectée. Vérifiez les dimensions et le format.", savedToast: "Fichier .cutlist.json exporté", fileSavedToast: "Fichier enregistré", newProjectToast: "Nouveau projet vierge créé", offcutsAddedToast: "Chutes réutilisables ajoutées au stock", invalidJsonToast: "Fichier projet invalide", copiedToast: "Résumé copié dans le presse-papiers", printTitle: "Fiche de découpe atelier", printSummary: "Récapitulatif du projet", partsCount: "pièces", cutsCount: "coupes", stocksCount: "lignes", offcutBadge: "CHUTE", grainBadge: "FIL", proModalTitle: "CutList Bureau hors ligne (sans abonnement)", proModalIntro: "Le cœur de CutList (2D et 1D) reste gratuit, rapide et 100 % local dans votre navigateur. Une version bureau hors ligne autonome (Windows, Linux, macOS) inclut :", proItems: ["Application bureau 100 % hors ligne (Windows, Linux, macOS) avec moteur natif Rust", "Enregistrement local sur disque de vos projets et de vos stocks bois nommés (panneaux, massif, tasseaux, chutes)", "Export PDF vectoriel direct très léger, ordre de coupe pas-à-pas et export DXF", "Sans compte et sans abonnement, vos fichiers restent en .json lisible sur votre ordinateur"], proModalCta: "Il vous manque une fonction précise à l'atelier ? Partagez votre retour via le bouton Avis.", feedbackModalTitle: "Votre avis compte", feedbackModalBody: "CutList est développé de façon indépendante pour de vrais ateliers. Qu'est-ce qui vous a gêné ou quelle fonction manque pour votre prochain meuble ?", copySummaryBtn: "Copier le résumé du projet", closeBtn: "Fermer", okBtn: "Valider", cancelBtn: "Annuler", defaultNewName: "Nouveau projet", defaultNewName1D: "Nouveau débit 1D", defaultNewSheet: "Contreplaqué 18 mm", defaultNewBar1D: "Tasseau 45×45 (2,40 m)", defaultNewPart: "Pièce 1", defaultNewPart1D: "Montant 1", copySuffix: "(copie)", storageErrPrefix: "Erreur de stockage :", solverErrPrefix: "Erreur du solveur :" };
+  const tr = ($clause0) => {
+    if ($clause0 === 0 /* En */) {
+      return enTranslations;
+    }
+    if ($clause0 === 1 /* Fr */) {
+      return frTranslations;
+    }
+    $runtime.fail();
+  };
+  const translateReason$u = ($clause0, $clause1) => {
+    if ($clause0 === 0 /* En */) {
+      return $clause1;
+    }
+    if ($clause0 === 1 /* Fr */) {
+      if ($clause1 === "No stock sheets configured") {
+        return "Aucun panneau ou planche en stock configuré";
+      }
+      if ($clause1 === "Stock sheet quantity exhausted") {
+        return "Quantité de panneaux ou planches en stock épuisée";
+      }
+      if ($clause1 === "Exceeds sheet length along locked grain direction") {
+        return "Dépasse la longueur du panneau dans le sens du fil verrouillé";
+      }
+      if ($clause1 === "Exceeds sheet dimensions along locked grain direction") {
+        return "Dépasse les dimensions utiles du panneau dans le sens du fil verrouillé";
+      }
+      if ($clause1 === "Larger than usable area of all available stock sheets") {
+        return "Plus grande que la zone utile de tous les panneaux disponibles";
+      }
+      if ($clause1 === "Does not fit usable sheet bounds") {
+        return "Ne rentre pas dans la zone utile du panneau";
+      }
+      if ($clause1 === "No stock bars configured") {
+        return "Aucune barre ou tasseau en stock configuré";
+      }
+      if ($clause1 === "Stock bar quantity exhausted") {
+        return "Quantité de barres ou tasseaux en stock épuisée";
+      }
+      if ($clause1 === "Exceeds usable length of all available stock bars") {
+        return "Dépasse la longueur utile de toutes les barres disponibles";
+      }
+      return $clause1;
+    }
+    $runtime.fail();
+  };
+  const translateReason = ($a0) => ($a1) => translateReason$u($a0, $a1);
+  const unitSuffixFor = ($clause0) => {
+    if ($clause0 === "imperial") {
+      return "\"";
+    }
+    if ($clause0 === "cm") {
+      return "cm";
+    }
+    return "mm";
+  };
+  const esc = (x) => x.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;");
+  const slugifyName = (raw) => {
+    const collapseHyphens = (collapseHyphens$a0$copy) => {
+      let collapseHyphens$a0 = collapseHyphens$a0$copy;
+      while (true) {
+        const s = collapseHyphens$a0;
+        const s$p = s.replaceAll("--", "-");
+        if (s$p === s) {
+          return s;
+        }
+        collapseHyphens$a0 = s$p;
+      }
+    };
+    const $0 = collapseHyphens($m$Control_Bind.arrayBind((raw === "" ? "cutlist" : raw).toLowerCase().split(""))((x) => {
+      if (x === "à") {
+        return ["a"];
+      }
+      if (x === "â") {
+        return ["a"];
+      }
+      if (x === "ä") {
+        return ["a"];
+      }
+      if (x === "á") {
+        return ["a"];
+      }
+      if (x === "é") {
+        return ["e"];
+      }
+      if (x === "è") {
+        return ["e"];
+      }
+      if (x === "ê") {
+        return ["e"];
+      }
+      if (x === "ë") {
+        return ["e"];
+      }
+      if (x === "î") {
+        return ["i"];
+      }
+      if (x === "ï") {
+        return ["i"];
+      }
+      if (x === "í") {
+        return ["i"];
+      }
+      if (x === "ô") {
+        return ["o"];
+      }
+      if (x === "ö") {
+        return ["o"];
+      }
+      if (x === "ó") {
+        return ["o"];
+      }
+      if (x === "ù") {
+        return ["u"];
+      }
+      if (x === "û") {
+        return ["u"];
+      }
+      if (x === "ü") {
+        return ["u"];
+      }
+      if (x === "ú") {
+        return ["u"];
+      }
+      if (x === "ç") {
+        return ["c"];
+      }
+      if (x === "ÿ") {
+        return ["y"];
+      }
+      if (x === "ñ") {
+        return ["n"];
+      }
+      if (x >= "a" && x <= "z" || x >= "0" && x <= "9") {
+        return [x];
+      }
+      return ["-"];
+    }).join(""));
+    const $1 = $m$Data_$$String_CodeUnits.stripPrefix$u("-", $0);
+    const s1 = $1 !== $m$Data_Maybe.Nothing ? $1._1 : $0;
+    const $2 = $m$Data_$$String_CodeUnits.stripSuffix$u("-", s1);
+    const trimmed = $2 !== $m$Data_Maybe.Nothing ? $2._1 : s1;
+    if (trimmed === "") {
+      return "cutlist";
+    }
+    return trimmed;
+  };
+  const formatByteSize$u = (bytes, lang) => {
+    const $0 = $m$Data_Int.unsafeClamp($m$Data_$$Number.round(bytes / 1024.0));
+    const $1 = $m$Data_Ord.ordInt.compare(1)($0);
+    const kb = (() => {
+      if ($1 === 0 /* LT */) {
+        return $0;
+      }
+      if ($1 === 2 /* EQ */) {
+        return 1;
+      }
+      if ($1 === 1 /* GT */) {
+        return 1;
+      }
+      $runtime.fail();
+    })();
+    if (lang === 1 /* Fr */) {
+      return "" + kb + " Ko";
+    }
+    if (lang === 0 /* En */) {
+      return "" + kb + " KB";
+    }
+    $runtime.fail();
+  };
+  const formatByteSize = ($a0) => ($a1) => formatByteSize$u($a0, $a1);
+  const grainVisual$u = (lang, grain) => {
+    if (lang === 0 /* En */) {
+      if (grain === "length") {
+        return { cls: "grain-btn grain-len", label: "↔ Grain L", tip: "Grain locked along Length: part Length follows sheet grain (click to switch to Width)" };
+      }
+      if (grain === "width") {
+        return { cls: "grain-btn grain-wid", label: "↕ Grain W", tip: "Grain locked along Width: part rotated 90 deg so its Width follows sheet grain (click to unlock)" };
+      }
+      return { cls: "grain-btn", label: "↻ Free", tip: "Free grain: part may rotate 90 deg for better yield (click to lock grain)" };
+    }
+    if (lang === 1 /* Fr */) {
+      if (grain === "length") {
+        return { cls: "grain-btn grain-len", label: "↔ Fil L", tip: "Fil dans la Longueur : la longueur de la pièce suit le fil du panneau (cliquer pour basculer sur Largeur)" };
+      }
+      if (grain === "width") {
+        return { cls: "grain-btn grain-wid", label: "↕ Fil l", tip: "Fil dans la Largeur : la pièce est pivotée à 90° pour que sa largeur suive le fil du panneau (cliquer pour libérer)" };
+      }
+      return { cls: "grain-btn", label: "↻ Libre", tip: "Fil libre : rotation 90° autorisée pour optimiser la découpe (cliquer pour verrouiller le fil)" };
+    }
+    $runtime.fail();
+  };
+  const grainVisual = ($a0) => ($a1) => grainVisual$u($a0, $a1);
+  const cutStepBadge$u = (lang, c) => {
+    if (c.isTrim) {
+      return (lang === 1 /* Fr */ ? "D" : "T") + ("" + c.seqNum);
+    }
+    return "#" + c.seqNum;
+  };
+  const cutStepBadge = ($a0) => ($a1) => cutStepBadge$u($a0, $a1);
+  const cutKindLabel$u = (lang, c) => {
+    if (lang === 0 /* En */) {
+      if (c.isTrim) {
+        if (c.seqNum === 1) {
+          return "Trim top";
+        }
+        if (c.seqNum === 2) {
+          return "Trim bottom";
+        }
+        if (c.seqNum === 3) {
+          return "Trim left";
+        }
+        if (c.seqNum === 4) {
+          return "Trim right";
+        }
+        return "Trim";
+      }
+      if (c.orientation === "horizontal") {
+        return "Rip (H)";
+      }
+      return "Crosscut (V)";
+    }
+    if (lang === 1 /* Fr */) {
+      if (c.isTrim) {
+        if (c.seqNum === 1) {
+          return "Délign. haut";
+        }
+        if (c.seqNum === 2) {
+          return "Délign. bas";
+        }
+        if (c.seqNum === 3) {
+          return "Délign. gauche";
+        }
+        if (c.seqNum === 4) {
+          return "Délign. droit";
+        }
+        return "Délign.";
+      }
+      if (c.orientation === "horizontal") {
+        return "Long. (H)";
+      }
+      return "Trans. (V)";
+    }
+    $runtime.fail();
+  };
+  const cutKindLabel = ($a0) => ($a1) => cutKindLabel$u($a0, $a1);
+  const isValidSupporterCode = (raw) => {
+    const $0 = raw.trim().toUpperCase().replaceAll(" ", "-");
+    const $1 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, ($w0) => $w0 === $0, ["FRIGO-MERCI", "FRIGO-THANKS", "ATELIER-MERCI", "MERCI-ATELIER", "CUTLIST-MERCI", "WORKSHOP-THANKS"]);
+    if ($1 === $m$Data_Maybe.Nothing) {
+      return false;
+    }
+    return true;
+  };
+  return { En: En, Fr: Fr, eqLang: eqLang, kofiUrl: kofiUrl, desktopReleasesUrl: desktopReleasesUrl, parseLang: parseLang, showLang: showLang, enTranslations: enTranslations, frTranslations: frTranslations, tr: tr, translateReason: translateReason, unitSuffixFor: unitSuffixFor, esc: esc, slugifyName: slugifyName, formatByteSize: formatByteSize, grainVisual: grainVisual, cutStepBadge: cutStepBadge, cutKindLabel: cutKindLabel, isValidSupporterCode: isValidSupporterCode, translateReason$u: translateReason$u, formatByteSize$u: formatByteSize$u, grainVisual$u: grainVisual$u, cutStepBadge$u: cutStepBadge$u, cutKindLabel$u: cutKindLabel$u };
+})();
+
+const $m$Data_NonEmpty = (() => {
+  const NonEmpty = (value0) => (value1) => ({ _1: value0, _2: value1 });
+  const showNonEmpty$u = (dict_0, dict_1) => ({ show: (_arg0) => "(NonEmpty " + dict_0.show(_arg0._1) + " " + dict_1.show(_arg0._2) + ")" });
+  const showNonEmpty = ($a0) => ($a1) => showNonEmpty$u($a0, $a1);
+  const functorNonEmpty = (dict_0) => ({ map: ($f) => ($m) => ({ _1: $f($m._1), _2: dict_0.map($f)($m._2) }) });
+  const functorWithIndex = (dict_0) => {
+    const $0 = dict_0.Functor0();
+    const $cse_1 = { map: ($f) => ($m) => ({ _1: $f($m._1), _2: $0.map($f)($m._2) }) };
+    return { mapWithIndex: (f) => (_arg0) => ({ _1: f($m$Data_Maybe.Nothing)(_arg0._1), _2: dict_0.mapWithIndex((x) => f({ _1: x }))(_arg0._2) }), Functor0: ($__unused) => $cse_1 };
+  };
+  const foldableNonEmpty = (dict_0) => ({ foldr: (f) => (b) => (_arg0) => f(_arg0._1)(dict_0.foldr(f)(b)(_arg0._2)), foldl: (f) => (b) => (_arg0) => dict_0.foldl(f)(f(b)(_arg0._1))(_arg0._2), foldMap: (mdict_0) => {
+    const $cse_2 = mdict_0.Semigroup0();
+    return (f) => (_arg0) => $cse_2.append(f(_arg0._1))(dict_0.foldMap(mdict_0)(f)(_arg0._2));
+  } });
+  const foldableWithIndexNonEmpty = (dict_0) => {
+    const $0 = dict_0.Foldable0();
+    const $cse_5 = { foldr: (f) => (b) => (_arg0) => f(_arg0._1)($0.foldr(f)(b)(_arg0._2)), foldl: (f) => (b) => (_arg0) => $0.foldl(f)(f(b)(_arg0._1))(_arg0._2), foldMap: (mdict_0) => {
+      const $cse_2 = mdict_0.Semigroup0();
+      return (f) => (_arg0) => $cse_2.append(f(_arg0._1))($0.foldMap(mdict_0)(f)(_arg0._2));
+    } };
+    return { foldrWithIndex: (f) => (b) => (_arg0) => f($m$Data_Maybe.Nothing)(_arg0._1)(dict_0.foldrWithIndex((x) => f({ _1: x }))(b)(_arg0._2)), foldlWithIndex: (f) => (b) => (_arg0) => dict_0.foldlWithIndex((x) => f({ _1: x }))(f($m$Data_Maybe.Nothing)(b)(_arg0._1))(_arg0._2), foldMapWithIndex: (mdict_0) => {
+      const $cse_3 = mdict_0.Semigroup0();
+      return (f) => (_arg0) => $cse_3.append(f($m$Data_Maybe.Nothing)(_arg0._1))(dict_0.foldMapWithIndex(mdict_0)((x) => f({ _1: x }))(_arg0._2));
+    }, Foldable0: ($__unused) => $cse_5 };
+  };
+  const traversableNonEmpty = (dict_0) => {
+    const $0 = dict_0.Functor0();
+    const $cse_11 = { map: ($f) => ($m) => ({ _1: $f($m._1), _2: $0.map($f)($m._2) }) };
+    const $1 = dict_0.Foldable1();
+    const $cse_13 = { foldr: (f) => (b) => (_arg0) => f(_arg0._1)($1.foldr(f)(b)(_arg0._2)), foldl: (f) => (b) => (_arg0) => $1.foldl(f)(f(b)(_arg0._1))(_arg0._2), foldMap: (mdict_0) => {
+      const $cse_2 = mdict_0.Semigroup0();
+      return (f) => (_arg0) => $cse_2.append(f(_arg0._1))($1.foldMap(mdict_0)(f)(_arg0._2));
+    } };
+    return { traverse: (mdict_0) => {
+      const $cse_6 = mdict_0.Apply0();
+      const $cse_7 = $cse_6.Functor0();
+      return (f) => (_arg0) => $cse_6.apply($cse_7.map(NonEmpty)(f(_arg0._1)))(dict_0.traverse(mdict_0)(f)(_arg0._2));
+    }, sequence: (mdict_0) => {
+      const $cse_8 = mdict_0.Apply0();
+      const $cse_9 = $cse_8.Functor0();
+      return (_arg0) => $cse_8.apply($cse_9.map(NonEmpty)(_arg0._1))(dict_0.sequence(mdict_0)(_arg0._2));
+    }, Functor0: ($__unused) => $cse_11, Foldable1: ($__unused) => $cse_13 };
+  };
+  const traversableWithIndexNonEmpty = (dict_0) => {
+    const $0 = dict_0.FunctorWithIndex0();
+    const $1 = $0.Functor0();
+    const $cse_1 = { map: ($f) => ($m) => ({ _1: $f($m._1), _2: $1.map($f)($m._2) }) };
+    const $cse_17 = { mapWithIndex: (f) => (_arg0) => ({ _1: f($m$Data_Maybe.Nothing)(_arg0._1), _2: $0.mapWithIndex((x) => f({ _1: x }))(_arg0._2) }), Functor0: ($__unused) => $cse_1 };
+    const $cse_19 = foldableWithIndexNonEmpty(dict_0.FoldableWithIndex1());
+    const $cse_21 = traversableNonEmpty(dict_0.Traversable2());
+    return { traverseWithIndex: (mdict_0) => {
+      const $cse_14 = mdict_0.Apply0();
+      const $cse_15 = $cse_14.Functor0();
+      return (f) => (_arg0) => $cse_14.apply($cse_15.map(NonEmpty)(f($m$Data_Maybe.Nothing)(_arg0._1)))(dict_0.traverseWithIndex(mdict_0)((x) => f({ _1: x }))(_arg0._2));
+    }, FunctorWithIndex0: ($__unused) => $cse_17, FoldableWithIndex1: ($__unused) => $cse_19, Traversable2: ($__unused) => $cse_21 };
+  };
+  const foldable1NonEmpty = (dict_0) => {
+    const $cse_22 = { foldr: (f) => (b) => (_arg0) => f(_arg0._1)(dict_0.foldr(f)(b)(_arg0._2)), foldl: (f) => (b) => (_arg0) => dict_0.foldl(f)(f(b)(_arg0._1))(_arg0._2), foldMap: (mdict_0) => {
+      const $cse_2 = mdict_0.Semigroup0();
+      return (f) => (_arg0) => $cse_2.append(f(_arg0._1))(dict_0.foldMap(mdict_0)(f)(_arg0._2));
+    } };
+    return { foldr1: (f) => (_arg0) => {
+      const $0 = f(_arg0._1);
+      const $1 = dict_0.foldr((a1) => {
+        const $1 = f(a1);
+        return (x) => {
+          if (x === $m$Data_Maybe.Nothing) {
+            return { _1: a1 };
+          }
+          return { _1: $1(x._1) };
+        };
+      })($m$Data_Maybe.Nothing)(_arg0._2);
+      if ($1 === $m$Data_Maybe.Nothing) {
+        return _arg0._1;
+      }
+      return $0($1._1);
+    }, foldl1: (f) => (_arg0) => dict_0.foldl(f)(_arg0._1)(_arg0._2), foldMap1: (mdict_0) => (f) => (_arg0) => dict_0.foldl((s) => (a1) => mdict_0.append(s)(f(a1)))(f(_arg0._1))(_arg0._2), Foldable0: ($__unused) => $cse_22 };
+  };
+  const unfoldable1NonEmpty = (dict_0) => ({ unfoldr1: (f) => (b) => {
+    const $0 = f(b);
+    return { _1: $0._1, _2: dict_0.unfoldr(($clause1) => {
+      if ($clause1 !== $m$Data_Maybe.Nothing) {
+        return { _1: f($clause1._1) };
+      }
+      return $m$Data_Maybe.Nothing;
+    })($0._2) };
+  } });
+  const semigroupNonEmpty$u = (dict_0, dict_1) => ({ append: (_arg0) => (_arg3) => ({ _1: _arg0._1, _2: dict_1.append(_arg0._2)(dict_1.append(dict_0.pure(_arg3._1))(_arg3._2)) }) });
+  const semigroupNonEmpty = ($a0) => ($a1) => semigroupNonEmpty$u($a0, $a1);
+  const eqNonEmpty$u = (dict_0, dict_1) => ({ eq: ($x) => ($y) => dict_1.eq($x._1)($y._1) && dict_0.eq1(dict_1)($x._2)($y._2) });
+  const eqNonEmpty = ($a0) => ($a1) => eqNonEmpty$u($a0, $a1);
+  const eq1NonEmpty = (dict_0) => ({ eq1: (mdict_0) => ($x) => ($y) => mdict_0.eq($x._1)($y._1) && dict_0.eq1(mdict_0)($x._2)($y._2) });
+  const ordNonEmpty = (dict_0) => {
+    const $cse_25 = dict_0.Eq10();
+    return (dict_1) => {
+      const $cse_26 = dict_1.Eq0();
+      const $cse_28 = { eq: ($x) => ($y) => $cse_26.eq($x._1)($y._1) && $cse_25.eq1($cse_26)($x._2)($y._2) };
+      return { compare: ($x) => ($y) => {
+        const $0 = dict_1.compare($x._1)($y._1);
+        if ($0 === 2 /* EQ */) {
+          const $1 = dict_0.compare1(dict_1)($x._2)($y._2);
+          if ($1 === 2 /* EQ */) {
+            return $m$Data_Ordering.EQ;
+          }
+          return $1;
+        }
+        return $0;
+      }, Eq0: ($__unused) => $cse_28 };
+    };
+  };
+  const ord1NonEmpty = (dict_0) => {
+    const $0 = dict_0.Eq10();
+    const $cse_32 = { eq1: (mdict_0) => ($x) => ($y) => mdict_0.eq($x._1)($y._1) && $0.eq1(mdict_0)($x._2)($y._2) };
+    return { compare1: (mdict_0) => ($x) => ($y) => {
+      const $1 = mdict_0.compare($x._1)($y._1);
+      if ($1 === 2 /* EQ */) {
+        const $2 = dict_0.compare1(mdict_0)($x._2)($y._2);
+        if ($2 === 2 /* EQ */) {
+          return $m$Data_Ordering.EQ;
+        }
+        return $2;
+      }
+      return $1;
+    }, Eq10: ($__unused) => $cse_32 };
+  };
+  const singleton = (dict_0) => {
+    const $cse_33 = dict_0.empty;
+    return (a) => ({ _1: a, _2: $cse_33 });
+  };
+  const foldl1$u = (dict_0, f, _arg0) => dict_0.foldl(f)(_arg0._1)(_arg0._2);
+  const foldl1 = ($a0) => ($a1) => ($a2) => foldl1$u($a0, $a1, $a2);
+  const fromNonEmpty$u = (f, _arg0) => f(_arg0._1)(_arg0._2);
+  const fromNonEmpty = ($a0) => ($a1) => fromNonEmpty$u($a0, $a1);
+  const oneOf = (dict_0) => {
+    const $cse_36 = dict_0.Plus1().Alt0();
+    const $cse_37 = dict_0.Applicative0();
+    return (_arg0) => $cse_36.alt($cse_37.pure(_arg0._1))(_arg0._2);
+  };
+  const head = (_arg0) => _arg0._1;
+  const tail = (_arg0) => _arg0._2;
+  return { NonEmpty: NonEmpty, showNonEmpty: showNonEmpty, functorNonEmpty: functorNonEmpty, functorWithIndex: functorWithIndex, foldableNonEmpty: foldableNonEmpty, foldableWithIndexNonEmpty: foldableWithIndexNonEmpty, traversableNonEmpty: traversableNonEmpty, traversableWithIndexNonEmpty: traversableWithIndexNonEmpty, foldable1NonEmpty: foldable1NonEmpty, unfoldable1NonEmpty: unfoldable1NonEmpty, semigroupNonEmpty: semigroupNonEmpty, eqNonEmpty: eqNonEmpty, eq1NonEmpty: eq1NonEmpty, ordNonEmpty: ordNonEmpty, ord1NonEmpty: ord1NonEmpty, singleton: singleton, foldl1: foldl1, fromNonEmpty: fromNonEmpty, oneOf: oneOf, head: head, tail: tail, showNonEmpty$u: showNonEmpty$u, semigroupNonEmpty$u: semigroupNonEmpty$u, eqNonEmpty$u: eqNonEmpty$u, foldl1$u: foldl1$u, fromNonEmpty$u: fromNonEmpty$u };
+})();
+
+const $m$Data_List_Types = (() => {
+  const Nil = {};
+  const Cons = (value0) => (value1) => ({ _1: value0, _2: value1 });
+  const NonEmptyList = (x) => x;
+  const foldableList = { foldr: (f) => (b) => {
+    const $0 = $m$Data_Foldable.foldl(foldableList)((b$1) => (a) => f(a)(b$1))(b);
+    const go$u = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const $clause0 = go$a0, $clause1 = go$a1;
+        if ($clause1 === Nil) {
+          return $clause0;
+        }
+        go$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$a1 = $clause1._2;
+      }
+    };
+    const go = ($a0) => ($a1) => go$u($a0, $a1);
+    const $1 = go(Nil);
+    return (x) => $0($1(x));
+  }, foldl: (f) => {
+    const go$u = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$a0 = f(b)($case_arg_0._1);
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go = ($a0) => ($a1) => go$u($a0, $a1);
+    return go;
+  }, foldMap: (mdict_0) => {
+    const $cse_0 = mdict_0.Semigroup0();
+    const $cse_1 = mdict_0.mempty;
+    return (f) => $m$Data_Foldable.foldl(foldableList)((acc) => {
+      const $0 = $cse_0.append(acc);
+      return (x) => $0(f(x));
+    })($cse_1);
+  } };
+  const listMap = (f) => {
+    const chunkedRevMap$u = (chunkedRevMap$a0$copy, chunkedRevMap$a1$copy) => {
+      let chunkedRevMap$a0 = chunkedRevMap$a0$copy, chunkedRevMap$a1 = chunkedRevMap$a1$copy;
+      while (true) {
+        const $clause0 = chunkedRevMap$a0, $clause1 = chunkedRevMap$a1;
+        if ($clause1 !== Nil && ($clause1._2 !== Nil && $clause1._2._2 !== Nil)) {
+          chunkedRevMap$a0 = { _1: $clause1, _2: $clause0 };
+          chunkedRevMap$a1 = $clause1._2._2._2;
+          continue;
+        }
+        const reverseUnrolledMap$a0$copy = $clause0;
+        const reverseUnrolledMap$a1$copy = (() => {
+          if ($clause1 !== Nil) {
+            if ($clause1._2 !== Nil) {
+              if ($clause1._2._2 === Nil) {
+                return { _1: f($clause1._1), _2: { _1: f($clause1._2._1), _2: Nil } };
+              }
+              return Nil;
+            }
+            return { _1: f($clause1._1), _2: Nil };
+          }
+          return Nil;
+        })();
+        let reverseUnrolledMap$a0 = reverseUnrolledMap$a0$copy, reverseUnrolledMap$a1 = reverseUnrolledMap$a1$copy;
+        while (true) {
+          const $clause0$1 = reverseUnrolledMap$a0, $clause1$1 = reverseUnrolledMap$a1;
+          if ($clause0$1 !== Nil && ($clause0$1._1 !== Nil && ($clause0$1._1._2 !== Nil && $clause0$1._1._2._2 !== Nil))) {
+            reverseUnrolledMap$a0 = $clause0$1._2;
+            reverseUnrolledMap$a1 = { _1: f($clause0$1._1._1), _2: { _1: f($clause0$1._1._2._1), _2: { _1: f($clause0$1._1._2._2._1), _2: $clause1$1 } } };
+            continue;
+          }
+          return $clause1$1;
+        }
+      }
+    };
+    const $a0 = Nil;
+    return ($a1) => chunkedRevMap$u($a0, $a1);
+  };
+  const functorList = { map: listMap };
+  const showList = (dict_0) => ({ show: ($clause0) => {
+    if ($clause0 === Nil) {
+      return "Nil";
+    }
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0$f0 = go$a0$copy.acc, go$a0$f1 = go$a0$copy.init, go$a1 = go$a1$copy;
+      while (true) {
+        const $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return { acc: go$a0$f0, init: go$a0$f1 };
+        }
+        if (go$a0$f1) {
+          go$a0$f0 = $case_arg_0._1;
+          go$a0$f1 = false;
+        } else {
+          go$a0$f0 = go$a0$f0 + " : " + $case_arg_0._1;
+          go$a0$f1 = false;
+        }
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    return "(" + go({ init: true, acc: "" }, listMap(dict_0.show)($clause0)).acc + " : Nil)";
+  } });
+  const eq1List = { eq1: (mdict_0) => (xs) => (ys) => {
+    const go$a0$copy = xs;
+    const go$a1$copy = ys;
+    const go$a2$copy = true;
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy, go$a2 = go$a2$copy;
+    while (true) {
+      const $clause0 = go$a0, $clause1 = go$a1, $clause2 = go$a2;
+      if (!$clause2) {
+        return false;
+      }
+      if ($clause0 === Nil) {
+        return $clause1 === Nil && $clause2;
+      }
+      if ($clause1 !== Nil) {
+        go$a0 = $clause0._2;
+        go$a1 = $clause1._2;
+        go$a2 = $clause2 && mdict_0.eq($clause1._1)($clause0._1);
+        continue;
+      }
+      return false;
+    }
+  } };
+  const eqList = (dict_0) => ({ eq: (xs) => (ys) => {
+    const go$a0$copy = xs;
+    const go$a1$copy = ys;
+    const go$a2$copy = true;
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy, go$a2 = go$a2$copy;
+    while (true) {
+      const $clause0 = go$a0, $clause1 = go$a1, $clause2 = go$a2;
+      if (!$clause2) {
+        return false;
+      }
+      if ($clause0 === Nil) {
+        return $clause1 === Nil && $clause2;
+      }
+      if ($clause1 !== Nil) {
+        go$a0 = $clause0._2;
+        go$a1 = $clause1._2;
+        go$a2 = $clause2 && dict_0.eq($clause1._1)($clause0._1);
+        continue;
+      }
+      return false;
+    }
+  } });
+  const ord1List = { compare1: (mdict_0) => (xs) => (ys) => {
+    const go$a0$copy = xs;
+    const go$a1$copy = ys;
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+    while (true) {
+      const $clause0 = go$a0, $clause1 = go$a1;
+      if ($clause0 === Nil) {
+        if ($clause1 === Nil) {
+          return $m$Data_Ordering.EQ;
+        }
+        return $m$Data_Ordering.LT;
+      }
+      if ($clause1 === Nil) {
+        return $m$Data_Ordering.GT;
+      }
+      if ($clause0 !== Nil && $clause1 !== Nil) {
+        const $0 = mdict_0.compare($clause0._1)($clause1._1);
+        if ($0 === 2 /* EQ */) {
+          go$a0 = $clause0._2;
+          go$a1 = $clause1._2;
+          continue;
+        }
+        return $0;
+      }
+      $runtime.fail();
+    }
+  }, Eq10: ($__unused) => eq1List };
+  const ordList = (dict_0) => {
+    const $0 = dict_0.Eq0();
+    const $cse_3 = { eq: (xs) => (ys) => {
+      const go$a0$copy = xs;
+      const go$a1$copy = ys;
+      const go$a2$copy = true;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy, go$a2 = go$a2$copy;
+      while (true) {
+        const $clause0 = go$a0, $clause1 = go$a1, $clause2 = go$a2;
+        if (!$clause2) {
+          return false;
+        }
+        if ($clause0 === Nil) {
+          return $clause1 === Nil && $clause2;
+        }
+        if ($clause1 !== Nil) {
+          go$a0 = $clause0._2;
+          go$a1 = $clause1._2;
+          go$a2 = $clause2 && $0.eq($clause1._1)($clause0._1);
+          continue;
+        }
+        return false;
+      }
+    } };
+    return { compare: (xs) => (ys) => {
+      const go$a0$copy = xs;
+      const go$a1$copy = ys;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const $clause0 = go$a0, $clause1 = go$a1;
+        if ($clause0 === Nil) {
+          if ($clause1 === Nil) {
+            return $m$Data_Ordering.EQ;
+          }
+          return $m$Data_Ordering.LT;
+        }
+        if ($clause1 === Nil) {
+          return $m$Data_Ordering.GT;
+        }
+        if ($clause0 !== Nil && $clause1 !== Nil) {
+          const $1 = dict_0.compare($clause0._1)($clause1._1);
+          if ($1 === 2 /* EQ */) {
+            go$a0 = $clause0._2;
+            go$a1 = $clause1._2;
+            continue;
+          }
+          return $1;
+        }
+        $runtime.fail();
+      }
+    }, Eq0: ($__unused) => $cse_3 };
+  };
+  const semigroupList = { append: (xs) => (ys) => {
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$a0 = { _1: $case_arg_0._1, _2: b };
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    };
+    return go(ys, go$1(Nil, xs));
+  } };
+  const monoidList = { mempty: Nil, Semigroup0: ($__unused) => semigroupList };
+  const foldableWithIndexList = { foldrWithIndex: (f) => (b) => (xs) => {
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = { _1: b$1._1 + 1 | 0, _2: { _1: $case_arg_0._1, _2: b$1._2 } };
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const $0 = go({ _1: 0, _2: Nil }, xs);
+    const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const b$1 = go$1$a0, $case_arg_0 = go$1$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$1$a0 = { _1: b$1._1 - 1 | 0, _2: f(b$1._1 - 1 | 0)($case_arg_0._1)(b$1._2) };
+        go$1$a1 = $case_arg_0._2;
+      }
+    };
+    return go$1({ _1: $0._1, _2: b }, $0._2)._2;
+  }, foldlWithIndex: (f) => (acc) => {
+    const go$u = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$a0 = { _1: b._1 + 1 | 0, _2: f(b._1)(b._2)($case_arg_0._1) };
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go = ($a0) => ($a1) => go$u($a0, $a1);
+    const $0 = go({ _1: 0, _2: acc });
+    return (x) => $0(x)._2;
+  }, foldMapWithIndex: (mdict_0) => {
+    const $cse_4 = mdict_0.Semigroup0();
+    const $cse_5 = mdict_0.mempty;
+    return (f) => $m$Data_FoldableWithIndex.foldlWithIndex(foldableWithIndexList)((i) => (acc) => {
+      const $0 = $cse_4.append(acc);
+      const $1 = f(i);
+      return (x) => $0($1(x));
+    })($cse_5);
+  }, Foldable0: ($__unused) => foldableList };
+  const functorWithIndexList = { mapWithIndex: (f) => (xs) => {
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$a0 = { _1: b._1 + 1 | 0, _2: { _1: $case_arg_0._1, _2: b._2 } };
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const $0 = go({ _1: 0, _2: Nil }, xs);
+    const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const b = go$1$a0, $case_arg_0 = go$1$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$1$a0 = { _1: b._1 - 1 | 0, _2: { _1: f(b._1 - 1 | 0)($case_arg_0._1), _2: b._2 } };
+        go$1$a1 = $case_arg_0._2;
+      }
+    };
+    return go$1({ _1: $0._1, _2: Nil }, $0._2)._2;
+  }, Functor0: ($__unused) => functorList };
+  const unfoldable1List = { unfoldr1: (f) => (b) => {
+    const go$a0$copy = b;
+    const go$a1$copy = Nil;
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+    while (true) {
+      const source = go$a0, memo = go$a1;
+      const $0 = f(source);
+      if ($0._2 !== $m$Data_Maybe.Nothing) {
+        go$a0 = $0._2._1;
+        go$a1 = { _1: $0._1, _2: memo };
+        continue;
+      }
+      const go$1$a0$copy = Nil;
+      const go$1$a1$copy = { _1: $0._1, _2: memo };
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const b$1 = go$1$a0, $case_arg_0 = go$1$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$1$a0 = { _1: $case_arg_0._1, _2: b$1 };
+        go$1$a1 = $case_arg_0._2;
+      }
+    }
+  } };
+  const unfoldableList = { unfoldr: (f) => (b) => {
+    const go$a0$copy = b;
+    const go$a1$copy = Nil;
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+    while (true) {
+      const source = go$a0, memo = go$a1;
+      const $0 = f(source);
+      if ($0 === $m$Data_Maybe.Nothing) {
+        const go$1$a0$copy = Nil;
+        const go$1$a1$copy = memo;
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const b$1 = go$1$a0, $case_arg_0 = go$1$a1;
+          if ($case_arg_0 === Nil) {
+            return b$1;
+          }
+          go$1$a0 = { _1: $case_arg_0._1, _2: b$1 };
+          go$1$a1 = $case_arg_0._2;
+        }
+      }
+      go$a0 = $0._1._2;
+      go$a1 = { _1: $0._1._1, _2: memo };
+    }
+  }, Unfoldable10: ($__unused) => unfoldable1List };
+  const traversableList = { traverse: (mdict_0) => {
+    const $cse_6 = mdict_0.Apply0();
+    const $cse_7 = $cse_6.Functor0();
+    return (f) => {
+      const $0 = $cse_7.map(($a1) => ((go$a0$copy, go$a1$copy) => {
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          go$a0 = { _1: $case_arg_0._1, _2: b };
+          go$a1 = $case_arg_0._2;
+        }
+      })(Nil, $a1));
+      const go$u = (go$a0$copy, go$a1$copy) => {
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          go$a0 = $cse_6.apply($cse_6.Functor0().map((b$1) => (a) => ({ _1: a, _2: b$1 }))(b))(f($case_arg_0._1));
+          go$a1 = $case_arg_0._2;
+        }
+      };
+      const go = ($a0) => ($a1) => go$u($a0, $a1);
+      const $1 = go(mdict_0.pure(Nil));
+      return (x) => $0($1(x));
+    };
+  }, sequence: (mdict_0) => $m$Data_Traversable.traverse(traversableList)(mdict_0)((x) => x), Functor0: ($__unused) => functorList, Foldable1: ($__unused) => foldableList };
+  const traversableWithIndexList = { traverseWithIndex: (mdict_0) => {
+    const $cse_8 = mdict_0.Apply0();
+    const $cse_9 = $cse_8.Functor0();
+    return (f) => {
+      const $0 = $cse_9.map(($a1) => ((go$a0$copy, go$a1$copy) => {
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          go$a0 = { _1: $case_arg_0._1, _2: b };
+          go$a1 = $case_arg_0._2;
+        }
+      })(Nil, $a1));
+      const go$u = (go$a0$copy, go$a1$copy) => {
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          go$a0 = { _1: b._1 + 1 | 0, _2: $cse_8.apply($cse_8.Functor0().map((b$1) => (a) => ({ _1: a, _2: b$1 }))(b._2))(f(b._1)($case_arg_0._1)) };
+          go$a1 = $case_arg_0._2;
+        }
+      };
+      const go = ($a0) => ($a1) => go$u($a0, $a1);
+      const $1 = go({ _1: 0, _2: mdict_0.pure(Nil) });
+      return (x) => $0($1(x)._2);
+    };
+  }, FunctorWithIndex0: ($__unused) => functorWithIndexList, FoldableWithIndex1: ($__unused) => foldableWithIndexList, Traversable2: ($__unused) => traversableList };
+  const $cse_20 = /*#__PURE__*/ (() => {
+    const $cse_1 = { map: ($f) => ($m) => ({ _1: $f($m._1), _2: listMap($f)($m._2) }) };
+    const $cse_17 = { mapWithIndex: (f) => (_arg0) => ({ _1: f($m$Data_Maybe.Nothing)(_arg0._1), _2: (() => {
+      const go = (go$a0$copy, go$a1$copy) => {
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          go$a0 = { _1: b._1 + 1 | 0, _2: { _1: $case_arg_0._1, _2: b._2 } };
+          go$a1 = $case_arg_0._2;
+        }
+      };
+      const $0 = go({ _1: 0, _2: Nil }, _arg0._2);
+      const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const b = go$1$a0, $case_arg_0 = go$1$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          go$1$a0 = { _1: b._1 - 1 | 0, _2: { _1: f({ _1: b._1 - 1 | 0 })($case_arg_0._1), _2: b._2 } };
+          go$1$a1 = $case_arg_0._2;
+        }
+      };
+      return go$1({ _1: $0._1, _2: Nil }, $0._2)._2;
+    })() }), Functor0: ($__unused) => $cse_1 };
+    const $cse_5 = { foldr: (f) => (b) => (_arg0) => f(_arg0._1)(((go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = f($case_arg_0._1)(b$1);
+        go$a1 = $case_arg_0._2;
+      }
+    })(b, ((go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    })(Nil, _arg0._2))), foldl: (f) => (b) => (_arg0) => {
+      const go$a0$copy = f(b)(_arg0._1);
+      const go$a1$copy = _arg0._2;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = f(b$1)($case_arg_0._1);
+        go$a1 = $case_arg_0._2;
+      }
+    }, foldMap: (mdict_0) => {
+      const $cse_2 = mdict_0.Semigroup0();
+      return (f) => (_arg0) => $cse_2.append(f(_arg0._1))((() => {
+        const $cse_0 = mdict_0.Semigroup0();
+        const go$a0$copy = mdict_0.mempty;
+        const go$a1$copy = _arg0._2;
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          go$a0 = $cse_0.append(b)(f($case_arg_0._1));
+          go$a1 = $case_arg_0._2;
+        }
+      })());
+    } };
+    const $cse_19 = { foldrWithIndex: (f) => (b) => (_arg0) => f($m$Data_Maybe.Nothing)(_arg0._1)((() => {
+      const go = (go$a0$copy, go$a1$copy) => {
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b$1 = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b$1;
+          }
+          go$a0 = { _1: b$1._1 + 1 | 0, _2: { _1: $case_arg_0._1, _2: b$1._2 } };
+          go$a1 = $case_arg_0._2;
+        }
+      };
+      const $0 = go({ _1: 0, _2: Nil }, _arg0._2);
+      const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const b$1 = go$1$a0, $case_arg_0 = go$1$a1;
+          if ($case_arg_0 === Nil) {
+            return b$1;
+          }
+          go$1$a0 = { _1: b$1._1 - 1 | 0, _2: f({ _1: b$1._1 - 1 | 0 })($case_arg_0._1)(b$1._2) };
+          go$1$a1 = $case_arg_0._2;
+        }
+      };
+      return go$1({ _1: $0._1, _2: b }, $0._2)._2;
+    })()), foldlWithIndex: (f) => (b) => (_arg0) => {
+      const go = (go$a0$copy, go$a1$copy) => {
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b$1 = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b$1;
+          }
+          go$a0 = { _1: b$1._1 + 1 | 0, _2: f({ _1: b$1._1 })(b$1._2)($case_arg_0._1) };
+          go$a1 = $case_arg_0._2;
+        }
+      };
+      return go({ _1: 0, _2: f($m$Data_Maybe.Nothing)(b)(_arg0._1) }, _arg0._2)._2;
+    }, foldMapWithIndex: (mdict_0) => {
+      const $cse_3 = mdict_0.Semigroup0();
+      return (f) => (_arg0) => $cse_3.append(f($m$Data_Maybe.Nothing)(_arg0._1))((() => {
+        const $cse_4 = mdict_0.Semigroup0();
+        const go = (go$a0$copy, go$a1$copy) => {
+          let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+          while (true) {
+            const b = go$a0, $case_arg_0 = go$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$a0 = { _1: b._1 + 1 | 0, _2: $cse_4.append(b._2)(f({ _1: b._1 })($case_arg_0._1)) };
+            go$a1 = $case_arg_0._2;
+          }
+        };
+        return go({ _1: 0, _2: mdict_0.mempty }, _arg0._2)._2;
+      })());
+    }, Foldable0: ($__unused) => $cse_5 };
+    const $cse_11 = { map: ($f) => ($m) => ({ _1: $f($m._1), _2: listMap($f)($m._2) }) };
+    const $cse_13 = { foldr: (f) => (b) => (_arg0) => f(_arg0._1)(((go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = f($case_arg_0._1)(b$1);
+        go$a1 = $case_arg_0._2;
+      }
+    })(b, ((go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    })(Nil, _arg0._2))), foldl: (f) => (b) => (_arg0) => {
+      const go$a0$copy = f(b)(_arg0._1);
+      const go$a1$copy = _arg0._2;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = f(b$1)($case_arg_0._1);
+        go$a1 = $case_arg_0._2;
+      }
+    }, foldMap: (mdict_0) => {
+      const $cse_2 = mdict_0.Semigroup0();
+      return (f) => (_arg0) => $cse_2.append(f(_arg0._1))((() => {
+        const $cse_0 = mdict_0.Semigroup0();
+        const go$a0$copy = mdict_0.mempty;
+        const go$a1$copy = _arg0._2;
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          go$a0 = $cse_0.append(b)(f($case_arg_0._1));
+          go$a1 = $case_arg_0._2;
+        }
+      })());
+    } };
+    const $cse_21 = { traverse: (mdict_0) => {
+      const $cse_6 = mdict_0.Apply0();
+      const $cse_7 = $cse_6.Functor0();
+      return (f) => (_arg0) => $cse_6.apply($cse_7.map($m$Data_NonEmpty.NonEmpty)(f(_arg0._1)))((() => {
+        const $cse_6$1 = mdict_0.Apply0();
+        const go = (go$a0$copy, go$a1$copy) => {
+          let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+          while (true) {
+            const b = go$a0, $case_arg_0 = go$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$a0 = $cse_6$1.apply($cse_6$1.Functor0().map((b$1) => (a) => ({ _1: a, _2: b$1 }))(b))(f($case_arg_0._1));
+            go$a1 = $case_arg_0._2;
+          }
+        };
+        return $cse_6$1.Functor0().map(($a1) => ((go$1$a0$copy, go$1$a1$copy) => {
+          let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+          while (true) {
+            const b = go$1$a0, $case_arg_0 = go$1$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$1$a0 = { _1: $case_arg_0._1, _2: b };
+            go$1$a1 = $case_arg_0._2;
+          }
+        })(Nil, $a1))(go(mdict_0.pure(Nil), _arg0._2));
+      })());
+    }, sequence: (mdict_0) => {
+      const $cse_8 = mdict_0.Apply0();
+      const $cse_9 = $cse_8.Functor0();
+      return (_arg0) => $cse_8.apply($cse_9.map($m$Data_NonEmpty.NonEmpty)(_arg0._1))((() => {
+        const $cse_6 = mdict_0.Apply0();
+        const go = (go$a0$copy, go$a1$copy) => {
+          let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+          while (true) {
+            const b = go$a0, $case_arg_0 = go$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$a0 = $cse_6.apply($cse_6.Functor0().map((b$1) => (a) => ({ _1: a, _2: b$1 }))(b))($case_arg_0._1);
+            go$a1 = $case_arg_0._2;
+          }
+        };
+        return $cse_6.Functor0().map(($a1) => ((go$1$a0$copy, go$1$a1$copy) => {
+          let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+          while (true) {
+            const b = go$1$a0, $case_arg_0 = go$1$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$1$a0 = { _1: $case_arg_0._1, _2: b };
+            go$1$a1 = $case_arg_0._2;
+          }
+        })(Nil, $a1))(go(mdict_0.pure(Nil), _arg0._2));
+      })());
+    }, Functor0: ($__unused) => $cse_11, Foldable1: ($__unused) => $cse_13 };
+    return { traverseWithIndex: (mdict_0) => {
+      const $cse_14 = mdict_0.Apply0();
+      const $cse_15 = $cse_14.Functor0();
+      return (f) => (_arg0) => $cse_14.apply($cse_15.map($m$Data_NonEmpty.NonEmpty)(f($m$Data_Maybe.Nothing)(_arg0._1)))((() => {
+        const $cse_8 = mdict_0.Apply0();
+        const go = (go$a0$copy, go$a1$copy) => {
+          let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+          while (true) {
+            const b = go$a0, $case_arg_0 = go$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$a0 = { _1: b._1 + 1 | 0, _2: $cse_8.apply($cse_8.Functor0().map((b$1) => (a) => ({ _1: a, _2: b$1 }))(b._2))(f({ _1: b._1 })($case_arg_0._1)) };
+            go$a1 = $case_arg_0._2;
+          }
+        };
+        return $cse_8.Functor0().map(($a1) => ((go$1$a0$copy, go$1$a1$copy) => {
+          let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+          while (true) {
+            const b = go$1$a0, $case_arg_0 = go$1$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$1$a0 = { _1: $case_arg_0._1, _2: b };
+            go$1$a1 = $case_arg_0._2;
+          }
+        })(Nil, $a1))(go({ _1: 0, _2: mdict_0.pure(Nil) }, _arg0._2)._2);
+      })());
+    }, FunctorWithIndex0: ($__unused) => $cse_17, FoldableWithIndex1: ($__unused) => $cse_19, Traversable2: ($__unused) => $cse_21 };
+  })();
+  const applyList = { apply: ($clause0) => ($clause1) => {
+    if ($clause0 === Nil) {
+      return Nil;
+    }
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$a0 = { _1: $case_arg_0._1, _2: b };
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0$1 = go$1$a0, $clause1$1 = go$1$a1;
+        if ($clause1$1 === Nil) {
+          return $clause0$1;
+        }
+        go$1$a0 = { _1: $clause1$1._1, _2: $clause0$1 };
+        go$1$a1 = $clause1$1._2;
+      }
+    };
+    return go($m$Control_Apply.apply(applyList)($clause0._2)($clause1), go$1(Nil, listMap($clause0._1)($clause1)));
+  }, Functor0: ($__unused) => functorList };
+  const applicativeList = { pure: (a) => ({ _1: a, _2: Nil }), Apply0: ($__unused) => applyList };
+  const bindList = { bind: ($clause0) => ($clause1) => {
+    if ($clause0 === Nil) {
+      return Nil;
+    }
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$a0 = { _1: $case_arg_0._1, _2: b };
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0$1 = go$1$a0, $clause1$1 = go$1$a1;
+        if ($clause1$1 === Nil) {
+          return $clause0$1;
+        }
+        go$1$a0 = { _1: $clause1$1._1, _2: $clause0$1 };
+        go$1$a1 = $clause1$1._2;
+      }
+    };
+    return go($m$Control_Bind.bind(bindList)($clause0._2)($clause1), go$1(Nil, $clause1($clause0._1)));
+  }, Apply0: ($__unused) => applyList };
+  const monadList = { Applicative0: ($__unused) => applicativeList, Bind1: ($__unused) => bindList };
+  const altList = { alt: (xs) => (ys) => {
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$a0 = { _1: $case_arg_0._1, _2: b };
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    };
+    return go(ys, go$1(Nil, xs));
+  }, Functor0: ($__unused) => functorList };
+  const plusList = { empty: Nil, Alt0: ($__unused) => altList };
+  const alternativeList = { Applicative0: ($__unused) => applicativeList, Plus1: ($__unused) => plusList };
+  const monadPlusList = { Monad0: ($__unused) => monadList, Alternative1: ($__unused) => alternativeList };
+  const extendList = { extend: ($clause0) => ($clause1) => {
+    if ($clause1 === Nil) {
+      return Nil;
+    }
+    return { _1: $clause0($clause1), _2: ((go$a0$copy, go$a1$copy) => {
+      let go$a0$f0 = go$a0$copy.acc, go$a0$f1 = go$a0$copy.val, go$a1 = go$a1$copy;
+      while (true) {
+        const $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return { acc: go$a0$f0, val: go$a0$f1 };
+        }
+        const go$a0$n0 = { _1: $case_arg_0._1, _2: go$a0$f0 }, go$a0$n1 = { _1: $clause0({ _1: $case_arg_0._1, _2: go$a0$f0 }), _2: go$a0$f1 };
+        go$a0$f0 = go$a0$n0;
+        go$a0$f1 = go$a0$n1;
+        go$a1 = $case_arg_0._2;
+      }
+    })({ val: Nil, acc: Nil }, ((go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0$1 = go$1$a0, $clause1$1 = go$1$a1;
+        if ($clause1$1 === Nil) {
+          return $clause0$1;
+        }
+        go$1$a0 = { _1: $clause1$1._1, _2: $clause0$1 };
+        go$1$a1 = $clause1$1._2;
+      }
+    })(Nil, $clause1._2)).val };
+  }, Functor0: ($__unused) => functorList };
+  const showNonEmptyList = (dict_0) => ({ show: (_arg0) => "(NonEmptyList (NonEmpty " + dict_0.show(_arg0._1) + " " + (_arg0._2 === Nil ? "Nil" : "(" + ((go$a0$copy, go$a1$copy) => {
+    let go$a0$f0 = go$a0$copy.acc, go$a0$f1 = go$a0$copy.init, go$a1 = go$a1$copy;
+    while (true) {
+      const $case_arg_0 = go$a1;
+      if ($case_arg_0 === Nil) {
+        return { acc: go$a0$f0, init: go$a0$f1 };
+      }
+      if (go$a0$f1) {
+        go$a0$f0 = $case_arg_0._1;
+        go$a0$f1 = false;
+      } else {
+        go$a0$f0 = go$a0$f0 + " : " + $case_arg_0._1;
+        go$a0$f1 = false;
+      }
+      go$a1 = $case_arg_0._2;
+    }
+  })({ init: true, acc: "" }, listMap(dict_0.show)(_arg0._2)).acc + " : Nil)") + "))" });
+  const functorNonEmptyList = { map: ($f) => ($m) => ({ _1: $f($m._1), _2: listMap($f)($m._2) }) };
+  const applyNonEmptyList = { apply: (_arg0) => (_arg4) => ({ _1: _arg0._1(_arg4._1), _2: (() => {
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$a0 = { _1: $case_arg_0._1, _2: b };
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    };
+    const go$2 = (go$2$a0$copy, go$2$a1$copy) => {
+      let go$2$a0 = go$2$a0$copy, go$2$a1 = go$2$a1$copy;
+      while (true) {
+        const b = go$2$a0, $case_arg_0 = go$2$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$2$a0 = { _1: $case_arg_0._1, _2: b };
+        go$2$a1 = $case_arg_0._2;
+      }
+    };
+    const go$3 = (go$3$a0$copy, go$3$a1$copy) => {
+      let go$3$a0 = go$3$a0$copy, go$3$a1 = go$3$a1$copy;
+      while (true) {
+        const $clause0 = go$3$a0, $clause1 = go$3$a1;
+        if ($clause1 === Nil) {
+          return $clause0;
+        }
+        go$3$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$3$a1 = $clause1._2;
+      }
+    };
+    return go$2(go(applyList.apply(_arg0._2)(_arg4._2), go$1(Nil, listMap(_arg0._1)(_arg4._2))), go$3(Nil, _arg0._2 === Nil ? Nil : ((go$4$a0$copy, go$4$a1$copy) => {
+      let go$4$a0 = go$4$a0$copy, go$4$a1 = go$4$a1$copy;
+      while (true) {
+        const b = go$4$a0, $case_arg_0 = go$4$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$4$a0 = { _1: $case_arg_0._1, _2: b };
+        go$4$a1 = $case_arg_0._2;
+      }
+    })(applyList.apply(_arg0._2._2)({ _1: _arg4._1, _2: Nil }), ((go$5$a0$copy, go$5$a1$copy) => {
+      let go$5$a0 = go$5$a0$copy, go$5$a1 = go$5$a1$copy;
+      while (true) {
+        const $clause0 = go$5$a0, $clause1 = go$5$a1;
+        if ($clause1 === Nil) {
+          return $clause0;
+        }
+        go$5$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$5$a1 = $clause1._2;
+      }
+    })(Nil, listMap(_arg0._2._1)({ _1: _arg4._1, _2: Nil })))));
+  })() }), Functor0: ($__unused) => functorNonEmptyList };
+  const applicativeNonEmptyList = { pure: (x) => ({ _1: x, _2: Nil }), Apply0: ($__unused) => applyNonEmptyList };
+  const toList = (_arg0) => ({ _1: _arg0._1, _2: _arg0._2 });
+  const bindNonEmptyList = { bind: (_arg0) => (f) => {
+    const $0 = f(_arg0._1);
+    return { _1: $0._1, _2: (() => {
+      const go = (go$a0$copy, go$a1$copy) => {
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          go$a0 = { _1: $case_arg_0._1, _2: b };
+          go$a1 = $case_arg_0._2;
+        }
+      };
+      const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const $clause0 = go$1$a0, $clause1 = go$1$a1;
+          if ($clause1 === Nil) {
+            return $clause0;
+          }
+          go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+          go$1$a1 = $clause1._2;
+        }
+      };
+      return go(_arg0._2 === Nil ? Nil : ((go$2$a0$copy, go$2$a1$copy) => {
+        let go$2$a0 = go$2$a0$copy, go$2$a1 = go$2$a1$copy;
+        while (true) {
+          const b = go$2$a0, $case_arg_0 = go$2$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          go$2$a0 = { _1: $case_arg_0._1, _2: b };
+          go$2$a1 = $case_arg_0._2;
+        }
+      })(bindList.bind(_arg0._2._2)((x) => {
+        const $1 = f(x);
+        return { _1: $1._1, _2: $1._2 };
+      }), ((go$3$a0$copy, go$3$a1$copy) => {
+        let go$3$a0 = go$3$a0$copy, go$3$a1 = go$3$a1$copy;
+        while (true) {
+          const $clause0 = go$3$a0, $clause1 = go$3$a1;
+          if ($clause1 === Nil) {
+            return $clause0;
+          }
+          go$3$a0 = { _1: $clause1._1, _2: $clause0 };
+          go$3$a1 = $clause1._2;
+        }
+      })(Nil, (() => {
+        const $1 = f(_arg0._2._1);
+        return { _1: $1._1, _2: $1._2 };
+      })())), go$1(Nil, $0._2));
+    })() };
+  }, Apply0: ($__unused) => applyNonEmptyList };
+  const monadNonEmptyList = { Applicative0: ($__unused) => applicativeNonEmptyList, Bind1: ($__unused) => bindNonEmptyList };
+  const semigroupNonEmptyList = { append: (_arg0) => (as$p) => ({ _1: _arg0._1, _2: ((go$a0$copy, go$a1$copy) => {
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+    while (true) {
+      const b = go$a0, $case_arg_0 = go$a1;
+      if ($case_arg_0 === Nil) {
+        return b;
+      }
+      go$a0 = { _1: $case_arg_0._1, _2: b };
+      go$a1 = $case_arg_0._2;
+    }
+  })({ _1: as$p._1, _2: as$p._2 }, ((go$1$a0$copy, go$1$a1$copy) => {
+    let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+    while (true) {
+      const $clause0 = go$1$a0, $clause1 = go$1$a1;
+      if ($clause1 === Nil) {
+        return $clause0;
+      }
+      go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+      go$1$a1 = $clause1._2;
+    }
+  })(Nil, _arg0._2)) }) };
+  const altNonEmptyList = { alt: (_arg0) => (as$p) => ({ _1: _arg0._1, _2: ((go$a0$copy, go$a1$copy) => {
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+    while (true) {
+      const b = go$a0, $case_arg_0 = go$a1;
+      if ($case_arg_0 === Nil) {
+        return b;
+      }
+      go$a0 = { _1: $case_arg_0._1, _2: b };
+      go$a1 = $case_arg_0._2;
+    }
+  })({ _1: as$p._1, _2: as$p._2 }, ((go$1$a0$copy, go$1$a1$copy) => {
+    let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+    while (true) {
+      const $clause0 = go$1$a0, $clause1 = go$1$a1;
+      if ($clause1 === Nil) {
+        return $clause0;
+      }
+      go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+      go$1$a1 = $clause1._2;
+    }
+  })(Nil, _arg0._2)) }), Functor0: ($__unused) => functorNonEmptyList };
+  const extendNonEmptyList = { extend: (f) => (_arg0) => ({ _1: f(_arg0), _2: ((go$a0$copy, go$a1$copy) => {
+    let go$a0$f0 = go$a0$copy.acc, go$a0$f1 = go$a0$copy.val, go$a1 = go$a1$copy;
+    while (true) {
+      const $case_arg_0 = go$a1;
+      if ($case_arg_0 === Nil) {
+        return { acc: go$a0$f0, val: go$a0$f1 };
+      }
+      const go$a0$n0 = { _1: $case_arg_0._1, _2: go$a0$f0 }, go$a0$n1 = { _1: f({ _1: $case_arg_0._1, _2: go$a0$f0 }), _2: go$a0$f1 };
+      go$a0$f0 = go$a0$n0;
+      go$a0$f1 = go$a0$n1;
+      go$a1 = $case_arg_0._2;
+    }
+  })({ val: Nil, acc: Nil }, ((go$1$a0$copy, go$1$a1$copy) => {
+    let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+    while (true) {
+      const $clause0 = go$1$a0, $clause1 = go$1$a1;
+      if ($clause1 === Nil) {
+        return $clause0;
+      }
+      go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+      go$1$a1 = $clause1._2;
+    }
+  })(Nil, _arg0._2)).val }), Functor0: ($__unused) => functorNonEmptyList };
+  const comonadNonEmptyList = { extract: (_arg0) => _arg0._1, Extend0: ($__unused) => extendNonEmptyList };
+  const functorWithIndexNonEmptyList = { mapWithIndex: (fn) => (_arg0) => ({ _1: fn(0)(_arg0._1), _2: (() => {
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$a0 = { _1: b._1 + 1 | 0, _2: { _1: $case_arg_0._1, _2: b._2 } };
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const $0 = go({ _1: 0, _2: Nil }, _arg0._2);
+    const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const b = go$1$a0, $case_arg_0 = go$1$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$1$a0 = { _1: b._1 - 1 | 0, _2: { _1: fn(1 + (b._1 - 1 | 0) | 0)($case_arg_0._1), _2: b._2 } };
+        go$1$a1 = $case_arg_0._2;
+      }
+    };
+    return go$1({ _1: $0._1, _2: Nil }, $0._2)._2;
+  })() }), Functor0: ($__unused) => functorNonEmptyList };
+  const foldableNonEmptyList = { foldr: (f) => (b) => (_arg0) => f(_arg0._1)(((go$a0$copy, go$a1$copy) => {
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+    while (true) {
+      const b$1 = go$a0, $case_arg_0 = go$a1;
+      if ($case_arg_0 === Nil) {
+        return b$1;
+      }
+      go$a0 = f($case_arg_0._1)(b$1);
+      go$a1 = $case_arg_0._2;
+    }
+  })(b, ((go$1$a0$copy, go$1$a1$copy) => {
+    let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+    while (true) {
+      const $clause0 = go$1$a0, $clause1 = go$1$a1;
+      if ($clause1 === Nil) {
+        return $clause0;
+      }
+      go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+      go$1$a1 = $clause1._2;
+    }
+  })(Nil, _arg0._2))), foldl: (f) => (b) => (_arg0) => {
+    const go$a0$copy = f(b)(_arg0._1);
+    const go$a1$copy = _arg0._2;
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+    while (true) {
+      const b$1 = go$a0, $case_arg_0 = go$a1;
+      if ($case_arg_0 === Nil) {
+        return b$1;
+      }
+      go$a0 = f(b$1)($case_arg_0._1);
+      go$a1 = $case_arg_0._2;
+    }
+  }, foldMap: (mdict_0) => {
+    const $cse_2 = mdict_0.Semigroup0();
+    return (f) => (_arg0) => $cse_2.append(f(_arg0._1))((() => {
+      const $cse_0 = mdict_0.Semigroup0();
+      const go$a0$copy = mdict_0.mempty;
+      const go$a1$copy = _arg0._2;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$a0 = $cse_0.append(b)(f($case_arg_0._1));
+        go$a1 = $case_arg_0._2;
+      }
+    })());
+  } };
+  const foldableWithIndexNonEmptyList = { foldrWithIndex: (f) => (b) => (_arg0) => f(0)(_arg0._1)((() => {
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = { _1: b$1._1 + 1 | 0, _2: { _1: $case_arg_0._1, _2: b$1._2 } };
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const $0 = go({ _1: 0, _2: Nil }, _arg0._2);
+    const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const b$1 = go$1$a0, $case_arg_0 = go$1$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$1$a0 = { _1: b$1._1 - 1 | 0, _2: f(1 + (b$1._1 - 1 | 0) | 0)($case_arg_0._1)(b$1._2) };
+        go$1$a1 = $case_arg_0._2;
+      }
+    };
+    return go$1({ _1: $0._1, _2: b }, $0._2)._2;
+  })()), foldlWithIndex: (f) => (b) => (_arg0) => {
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = { _1: b$1._1 + 1 | 0, _2: f(1 + b$1._1 | 0)(b$1._2)($case_arg_0._1) };
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    return go({ _1: 0, _2: f(0)(b)(_arg0._1) }, _arg0._2)._2;
+  }, foldMapWithIndex: (mdict_0) => (f) => (_arg0) => mdict_0.Semigroup0().append(f(0)(_arg0._1))((() => {
+    const $cse_4 = mdict_0.Semigroup0();
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$a0 = { _1: b._1 + 1 | 0, _2: $cse_4.append(b._2)(f(1 + b._1 | 0)($case_arg_0._1)) };
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    return go({ _1: 0, _2: mdict_0.mempty }, _arg0._2)._2;
+  })()), Foldable0: ($__unused) => foldableNonEmptyList };
+  const traversableNonEmptyList = /*#__PURE__*/ (() => {
+    const $cse_11 = { map: ($f) => ($m) => ({ _1: $f($m._1), _2: listMap($f)($m._2) }) };
+    const $cse_13 = { foldr: (f) => (b) => (_arg0) => f(_arg0._1)(((go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = f($case_arg_0._1)(b$1);
+        go$a1 = $case_arg_0._2;
+      }
+    })(b, ((go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    })(Nil, _arg0._2))), foldl: (f) => (b) => (_arg0) => {
+      const go$a0$copy = f(b)(_arg0._1);
+      const go$a1$copy = _arg0._2;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = f(b$1)($case_arg_0._1);
+        go$a1 = $case_arg_0._2;
+      }
+    }, foldMap: (mdict_0) => {
+      const $cse_2 = mdict_0.Semigroup0();
+      return (f) => (_arg0) => $cse_2.append(f(_arg0._1))((() => {
+        const $cse_0 = mdict_0.Semigroup0();
+        const go$a0$copy = mdict_0.mempty;
+        const go$a1$copy = _arg0._2;
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          go$a0 = $cse_0.append(b)(f($case_arg_0._1));
+          go$a1 = $case_arg_0._2;
+        }
+      })());
+    } };
+    return { traverse: (mdict_0) => {
+      const $cse_6 = mdict_0.Apply0();
+      const $cse_7 = $cse_6.Functor0();
+      return (f) => (_arg0) => $cse_6.apply($cse_7.map($m$Data_NonEmpty.NonEmpty)(f(_arg0._1)))((() => {
+        const $cse_6$1 = mdict_0.Apply0();
+        const go = (go$a0$copy, go$a1$copy) => {
+          let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+          while (true) {
+            const b = go$a0, $case_arg_0 = go$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$a0 = $cse_6$1.apply($cse_6$1.Functor0().map((b$1) => (a) => ({ _1: a, _2: b$1 }))(b))(f($case_arg_0._1));
+            go$a1 = $case_arg_0._2;
+          }
+        };
+        return $cse_6$1.Functor0().map(($a1) => ((go$1$a0$copy, go$1$a1$copy) => {
+          let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+          while (true) {
+            const b = go$1$a0, $case_arg_0 = go$1$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$1$a0 = { _1: $case_arg_0._1, _2: b };
+            go$1$a1 = $case_arg_0._2;
+          }
+        })(Nil, $a1))(go(mdict_0.pure(Nil), _arg0._2));
+      })());
+    }, sequence: (mdict_0) => {
+      const $cse_8 = mdict_0.Apply0();
+      const $cse_9 = $cse_8.Functor0();
+      return (_arg0) => $cse_8.apply($cse_9.map($m$Data_NonEmpty.NonEmpty)(_arg0._1))((() => {
+        const $cse_6 = mdict_0.Apply0();
+        const go = (go$a0$copy, go$a1$copy) => {
+          let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+          while (true) {
+            const b = go$a0, $case_arg_0 = go$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$a0 = $cse_6.apply($cse_6.Functor0().map((b$1) => (a) => ({ _1: a, _2: b$1 }))(b))($case_arg_0._1);
+            go$a1 = $case_arg_0._2;
+          }
+        };
+        return $cse_6.Functor0().map(($a1) => ((go$1$a0$copy, go$1$a1$copy) => {
+          let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+          while (true) {
+            const b = go$1$a0, $case_arg_0 = go$1$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$1$a0 = { _1: $case_arg_0._1, _2: b };
+            go$1$a1 = $case_arg_0._2;
+          }
+        })(Nil, $a1))(go(mdict_0.pure(Nil), _arg0._2));
+      })());
+    }, Functor0: ($__unused) => $cse_11, Foldable1: ($__unused) => $cse_13 };
+  })();
+  const traversableWithIndexNonEmptyList = { traverseWithIndex: (mdict_0) => {
+    const $cse_19 = mdict_0.Apply0().Functor0();
+    return (f) => (_arg0) => $cse_19.map((x) => x)($m$Data_TraversableWithIndex.traverseWithIndex($cse_20)(mdict_0)((x) => f(x === $m$Data_Maybe.Nothing ? 0 : 1 + x._1 | 0))(_arg0));
+  }, FunctorWithIndex0: ($__unused) => functorWithIndexNonEmptyList, FoldableWithIndex1: ($__unused) => foldableWithIndexNonEmptyList, Traversable2: ($__unused) => {
+    const $cse_11 = { map: ($f) => ($m) => ({ _1: $f($m._1), _2: listMap($f)($m._2) }) };
+    const $cse_13 = { foldr: (f) => (b) => (_arg0) => f(_arg0._1)(((go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = f($case_arg_0._1)(b$1);
+        go$a1 = $case_arg_0._2;
+      }
+    })(b, ((go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    })(Nil, _arg0._2))), foldl: (f) => (b) => (_arg0) => {
+      const go$a0$copy = f(b)(_arg0._1);
+      const go$a1$copy = _arg0._2;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = f(b$1)($case_arg_0._1);
+        go$a1 = $case_arg_0._2;
+      }
+    }, foldMap: (mdict_0) => {
+      const $cse_2 = mdict_0.Semigroup0();
+      return (f) => (_arg0) => $cse_2.append(f(_arg0._1))((() => {
+        const $cse_0 = mdict_0.Semigroup0();
+        const go$a0$copy = mdict_0.mempty;
+        const go$a1$copy = _arg0._2;
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          go$a0 = $cse_0.append(b)(f($case_arg_0._1));
+          go$a1 = $case_arg_0._2;
+        }
+      })());
+    } };
+    return { traverse: (mdict_0) => {
+      const $cse_6 = mdict_0.Apply0();
+      const $cse_7 = $cse_6.Functor0();
+      return (f) => (_arg0) => $cse_6.apply($cse_7.map($m$Data_NonEmpty.NonEmpty)(f(_arg0._1)))((() => {
+        const $cse_6$1 = mdict_0.Apply0();
+        const go = (go$a0$copy, go$a1$copy) => {
+          let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+          while (true) {
+            const b = go$a0, $case_arg_0 = go$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$a0 = $cse_6$1.apply($cse_6$1.Functor0().map((b$1) => (a) => ({ _1: a, _2: b$1 }))(b))(f($case_arg_0._1));
+            go$a1 = $case_arg_0._2;
+          }
+        };
+        return $cse_6$1.Functor0().map(($a1) => ((go$1$a0$copy, go$1$a1$copy) => {
+          let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+          while (true) {
+            const b = go$1$a0, $case_arg_0 = go$1$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$1$a0 = { _1: $case_arg_0._1, _2: b };
+            go$1$a1 = $case_arg_0._2;
+          }
+        })(Nil, $a1))(go(mdict_0.pure(Nil), _arg0._2));
+      })());
+    }, sequence: (mdict_0) => {
+      const $cse_8 = mdict_0.Apply0();
+      const $cse_9 = $cse_8.Functor0();
+      return (_arg0) => $cse_8.apply($cse_9.map($m$Data_NonEmpty.NonEmpty)(_arg0._1))((() => {
+        const $cse_6 = mdict_0.Apply0();
+        const go = (go$a0$copy, go$a1$copy) => {
+          let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+          while (true) {
+            const b = go$a0, $case_arg_0 = go$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$a0 = $cse_6.apply($cse_6.Functor0().map((b$1) => (a) => ({ _1: a, _2: b$1 }))(b))($case_arg_0._1);
+            go$a1 = $case_arg_0._2;
+          }
+        };
+        return $cse_6.Functor0().map(($a1) => ((go$1$a0$copy, go$1$a1$copy) => {
+          let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+          while (true) {
+            const b = go$1$a0, $case_arg_0 = go$1$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$1$a0 = { _1: $case_arg_0._1, _2: b };
+            go$1$a1 = $case_arg_0._2;
+          }
+        })(Nil, $a1))(go(mdict_0.pure(Nil), _arg0._2));
+      })());
+    }, Functor0: ($__unused$1) => $cse_11, Foldable1: ($__unused$1) => $cse_13 };
+  } };
+  const foldable1NonEmptyList = /*#__PURE__*/ (() => {
+    const $cse_22 = { foldr: (f) => (b) => (_arg0) => f(_arg0._1)(((go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = f($case_arg_0._1)(b$1);
+        go$a1 = $case_arg_0._2;
+      }
+    })(b, ((go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    })(Nil, _arg0._2))), foldl: (f) => (b) => (_arg0) => {
+      const go$a0$copy = f(b)(_arg0._1);
+      const go$a1$copy = _arg0._2;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = f(b$1)($case_arg_0._1);
+        go$a1 = $case_arg_0._2;
+      }
+    }, foldMap: (mdict_0) => {
+      const $cse_2 = mdict_0.Semigroup0();
+      return (f) => (_arg0) => $cse_2.append(f(_arg0._1))((() => {
+        const $cse_0 = mdict_0.Semigroup0();
+        const go$a0$copy = mdict_0.mempty;
+        const go$a1$copy = _arg0._2;
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          go$a0 = $cse_0.append(b)(f($case_arg_0._1));
+          go$a1 = $case_arg_0._2;
+        }
+      })());
+    } };
+    return { foldr1: (f) => (_arg0) => {
+      const $0 = f(_arg0._1);
+      const go = (go$a0$copy, go$a1$copy) => {
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          const $1 = f($case_arg_0._1);
+          if (b === $m$Data_Maybe.Nothing) {
+            go$a0 = { _1: $case_arg_0._1 };
+          } else {
+            go$a0 = { _1: $1(b._1) };
+          }
+          go$a1 = $case_arg_0._2;
+        }
+      };
+      const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const $clause0 = go$1$a0, $clause1 = go$1$a1;
+          if ($clause1 === Nil) {
+            return $clause0;
+          }
+          go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+          go$1$a1 = $clause1._2;
+        }
+      };
+      const $1 = go($m$Data_Maybe.Nothing, go$1(Nil, _arg0._2));
+      if ($1 === $m$Data_Maybe.Nothing) {
+        return _arg0._1;
+      }
+      return $0($1._1);
+    }, foldl1: (f) => (_arg0) => {
+      const go$a0$copy = _arg0._1;
+      const go$a1$copy = _arg0._2;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$a0 = f(b)($case_arg_0._1);
+        go$a1 = $case_arg_0._2;
+      }
+    }, foldMap1: (mdict_0) => (f) => (_arg0) => {
+      const go$a0$copy = f(_arg0._1);
+      const go$a1$copy = _arg0._2;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$a0 = mdict_0.append(b)(f($case_arg_0._1));
+        go$a1 = $case_arg_0._2;
+      }
+    }, Foldable0: ($__unused) => $cse_22 };
+  })();
+  const nelCons$u = (a, _arg0) => ({ _1: a, _2: { _1: _arg0._1, _2: _arg0._2 } });
+  const nelCons = ($a0) => ($a1) => nelCons$u($a0, $a1);
+  const traversable1NonEmptyList = { traverse1: (mdict_0) => {
+    const $cse_22 = mdict_0.Functor0();
+    return (f) => (_arg0) => {
+      const go = (go$a0$copy, go$a1$copy) => {
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          go$a0 = mdict_0.apply(mdict_0.Functor0().map((b$1) => (a) => ({ _1: a, _2: { _1: b$1._1, _2: b$1._2 } }))(b))(f($case_arg_0._1));
+          go$a1 = $case_arg_0._2;
+        }
+      };
+      return $cse_22.map(($case_arg_0) => {
+        const go$1$a0$copy = { _1: $case_arg_0._1, _2: Nil };
+        const go$1$a1$copy = $case_arg_0._2;
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const b = go$1$a0, $case_arg_0$1 = go$1$a1;
+          if ($case_arg_0$1 === Nil) {
+            return b;
+          }
+          go$1$a0 = { _1: $case_arg_0$1._1, _2: { _1: b._1, _2: b._2 } };
+          go$1$a1 = $case_arg_0$1._2;
+        }
+      })(go($cse_22.map((x) => ({ _1: x, _2: Nil }))(f(_arg0._1)), _arg0._2));
+    };
+  }, sequence1: (mdict_0) => $m$Data_Semigroup_Traversable.traverse1(traversable1NonEmptyList)(mdict_0)((x) => x), Foldable10: ($__unused) => {
+    const $cse_22 = { foldr: (f) => (b) => (_arg0) => f(_arg0._1)(((go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = f($case_arg_0._1)(b$1);
+        go$a1 = $case_arg_0._2;
+      }
+    })(b, ((go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    })(Nil, _arg0._2))), foldl: (f) => (b) => (_arg0) => {
+      const go$a0$copy = f(b)(_arg0._1);
+      const go$a1$copy = _arg0._2;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = f(b$1)($case_arg_0._1);
+        go$a1 = $case_arg_0._2;
+      }
+    }, foldMap: (mdict_0) => {
+      const $cse_2 = mdict_0.Semigroup0();
+      return (f) => (_arg0) => $cse_2.append(f(_arg0._1))((() => {
+        const $cse_0 = mdict_0.Semigroup0();
+        const go$a0$copy = mdict_0.mempty;
+        const go$a1$copy = _arg0._2;
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          go$a0 = $cse_0.append(b)(f($case_arg_0._1));
+          go$a1 = $case_arg_0._2;
+        }
+      })());
+    } };
+    return { foldr1: (f) => (_arg0) => {
+      const $0 = f(_arg0._1);
+      const go = (go$a0$copy, go$a1$copy) => {
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          const $1 = f($case_arg_0._1);
+          if (b === $m$Data_Maybe.Nothing) {
+            go$a0 = { _1: $case_arg_0._1 };
+          } else {
+            go$a0 = { _1: $1(b._1) };
+          }
+          go$a1 = $case_arg_0._2;
+        }
+      };
+      const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const $clause0 = go$1$a0, $clause1 = go$1$a1;
+          if ($clause1 === Nil) {
+            return $clause0;
+          }
+          go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+          go$1$a1 = $clause1._2;
+        }
+      };
+      const $1 = go($m$Data_Maybe.Nothing, go$1(Nil, _arg0._2));
+      if ($1 === $m$Data_Maybe.Nothing) {
+        return _arg0._1;
+      }
+      return $0($1._1);
+    }, foldl1: (f) => (_arg0) => {
+      const go$a0$copy = _arg0._1;
+      const go$a1$copy = _arg0._2;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$a0 = f(b)($case_arg_0._1);
+        go$a1 = $case_arg_0._2;
+      }
+    }, foldMap1: (mdict_0) => (f) => (_arg0) => {
+      const go$a0$copy = f(_arg0._1);
+      const go$a1$copy = _arg0._2;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b;
+        }
+        go$a0 = mdict_0.append(b)(f($case_arg_0._1));
+        go$a1 = $case_arg_0._2;
+      }
+    }, Foldable0: ($__unused$1) => $cse_22 };
+  }, Traversable1: ($__unused) => {
+    const $cse_11 = { map: ($f) => ($m) => ({ _1: $f($m._1), _2: listMap($f)($m._2) }) };
+    const $cse_13 = { foldr: (f) => (b) => (_arg0) => f(_arg0._1)(((go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = f($case_arg_0._1)(b$1);
+        go$a1 = $case_arg_0._2;
+      }
+    })(b, ((go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    })(Nil, _arg0._2))), foldl: (f) => (b) => (_arg0) => {
+      const go$a0$copy = f(b)(_arg0._1);
+      const go$a1$copy = _arg0._2;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === Nil) {
+          return b$1;
+        }
+        go$a0 = f(b$1)($case_arg_0._1);
+        go$a1 = $case_arg_0._2;
+      }
+    }, foldMap: (mdict_0) => {
+      const $cse_2 = mdict_0.Semigroup0();
+      return (f) => (_arg0) => $cse_2.append(f(_arg0._1))((() => {
+        const $cse_0 = mdict_0.Semigroup0();
+        const go$a0$copy = mdict_0.mempty;
+        const go$a1$copy = _arg0._2;
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const b = go$a0, $case_arg_0 = go$a1;
+          if ($case_arg_0 === Nil) {
+            return b;
+          }
+          go$a0 = $cse_0.append(b)(f($case_arg_0._1));
+          go$a1 = $case_arg_0._2;
+        }
+      })());
+    } };
+    return { traverse: (mdict_0) => {
+      const $cse_6 = mdict_0.Apply0();
+      const $cse_7 = $cse_6.Functor0();
+      return (f) => (_arg0) => $cse_6.apply($cse_7.map($m$Data_NonEmpty.NonEmpty)(f(_arg0._1)))((() => {
+        const $cse_6$1 = mdict_0.Apply0();
+        const go = (go$a0$copy, go$a1$copy) => {
+          let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+          while (true) {
+            const b = go$a0, $case_arg_0 = go$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$a0 = $cse_6$1.apply($cse_6$1.Functor0().map((b$1) => (a) => ({ _1: a, _2: b$1 }))(b))(f($case_arg_0._1));
+            go$a1 = $case_arg_0._2;
+          }
+        };
+        return $cse_6$1.Functor0().map(($a1) => ((go$1$a0$copy, go$1$a1$copy) => {
+          let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+          while (true) {
+            const b = go$1$a0, $case_arg_0 = go$1$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$1$a0 = { _1: $case_arg_0._1, _2: b };
+            go$1$a1 = $case_arg_0._2;
+          }
+        })(Nil, $a1))(go(mdict_0.pure(Nil), _arg0._2));
+      })());
+    }, sequence: (mdict_0) => {
+      const $cse_8 = mdict_0.Apply0();
+      const $cse_9 = $cse_8.Functor0();
+      return (_arg0) => $cse_8.apply($cse_9.map($m$Data_NonEmpty.NonEmpty)(_arg0._1))((() => {
+        const $cse_6 = mdict_0.Apply0();
+        const go = (go$a0$copy, go$a1$copy) => {
+          let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+          while (true) {
+            const b = go$a0, $case_arg_0 = go$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$a0 = $cse_6.apply($cse_6.Functor0().map((b$1) => (a) => ({ _1: a, _2: b$1 }))(b))($case_arg_0._1);
+            go$a1 = $case_arg_0._2;
+          }
+        };
+        return $cse_6.Functor0().map(($a1) => ((go$1$a0$copy, go$1$a1$copy) => {
+          let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+          while (true) {
+            const b = go$1$a0, $case_arg_0 = go$1$a1;
+            if ($case_arg_0 === Nil) {
+              return b;
+            }
+            go$1$a0 = { _1: $case_arg_0._1, _2: b };
+            go$1$a1 = $case_arg_0._2;
+          }
+        })(Nil, $a1))(go(mdict_0.pure(Nil), _arg0._2));
+      })());
+    }, Functor0: ($__unused$1) => $cse_11, Foldable1: ($__unused$1) => $cse_13 };
+  } };
+  const newtypeNonEmptyList = { Coercible0: ($__unused) => undefined };
+  const eqNonEmptyList = (dict_0) => ({ eq: ($x) => ($y) => dict_0.eq($x._1)($y._1) && (() => {
+    const go$a0$copy = $x._2;
+    const go$a1$copy = $y._2;
+    const go$a2$copy = true;
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy, go$a2 = go$a2$copy;
+    while (true) {
+      const $clause0 = go$a0, $clause1 = go$a1, $clause2 = go$a2;
+      if (!$clause2) {
+        return false;
+      }
+      if ($clause0 === Nil) {
+        return $clause1 === Nil && $clause2;
+      }
+      if ($clause1 !== Nil) {
+        go$a0 = $clause0._2;
+        go$a1 = $clause1._2;
+        go$a2 = $clause2 && dict_0.eq($clause1._1)($clause0._1);
+        continue;
+      }
+      return false;
+    }
+  })() });
+  const ordNonEmptyList = (dict_0) => {
+    const $cse_26 = dict_0.Eq0();
+    const $cse_28 = { eq: ($x) => ($y) => $cse_26.eq($x._1)($y._1) && (() => {
+      const go$a0$copy = $x._2;
+      const go$a1$copy = $y._2;
+      const go$a2$copy = true;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy, go$a2 = go$a2$copy;
+      while (true) {
+        const $clause0 = go$a0, $clause1 = go$a1, $clause2 = go$a2;
+        if (!$clause2) {
+          return false;
+        }
+        if ($clause0 === Nil) {
+          return $clause1 === Nil && $clause2;
+        }
+        if ($clause1 !== Nil) {
+          go$a0 = $clause0._2;
+          go$a1 = $clause1._2;
+          go$a2 = $clause2 && $cse_26.eq($clause1._1)($clause0._1);
+          continue;
+        }
+        return false;
+      }
+    })() };
+    return { compare: ($x) => ($y) => {
+      const $0 = dict_0.compare($x._1)($y._1);
+      if ($0 === 2 /* EQ */) {
+        const go = (go$a0$copy, go$a1$copy) => {
+          let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+          while (true) {
+            const $clause0 = go$a0, $clause1 = go$a1;
+            if ($clause0 === Nil) {
+              if ($clause1 === Nil) {
+                return $m$Data_Ordering.EQ;
+              }
+              return $m$Data_Ordering.LT;
+            }
+            if ($clause1 === Nil) {
+              return $m$Data_Ordering.GT;
+            }
+            if ($clause0 !== Nil && $clause1 !== Nil) {
+              const $1 = dict_0.compare($clause0._1)($clause1._1);
+              if ($1 === 2 /* EQ */) {
+                go$a0 = $clause0._2;
+                go$a1 = $clause1._2;
+                continue;
+              }
+              return $1;
+            }
+            $runtime.fail();
+          }
+        };
+        const $1 = go($x._2, $y._2);
+        if ($1 === 2 /* EQ */) {
+          return $m$Data_Ordering.EQ;
+        }
+        return $1;
+      }
+      return $0;
+    }, Eq0: ($__unused) => $cse_28 };
+  };
+  const eq1NonEmptyList = { eq1: (mdict_0) => ($x) => ($y) => mdict_0.eq($x._1)($y._1) && (() => {
+    const go$a0$copy = $x._2;
+    const go$a1$copy = $y._2;
+    const go$a2$copy = true;
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy, go$a2 = go$a2$copy;
+    while (true) {
+      const $clause0 = go$a0, $clause1 = go$a1, $clause2 = go$a2;
+      if (!$clause2) {
+        return false;
+      }
+      if ($clause0 === Nil) {
+        return $clause1 === Nil && $clause2;
+      }
+      if ($clause1 !== Nil) {
+        go$a0 = $clause0._2;
+        go$a1 = $clause1._2;
+        go$a2 = $clause2 && mdict_0.eq($clause1._1)($clause0._1);
+        continue;
+      }
+      return false;
+    }
+  })() };
+  const ord1NonEmptyList = /*#__PURE__*/ (() => {
+    const $cse_32 = { eq1: (mdict_0) => ($x) => ($y) => mdict_0.eq($x._1)($y._1) && (() => {
+      const go$a0$copy = $x._2;
+      const go$a1$copy = $y._2;
+      const go$a2$copy = true;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy, go$a2 = go$a2$copy;
+      while (true) {
+        const $clause0 = go$a0, $clause1 = go$a1, $clause2 = go$a2;
+        if (!$clause2) {
+          return false;
+        }
+        if ($clause0 === Nil) {
+          return $clause1 === Nil && $clause2;
+        }
+        if ($clause1 !== Nil) {
+          go$a0 = $clause0._2;
+          go$a1 = $clause1._2;
+          go$a2 = $clause2 && mdict_0.eq($clause1._1)($clause0._1);
+          continue;
+        }
+        return false;
+      }
+    })() };
+    return { compare1: (mdict_0) => ($x) => ($y) => {
+      const $0 = mdict_0.compare($x._1)($y._1);
+      if ($0 === 2 /* EQ */) {
+        const go = (go$a0$copy, go$a1$copy) => {
+          let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+          while (true) {
+            const $clause0 = go$a0, $clause1 = go$a1;
+            if ($clause0 === Nil) {
+              if ($clause1 === Nil) {
+                return $m$Data_Ordering.EQ;
+              }
+              return $m$Data_Ordering.LT;
+            }
+            if ($clause1 === Nil) {
+              return $m$Data_Ordering.GT;
+            }
+            if ($clause0 !== Nil && $clause1 !== Nil) {
+              const $1 = mdict_0.compare($clause0._1)($clause1._1);
+              if ($1 === 2 /* EQ */) {
+                go$a0 = $clause0._2;
+                go$a1 = $clause1._2;
+                continue;
+              }
+              return $1;
+            }
+            $runtime.fail();
+          }
+        };
+        const $1 = go($x._2, $y._2);
+        if ($1 === 2 /* EQ */) {
+          return $m$Data_Ordering.EQ;
+        }
+        return $1;
+      }
+      return $0;
+    }, Eq10: ($__unused) => $cse_32 };
+  })();
+  const unfoldable1NonEmptyList = { unfoldr1: (f) => (b) => {
+    const $0 = f(b);
+    return { _1: $0._1, _2: (() => {
+      const go$a0$copy = $0._2;
+      const go$a1$copy = Nil;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const source = go$a0, memo = go$a1;
+        if (source !== $m$Data_Maybe.Nothing) {
+          const $1 = f(source._1);
+          go$a0 = $1._2;
+          go$a1 = { _1: $1._1, _2: memo };
+          continue;
+        }
+        const go$1$a0$copy = Nil;
+        const go$1$a1$copy = memo;
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const b$1 = go$1$a0, $case_arg_0 = go$1$a1;
+          if ($case_arg_0 === Nil) {
+            return b$1;
+          }
+          go$1$a0 = { _1: $case_arg_0._1, _2: b$1 };
+          go$1$a1 = $case_arg_0._2;
+        }
+      }
+    })() };
+  } };
+  return { Nil: Nil, Cons: Cons, NonEmptyList: NonEmptyList, foldableList: foldableList, listMap: listMap, functorList: functorList, showList: showList, eq1List: eq1List, eqList: eqList, ord1List: ord1List, ordList: ordList, semigroupList: semigroupList, monoidList: monoidList, foldableWithIndexList: foldableWithIndexList, functorWithIndexList: functorWithIndexList, unfoldable1List: unfoldable1List, unfoldableList: unfoldableList, traversableList: traversableList, traversableWithIndexList: traversableWithIndexList, $cse_20: $cse_20, applyList: applyList, applicativeList: applicativeList, bindList: bindList, monadList: monadList, altList: altList, plusList: plusList, alternativeList: alternativeList, monadPlusList: monadPlusList, extendList: extendList, showNonEmptyList: showNonEmptyList, functorNonEmptyList: functorNonEmptyList, applyNonEmptyList: applyNonEmptyList, applicativeNonEmptyList: applicativeNonEmptyList, toList: toList, bindNonEmptyList: bindNonEmptyList, monadNonEmptyList: monadNonEmptyList, semigroupNonEmptyList: semigroupNonEmptyList, altNonEmptyList: altNonEmptyList, extendNonEmptyList: extendNonEmptyList, comonadNonEmptyList: comonadNonEmptyList, functorWithIndexNonEmptyList: functorWithIndexNonEmptyList, foldableNonEmptyList: foldableNonEmptyList, foldableWithIndexNonEmptyList: foldableWithIndexNonEmptyList, traversableNonEmptyList: traversableNonEmptyList, traversableWithIndexNonEmptyList: traversableWithIndexNonEmptyList, foldable1NonEmptyList: foldable1NonEmptyList, nelCons: nelCons, traversable1NonEmptyList: traversable1NonEmptyList, newtypeNonEmptyList: newtypeNonEmptyList, eqNonEmptyList: eqNonEmptyList, ordNonEmptyList: ordNonEmptyList, eq1NonEmptyList: eq1NonEmptyList, ord1NonEmptyList: ord1NonEmptyList, unfoldable1NonEmptyList: unfoldable1NonEmptyList, nelCons$u: nelCons$u };
+})();
+
+const $m$Data_List_Internal = (() => {
+  const Leaf = { tag: 0 /* Leaf */ };
+  const Two = (value0) => (value1) => (value2) => ({ tag: 1 /* Two */, _1: value0, _2: value1, _3: value2 });
+  const Three = (value0) => (value1) => (value2) => (value3) => (value4) => ({ tag: 2 /* Three */, _1: value0, _2: value1, _3: value2, _4: value3, _5: value4 });
+  const TwoLeft = (value0) => (value1) => ({ tag: 0 /* TwoLeft */, _1: value0, _2: value1 });
+  const TwoRight = (value0) => (value1) => ({ tag: 1 /* TwoRight */, _1: value0, _2: value1 });
+  const ThreeLeft = (value0) => (value1) => (value2) => (value3) => ({ tag: 2 /* ThreeLeft */, _1: value0, _2: value1, _3: value2, _4: value3 });
+  const ThreeMiddle = (value0) => (value1) => (value2) => (value3) => ({ tag: 3 /* ThreeMiddle */, _1: value0, _2: value1, _3: value2, _4: value3 });
+  const ThreeRight = (value0) => (value1) => (value2) => (value3) => ({ tag: 4 /* ThreeRight */, _1: value0, _2: value1, _3: value2, _4: value3 });
+  const KickUp = (value0) => (value1) => (value2) => ({ _1: value0, _2: value1, _3: value2 });
+  const emptySet = Leaf;
+  const fromZipper$u = (fromZipper$a0$copy, fromZipper$a1$copy) => {
+    let fromZipper$a0 = fromZipper$a0$copy, fromZipper$a1 = fromZipper$a1$copy;
+    while (true) {
+      const $clause0 = fromZipper$a0, $clause1 = fromZipper$a1;
+      if ($clause0 === $m$Data_List_Types.Nil) {
+        return $clause1;
+      }
+      if ($clause0._1.tag === 0 /* TwoLeft */) {
+        fromZipper$a0 = $clause0._2;
+        fromZipper$a1 = { tag: 1 /* Two */, _1: $clause1, _2: $clause0._1._1, _3: $clause0._1._2 };
+        continue;
+      }
+      if ($clause0._1.tag === 1 /* TwoRight */) {
+        fromZipper$a0 = $clause0._2;
+        fromZipper$a1 = { tag: 1 /* Two */, _1: $clause0._1._1, _2: $clause0._1._2, _3: $clause1 };
+        continue;
+      }
+      if ($clause0._1.tag === 2 /* ThreeLeft */) {
+        fromZipper$a0 = $clause0._2;
+        fromZipper$a1 = { tag: 2 /* Three */, _1: $clause1, _2: $clause0._1._1, _3: $clause0._1._2, _4: $clause0._1._3, _5: $clause0._1._4 };
+        continue;
+      }
+      if ($clause0._1.tag === 3 /* ThreeMiddle */) {
+        fromZipper$a0 = $clause0._2;
+        fromZipper$a1 = { tag: 2 /* Three */, _1: $clause0._1._1, _2: $clause0._1._2, _3: $clause1, _4: $clause0._1._3, _5: $clause0._1._4 };
+        continue;
+      }
+      if ($clause0._1.tag === 4 /* ThreeRight */) {
+        fromZipper$a0 = $clause0._2;
+        fromZipper$a1 = { tag: 2 /* Three */, _1: $clause0._1._1, _2: $clause0._1._2, _3: $clause0._1._3, _4: $clause0._1._4, _5: $clause1 };
+        continue;
+      }
+      $runtime.fail();
+    }
+  };
+  const fromZipper = ($a0) => ($a1) => fromZipper$u($a0, $a1);
+  const insertAndLookupBy$u = (comp, k, orig) => {
+    const up = (up$a0$copy, up$a1$copy) => {
+      let up$a0 = up$a0$copy, up$a1$f0 = up$a1$copy._1, up$a1$f1 = up$a1$copy._2, up$a1$f2 = up$a1$copy._3;
+      while (true) {
+        const $clause0 = up$a0;
+        if ($clause0 === $m$Data_List_Types.Nil) {
+          return { tag: 1 /* Two */, _1: up$a1$f0, _2: up$a1$f1, _3: up$a1$f2 };
+        }
+        if ($clause0._1.tag === 0 /* TwoLeft */) {
+          return fromZipper$u($clause0._2, { tag: 2 /* Three */, _1: up$a1$f0, _2: up$a1$f1, _3: up$a1$f2, _4: $clause0._1._1, _5: $clause0._1._2 });
+        }
+        if ($clause0._1.tag === 1 /* TwoRight */) {
+          return fromZipper$u($clause0._2, { tag: 2 /* Three */, _1: $clause0._1._1, _2: $clause0._1._2, _3: up$a1$f0, _4: up$a1$f1, _5: up$a1$f2 });
+        }
+        if ($clause0._1.tag === 2 /* ThreeLeft */) {
+          up$a0 = $clause0._2;
+          up$a1$f0 = { tag: 1 /* Two */, _1: up$a1$f0, _2: up$a1$f1, _3: up$a1$f2 };
+          up$a1$f1 = $clause0._1._1;
+          up$a1$f2 = { tag: 1 /* Two */, _1: $clause0._1._2, _2: $clause0._1._3, _3: $clause0._1._4 };
+          continue;
+        }
+        if ($clause0._1.tag === 3 /* ThreeMiddle */) {
+          up$a0 = $clause0._2;
+          up$a1$f0 = { tag: 1 /* Two */, _1: $clause0._1._1, _2: $clause0._1._2, _3: up$a1$f0 };
+          up$a1$f2 = { tag: 1 /* Two */, _1: up$a1$f2, _2: $clause0._1._3, _3: $clause0._1._4 };
+          continue;
+        }
+        if ($clause0._1.tag === 4 /* ThreeRight */) {
+          up$a0 = $clause0._2;
+          const up$a1$n0 = { tag: 1 /* Two */, _1: $clause0._1._1, _2: $clause0._1._2, _3: $clause0._1._3 }, up$a1$n1 = $clause0._1._4, up$a1$n2 = { tag: 1 /* Two */, _1: up$a1$f0, _2: up$a1$f1, _3: up$a1$f2 };
+          up$a1$f0 = up$a1$n0;
+          up$a1$f1 = up$a1$n1;
+          up$a1$f2 = up$a1$n2;
+          continue;
+        }
+        $runtime.fail();
+      }
+    };
+    const down$a0$copy = $m$Data_List_Types.Nil;
+    const down$a1$copy = orig;
+    let down$a0 = down$a0$copy, down$a1 = down$a1$copy;
+    while (true) {
+      const $clause0 = down$a0, $clause1 = down$a1;
+      if ($clause1.tag === 0 /* Leaf */) {
+        return { found: false, result: up($clause0, { _1: Leaf, _2: k, _3: Leaf }) };
+      }
+      if ($clause1.tag === 1 /* Two */) {
+        const $0 = comp(k)($clause1._2);
+        if ($0 === 2 /* EQ */) {
+          return { found: true, result: orig };
+        }
+        if ($0 === 0 /* LT */) {
+          down$a0 = { _1: { tag: 0 /* TwoLeft */, _1: $clause1._2, _2: $clause1._3 }, _2: $clause0 };
+          down$a1 = $clause1._1;
+          continue;
+        }
+        down$a0 = { _1: { tag: 1 /* TwoRight */, _1: $clause1._1, _2: $clause1._2 }, _2: $clause0 };
+        down$a1 = $clause1._3;
+        continue;
+      }
+      if ($clause1.tag === 2 /* Three */) {
+        const $0 = comp(k)($clause1._2);
+        if ($0 === 2 /* EQ */) {
+          return { found: true, result: orig };
+        }
+        const $1 = comp(k)($clause1._4);
+        if ($1 === 2 /* EQ */) {
+          return { found: true, result: orig };
+        }
+        if ($0 === 0 /* LT */) {
+          down$a0 = { _1: { tag: 2 /* ThreeLeft */, _1: $clause1._2, _2: $clause1._3, _3: $clause1._4, _4: $clause1._5 }, _2: $clause0 };
+          down$a1 = $clause1._1;
+          continue;
+        }
+        if ($0 === 1 /* GT */ && $1 === 0 /* LT */) {
+          down$a0 = { _1: { tag: 3 /* ThreeMiddle */, _1: $clause1._1, _2: $clause1._2, _3: $clause1._4, _4: $clause1._5 }, _2: $clause0 };
+          down$a1 = $clause1._3;
+          continue;
+        }
+        down$a0 = { _1: { tag: 4 /* ThreeRight */, _1: $clause1._1, _2: $clause1._2, _3: $clause1._3, _4: $clause1._4 }, _2: $clause0 };
+        down$a1 = $clause1._5;
+        continue;
+      }
+      $runtime.fail();
+    }
+  };
+  const insertAndLookupBy = ($a0) => ($a1) => ($a2) => insertAndLookupBy$u($a0, $a1, $a2);
+  return { Leaf: Leaf, Two: Two, Three: Three, TwoLeft: TwoLeft, TwoRight: TwoRight, ThreeLeft: ThreeLeft, ThreeMiddle: ThreeMiddle, ThreeRight: ThreeRight, KickUp: KickUp, emptySet: emptySet, fromZipper: fromZipper, insertAndLookupBy: insertAndLookupBy, fromZipper$u: fromZipper$u, insertAndLookupBy$u: insertAndLookupBy$u };
+})();
+
+const $m$Data_List = (() => {
+  const Pattern = (x) => x;
+  const showPattern = (dict_0) => ({ show: (_arg0) => {
+    if (_arg0 === $m$Data_List_Types.Nil) {
+      return "(Pattern Nil)";
+    }
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0$f0 = go$a0$copy.acc, go$a0$f1 = go$a0$copy.init, go$a1 = go$a1$copy;
+      while (true) {
+        const $case_arg_0 = go$a1;
+        if ($case_arg_0 === $m$Data_List_Types.Nil) {
+          return { acc: go$a0$f0, init: go$a0$f1 };
+        }
+        if (go$a0$f1) {
+          go$a0$f0 = $case_arg_0._1;
+          go$a0$f1 = false;
+        } else {
+          go$a0$f0 = go$a0$f0 + " : " + $case_arg_0._1;
+          go$a0$f1 = false;
+        }
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    return "(Pattern (" + go({ init: true, acc: "" }, $m$Data_List_Types.listMap(dict_0.show)(_arg0)).acc + " : Nil))";
+  } });
+  const eqPattern = (dict_0) => ({ eq: ($x) => ($y) => {
+    const go$a0$copy = $x;
+    const go$a1$copy = $y;
+    const go$a2$copy = true;
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy, go$a2 = go$a2$copy;
+    while (true) {
+      const $clause0 = go$a0, $clause1 = go$a1, $clause2 = go$a2;
+      if (!$clause2) {
+        return false;
+      }
+      if ($clause0 === $m$Data_List_Types.Nil) {
+        return $clause1 === $m$Data_List_Types.Nil && $clause2;
+      }
+      if ($clause1 !== $m$Data_List_Types.Nil) {
+        go$a0 = $clause0._2;
+        go$a1 = $clause1._2;
+        go$a2 = $clause2 && dict_0.eq($clause1._1)($clause0._1);
+        continue;
+      }
+      return false;
+    }
+  } });
+  const ordPattern = (dict_0) => {
+    const $0 = dict_0.Eq0();
+    const $cse_4 = { eq: ($x) => ($y) => {
+      const go$a0$copy = $x;
+      const go$a1$copy = $y;
+      const go$a2$copy = true;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy, go$a2 = go$a2$copy;
+      while (true) {
+        const $clause0 = go$a0, $clause1 = go$a1, $clause2 = go$a2;
+        if (!$clause2) {
+          return false;
+        }
+        if ($clause0 === $m$Data_List_Types.Nil) {
+          return $clause1 === $m$Data_List_Types.Nil && $clause2;
+        }
+        if ($clause1 !== $m$Data_List_Types.Nil) {
+          go$a0 = $clause0._2;
+          go$a1 = $clause1._2;
+          go$a2 = $clause2 && $0.eq($clause1._1)($clause0._1);
+          continue;
+        }
+        return false;
+      }
+    } };
+    return { compare: ($x) => ($y) => {
+      const go = (go$a0$copy, go$a1$copy) => {
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const $clause0 = go$a0, $clause1 = go$a1;
+          if ($clause0 === $m$Data_List_Types.Nil) {
+            if ($clause1 === $m$Data_List_Types.Nil) {
+              return $m$Data_Ordering.EQ;
+            }
+            return $m$Data_Ordering.LT;
+          }
+          if ($clause1 === $m$Data_List_Types.Nil) {
+            return $m$Data_Ordering.GT;
+          }
+          if ($clause0 !== $m$Data_List_Types.Nil && $clause1 !== $m$Data_List_Types.Nil) {
+            const $1 = dict_0.compare($clause0._1)($clause1._1);
+            if ($1 === 2 /* EQ */) {
+              go$a0 = $clause0._2;
+              go$a1 = $clause1._2;
+              continue;
+            }
+            return $1;
+          }
+          $runtime.fail();
+        }
+      };
+      const $1 = go($x, $y);
+      if ($1 === 2 /* EQ */) {
+        return $m$Data_Ordering.EQ;
+      }
+      return $1;
+    }, Eq0: ($__unused) => $cse_4 };
+  };
+  const newtypePattern = { Coercible0: ($__unused) => undefined };
+  const uncons = ($clause0) => {
+    if ($clause0 === $m$Data_List_Types.Nil) {
+      return $m$Data_Maybe.Nothing;
+    }
+    return { _1: { head: $clause0._1, tail: $clause0._2 } };
+  };
+  const toUnfoldable = (dict_0) => dict_0.unfoldr((xs) => {
+    if (xs === $m$Data_List_Types.Nil) {
+      return $m$Data_Maybe.Nothing;
+    }
+    return { _1: { _1: xs._1, _2: xs._2 } };
+  });
+  const $$null = ($clause0) => $clause0 === $m$Data_List_Types.Nil;
+  const reverse = /*#__PURE__*/ ($a1) => ((go$a0$copy, go$a1$copy) => {
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+    while (true) {
+      const $clause0 = go$a0, $clause1 = go$a1;
+      if ($clause1 === $m$Data_List_Types.Nil) {
+        return $clause0;
+      }
+      go$a0 = { _1: $clause1._1, _2: $clause0 };
+      go$a1 = $clause1._2;
+    }
+  })($m$Data_List_Types.Nil, $a1);
+  const unsnoc = (lst) => {
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const $clause0 = go$a0, $clause1 = go$a1;
+        if ($clause0 === $m$Data_List_Types.Nil) {
+          return $m$Data_Maybe.Nothing;
+        }
+        if ($clause0._2 === $m$Data_List_Types.Nil) {
+          return { _1: { revInit: $clause1, last: $clause0._1 } };
+        }
+        go$a0 = $clause0._2;
+        go$a1 = { _1: $clause0._1, _2: $clause1 };
+      }
+    };
+    const $0 = go(lst, $m$Data_List_Types.Nil);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      return { _1: { init: (() => {
+        const go$1$a0$copy = $m$Data_List_Types.Nil;
+        const go$1$a1$copy = $0._1.revInit;
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const $clause0 = go$1$a0, $clause1 = go$1$a1;
+          if ($clause1 === $m$Data_List_Types.Nil) {
+            return $clause0;
+          }
+          go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+          go$1$a1 = $clause1._2;
+        }
+      })(), last: $0._1.last } };
+    }
+    return $m$Data_Maybe.Nothing;
+  };
+  const init = (lst) => {
+    const $0 = unsnoc(lst);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      return { _1: $0._1.init };
+    }
+    return $m$Data_Maybe.Nothing;
+  };
+  const insertAt$u = ($clause0, $clause1, $clause2) => {
+    if ($clause0 === 0) {
+      return { _1: { _1: $clause1, _2: $clause2 } };
+    }
+    if ($clause2 !== $m$Data_List_Types.Nil) {
+      const $0 = insertAt$u($clause0 - 1 | 0, $clause1, $clause2._2);
+      if ($0 !== $m$Data_Maybe.Nothing) {
+        return { _1: { _1: $clause2._1, _2: $0._1 } };
+      }
+      return $m$Data_Maybe.Nothing;
+    }
+    return $m$Data_Maybe.Nothing;
+  };
+  const insertAt = ($a0) => ($a1) => ($a2) => insertAt$u($a0, $a1, $a2);
+  const filter = (p) => {
+    const go$u = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const $clause0 = go$a0, $clause1 = go$a1;
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          const go$1$a0$copy = $m$Data_List_Types.Nil;
+          const go$1$a1$copy = $clause0;
+          let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+          while (true) {
+            const $clause0$1 = go$1$a0, $clause1$1 = go$1$a1;
+            if ($clause1$1 === $m$Data_List_Types.Nil) {
+              return $clause0$1;
+            }
+            go$1$a0 = { _1: $clause1$1._1, _2: $clause0$1 };
+            go$1$a1 = $clause1$1._2;
+          }
+        }
+        if (p($clause1._1)) {
+          go$a0 = { _1: $clause1._1, _2: $clause0 };
+          go$a1 = $clause1._2;
+          continue;
+        }
+        go$a0 = $clause0;
+        go$a1 = $clause1._2;
+      }
+    };
+    const $a0 = $m$Data_List_Types.Nil;
+    return ($a1) => go$u($a0, $a1);
+  };
+  const take = /*#__PURE__*/ ($a1) => ($a2) => ((go$a0$copy, go$a1$copy, go$a2$copy) => {
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy, go$a2 = go$a2$copy;
+    while (true) {
+      const $clause0 = go$a0, $clause1 = go$a1, $clause2 = go$a2;
+      if ($clause1 < 1) {
+        const go$1$a0$copy = $m$Data_List_Types.Nil;
+        const go$1$a1$copy = $clause0;
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const $clause0$1 = go$1$a0, $clause1$1 = go$1$a1;
+          if ($clause1$1 === $m$Data_List_Types.Nil) {
+            return $clause0$1;
+          }
+          go$1$a0 = { _1: $clause1$1._1, _2: $clause0$1 };
+          go$1$a1 = $clause1$1._2;
+        }
+      }
+      if ($clause2 === $m$Data_List_Types.Nil) {
+        const go$1$a0$copy = $m$Data_List_Types.Nil;
+        const go$1$a1$copy = $clause0;
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const $clause0$1 = go$1$a0, $clause1$1 = go$1$a1;
+          if ($clause1$1 === $m$Data_List_Types.Nil) {
+            return $clause0$1;
+          }
+          go$1$a0 = { _1: $clause1$1._1, _2: $clause0$1 };
+          go$1$a1 = $clause1$1._2;
+        }
+      }
+      go$a0 = { _1: $clause2._1, _2: $clause0 };
+      go$a1 = $clause1 - 1 | 0;
+      go$a2 = $clause2._2;
+    }
+  })($m$Data_List_Types.Nil, $a1, $a2);
+  const span$u = ($clause0, $clause1) => {
+    if ($clause1 !== $m$Data_List_Types.Nil && $clause0($clause1._1)) {
+      const $0 = span$u($clause0, $clause1._2);
+      return { init: { _1: $clause1._1, _2: $0.init }, rest: $0.rest };
+    }
+    return { init: $m$Data_List_Types.Nil, rest: $clause1 };
+  };
+  const span = ($a0) => ($a1) => span$u($a0, $a1);
+  const groupBy$u = ($clause0, $clause1) => {
+    if ($clause1 === $m$Data_List_Types.Nil) {
+      return $m$Data_List_Types.Nil;
+    }
+    const $0 = span$u($clause0($clause1._1), $clause1._2);
+    return { _1: { _1: $clause1._1, _2: $0.init }, _2: groupBy$u($clause0, $0.rest) };
+  };
+  const groupBy = ($a0) => ($a1) => groupBy$u($a0, $a1);
+  const group = (dict_0) => groupBy(dict_0.eq);
+  const singleton = (a) => ({ _1: a, _2: $m$Data_List_Types.Nil });
+  const sortBy = (cmp) => {
+    const $desceascenseque = ($desceascenseque$b$copy, $desceascenseque$a0$copy, $desceascenseque$a1$copy, $desceascenseque$a2$copy) => {
+      let $desceascenseque$b = $desceascenseque$b$copy, $desceascenseque$a0 = $desceascenseque$a0$copy, $desceascenseque$a1 = $desceascenseque$a1$copy, $desceascenseque$a2 = $desceascenseque$a2$copy;
+      while (true) {
+        if ($desceascenseque$b === 0) {
+          const $clause0 = $desceascenseque$a0, $clause1 = $desceascenseque$a1, $clause2 = $desceascenseque$a2;
+          if ($clause2 !== $m$Data_List_Types.Nil && cmp($clause0)($clause2._1) === 1 /* GT */) {
+            $desceascenseque$b = 0;
+            $desceascenseque$a0 = $clause2._1;
+            $desceascenseque$a1 = { _1: $clause0, _2: $clause1 };
+            $desceascenseque$a2 = $clause2._2;
+            continue;
+          }
+          return { _1: { _1: $clause0, _2: $clause1 }, _2: sequences($clause2) };
+        }
+        if ($desceascenseque$b === 1) {
+          const $clause0 = $desceascenseque$a0, $clause1 = $desceascenseque$a1, $clause2 = $desceascenseque$a2;
+          if ($clause2 !== $m$Data_List_Types.Nil && !(cmp($clause0)($clause2._1) === 1 /* GT */)) {
+            $desceascenseque$b = 1;
+            $desceascenseque$a0 = $clause2._1;
+            $desceascenseque$a1 = (ys) => $clause1({ _1: $clause0, _2: ys });
+            $desceascenseque$a2 = $clause2._2;
+            continue;
+          }
+          return { _1: $clause1({ _1: $clause0, _2: $m$Data_List_Types.Nil }), _2: sequences($clause2) };
+        }
+        if ($desceascenseque$b === 2) {
+          const $clause0 = $desceascenseque$a0;
+          if ($clause0 !== $m$Data_List_Types.Nil && $clause0._2 !== $m$Data_List_Types.Nil) {
+            if (cmp($clause0._1)($clause0._2._1) === 1 /* GT */) {
+              $desceascenseque$b = 0;
+              $desceascenseque$a0 = $clause0._2._1;
+              $desceascenseque$a1 = { _1: $clause0._1, _2: $m$Data_List_Types.Nil };
+              $desceascenseque$a2 = $clause0._2._2;
+              continue;
+            }
+            const $0 = $clause0._1;
+            $desceascenseque$b = 1;
+            $desceascenseque$a0 = $clause0._2._1;
+            $desceascenseque$a1 = ($w0) => ({ _1: $0, _2: $w0 });
+            $desceascenseque$a2 = $clause0._2._2;
+            continue;
+          }
+          return { _1: $clause0, _2: $m$Data_List_Types.Nil };
+        }
+      }
+    }, sequences = ($clause0) => $desceascenseque(2, $clause0);
+    const merge$u = ($clause0, $clause1) => {
+      if ($clause0 !== $m$Data_List_Types.Nil) {
+        if ($clause1 !== $m$Data_List_Types.Nil) {
+          if (cmp($clause0._1)($clause1._1) === 1 /* GT */) {
+            return { _1: $clause1._1, _2: merge$u($clause0, $clause1._2) };
+          }
+          return { _1: $clause0._1, _2: merge$u($clause0._2, $clause1) };
+        }
+        return $clause0;
+      }
+      return $clause1;
+    };
+    const mergePairs = ($clause0) => {
+      if ($clause0 !== $m$Data_List_Types.Nil && $clause0._2 !== $m$Data_List_Types.Nil) {
+        return { _1: merge$u($clause0._1, $clause0._2._1), _2: mergePairs($clause0._2._2) };
+      }
+      return $clause0;
+    };
+    const mergeAll = (mergeAll$a0$copy) => {
+      let mergeAll$a0 = mergeAll$a0$copy;
+      while (true) {
+        const $clause0 = mergeAll$a0;
+        if ($clause0 !== $m$Data_List_Types.Nil && $clause0._2 === $m$Data_List_Types.Nil) {
+          return $clause0._1;
+        }
+        mergeAll$a0 = mergePairs($clause0);
+      }
+    };
+    return (x) => mergeAll(sequences(x));
+  };
+  const sort$u = (dict_0, xs) => sortBy(dict_0.compare)(xs);
+  const sort = ($a0) => ($a1) => sort$u($a0, $a1);
+  const groupAll = (dict_0) => {
+    const $0 = group(dict_0.Eq0());
+    return (x) => $0(sortBy(dict_0.compare)(x));
+  };
+  const nubByEq$u = ($clause0, $clause1) => {
+    if ($clause1 === $m$Data_List_Types.Nil) {
+      return $m$Data_List_Types.Nil;
+    }
+    const $0 = $clause1._1;
+    return { _1: $0, _2: nubByEq$u($clause0, (() => {
+      const go$a0$copy = $m$Data_List_Types.Nil;
+      const go$a1$copy = $clause1._2;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const $clause0$1 = go$a0, $clause1$1 = go$a1;
+        if ($clause1$1 === $m$Data_List_Types.Nil) {
+          const go$1$a0$copy = $m$Data_List_Types.Nil;
+          const go$1$a1$copy = $clause0$1;
+          let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+          while (true) {
+            const $clause0$2 = go$1$a0, $clause1$2 = go$1$a1;
+            if ($clause1$2 === $m$Data_List_Types.Nil) {
+              return $clause0$2;
+            }
+            go$1$a0 = { _1: $clause1$2._1, _2: $clause0$2 };
+            go$1$a1 = $clause1$2._2;
+          }
+        }
+        if (!$clause0($0)($clause1$1._1)) {
+          go$a0 = { _1: $clause1$1._1, _2: $clause0$1 };
+          go$a1 = $clause1$1._2;
+          continue;
+        }
+        go$a0 = $clause0$1;
+        go$a1 = $clause1$1._2;
+      }
+    })()) };
+  };
+  const nubByEq = ($a0) => ($a1) => nubByEq$u($a0, $a1);
+  const zipWith$u = (f, xs, ys) => {
+    const go = (go$a0$copy, go$a1$copy, go$a2$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy, go$a2 = go$a2$copy;
+      while (true) {
+        const $clause0 = go$a0, $clause1 = go$a1, $clause2 = go$a2;
+        if ($clause0 === $m$Data_List_Types.Nil) {
+          return $clause2;
+        }
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          return $clause2;
+        }
+        if ($clause0 !== $m$Data_List_Types.Nil && $clause1 !== $m$Data_List_Types.Nil) {
+          go$a0 = $clause0._2;
+          go$a1 = $clause1._2;
+          go$a2 = { _1: f($clause0._1)($clause1._1), _2: $clause2 };
+          continue;
+        }
+        $runtime.fail();
+      }
+    };
+    const go$1$a0$copy = $m$Data_List_Types.Nil;
+    const go$1$a1$copy = go(xs, ys, $m$Data_List_Types.Nil);
+    let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+    while (true) {
+      const $clause0 = go$1$a0, $clause1 = go$1$a1;
+      if ($clause1 === $m$Data_List_Types.Nil) {
+        return $clause0;
+      }
+      go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+      go$1$a1 = $clause1._2;
+    }
+  };
+  const zipWith = ($a0) => ($a1) => ($a2) => zipWith$u($a0, $a1, $a2);
+  const fromFoldable = (dict_0) => dict_0.foldr($m$Data_List_Types.Cons)($m$Data_List_Types.Nil);
+  const length = /*#__PURE__*/ ($a1) => ((go$a0$copy, go$a1$copy) => {
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+    while (true) {
+      const b = go$a0, $case_arg_0 = go$a1;
+      if ($case_arg_0 === $m$Data_List_Types.Nil) {
+        return b;
+      }
+      go$a0 = b + 1 | 0;
+      go$a1 = $case_arg_0._2;
+    }
+  })(0, $a1);
+  const deleteAt$u = ($clause0, $clause1) => {
+    if ($clause1 !== $m$Data_List_Types.Nil) {
+      if ($clause0 === 0) {
+        return { _1: $clause1._2 };
+      }
+      const $0 = deleteAt$u($clause0 - 1 | 0, $clause1._2);
+      if ($0 !== $m$Data_Maybe.Nothing) {
+        return { _1: { _1: $clause1._1, _2: $0._1 } };
+      }
+      return $m$Data_Maybe.Nothing;
+    }
+    return $m$Data_Maybe.Nothing;
+  };
+  const deleteAt = ($a0) => ($a1) => deleteAt$u($a0, $a1);
+  const filterM = (dict_0) => {
+    const $cse_6 = dict_0.Applicative0();
+    const $cse_7 = dict_0.Bind1();
+    return ($clause0) => ($clause1) => {
+      if ($clause1 === $m$Data_List_Types.Nil) {
+        return $cse_6.pure($m$Data_List_Types.Nil);
+      }
+      const $0 = $clause1._1;
+      const $1 = $clause1._2;
+      return $cse_7.bind($clause0($0))((b) => $cse_7.bind(filterM(dict_0)($clause0)($1))((xs$p) => $cse_6.pure(b ? { _1: $0, _2: xs$p } : xs$p)));
+    };
+  };
+  const drop$u = (drop$a0$copy, drop$a1$copy) => {
+    let drop$a0 = drop$a0$copy, drop$a1 = drop$a1$copy;
+    while (true) {
+      const $clause0 = drop$a0, $clause1 = drop$a1;
+      if ($clause0 < 1) {
+        return $clause1;
+      }
+      if ($clause1 === $m$Data_List_Types.Nil) {
+        return $m$Data_List_Types.Nil;
+      }
+      drop$a0 = $clause0 - 1 | 0;
+      drop$a1 = $clause1._2;
+    }
+  };
+  const drop = ($a0) => ($a1) => drop$u($a0, $a1);
+  const takeEnd$u = (n, xs) => drop$u(((go$a0$copy, go$a1$copy) => {
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+    while (true) {
+      const b = go$a0, $case_arg_0 = go$a1;
+      if ($case_arg_0 === $m$Data_List_Types.Nil) {
+        return b;
+      }
+      go$a0 = b + 1 | 0;
+      go$a1 = $case_arg_0._2;
+    }
+  })(0, xs) - n | 0, xs);
+  const takeEnd = ($a0) => ($a1) => takeEnd$u($a0, $a1);
+  const deleteBy$u = ($clause0, $clause1, $clause2) => {
+    if ($clause2 === $m$Data_List_Types.Nil) {
+      return $m$Data_List_Types.Nil;
+    }
+    if ($clause0($clause1)($clause2._1)) {
+      return $clause2._2;
+    }
+    return { _1: $clause2._1, _2: deleteBy$u($clause0, $clause1, $clause2._2) };
+  };
+  const deleteBy = ($a0) => ($a1) => ($a2) => deleteBy$u($a0, $a1, $a2);
+  const unionBy$u = (eq, xs, ys) => {
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === $m$Data_List_Types.Nil) {
+          return b;
+        }
+        go$a0 = deleteBy$u(eq, $case_arg_0._1, b);
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const b = go$1$a0, $case_arg_0 = go$1$a1;
+        if ($case_arg_0 === $m$Data_List_Types.Nil) {
+          return b;
+        }
+        go$1$a0 = { _1: $case_arg_0._1, _2: b };
+        go$1$a1 = $case_arg_0._2;
+      }
+    };
+    const go$2 = (go$2$a0$copy, go$2$a1$copy) => {
+      let go$2$a0 = go$2$a0$copy, go$2$a1 = go$2$a1$copy;
+      while (true) {
+        const $clause0 = go$2$a0, $clause1 = go$2$a1;
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          return $clause0;
+        }
+        go$2$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$2$a1 = $clause1._2;
+      }
+    };
+    return go$1(go(nubByEq$u(eq, ys), xs), go$2($m$Data_List_Types.Nil, xs));
+  };
+  const unionBy = ($a0) => ($a1) => ($a2) => unionBy$u($a0, $a1, $a2);
+  const union = (dict_0) => unionBy(dict_0.eq);
+  const zipWithA$u = (dict_0, f, xs, ys) => {
+    const $cse_6 = dict_0.Apply0();
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === $m$Data_List_Types.Nil) {
+          return b;
+        }
+        go$a0 = $cse_6.apply($cse_6.Functor0().map((b$1) => (a) => ({ _1: a, _2: b$1 }))(b))($case_arg_0._1);
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go$1 = (go$1$a0$copy, go$1$a1$copy, go$1$a2$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy, go$1$a2 = go$1$a2$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1, $clause2 = go$1$a2;
+        if ($clause0 === $m$Data_List_Types.Nil) {
+          return $clause2;
+        }
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          return $clause2;
+        }
+        if ($clause0 !== $m$Data_List_Types.Nil && $clause1 !== $m$Data_List_Types.Nil) {
+          go$1$a0 = $clause0._2;
+          go$1$a1 = $clause1._2;
+          go$1$a2 = { _1: f($clause0._1)($clause1._1), _2: $clause2 };
+          continue;
+        }
+        $runtime.fail();
+      }
+    };
+    const go$2 = (go$2$a0$copy, go$2$a1$copy) => {
+      let go$2$a0 = go$2$a0$copy, go$2$a1 = go$2$a1$copy;
+      while (true) {
+        const $clause0 = go$2$a0, $clause1 = go$2$a1;
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          return $clause0;
+        }
+        go$2$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$2$a1 = $clause1._2;
+      }
+    };
+    return $cse_6.Functor0().map(($a1) => ((go$3$a0$copy, go$3$a1$copy) => {
+      let go$3$a0 = go$3$a0$copy, go$3$a1 = go$3$a1$copy;
+      while (true) {
+        const b = go$3$a0, $case_arg_0 = go$3$a1;
+        if ($case_arg_0 === $m$Data_List_Types.Nil) {
+          return b;
+        }
+        go$3$a0 = { _1: $case_arg_0._1, _2: b };
+        go$3$a1 = $case_arg_0._2;
+      }
+    })($m$Data_List_Types.Nil, $a1))(go(dict_0.pure($m$Data_List_Types.Nil), go$2($m$Data_List_Types.Nil, go$1(xs, ys, $m$Data_List_Types.Nil))));
+  };
+  const zipWithA = ($a0) => ($a1) => ($a2) => ($a3) => zipWithA$u($a0, $a1, $a2, $a3);
+  const snoc$u = (xs, x) => {
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === $m$Data_List_Types.Nil) {
+          return b;
+        }
+        go$a0 = { _1: $case_arg_0._1, _2: b };
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    };
+    return go({ _1: x, _2: $m$Data_List_Types.Nil }, go$1($m$Data_List_Types.Nil, xs));
+  };
+  const snoc = ($a0) => ($a1) => snoc$u($a0, $a1);
+  const updateAt$u = ($clause0, $clause1, $clause2) => {
+    if ($clause2 !== $m$Data_List_Types.Nil) {
+      if ($clause0 === 0) {
+        return { _1: { _1: $clause1, _2: $clause2._2 } };
+      }
+      const $0 = updateAt$u($clause0 - 1 | 0, $clause1, $clause2._2);
+      if ($0 !== $m$Data_Maybe.Nothing) {
+        return { _1: { _1: $clause2._1, _2: $0._1 } };
+      }
+      return $m$Data_Maybe.Nothing;
+    }
+    return $m$Data_Maybe.Nothing;
+  };
+  const updateAt = ($a0) => ($a1) => ($a2) => updateAt$u($a0, $a1, $a2);
+  const mapMaybe = (f) => {
+    const go$u = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const $clause0 = go$a0, $clause1 = go$a1;
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          const go$1$a0$copy = $m$Data_List_Types.Nil;
+          const go$1$a1$copy = $clause0;
+          let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+          while (true) {
+            const $clause0$1 = go$1$a0, $clause1$1 = go$1$a1;
+            if ($clause1$1 === $m$Data_List_Types.Nil) {
+              return $clause0$1;
+            }
+            go$1$a0 = { _1: $clause1$1._1, _2: $clause0$1 };
+            go$1$a1 = $clause1$1._2;
+          }
+        }
+        const $0 = f($clause1._1);
+        if ($0 === $m$Data_Maybe.Nothing) {
+          go$a0 = $clause0;
+          go$a1 = $clause1._2;
+          continue;
+        }
+        go$a0 = { _1: $0._1, _2: $clause0 };
+        go$a1 = $clause1._2;
+      }
+    };
+    const $a0 = $m$Data_List_Types.Nil;
+    return ($a1) => go$u($a0, $a1);
+  };
+  const takeWhile = (p) => {
+    const go$u = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const $clause0 = go$a0, $clause1 = go$a1;
+        if ($clause1 !== $m$Data_List_Types.Nil && p($clause1._1)) {
+          go$a0 = { _1: $clause1._1, _2: $clause0 };
+          go$a1 = $clause1._2;
+          continue;
+        }
+        const go$1$a0$copy = $m$Data_List_Types.Nil;
+        const go$1$a1$copy = $clause0;
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const $clause0$1 = go$1$a0, $clause1$1 = go$1$a1;
+          if ($clause1$1 === $m$Data_List_Types.Nil) {
+            return $clause0$1;
+          }
+          go$1$a0 = { _1: $clause1$1._1, _2: $clause0$1 };
+          go$1$a1 = $clause1$1._2;
+        }
+      }
+    };
+    const $a0 = $m$Data_List_Types.Nil;
+    return ($a1) => go$u($a0, $a1);
+  };
+  const groupAllBy = (p) => {
+    const $0 = sortBy(p);
+    return (x) => groupBy$u((x$1) => (y) => p(x$1)(y) === 2 /* EQ */, $0(x));
+  };
+  const zip$u = (xs, ys) => {
+    const go = (go$a0$copy, go$a1$copy, go$a2$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy, go$a2 = go$a2$copy;
+      while (true) {
+        const $clause0 = go$a0, $clause1 = go$a1, $clause2 = go$a2;
+        if ($clause0 === $m$Data_List_Types.Nil) {
+          return $clause2;
+        }
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          return $clause2;
+        }
+        if ($clause0 !== $m$Data_List_Types.Nil && $clause1 !== $m$Data_List_Types.Nil) {
+          go$a0 = $clause0._2;
+          go$a1 = $clause1._2;
+          go$a2 = { _1: { _1: $clause0._1, _2: $clause1._1 }, _2: $clause2 };
+          continue;
+        }
+        $runtime.fail();
+      }
+    };
+    const go$1$a0$copy = $m$Data_List_Types.Nil;
+    const go$1$a1$copy = go(xs, ys, $m$Data_List_Types.Nil);
+    let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+    while (true) {
+      const $clause0 = go$1$a0, $clause1 = go$1$a1;
+      if ($clause1 === $m$Data_List_Types.Nil) {
+        return $clause0;
+      }
+      go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+      go$1$a1 = $clause1._2;
+    }
+  };
+  const zip = ($a0) => ($a1) => zip$u($a0, $a1);
+  const range$u = (start, end) => {
+    const go = (go$a0$copy, go$a1$copy, go$a2$copy, go$a3$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy, go$a2 = go$a2$copy, go$a3 = go$a3$copy;
+      while (true) {
+        const s = go$a0, e = go$a1, step = go$a2, rest = go$a3;
+        if (s === e) {
+          return { _1: s, _2: rest };
+        }
+        go$a0 = s + step | 0;
+        go$a1 = e;
+        go$a2 = step;
+        go$a3 = { _1: s, _2: rest };
+      }
+    };
+    if (start === end) {
+      return { _1: start, _2: $m$Data_List_Types.Nil };
+    }
+    return go(end, start, start > end ? 1 : -1, $m$Data_List_Types.Nil);
+  };
+  const range = ($a0) => ($a1) => range$u($a0, $a1);
+  const insertBy$u = ($clause0, $clause1, $clause2) => {
+    if ($clause2 === $m$Data_List_Types.Nil) {
+      return { _1: $clause1, _2: $m$Data_List_Types.Nil };
+    }
+    if ($clause0($clause1)($clause2._1) === 1 /* GT */) {
+      return { _1: $clause2._1, _2: insertBy$u($clause0, $clause1, $clause2._2) };
+    }
+    return { _1: $clause1, _2: $clause2 };
+  };
+  const insertBy = ($a0) => ($a1) => ($a2) => insertBy$u($a0, $a1, $a2);
+  const insert = (dict_0) => insertBy(dict_0.compare);
+  const index$u = (index$a0$copy, index$a1$copy) => {
+    let index$a0 = index$a0$copy, index$a1 = index$a1$copy;
+    while (true) {
+      const $clause0 = index$a0, $clause1 = index$a1;
+      if ($clause0 === $m$Data_List_Types.Nil) {
+        return $m$Data_Maybe.Nothing;
+      }
+      if ($clause1 === 0) {
+        return { _1: $clause0._1 };
+      }
+      index$a0 = $clause0._2;
+      index$a1 = $clause1 - 1 | 0;
+    }
+  };
+  const index = ($a0) => ($a1) => index$u($a0, $a1);
+  const alterAt$u = ($clause0, $clause1, $clause2) => {
+    if ($clause2 !== $m$Data_List_Types.Nil) {
+      if ($clause0 === 0) {
+        const $0 = $clause1($clause2._1);
+        if ($0 === $m$Data_Maybe.Nothing) {
+          return { _1: $clause2._2 };
+        }
+        return { _1: { _1: $0._1, _2: $clause2._2 } };
+      }
+      const $0 = alterAt$u($clause0 - 1 | 0, $clause1, $clause2._2);
+      if ($0 !== $m$Data_Maybe.Nothing) {
+        return { _1: { _1: $clause2._1, _2: $0._1 } };
+      }
+      return $m$Data_Maybe.Nothing;
+    }
+    return $m$Data_Maybe.Nothing;
+  };
+  const alterAt = ($a0) => ($a1) => ($a2) => alterAt$u($a0, $a1, $a2);
+  const modifyAt$u = (n, f) => alterAt(n)((x) => ({ _1: f(x) }));
+  const modifyAt = ($a0) => ($a1) => modifyAt$u($a0, $a1);
+  const catMaybes = /*#__PURE__*/ ($a1) => ((go$a0$copy, go$a1$copy) => {
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+    while (true) {
+      const $clause0 = go$a0, $clause1 = go$a1;
+      if ($clause1 === $m$Data_List_Types.Nil) {
+        const go$1$a0$copy = $m$Data_List_Types.Nil;
+        const go$1$a1$copy = $clause0;
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const $clause0$1 = go$1$a0, $clause1$1 = go$1$a1;
+          if ($clause1$1 === $m$Data_List_Types.Nil) {
+            return $clause0$1;
+          }
+          go$1$a0 = { _1: $clause1$1._1, _2: $clause0$1 };
+          go$1$a1 = $clause1$1._2;
+        }
+      }
+      if ($clause1._1 === $m$Data_Maybe.Nothing) {
+        go$a0 = $clause0;
+        go$a1 = $clause1._2;
+        continue;
+      }
+      go$a0 = { _1: $clause1._1._1, _2: $clause0 };
+      go$a1 = $clause1._2;
+    }
+  })($m$Data_List_Types.Nil, $a1);
+  const partition$u = (p, xs) => {
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0$f0 = go$a0$copy.no, go$a0$f1 = go$a0$copy.yes, go$a1 = go$a1$copy;
+      while (true) {
+        const $case_arg_0 = go$a1;
+        if ($case_arg_0 === $m$Data_List_Types.Nil) {
+          return { no: go$a0$f0, yes: go$a0$f1 };
+        }
+        if (p($case_arg_0._1)) {
+          go$a0$f1 = { _1: $case_arg_0._1, _2: go$a0$f1 };
+        } else {
+          go$a0$f0 = { _1: $case_arg_0._1, _2: go$a0$f0 };
+        }
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    };
+    return go({ no: $m$Data_List_Types.Nil, yes: $m$Data_List_Types.Nil }, go$1($m$Data_List_Types.Nil, xs));
+  };
+  const partition = ($a0) => ($a1) => partition$u($a0, $a1);
+  const $$delete = (dict_0) => deleteBy(dict_0.eq);
+  const unzip = /*#__PURE__*/ (() => {
+    const go$u = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === $m$Data_List_Types.Nil) {
+          return b;
+        }
+        go$a0 = { _1: { _1: $case_arg_0._1._1, _2: b._1 }, _2: { _1: $case_arg_0._1._2, _2: b._2 } };
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go = ($a0) => ($a1) => go$u($a0, $a1);
+    const $0 = go({ _1: $m$Data_List_Types.Nil, _2: $m$Data_List_Types.Nil });
+    const go$1$u = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    };
+    const go$1 = ($a0) => ($a1) => go$1$u($a0, $a1);
+    const $1 = go$1($m$Data_List_Types.Nil);
+    return (x) => $0($1(x));
+  })();
+  const many = (dict_0) => {
+    const $cse_9 = dict_0.Plus1().Alt0();
+    const $cse_10 = dict_0.Applicative0();
+    return (dict_1) => (v) => $cse_9.alt(some(dict_0)(dict_1)(v))($cse_10.pure($m$Data_List_Types.Nil));
+  };
+  const some = (dict_0) => {
+    const $cse_12 = dict_0.Applicative0().Apply0();
+    const $cse_13 = $cse_12.Functor0();
+    return (dict_1) => (v) => $cse_12.apply($cse_13.map($m$Data_List_Types.Cons)(v))(dict_1.defer((_unused8) => many(dict_0)(dict_1)(v)));
+  };
+  const findIndex = (fn) => {
+    const go$u = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const $clause0 = go$a0, $clause1 = go$a1;
+        if ($clause1 !== $m$Data_List_Types.Nil) {
+          if (fn($clause1._1)) {
+            return { _1: $clause0 };
+          }
+          go$a0 = $clause0 + 1 | 0;
+          go$a1 = $clause1._2;
+          continue;
+        }
+        return $m$Data_Maybe.Nothing;
+      }
+    };
+    const $a0 = 0;
+    return ($a1) => go$u($a0, $a1);
+  };
+  const elemIndex$u = (dict_0, x) => {
+    const go$u = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const $clause0 = go$a0, $clause1 = go$a1;
+        if ($clause1 !== $m$Data_List_Types.Nil) {
+          if (dict_0.eq($clause1._1)(x)) {
+            return { _1: $clause0 };
+          }
+          go$a0 = $clause0 + 1 | 0;
+          go$a1 = $clause1._2;
+          continue;
+        }
+        return $m$Data_Maybe.Nothing;
+      }
+    };
+    const $a0 = 0;
+    return ($a1) => go$u($a0, $a1);
+  };
+  const elemIndex = ($a0) => ($a1) => elemIndex$u($a0, $a1);
+  const dropEnd$u = (n, xs) => take(((go$a0$copy, go$a1$copy) => {
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+    while (true) {
+      const b = go$a0, $case_arg_0 = go$a1;
+      if ($case_arg_0 === $m$Data_List_Types.Nil) {
+        return b;
+      }
+      go$a0 = b + 1 | 0;
+      go$a1 = $case_arg_0._2;
+    }
+  })(0, xs) - n | 0)(xs);
+  const dropEnd = ($a0) => ($a1) => dropEnd$u($a0, $a1);
+  const head = ($clause0) => {
+    if ($clause0 === $m$Data_List_Types.Nil) {
+      return $m$Data_Maybe.Nothing;
+    }
+    return { _1: $clause0._1 };
+  };
+  const tail = ($clause0) => {
+    if ($clause0 === $m$Data_List_Types.Nil) {
+      return $m$Data_Maybe.Nothing;
+    }
+    return { _1: $clause0._2 };
+  };
+  const transpose = ($clause0) => {
+    if ($clause0 === $m$Data_List_Types.Nil) {
+      return $m$Data_List_Types.Nil;
+    }
+    if ($clause0._1 === $m$Data_List_Types.Nil) {
+      return transpose($clause0._2);
+    }
+    return { _1: { _1: $clause0._1._1, _2: (() => {
+      const go$a0$copy = $m$Data_List_Types.Nil;
+      const go$a1$copy = $clause0._2;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const $clause0$1 = go$a0, $clause1 = go$a1;
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          const go$1$a0$copy = $m$Data_List_Types.Nil;
+          const go$1$a1$copy = $clause0$1;
+          let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+          while (true) {
+            const $clause0$2 = go$1$a0, $clause1$1 = go$1$a1;
+            if ($clause1$1 === $m$Data_List_Types.Nil) {
+              return $clause0$2;
+            }
+            go$1$a0 = { _1: $clause1$1._1, _2: $clause0$2 };
+            go$1$a1 = $clause1$1._2;
+          }
+        }
+        if ($clause1._1 === $m$Data_List_Types.Nil) {
+          go$a0 = $clause0$1;
+          go$a1 = $clause1._2;
+          continue;
+        }
+        go$a0 = { _1: $clause1._1._1, _2: $clause0$1 };
+        go$a1 = $clause1._2;
+      }
+    })() }, _2: transpose({ _1: $clause0._1._2, _2: (() => {
+      const go$a0$copy = $m$Data_List_Types.Nil;
+      const go$a1$copy = $clause0._2;
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const $clause0$1 = go$a0, $clause1 = go$a1;
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          const go$1$a0$copy = $m$Data_List_Types.Nil;
+          const go$1$a1$copy = $clause0$1;
+          let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+          while (true) {
+            const $clause0$2 = go$1$a0, $clause1$1 = go$1$a1;
+            if ($clause1$1 === $m$Data_List_Types.Nil) {
+              return $clause0$2;
+            }
+            go$1$a0 = { _1: $clause1$1._1, _2: $clause0$2 };
+            go$1$a1 = $clause1$1._2;
+          }
+        }
+        if ($clause1._1 === $m$Data_List_Types.Nil) {
+          go$a0 = $clause0$1;
+          go$a1 = $clause1._2;
+          continue;
+        }
+        go$a0 = { _1: $clause1._1._2, _2: $clause0$1 };
+        go$a1 = $clause1._2;
+      }
+    })() }) };
+  };
+  const manyRec = (dict_0) => {
+    const $cse_15 = dict_0.Monad0().Bind1();
+    return (dict_1) => {
+      const $cse_17 = dict_1.Plus1().Alt0();
+      const $cse_18 = dict_1.Applicative0();
+      const $cse_20 = $cse_18.Apply0().Functor0();
+      return (p) => dict_0.tailRecM((acc) => $cse_15.bind($cse_17.alt($cse_20.map($m$Control_Monad_Rec_Class.Loop)(p))($cse_18.pure({ tag: 1 /* Done */, _1: undefined })))((aa) => $cse_18.pure((() => {
+        if (aa.tag === 0 /* Loop */) {
+          return { tag: 0 /* Loop */, _1: { _1: aa._1, _2: acc } };
+        }
+        if (aa.tag === 1 /* Done */) {
+          return { tag: 1 /* Done */, _1: (() => {
+            const go$a0$copy = $m$Data_List_Types.Nil;
+            const go$a1$copy = acc;
+            let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+            while (true) {
+              const $clause0 = go$a0, $clause1 = go$a1;
+              if ($clause1 === $m$Data_List_Types.Nil) {
+                return $clause0;
+              }
+              go$a0 = { _1: $clause1._1, _2: $clause0 };
+              go$a1 = $clause1._2;
+            }
+          })() };
+        }
+        $runtime.fail();
+      })())))($m$Data_List_Types.Nil);
+    };
+  };
+  const someRec$u = (dict_0, dict_1) => {
+    const $cse_22 = dict_1.Applicative0().Apply0();
+    const $cse_23 = $cse_22.Functor0();
+    return (v) => $cse_22.apply($cse_23.map($m$Data_List_Types.Cons)(v))(manyRec(dict_0)(dict_1)(v));
+  };
+  const someRec = ($a0) => ($a1) => someRec$u($a0, $a1);
+  const findLastIndex$u = (fn, xs) => {
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const $clause0 = go$a0, $clause1 = go$a1;
+        if ($clause1 !== $m$Data_List_Types.Nil) {
+          if (fn($clause1._1)) {
+            return { _1: $clause0 };
+          }
+          go$a0 = $clause0 + 1 | 0;
+          go$a1 = $clause1._2;
+          continue;
+        }
+        return $m$Data_Maybe.Nothing;
+      }
+    };
+    const $0 = go(0, (() => {
+      const go$1$a0$copy = $m$Data_List_Types.Nil;
+      const go$1$a1$copy = xs;
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    })());
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const b = go$1$a0, $case_arg_0 = go$1$a1;
+          if ($case_arg_0 === $m$Data_List_Types.Nil) {
+            return b;
+          }
+          go$1$a0 = b + 1 | 0;
+          go$1$a1 = $case_arg_0._2;
+        }
+      };
+      return { _1: (go$1(0, xs) - 1 | 0) - $0._1 | 0 };
+    }
+    return $m$Data_Maybe.Nothing;
+  };
+  const findLastIndex = ($a0) => ($a1) => findLastIndex$u($a0, $a1);
+  const elemLastIndex$u = (dict_0, x) => findLastIndex(($w0) => dict_0.eq($w0)(x));
+  const elemLastIndex = ($a0) => ($a1) => elemLastIndex$u($a0, $a1);
+  const dropWhile = (p) => {
+    const go = (go$a0$copy) => {
+      let go$a0 = go$a0$copy;
+      while (true) {
+        const $clause0 = go$a0;
+        if ($clause0 !== $m$Data_List_Types.Nil && p($clause0._1)) {
+          go$a0 = $clause0._2;
+          continue;
+        }
+        return $clause0;
+      }
+    };
+    return go;
+  };
+  const nubBy = (p) => {
+    const go$u = (go$a0$copy, go$a1$copy, go$a2$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy, go$a2 = go$a2$copy;
+      while (true) {
+        const $clause0 = go$a0, $clause1 = go$a1, $clause2 = go$a2;
+        if ($clause2 === $m$Data_List_Types.Nil) {
+          return $clause1;
+        }
+        const $0 = $m$Data_List_Internal.insertAndLookupBy$u(p, $clause2._1, $clause0);
+        if ($0.found) {
+          go$a0 = $0.result;
+          go$a1 = $clause1;
+          go$a2 = $clause2._2;
+          continue;
+        }
+        if (!$0.found) {
+          go$a0 = $0.result;
+          go$a1 = { _1: $clause2._1, _2: $clause1 };
+          go$a2 = $clause2._2;
+          continue;
+        }
+        $runtime.fail();
+      }
+    };
+    const go = ($a0) => ($a1) => ($a2) => go$u($a0, $a1, $a2);
+    const $0 = go($m$Data_List_Internal.Leaf)($m$Data_List_Types.Nil);
+    return (x) => {
+      const go$1$a0$copy = $m$Data_List_Types.Nil;
+      const go$1$a1$copy = $0(x);
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    };
+  };
+  const nub = (dict_0) => nubBy(dict_0.compare);
+  const difference = (dict_0) => {
+    const go$u = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === $m$Data_List_Types.Nil) {
+          return b;
+        }
+        go$a0 = deleteBy$u(dict_0.eq, $case_arg_0._1, b);
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go = ($a0) => ($a1) => go$u($a0, $a1);
+    return go;
+  };
+  const foldM = (dict_0) => {
+    const $cse_24 = dict_0.Applicative0();
+    const $cse_25 = dict_0.Bind1();
+    return ($clause0) => ($clause1) => ($clause2) => {
+      if ($clause2 === $m$Data_List_Types.Nil) {
+        return $cse_24.pure($clause1);
+      }
+      const $0 = $clause2._2;
+      return $cse_25.bind($clause0($clause1)($clause2._1))((b$p) => foldM(dict_0)($clause0)(b$p)($0));
+    };
+  };
+  const last = (last$a0$copy) => {
+    let last$a0 = last$a0$copy;
+    while (true) {
+      const $clause0 = last$a0;
+      if ($clause0 !== $m$Data_List_Types.Nil) {
+        if ($clause0._2 === $m$Data_List_Types.Nil) {
+          return { _1: $clause0._1 };
+        }
+        last$a0 = $clause0._2;
+        continue;
+      }
+      return $m$Data_Maybe.Nothing;
+    }
+  };
+  const concat = ($w0) => {
+    if ($w0 === $m$Data_List_Types.Nil) {
+      return $m$Data_List_Types.Nil;
+    }
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === $m$Data_List_Types.Nil) {
+          return b;
+        }
+        go$a0 = { _1: $case_arg_0._1, _2: b };
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    };
+    return go($m$Data_List_Types.bindList.bind($w0._2)((x) => x), go$1($m$Data_List_Types.Nil, $w0._1));
+  };
+  const stripPrefix$u = (dict_0, _arg0, s) => {
+    let $trm$f0 = _arg0, $trm$f1 = s;
+    while (true) {
+      if ($trm$f1 !== $m$Data_List_Types.Nil) {
+        if ($trm$f0 !== $m$Data_List_Types.Nil) {
+          if (dict_0.eq($trm$f0._1)($trm$f1._1)) {
+            $trm$f0 = $trm$f0._2;
+            $trm$f1 = $trm$f1._2;
+            continue;
+          }
+          return $m$Data_Maybe.Nothing;
+        }
+        return { _1: $trm$f1 };
+      }
+      if ($trm$f0 === $m$Data_List_Types.Nil) {
+        return { _1: $trm$f1 };
+      }
+      return $m$Data_Maybe.Nothing;
+    }
+  };
+  const stripPrefix = ($a0) => ($a1) => ($a2) => stripPrefix$u($a0, $a1, $a2);
+  const intersectBy$u = ($clause0, $clause1, $clause2) => {
+    if ($clause1 === $m$Data_List_Types.Nil) {
+      return $m$Data_List_Types.Nil;
+    }
+    if ($clause2 === $m$Data_List_Types.Nil) {
+      return $m$Data_List_Types.Nil;
+    }
+    const go$a0$copy = $m$Data_List_Types.Nil;
+    const go$a1$copy = $clause1;
+    let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+    while (true) {
+      const $clause0$1 = go$a0, $clause1$1 = go$a1;
+      if ($clause1$1 === $m$Data_List_Types.Nil) {
+        const go$1$a0$copy = $m$Data_List_Types.Nil;
+        const go$1$a1$copy = $clause0$1;
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const $clause0$2 = go$1$a0, $clause1$2 = go$1$a1;
+          if ($clause1$2 === $m$Data_List_Types.Nil) {
+            return $clause0$2;
+          }
+          go$1$a0 = { _1: $clause1$2._1, _2: $clause0$2 };
+          go$1$a1 = $clause1$2._2;
+        }
+      }
+      if ((() => {
+        const $0 = $clause0($clause1$1._1);
+        const go$1$a0$copy = false;
+        const go$1$a1$copy = $clause2;
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const b = go$1$a0, $case_arg_0 = go$1$a1;
+          if ($case_arg_0 === $m$Data_List_Types.Nil) {
+            return b;
+          }
+          go$1$a0 = b || $0($case_arg_0._1);
+          go$1$a1 = $case_arg_0._2;
+        }
+      })()) {
+        go$a0 = { _1: $clause1$1._1, _2: $clause0$1 };
+        go$a1 = $clause1$1._2;
+        continue;
+      }
+      go$a0 = $clause0$1;
+      go$a1 = $clause1$1._2;
+    }
+  };
+  const intersectBy = ($a0) => ($a1) => ($a2) => intersectBy$u($a0, $a1, $a2);
+  const intersect = (dict_0) => intersectBy(dict_0.eq);
+  const concatMap$u = (b, a) => {
+    if (a === $m$Data_List_Types.Nil) {
+      return $m$Data_List_Types.Nil;
+    }
+    const go = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b$1 = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === $m$Data_List_Types.Nil) {
+          return b$1;
+        }
+        go$a0 = { _1: $case_arg_0._1, _2: b$1 };
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go$1 = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    };
+    return go($m$Data_List_Types.bindList.bind(a._2)(b), go$1($m$Data_List_Types.Nil, b(a._1)));
+  };
+  const concatMap = ($a0) => ($a1) => concatMap$u($a0, $a1);
+  const slice$u = (start, end, xs) => take(end - start | 0)(drop$u(start, xs));
+  const slice = ($a0) => ($a1) => ($a2) => slice$u($a0, $a1, $a2);
+  const nubEq = (dict_0) => nubByEq(dict_0.eq);
+  return { Pattern: Pattern, showPattern: showPattern, eqPattern: eqPattern, ordPattern: ordPattern, newtypePattern: newtypePattern, uncons: uncons, toUnfoldable: toUnfoldable, $$null: $$null, reverse: reverse, unsnoc: unsnoc, init: init, insertAt: insertAt, filter: filter, take: take, span: span, groupBy: groupBy, group: group, singleton: singleton, sortBy: sortBy, sort: sort, groupAll: groupAll, nubByEq: nubByEq, zipWith: zipWith, fromFoldable: fromFoldable, length: length, deleteAt: deleteAt, filterM: filterM, drop: drop, takeEnd: takeEnd, deleteBy: deleteBy, unionBy: unionBy, union: union, zipWithA: zipWithA, snoc: snoc, updateAt: updateAt, mapMaybe: mapMaybe, takeWhile: takeWhile, groupAllBy: groupAllBy, zip: zip, range: range, insertBy: insertBy, insert: insert, index: index, alterAt: alterAt, modifyAt: modifyAt, catMaybes: catMaybes, partition: partition, $$delete: $$delete, unzip: unzip, many: many, some: some, findIndex: findIndex, elemIndex: elemIndex, dropEnd: dropEnd, head: head, tail: tail, transpose: transpose, manyRec: manyRec, someRec: someRec, findLastIndex: findLastIndex, elemLastIndex: elemLastIndex, dropWhile: dropWhile, nubBy: nubBy, nub: nub, difference: difference, foldM: foldM, last: last, concat: concat, stripPrefix: stripPrefix, intersectBy: intersectBy, intersect: intersect, concatMap: concatMap, slice: slice, nubEq: nubEq, insertAt$u: insertAt$u, span$u: span$u, groupBy$u: groupBy$u, sort$u: sort$u, nubByEq$u: nubByEq$u, zipWith$u: zipWith$u, deleteAt$u: deleteAt$u, drop$u: drop$u, takeEnd$u: takeEnd$u, deleteBy$u: deleteBy$u, unionBy$u: unionBy$u, zipWithA$u: zipWithA$u, snoc$u: snoc$u, updateAt$u: updateAt$u, zip$u: zip$u, range$u: range$u, insertBy$u: insertBy$u, index$u: index$u, alterAt$u: alterAt$u, modifyAt$u: modifyAt$u, partition$u: partition$u, elemIndex$u: elemIndex$u, dropEnd$u: dropEnd$u, someRec$u: someRec$u, findLastIndex$u: findLastIndex$u, elemLastIndex$u: elemLastIndex$u, stripPrefix$u: stripPrefix$u, intersectBy$u: intersectBy$u, concatMap$u: concatMap$u, slice$u: slice$u, all: $m$Data_Foldable.all, any: $m$Data_Foldable.any, elem: $m$Data_Foldable.elem, find: $m$Data_Foldable.find, findMap: $m$Data_Foldable.findMap, fold: $m$Data_Foldable.fold, foldMap: $m$Data_Foldable.foldMap, foldl: $m$Data_Foldable.foldl, foldr: $m$Data_Foldable.foldr, intercalate: $m$Data_Foldable.intercalate, notElem: $m$Data_Foldable.notElem, Cons: $m$Data_List_Types.Cons, Nil: $m$Data_List_Types.Nil, scanl: $m$Data_Traversable.scanl, scanr: $m$Data_Traversable.scanr };
+})();
+
+const $m$Data_$$Map_Internal = (() => {
+  const Leaf = {};
+  const Node = (value0) => (value1) => (value2) => (value3) => (value4) => (value5) => ({ _1: value0, _2: value1, _3: value2, _4: value3, _5: value4, _6: value5 });
+  const SplitLast = (value0) => (value1) => (value2) => ({ _1: value0, _2: value1, _3: value2 });
+  const Split = (value0) => (value1) => (value2) => ({ _1: value0, _2: value1, _3: value2 });
+  const IterDone = {};
+  const IterNext = (value0) => (value1) => (value2) => ({ _1: value0, _2: value1, _3: value2 });
+  const IterLeaf = { tag: 0 /* IterLeaf */ };
+  const IterEmit = (value0) => (value1) => (value2) => ({ tag: 1 /* IterEmit */, _1: value0, _2: value1, _3: value2 });
+  const IterNode = (value0) => (value1) => ({ tag: 2 /* IterNode */, _1: value0, _2: value1 });
+  const stepAscCps$u = (next, done) => {
+    const go = (go$a0$copy) => {
+      let go$a0 = go$a0$copy;
+      while (true) {
+        const $case_arg_0 = go$a0;
+        if ($case_arg_0.tag === 0 /* IterLeaf */) {
+          return done();
+        }
+        if ($case_arg_0.tag === 1 /* IterEmit */) {
+          return next($case_arg_0._1, $case_arg_0._2, $case_arg_0._3);
+        }
+        if ($case_arg_0.tag === 2 /* IterNode */) {
+          go$a0 = (() => {
+            const go$1$a0$copy = $case_arg_0._2;
+            const go$1$a1$copy = $case_arg_0._1;
+            let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+            while (true) {
+              const iter = go$1$a0, $case_arg_0$1 = go$1$a1;
+              if ($case_arg_0$1 === Leaf) {
+                return iter;
+              }
+              if ($case_arg_0$1._6 === Leaf) {
+                go$1$a0 = { tag: 1 /* IterEmit */, _1: $case_arg_0$1._3, _2: $case_arg_0$1._4, _3: iter };
+                go$1$a1 = $case_arg_0$1._5;
+                continue;
+              }
+              go$1$a0 = { tag: 1 /* IterEmit */, _1: $case_arg_0$1._3, _2: $case_arg_0$1._4, _3: { tag: 2 /* IterNode */, _1: $case_arg_0$1._6, _2: iter } };
+              go$1$a1 = $case_arg_0$1._5;
+            }
+          })();
+          continue;
+        }
+        $runtime.fail();
+      }
+    };
+    return go;
+  };
+  const stepAscCps = ($a0) => ($a1) => stepAscCps$u($a0, $a1);
+  const stepAsc = /*#__PURE__*/ stepAscCps$u((k, v, next) => ({ _1: k, _2: v, _3: next }), (_unused0) => IterDone);
+  const inst_Eq_856$u = (dict_0, dict_1) => {
+    const go$u = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const a = go$a0, b = go$a1;
+        const $0 = stepAsc(a);
+        if ($0 !== IterDone) {
+          const $1 = stepAsc(b);
+          if ($1 !== IterDone) {
+            if (dict_0.eq($0._1)($1._1) && dict_1.eq($0._2)($1._2)) {
+              go$a0 = $0._3;
+              go$a1 = $1._3;
+              continue;
+            }
+            return false;
+          }
+          return false;
+        }
+        return true;
+      }
+    };
+    const go = ($a0) => ($a1) => go$u($a0, $a1);
+    return { eq: go };
+  };
+  const inst_Eq_856 = ($a0) => ($a1) => inst_Eq_856$u($a0, $a1);
+  const toMapIter = (a) => ({ tag: 2 /* IterNode */, _1: a, _2: IterLeaf });
+  const eqMap$u = (dict_0, dict_1) => ({ eq: (xs) => (ys) => {
+    if (xs === Leaf) {
+      return ys === Leaf;
+    }
+    return ys !== Leaf && (xs._2 === ys._2 && (() => {
+      const go$a0$copy = { tag: 2 /* IterNode */, _1: xs, _2: IterLeaf };
+      const go$a1$copy = { tag: 2 /* IterNode */, _1: ys, _2: IterLeaf };
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const a = go$a0, b = go$a1;
+        const $0 = stepAsc(a);
+        if ($0 !== IterDone) {
+          const $1 = stepAsc(b);
+          if ($1 !== IterDone) {
+            if (dict_0.eq($0._1)($1._1) && dict_1.eq($0._2)($1._2)) {
+              go$a0 = $0._3;
+              go$a1 = $1._3;
+              continue;
+            }
+            return false;
+          }
+          return false;
+        }
+        return true;
+      }
+    })());
+  } });
+  const eqMap = ($a0) => ($a1) => eqMap$u($a0, $a1);
+  const eq1Map = (dict_0) => ({ eq1: (mdict_0) => (xs) => (ys) => {
+    if (xs === Leaf) {
+      return ys === Leaf;
+    }
+    return ys !== Leaf && (xs._2 === ys._2 && (() => {
+      const go$a0$copy = { tag: 2 /* IterNode */, _1: xs, _2: IterLeaf };
+      const go$a1$copy = { tag: 2 /* IterNode */, _1: ys, _2: IterLeaf };
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const a = go$a0, b = go$a1;
+        const $0 = stepAsc(a);
+        if ($0 !== IterDone) {
+          const $1 = stepAsc(b);
+          if ($1 !== IterDone) {
+            if (dict_0.eq($0._1)($1._1) && mdict_0.eq($0._2)($1._2)) {
+              go$a0 = $0._3;
+              go$a1 = $1._3;
+              continue;
+            }
+            return false;
+          }
+          return false;
+        }
+        return true;
+      }
+    })());
+  } });
+  const inst_Ord_870 = (dict_0) => {
+    const $cse_5 = inst_Eq_856(dict_0.Eq0());
+    return (dict_1) => {
+      const $cse_7 = $cse_5(dict_1.Eq0());
+      return { compare: ($a0) => ($a1) => ((go$a0$copy, go$a1$copy) => {
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const a = go$a0, b = go$a1;
+          const $0 = stepAsc(a);
+          const $1 = stepAsc(b);
+          if ($0 !== IterDone) {
+            if ($1 !== IterDone) {
+              const $2 = dict_0.compare($0._1)($1._1);
+              if ($2 === 2 /* EQ */) {
+                const $3 = dict_1.compare($0._2)($1._2);
+                if ($3 === 2 /* EQ */) {
+                  go$a0 = $0._3;
+                  go$a1 = $1._3;
+                  continue;
+                }
+                return $3;
+              }
+              return $2;
+            }
+            return $m$Data_Ordering.GT;
+          }
+          if ($1 === IterDone) {
+            return $m$Data_Ordering.EQ;
+          }
+          return $m$Data_Ordering.LT;
+        }
+      })($a0, $a1), Eq0: ($__unused) => $cse_7 };
+    };
+  };
+  const ordMap = (dict_0) => {
+    const $cse_11 = eqMap(dict_0.Eq0());
+    return (dict_1) => {
+      const $cse_13 = $cse_11(dict_1.Eq0());
+      return { compare: (xs) => (ys) => {
+        if (xs === Leaf) {
+          if (ys === Leaf) {
+            return $m$Data_Ordering.EQ;
+          }
+          return $m$Data_Ordering.LT;
+        }
+        if (ys === Leaf) {
+          return $m$Data_Ordering.GT;
+        }
+        const go$a0$copy = { tag: 2 /* IterNode */, _1: xs, _2: IterLeaf };
+        const go$a1$copy = { tag: 2 /* IterNode */, _1: ys, _2: IterLeaf };
+        let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+        while (true) {
+          const a = go$a0, b = go$a1;
+          const $0 = stepAsc(a);
+          const $1 = stepAsc(b);
+          if ($0 !== IterDone) {
+            if ($1 !== IterDone) {
+              const $2 = dict_0.compare($0._1)($1._1);
+              if ($2 === 2 /* EQ */) {
+                const $3 = dict_1.compare($0._2)($1._2);
+                if ($3 === 2 /* EQ */) {
+                  go$a0 = $0._3;
+                  go$a1 = $1._3;
+                  continue;
+                }
+                return $3;
+              }
+              return $2;
+            }
+            return $m$Data_Ordering.GT;
+          }
+          if ($1 === IterDone) {
+            return $m$Data_Ordering.EQ;
+          }
+          return $m$Data_Ordering.LT;
+        }
+      }, Eq0: ($__unused) => $cse_13 };
+    };
+  };
+  const ord1Map = (dict_0) => {
+    const $cse_17 = eq1Map(dict_0.Eq0());
+    return { compare1: (mdict_0) => (xs) => (ys) => {
+      if (xs === Leaf) {
+        if (ys === Leaf) {
+          return $m$Data_Ordering.EQ;
+        }
+        return $m$Data_Ordering.LT;
+      }
+      if (ys === Leaf) {
+        return $m$Data_Ordering.GT;
+      }
+      const go$a0$copy = { tag: 2 /* IterNode */, _1: xs, _2: IterLeaf };
+      const go$a1$copy = { tag: 2 /* IterNode */, _1: ys, _2: IterLeaf };
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const a = go$a0, b = go$a1;
+        const $0 = stepAsc(a);
+        const $1 = stepAsc(b);
+        if ($0 !== IterDone) {
+          if ($1 !== IterDone) {
+            const $2 = dict_0.compare($0._1)($1._1);
+            if ($2 === 2 /* EQ */) {
+              const $3 = mdict_0.compare($0._2)($1._2);
+              if ($3 === 2 /* EQ */) {
+                go$a0 = $0._3;
+                go$a1 = $1._3;
+                continue;
+              }
+              return $3;
+            }
+            return $2;
+          }
+          return $m$Data_Ordering.GT;
+        }
+        if ($1 === IterDone) {
+          return $m$Data_Ordering.EQ;
+        }
+        return $m$Data_Ordering.LT;
+      }
+    }, Eq10: ($__unused) => $cse_17 };
+  };
+  const stepUnfoldr = /*#__PURE__*/ stepAscCps$u((k, v, next) => ({ _1: { _1: { _1: k, _2: v }, _2: next } }), (_unused13) => $m$Data_Maybe.Nothing);
+  const toUnfoldable = (dict_0) => {
+    const $0 = dict_0.unfoldr(stepUnfoldr);
+    return (x) => $0({ tag: 2 /* IterNode */, _1: x, _2: IterLeaf });
+  };
+  const showMap$u = (dict_0, dict_1) => ({ show: (as) => "(fromFoldable " + $m$Data_Show.showArrayImpl((_arg0) => "(Tuple " + dict_0.show(_arg0._1) + " " + dict_1.show(_arg0._2) + ")")($m$Data_Unfoldable.unfoldrArrayImpl($m$Data_Maybe.isNothing)((_arg0) => {
+    if (_arg0 !== $m$Data_Maybe.Nothing) {
+      return _arg0._1;
+    }
+    $runtime.fail();
+  })($m$Data_Tuple.fst)($m$Data_Tuple.snd)(stepUnfoldr)({ tag: 2 /* IterNode */, _1: as, _2: IterLeaf })) + ")" });
+  const showMap = ($a0) => ($a1) => showMap$u($a0, $a1);
+  const singleton$u = (k, v) => ({ _1: 1, _2: 1, _3: k, _4: v, _5: Leaf, _6: Leaf });
+  const singleton = ($a0) => ($a1) => singleton$u($a0, $a1);
+  const unsafeNode = (k, v, l, r) => {
+    if (l === Leaf) {
+      if (r === Leaf) {
+        return { _1: 1, _2: 1, _3: k, _4: v, _5: l, _6: r };
+      }
+      return { _1: 1 + r._1 | 0, _2: 1 + r._2 | 0, _3: k, _4: v, _5: l, _6: r };
+    }
+    if (r === Leaf) {
+      return { _1: 1 + l._1 | 0, _2: 1 + l._2 | 0, _3: k, _4: v, _5: l, _6: r };
+    }
+    return { _1: l._1 > r._1 ? 1 + l._1 | 0 : 1 + r._1 | 0, _2: (1 + l._2 | 0) + r._2 | 0, _3: k, _4: v, _5: l, _6: r };
+  };
+  const unsafeBalancedNode = (k, v, l, r) => {
+    if (l === Leaf) {
+      if (r === Leaf) {
+        return { _1: 1, _2: 1, _3: k, _4: v, _5: Leaf, _6: Leaf };
+      }
+      if (r !== Leaf && r._1 > 1) {
+        if (r._5 !== Leaf && (r._6 === Leaf ? r._5._1 > 0 : r._5._1 > r._6._1)) {
+          return unsafeNode(r._5._3, r._5._4, unsafeNode(k, v, l, r._5._5), unsafeNode(r._3, r._4, r._5._6, r._6));
+        }
+        return unsafeNode(r._3, r._4, unsafeNode(k, v, l, r._5), r._6);
+      }
+      return unsafeNode(k, v, l, r);
+    }
+    if (r !== Leaf) {
+      if (r._1 > (l._1 + 1 | 0)) {
+        if (r._5 !== Leaf && (r._6 === Leaf ? r._5._1 > 0 : r._5._1 > r._6._1)) {
+          return unsafeNode(r._5._3, r._5._4, unsafeNode(k, v, l, r._5._5), unsafeNode(r._3, r._4, r._5._6, r._6));
+        }
+        return unsafeNode(r._3, r._4, unsafeNode(k, v, l, r._5), r._6);
+      }
+      if (l._1 > (r._1 + 1 | 0)) {
+        if (l._6 !== Leaf && (l._5 === Leaf ? 0 <= l._6._1 : l._5._1 <= l._6._1)) {
+          return unsafeNode(l._6._3, l._6._4, unsafeNode(l._3, l._4, l._5, l._6._5), unsafeNode(k, v, l._6._6, r));
+        }
+        return unsafeNode(l._3, l._4, l._5, unsafeNode(k, v, l._6, r));
+      }
+      return unsafeNode(k, v, l, r);
+    }
+    if (r === Leaf && l._1 > 1) {
+      if (l._6 !== Leaf && (l._5 === Leaf ? 0 <= l._6._1 : l._5._1 <= l._6._1)) {
+        return unsafeNode(l._6._3, l._6._4, unsafeNode(l._3, l._4, l._5, l._6._5), unsafeNode(k, v, l._6._6, r));
+      }
+      return unsafeNode(l._3, l._4, l._5, unsafeNode(k, v, l._6, r));
+    }
+    return unsafeNode(k, v, l, r);
+  };
+  const unsafeSplit = (comp, k, m) => {
+    if (m === Leaf) {
+      return { _1: $m$Data_Maybe.Nothing, _2: Leaf, _3: Leaf };
+    }
+    const $0 = comp(k)(m._3);
+    if ($0 === 0 /* LT */) {
+      const $1 = unsafeSplit(comp, k, m._5);
+      return { _1: $1._1, _2: $1._2, _3: unsafeBalancedNode(m._3, m._4, $1._3, m._6) };
+    }
+    if ($0 === 1 /* GT */) {
+      const $1 = unsafeSplit(comp, k, m._6);
+      return { _1: $1._1, _2: unsafeBalancedNode(m._3, m._4, m._5, $1._2), _3: $1._3 };
+    }
+    if ($0 === 2 /* EQ */) {
+      return { _1: { _1: m._4 }, _2: m._5, _3: m._6 };
+    }
+    $runtime.fail();
+  };
+  const unsafeUnionWith = (comp, app, l, r) => {
+    if (l === Leaf) {
+      return r;
+    }
+    if (r === Leaf) {
+      return l;
+    }
+    const $0 = unsafeSplit(comp, r._3, l);
+    const l$p = unsafeUnionWith(comp, app, $0._2, r._5);
+    const r$p = unsafeUnionWith(comp, app, $0._3, r._6);
+    if ($0._1 !== $m$Data_Maybe.Nothing) {
+      return unsafeBalancedNode(r._3, app($0._1._1)(r._4), l$p, r$p);
+    }
+    return unsafeBalancedNode(r._3, r._4, l$p, r$p);
+  };
+  const unionWith$u = (dict_0, app, m1, m2) => unsafeUnionWith(dict_0.compare, app, m1, m2);
+  const unionWith = ($a0) => ($a1) => ($a2) => ($a3) => unionWith$u($a0, $a1, $a2, $a3);
+  const semigroupMap$u = (dict_0, dict_1, dict_2) => ({ append: unionWith(dict_1)(dict_2.append) });
+  const semigroupMap = ($a0) => ($a1) => ($a2) => semigroupMap$u($a0, $a1, $a2);
+  const empty = Leaf;
+  const monoidSemigroupMap$u = (dict_0, dict_1, dict_2) => ({ mempty: empty, Semigroup0: ($__unused) => ({ append: unionWith(dict_1)(dict_2.append) }) });
+  const monoidSemigroupMap = ($a0) => ($a1) => ($a2) => monoidSemigroupMap$u($a0, $a1, $a2);
+  const functorMap = { map: (f) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return Leaf;
+      }
+      return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: $case_arg_0._3, _4: f($case_arg_0._4), _5: go($case_arg_0._5), _6: go($case_arg_0._6) };
+    };
+    return go;
+  } };
+  const union = (dict_0) => unionWith(dict_0)($m$Data_$$Function.$$const);
+  const altMap = (dict_0) => ({ alt: unionWith(dict_0)($m$Data_$$Function.$$const), Functor0: ($__unused) => functorMap });
+  const plusMap = (dict_0) => ({ empty, Alt0: ($__unused) => ({ alt: unionWith(dict_0)($m$Data_$$Function.$$const), Functor0: ($__unused$1) => functorMap }) });
+  const functorWithIndexMap = { mapWithIndex: (f) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return Leaf;
+      }
+      return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: $case_arg_0._3, _4: f($case_arg_0._3)($case_arg_0._4), _5: go($case_arg_0._5), _6: go($case_arg_0._6) };
+    };
+    return go;
+  }, Functor0: ($__unused) => functorMap };
+  const unsafeSplitLast = (k, v, l, r) => {
+    if (r === Leaf) {
+      return { _1: k, _2: v, _3: l };
+    }
+    const $0 = unsafeSplitLast(r._3, r._4, r._5, r._6);
+    return { _1: $0._1, _2: $0._2, _3: unsafeBalancedNode(k, v, l, $0._3) };
+  };
+  const unsafeJoinNodes = ($case_arg_0, $case_arg_1) => {
+    if ($case_arg_0 === Leaf) {
+      return $case_arg_1;
+    }
+    const $0 = unsafeSplitLast($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, $case_arg_0._6);
+    return unsafeBalancedNode($0._1, $0._2, $0._3, $case_arg_1);
+  };
+  const unsafeIntersectionWith = (comp, app, l, r) => {
+    if (l === Leaf) {
+      return Leaf;
+    }
+    if (r === Leaf) {
+      return Leaf;
+    }
+    const $0 = unsafeSplit(comp, r._3, l);
+    const l$p = unsafeIntersectionWith(comp, app, $0._2, r._5);
+    const r$p = unsafeIntersectionWith(comp, app, $0._3, r._6);
+    if ($0._1 !== $m$Data_Maybe.Nothing) {
+      return unsafeBalancedNode(r._3, app($0._1._1)(r._4), l$p, r$p);
+    }
+    return unsafeJoinNodes(l$p, r$p);
+  };
+  const intersectionWith$u = (dict_0, app, m1, m2) => unsafeIntersectionWith(dict_0.compare, app, m1, m2);
+  const intersectionWith = ($a0) => ($a1) => ($a2) => ($a3) => intersectionWith$u($a0, $a1, $a2, $a3);
+  const applyMap = (dict_0) => ({ apply: intersectionWith(dict_0)((x) => x), Functor0: ($__unused) => functorMap });
+  const lookup$u = (dict_0, k) => {
+    const go = (go$a0$copy) => {
+      let go$a0 = go$a0$copy;
+      while (true) {
+        const $case_arg_0 = go$a0;
+        if ($case_arg_0 === Leaf) {
+          return $m$Data_Maybe.Nothing;
+        }
+        const $0 = dict_0.compare(k)($case_arg_0._3);
+        if ($0 === 0 /* LT */) {
+          go$a0 = $case_arg_0._5;
+          continue;
+        }
+        if ($0 === 1 /* GT */) {
+          go$a0 = $case_arg_0._6;
+          continue;
+        }
+        if ($0 === 2 /* EQ */) {
+          return { _1: $case_arg_0._4 };
+        }
+        $runtime.fail();
+      }
+    };
+    return go;
+  };
+  const lookup = ($a0) => ($a1) => lookup$u($a0, $a1);
+  const mapMaybeWithKey$u = (dict_0, f) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return Leaf;
+      }
+      const $0 = f($case_arg_0._3)($case_arg_0._4);
+      if ($0 !== $m$Data_Maybe.Nothing) {
+        return unsafeBalancedNode($case_arg_0._3, $0._1, go($case_arg_0._5), go($case_arg_0._6));
+      }
+      return unsafeJoinNodes(go($case_arg_0._5), go($case_arg_0._6));
+    };
+    return go;
+  };
+  const mapMaybeWithKey = ($a0) => ($a1) => mapMaybeWithKey$u($a0, $a1);
+  const bindMap = (dict_0) => ({ bind: (m) => (f) => mapMaybeWithKey$u(dict_0, (k) => {
+    const go = (go$a0$copy) => {
+      let go$a0 = go$a0$copy;
+      while (true) {
+        const $case_arg_0 = go$a0;
+        if ($case_arg_0 === Leaf) {
+          return $m$Data_Maybe.Nothing;
+        }
+        const $0 = dict_0.compare(k)($case_arg_0._3);
+        if ($0 === 0 /* LT */) {
+          go$a0 = $case_arg_0._5;
+          continue;
+        }
+        if ($0 === 1 /* GT */) {
+          go$a0 = $case_arg_0._6;
+          continue;
+        }
+        if ($0 === 2 /* EQ */) {
+          return { _1: $case_arg_0._4 };
+        }
+        $runtime.fail();
+      }
+    };
+    return (x) => go(f(x));
+  })(m), Apply0: ($__unused) => ({ apply: intersectionWith(dict_0)((x) => x), Functor0: ($__unused$1) => functorMap }) });
+  const foldableMap = { foldr: (f) => (z) => {
+    const go = (m$p, z$p) => {
+      if (m$p === Leaf) {
+        return z$p;
+      }
+      return go(m$p._5, f(m$p._4)(go(m$p._6, z$p)));
+    };
+    return (m) => go(m, z);
+  }, foldl: (f) => (z) => {
+    const go = (z$p, m$p) => {
+      if (m$p === Leaf) {
+        return z$p;
+      }
+      return go(f(go(z$p, m$p._5))(m$p._4), m$p._6);
+    };
+    return (m) => go(z, m);
+  }, foldMap: (mdict_0) => {
+    const $cse_26 = mdict_0.mempty;
+    const $cse_27 = mdict_0.Semigroup0();
+    return (f) => {
+      const go = ($case_arg_0) => {
+        if ($case_arg_0 === Leaf) {
+          return $cse_26;
+        }
+        return $cse_27.append(go($case_arg_0._5))($cse_27.append(f($case_arg_0._4))(go($case_arg_0._6)));
+      };
+      return go;
+    };
+  } };
+  const foldableWithIndexMap = { foldrWithIndex: (f) => (z) => {
+    const go = (m$p, z$p) => {
+      if (m$p === Leaf) {
+        return z$p;
+      }
+      return go(m$p._5, f(m$p._3)(m$p._4)(go(m$p._6, z$p)));
+    };
+    return (m) => go(m, z);
+  }, foldlWithIndex: (f) => (z) => {
+    const go = (z$p, m$p) => {
+      if (m$p === Leaf) {
+        return z$p;
+      }
+      return go(f(m$p._3)(go(z$p, m$p._5))(m$p._4), m$p._6);
+    };
+    return (m) => go(z, m);
+  }, foldMapWithIndex: (mdict_0) => {
+    const $cse_28 = mdict_0.mempty;
+    const $cse_29 = mdict_0.Semigroup0();
+    return (f) => {
+      const go = ($case_arg_0) => {
+        if ($case_arg_0 === Leaf) {
+          return $cse_28;
+        }
+        return $cse_29.append(go($case_arg_0._5))($cse_29.append(f($case_arg_0._3)($case_arg_0._4))(go($case_arg_0._6)));
+      };
+      return go;
+    };
+  }, Foldable0: ($__unused) => foldableMap };
+  const traversableMap = { traverse: (mdict_0) => {
+    const $cse_30 = mdict_0.Apply0();
+    const $cse_31 = $cse_30.Functor0();
+    return (f) => {
+      const go = ($case_arg_0) => {
+        if ($case_arg_0 === Leaf) {
+          return mdict_0.pure(Leaf);
+        }
+        const $0 = $case_arg_0._1;
+        const $1 = $case_arg_0._3;
+        const $2 = $case_arg_0._2;
+        return $cse_30.apply($cse_30.apply($cse_31.map((l$p) => (v$p) => (r$p) => ({ _1: $0, _2: $2, _3: $1, _4: v$p, _5: l$p, _6: r$p }))(go($case_arg_0._5)))(f($case_arg_0._4)))(go($case_arg_0._6));
+      };
+      return go;
+    };
+  }, sequence: (mdict_0) => $m$Data_Traversable.traverse(traversableMap)(mdict_0)((x) => x), Functor0: ($__unused) => functorMap, Foldable1: ($__unused) => foldableMap };
+  const traversableWithIndexMap = { traverseWithIndex: (mdict_0) => {
+    const $cse_32 = mdict_0.Apply0();
+    const $cse_33 = $cse_32.Functor0();
+    return (f) => {
+      const go = ($case_arg_0) => {
+        if ($case_arg_0 === Leaf) {
+          return mdict_0.pure(Leaf);
+        }
+        const $0 = $case_arg_0._1;
+        const $1 = $case_arg_0._3;
+        const $2 = $case_arg_0._2;
+        return $cse_32.apply($cse_32.apply($cse_33.map((l$p) => (v$p) => (r$p) => ({ _1: $0, _2: $2, _3: $1, _4: v$p, _5: l$p, _6: r$p }))(go($case_arg_0._5)))(f($1)($case_arg_0._4)))(go($case_arg_0._6));
+      };
+      return go;
+    };
+  }, FunctorWithIndex0: ($__unused) => functorWithIndexMap, FoldableWithIndex1: ($__unused) => foldableWithIndexMap, Traversable2: ($__unused) => traversableMap };
+  const showTree$u = (dict_0, dict_1) => {
+    const go$u = (ind, $case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return ind + "Leaf";
+      }
+      return ind + "[" + ("" + $case_arg_0._1) + "] " + dict_0.show($case_arg_0._3) + " => " + dict_1.show($case_arg_0._4) + "\n" + go$u(ind + "    ", $case_arg_0._5) + "\n" + go$u(ind + "    ", $case_arg_0._6);
+    };
+    const $a0 = "";
+    return ($a1) => go$u($a0, $a1);
+  };
+  const showTree = ($a0) => ($a1) => showTree$u($a0, $a1);
+  const lookupGE$u = (dict_0, k) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return $m$Data_Maybe.Nothing;
+      }
+      const $0 = dict_0.compare(k)($case_arg_0._3);
+      if ($0 === 0 /* LT */) {
+        const $1 = go($case_arg_0._5);
+        if ($1 === $m$Data_Maybe.Nothing) {
+          return { _1: { key: $case_arg_0._3, value: $case_arg_0._4 } };
+        }
+        return $1;
+      }
+      if ($0 === 1 /* GT */) {
+        return go($case_arg_0._6);
+      }
+      if ($0 === 2 /* EQ */) {
+        return { _1: { key: $case_arg_0._3, value: $case_arg_0._4 } };
+      }
+      $runtime.fail();
+    };
+    return go;
+  };
+  const lookupGE = ($a0) => ($a1) => lookupGE$u($a0, $a1);
+  const insert$u = (dict_0, k, v) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return { _1: 1, _2: 1, _3: k, _4: v, _5: Leaf, _6: Leaf };
+      }
+      const $0 = dict_0.compare(k)($case_arg_0._3);
+      if ($0 === 0 /* LT */) {
+        return unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+      }
+      if ($0 === 1 /* GT */) {
+        return unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+      }
+      if ($0 === 2 /* EQ */) {
+        return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: k, _4: v, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+      }
+      $runtime.fail();
+    };
+    return go;
+  };
+  const insert = ($a0) => ($a1) => ($a2) => insert$u($a0, $a1, $a2);
+  const fromFoldableWithIndex$u = (dict_0, dict_1) => dict_1.foldlWithIndex((k) => (m) => (v) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return { _1: 1, _2: 1, _3: k, _4: v, _5: Leaf, _6: Leaf };
+      }
+      const $0 = dict_0.compare(k)($case_arg_0._3);
+      if ($0 === 0 /* LT */) {
+        return unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+      }
+      if ($0 === 1 /* GT */) {
+        return unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+      }
+      if ($0 === 2 /* EQ */) {
+        return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: k, _4: v, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+      }
+      $runtime.fail();
+    };
+    return go(m);
+  })(Leaf);
+  const fromFoldableWithIndex = ($a0) => ($a1) => fromFoldableWithIndex$u($a0, $a1);
+  const stepUnorderedCps$u = (next, done) => {
+    const go = (go$a0$copy) => {
+      let go$a0 = go$a0$copy;
+      while (true) {
+        const $case_arg_0 = go$a0;
+        if ($case_arg_0.tag === 0 /* IterLeaf */) {
+          return done();
+        }
+        if ($case_arg_0.tag === 1 /* IterEmit */) {
+          return next($case_arg_0._1, $case_arg_0._2, $case_arg_0._3);
+        }
+        if ($case_arg_0.tag === 2 /* IterNode */) {
+          if ($case_arg_0._1 === Leaf) {
+            go$a0 = $case_arg_0._2;
+          } else if ($case_arg_0._1._5 === Leaf) {
+            if ($case_arg_0._1._6 === Leaf) {
+              go$a0 = { tag: 1 /* IterEmit */, _1: $case_arg_0._1._3, _2: $case_arg_0._1._4, _3: $case_arg_0._2 };
+            } else {
+              go$a0 = { tag: 1 /* IterEmit */, _1: $case_arg_0._1._3, _2: $case_arg_0._1._4, _3: { tag: 2 /* IterNode */, _1: $case_arg_0._1._6, _2: $case_arg_0._2 } };
+            }
+          } else if ($case_arg_0._1._6 === Leaf) {
+            go$a0 = { tag: 1 /* IterEmit */, _1: $case_arg_0._1._3, _2: $case_arg_0._1._4, _3: { tag: 2 /* IterNode */, _1: $case_arg_0._1._5, _2: $case_arg_0._2 } };
+          } else {
+            go$a0 = { tag: 1 /* IterEmit */, _1: $case_arg_0._1._3, _2: $case_arg_0._1._4, _3: { tag: 2 /* IterNode */, _1: $case_arg_0._1._5, _2: { tag: 2 /* IterNode */, _1: $case_arg_0._1._6, _2: $case_arg_0._2 } } };
+          }
+          continue;
+        }
+        $runtime.fail();
+      }
+    };
+    return go;
+  };
+  const stepUnorderedCps = ($a0) => ($a1) => stepUnorderedCps$u($a0, $a1);
+  const stepUnordered = /*#__PURE__*/ stepUnorderedCps$u((k, v, next) => ({ _1: k, _2: v, _3: next }), (_unused0) => IterDone);
+  const findMin = (findMin$a0$copy) => {
+    let findMin$a0 = findMin$a0$copy;
+    while (true) {
+      const $case_arg_0 = findMin$a0;
+      if ($case_arg_0 === Leaf) {
+        return $m$Data_Maybe.Nothing;
+      }
+      if ($case_arg_0._5 === Leaf) {
+        return { _1: { key: $case_arg_0._3, value: $case_arg_0._4 } };
+      }
+      findMin$a0 = $case_arg_0._5;
+    }
+  };
+  const lookupGT$u = (dict_0, k) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return $m$Data_Maybe.Nothing;
+      }
+      const $0 = dict_0.compare(k)($case_arg_0._3);
+      if ($0 === 0 /* LT */) {
+        const $1 = go($case_arg_0._5);
+        if ($1 === $m$Data_Maybe.Nothing) {
+          return { _1: { key: $case_arg_0._3, value: $case_arg_0._4 } };
+        }
+        return $1;
+      }
+      if ($0 === 1 /* GT */) {
+        return go($case_arg_0._6);
+      }
+      if ($0 === 2 /* EQ */) {
+        return findMin($case_arg_0._6);
+      }
+      $runtime.fail();
+    };
+    return go;
+  };
+  const lookupGT = ($a0) => ($a1) => lookupGT$u($a0, $a1);
+  const insertWith$u = (dict_0, app, k, v) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return { _1: 1, _2: 1, _3: k, _4: v, _5: Leaf, _6: Leaf };
+      }
+      const $0 = dict_0.compare(k)($case_arg_0._3);
+      if ($0 === 0 /* LT */) {
+        return unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+      }
+      if ($0 === 1 /* GT */) {
+        return unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+      }
+      if ($0 === 2 /* EQ */) {
+        return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: k, _4: app($case_arg_0._4)(v), _5: $case_arg_0._5, _6: $case_arg_0._6 };
+      }
+      $runtime.fail();
+    };
+    return go;
+  };
+  const insertWith = ($a0) => ($a1) => ($a2) => ($a3) => insertWith$u($a0, $a1, $a2, $a3);
+  const intersection = (dict_0) => intersectionWith(dict_0)($m$Data_$$Function.$$const);
+  const mapMaybe$u = (dict_0, x) => mapMaybeWithKey$u(dict_0, (_unused0) => x);
+  const mapMaybe = ($a0) => ($a1) => mapMaybe$u($a0, $a1);
+  const isEmpty = ($clause0) => $clause0 === Leaf;
+  const findMax = (findMax$a0$copy) => {
+    let findMax$a0 = findMax$a0$copy;
+    while (true) {
+      const $case_arg_0 = findMax$a0;
+      if ($case_arg_0 === Leaf) {
+        return $m$Data_Maybe.Nothing;
+      }
+      if ($case_arg_0._6 === Leaf) {
+        return { _1: { key: $case_arg_0._3, value: $case_arg_0._4 } };
+      }
+      findMax$a0 = $case_arg_0._6;
+    }
+  };
+  const delete$u = (dict_0, k) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return Leaf;
+      }
+      const $0 = dict_0.compare(k)($case_arg_0._3);
+      if ($0 === 0 /* LT */) {
+        return unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+      }
+      if ($0 === 1 /* GT */) {
+        return unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+      }
+      if ($0 === 2 /* EQ */) {
+        return unsafeJoinNodes($case_arg_0._5, $case_arg_0._6);
+      }
+      $runtime.fail();
+    };
+    return go;
+  };
+  const $$delete = ($a0) => ($a1) => delete$u($a0, $a1);
+  const stepUnfoldrUnordered = /*#__PURE__*/ stepUnorderedCps$u((k, v, next) => ({ _1: { _1: { _1: k, _2: v }, _2: next } }), (_unused13) => $m$Data_Maybe.Nothing);
+  const toUnfoldableUnordered = (dict_0) => {
+    const $0 = dict_0.unfoldr(stepUnfoldrUnordered);
+    return (x) => $0({ tag: 2 /* IterNode */, _1: x, _2: IterLeaf });
+  };
+  const unsafeDifference = (comp, l, r) => {
+    if (l === Leaf) {
+      return Leaf;
+    }
+    if (r === Leaf) {
+      return l;
+    }
+    const $0 = unsafeSplit(comp, r._3, l);
+    return unsafeJoinNodes(unsafeDifference(comp, $0._2, r._5), unsafeDifference(comp, $0._3, r._6));
+  };
+  const difference$u = (dict_0, m1, m2) => unsafeDifference(dict_0.compare, m1, m2);
+  const difference = ($a0) => ($a1) => ($a2) => difference$u($a0, $a1, $a2);
+  const catMaybes = (dict_0) => mapMaybeWithKey$u(dict_0, (_unused0) => (x) => x);
+  const stepDescCps$u = (next, done) => {
+    const go = (go$a0$copy) => {
+      let go$a0 = go$a0$copy;
+      while (true) {
+        const $case_arg_0 = go$a0;
+        if ($case_arg_0.tag === 0 /* IterLeaf */) {
+          return done();
+        }
+        if ($case_arg_0.tag === 1 /* IterEmit */) {
+          return next($case_arg_0._1, $case_arg_0._2, $case_arg_0._3);
+        }
+        if ($case_arg_0.tag === 2 /* IterNode */) {
+          go$a0 = (() => {
+            const go$1$a0$copy = $case_arg_0._2;
+            const go$1$a1$copy = $case_arg_0._1;
+            let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+            while (true) {
+              const iter = go$1$a0, $case_arg_0$1 = go$1$a1;
+              if ($case_arg_0$1 === Leaf) {
+                return iter;
+              }
+              if ($case_arg_0$1._6 === Leaf) {
+                go$1$a0 = { tag: 1 /* IterEmit */, _1: $case_arg_0$1._3, _2: $case_arg_0$1._4, _3: iter };
+                go$1$a1 = $case_arg_0$1._5;
+                continue;
+              }
+              go$1$a0 = { tag: 1 /* IterEmit */, _1: $case_arg_0$1._3, _2: $case_arg_0$1._4, _3: { tag: 2 /* IterNode */, _1: $case_arg_0$1._5, _2: iter } };
+              go$1$a1 = $case_arg_0$1._6;
+            }
+          })();
+          continue;
+        }
+        $runtime.fail();
+      }
+    };
+    return go;
+  };
+  const stepDescCps = ($a0) => ($a1) => stepDescCps$u($a0, $a1);
+  const pop$u = (dict_0, k, m) => {
+    const $0 = unsafeSplit(dict_0.compare, k, m);
+    if ($0._1 !== $m$Data_Maybe.Nothing) {
+      return { _1: { _1: $0._1._1, _2: unsafeJoinNodes($0._2, $0._3) } };
+    }
+    return $m$Data_Maybe.Nothing;
+  };
+  const pop = ($a0) => ($a1) => ($a2) => pop$u($a0, $a1, $a2);
+  const keys = /*#__PURE__*/ (() => {
+    const go = (m$p, z$p) => {
+      if (m$p === Leaf) {
+        return z$p;
+      }
+      return go(m$p._5, { _1: m$p._3, _2: go(m$p._6, z$p) });
+    };
+    return (m) => go(m, $m$Data_List_Types.Nil);
+  })();
+  const isSubmap$u = (dict_0, dict_1) => {
+    const go$u = (m1, m2) => {
+      if (m1 === Leaf) {
+        return true;
+      }
+      const $0 = m1._3;
+      const go$1 = (go$1$a0$copy) => {
+        let go$1$a0 = go$1$a0$copy;
+        while (true) {
+          const $case_arg_0 = go$1$a0;
+          if ($case_arg_0 === Leaf) {
+            return $m$Data_Maybe.Nothing;
+          }
+          const $1 = dict_0.compare($0)($case_arg_0._3);
+          if ($1 === 0 /* LT */) {
+            go$1$a0 = $case_arg_0._5;
+            continue;
+          }
+          if ($1 === 1 /* GT */) {
+            go$1$a0 = $case_arg_0._6;
+            continue;
+          }
+          if ($1 === 2 /* EQ */) {
+            return { _1: $case_arg_0._4 };
+          }
+          $runtime.fail();
+        }
+      };
+      const $1 = go$1(m2);
+      if ($1 === $m$Data_Maybe.Nothing) {
+        return false;
+      }
+      if (dict_1.eq(m1._4)($1._1)) {
+        if (go$u(m1._5, m2)) {
+          return go$u(m1._6, m2);
+        }
+        return false;
+      }
+      return false;
+    };
+    const go = ($a0) => ($a1) => go$u($a0, $a1);
+    return go;
+  };
+  const isSubmap = ($a0) => ($a1) => isSubmap$u($a0, $a1);
+  const any = (predicate) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return false;
+      }
+      if (predicate($case_arg_0._4)) {
+        return true;
+      }
+      if (go($case_arg_0._5)) {
+        return true;
+      }
+      return go($case_arg_0._6);
+    };
+    return go;
+  };
+  const checkValid = (dict_0) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return true;
+      }
+      if ($case_arg_0._5 === Leaf) {
+        if ($case_arg_0._6 === Leaf) {
+          return true;
+        }
+        if ($case_arg_0._1 === 2) {
+          if ($case_arg_0._6._1 === 1) {
+            if ($case_arg_0._2 > $case_arg_0._6._2) {
+              if (dict_0.compare($case_arg_0._6._3)($case_arg_0._3) === 1 /* GT */) {
+                return go($case_arg_0._6);
+              }
+              return false;
+            }
+            return false;
+          }
+          return false;
+        }
+        return false;
+      }
+      if ($case_arg_0._6 === Leaf) {
+        if ($case_arg_0._1 === 2) {
+          if ($case_arg_0._5._1 === 1) {
+            if ($case_arg_0._2 > $case_arg_0._5._2) {
+              if (dict_0.compare($case_arg_0._5._3)($case_arg_0._3) === 0 /* LT */) {
+                return go($case_arg_0._5);
+              }
+              return false;
+            }
+            return false;
+          }
+          return false;
+        }
+        return false;
+      }
+      const $0 = $case_arg_0._6._1 - $case_arg_0._5._1 | 0;
+      if ($case_arg_0._1 > $case_arg_0._6._1) {
+        if (dict_0.compare($case_arg_0._6._3)($case_arg_0._3) === 1 /* GT */) {
+          if ($case_arg_0._1 > $case_arg_0._5._1) {
+            if (dict_0.compare($case_arg_0._5._3)($case_arg_0._3) === 0 /* LT */) {
+              if ($0 >= 0 ? $0 < 2 : (-$0 | 0) < 2) {
+                if ((($case_arg_0._6._2 + $case_arg_0._5._2 | 0) + 1 | 0) === $case_arg_0._2) {
+                  if (go($case_arg_0._5)) {
+                    return go($case_arg_0._6);
+                  }
+                  return false;
+                }
+                return false;
+              }
+              return false;
+            }
+            return false;
+          }
+          return false;
+        }
+        return false;
+      }
+      return false;
+    };
+    return go;
+  };
+  const foldSubmapBy$u = (dict_0, appendFn, memptyValue, kmin, kmax, f) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return memptyValue;
+      }
+      return appendFn(appendFn((() => {
+        const $0 = $case_arg_0._3;
+        if (kmin !== $m$Data_Maybe.Nothing) {
+          const $1 = kmin._1;
+          return dict_0.compare($0)($1) === 0 /* LT */;
+        }
+        return false;
+      })() ? memptyValue : go($case_arg_0._5))((() => {
+        const $0 = $case_arg_0._3;
+        if (kmin !== $m$Data_Maybe.Nothing) {
+          if (kmax !== $m$Data_Maybe.Nothing) {
+            const $1 = kmax._1;
+            const $2 = kmin._1;
+            return !(dict_0.compare($2)($0) === 1 /* GT */) && !(dict_0.compare($0)($1) === 1 /* GT */);
+          }
+          const $1 = kmin._1;
+          return !(dict_0.compare($1)($0) === 1 /* GT */);
+        }
+        if (kmax !== $m$Data_Maybe.Nothing) {
+          const $1 = kmax._1;
+          return !(dict_0.compare($0)($1) === 1 /* GT */);
+        }
+        return true;
+      })() ? f($case_arg_0._3)($case_arg_0._4) : memptyValue))((() => {
+        const $0 = $case_arg_0._3;
+        if (kmax !== $m$Data_Maybe.Nothing) {
+          const $1 = kmax._1;
+          return dict_0.compare($0)($1) === 1 /* GT */;
+        }
+        return false;
+      })() ? memptyValue : go($case_arg_0._6));
+    };
+    return go;
+  };
+  const foldSubmapBy = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => foldSubmapBy$u($a0, $a1, $a2, $a3, $a4, $a5);
+  const foldSubmap$u = (dict_0, dict_1) => foldSubmapBy(dict_0)(dict_1.Semigroup0().append)(dict_1.mempty);
+  const foldSubmap = ($a0) => ($a1) => foldSubmap$u($a0, $a1);
+  const alter$u = (dict_0, f, k, m) => {
+    const $0 = unsafeSplit(dict_0.compare, k, m);
+    const $1 = f($0._1);
+    if ($1 === $m$Data_Maybe.Nothing) {
+      return unsafeJoinNodes($0._2, $0._3);
+    }
+    return unsafeBalancedNode(k, $1._1, $0._2, $0._3);
+  };
+  const alter = ($a0) => ($a1) => ($a2) => ($a3) => alter$u($a0, $a1, $a2, $a3);
+  const values = /*#__PURE__*/ (() => {
+    const go = (m$p, z$p) => {
+      if (m$p === Leaf) {
+        return z$p;
+      }
+      return go(m$p._5, { _1: m$p._4, _2: go(m$p._6, z$p) });
+    };
+    return (m) => go(m, $m$Data_List_Types.Nil);
+  })();
+  const size = ($case_arg_0) => {
+    if ($case_arg_0 === Leaf) {
+      return 0;
+    }
+    return $case_arg_0._2;
+  };
+  const anyWithKey = (predicate) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return false;
+      }
+      if (predicate($case_arg_0._3)($case_arg_0._4)) {
+        return true;
+      }
+      if (go($case_arg_0._5)) {
+        return true;
+      }
+      return go($case_arg_0._6);
+    };
+    return go;
+  };
+  const update$u = (dict_0, f, k) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return Leaf;
+      }
+      const $0 = dict_0.compare(k)($case_arg_0._3);
+      if ($0 === 0 /* LT */) {
+        return unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+      }
+      if ($0 === 1 /* GT */) {
+        return unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+      }
+      if ($0 === 2 /* EQ */) {
+        const $1 = f($case_arg_0._4);
+        if ($1 === $m$Data_Maybe.Nothing) {
+          return unsafeJoinNodes($case_arg_0._5, $case_arg_0._6);
+        }
+        return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: $case_arg_0._3, _4: $1._1, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+      }
+      $runtime.fail();
+    };
+    return go;
+  };
+  const update = ($a0) => ($a1) => ($a2) => update$u($a0, $a1, $a2);
+  const filterWithKey$u = (dict_0, f) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return Leaf;
+      }
+      if (f($case_arg_0._3)($case_arg_0._4)) {
+        return unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), go($case_arg_0._6));
+      }
+      return unsafeJoinNodes(go($case_arg_0._5), go($case_arg_0._6));
+    };
+    return go;
+  };
+  const filterWithKey = ($a0) => ($a1) => filterWithKey$u($a0, $a1);
+  const lookupLE$u = (dict_0, k) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return $m$Data_Maybe.Nothing;
+      }
+      const $0 = dict_0.compare(k)($case_arg_0._3);
+      if ($0 === 0 /* LT */) {
+        return go($case_arg_0._5);
+      }
+      if ($0 === 1 /* GT */) {
+        const $1 = go($case_arg_0._6);
+        if ($1 === $m$Data_Maybe.Nothing) {
+          return { _1: { key: $case_arg_0._3, value: $case_arg_0._4 } };
+        }
+        return $1;
+      }
+      if ($0 === 2 /* EQ */) {
+        return { _1: { key: $case_arg_0._3, value: $case_arg_0._4 } };
+      }
+      $runtime.fail();
+    };
+    return go;
+  };
+  const lookupLE = ($a0) => ($a1) => lookupLE$u($a0, $a1);
+  const submap$u = (dict_0, kmin, kmax) => foldSubmapBy$u(dict_0, unionWith(dict_0)($m$Data_$$Function.$$const), Leaf, kmin, kmax, singleton);
+  const submap = ($a0) => ($a1) => ($a2) => submap$u($a0, $a1, $a2);
+  const fromFoldable$u = (dict_0, dict_1) => dict_1.foldl((m) => (_arg3) => {
+    const $0 = _arg3._1;
+    const $1 = _arg3._2;
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return { _1: 1, _2: 1, _3: $0, _4: $1, _5: Leaf, _6: Leaf };
+      }
+      const $2 = dict_0.compare($0)($case_arg_0._3);
+      if ($2 === 0 /* LT */) {
+        return unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+      }
+      if ($2 === 1 /* GT */) {
+        return unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+      }
+      if ($2 === 2 /* EQ */) {
+        return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: $0, _4: $1, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+      }
+      $runtime.fail();
+    };
+    return go(m);
+  })(Leaf);
+  const fromFoldable = ($a0) => ($a1) => fromFoldable$u($a0, $a1);
+  const filterKeys$u = (dict_0, f) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return Leaf;
+      }
+      if (f($case_arg_0._3)) {
+        return unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), go($case_arg_0._6));
+      }
+      return unsafeJoinNodes(go($case_arg_0._5), go($case_arg_0._6));
+    };
+    return go;
+  };
+  const filterKeys = ($a0) => ($a1) => filterKeys$u($a0, $a1);
+  const lookupLT$u = (dict_0, k) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return $m$Data_Maybe.Nothing;
+      }
+      const $0 = dict_0.compare(k)($case_arg_0._3);
+      if ($0 === 0 /* LT */) {
+        return go($case_arg_0._5);
+      }
+      if ($0 === 1 /* GT */) {
+        const $1 = go($case_arg_0._6);
+        if ($1 === $m$Data_Maybe.Nothing) {
+          return { _1: { key: $case_arg_0._3, value: $case_arg_0._4 } };
+        }
+        return $1;
+      }
+      if ($0 === 2 /* EQ */) {
+        return findMax($case_arg_0._5);
+      }
+      $runtime.fail();
+    };
+    return go;
+  };
+  const lookupLT = ($a0) => ($a1) => lookupLT$u($a0, $a1);
+  const member$u = (dict_0, k) => {
+    const go = (go$a0$copy) => {
+      let go$a0 = go$a0$copy;
+      while (true) {
+        const $case_arg_0 = go$a0;
+        if ($case_arg_0 === Leaf) {
+          return false;
+        }
+        const $0 = dict_0.compare(k)($case_arg_0._3);
+        if ($0 === 0 /* LT */) {
+          go$a0 = $case_arg_0._5;
+          continue;
+        }
+        if ($0 === 1 /* GT */) {
+          go$a0 = $case_arg_0._6;
+          continue;
+        }
+        if ($0 === 2 /* EQ */) {
+          return true;
+        }
+        $runtime.fail();
+      }
+    };
+    return go;
+  };
+  const member = ($a0) => ($a1) => member$u($a0, $a1);
+  const fromFoldableWith$u = (dict_0, dict_1, f) => dict_1.foldl((m) => (_arg9) => {
+    const $0 = _arg9._1;
+    const $1 = _arg9._2;
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === Leaf) {
+        return { _1: 1, _2: 1, _3: $0, _4: $1, _5: Leaf, _6: Leaf };
+      }
+      const $2 = dict_0.compare($0)($case_arg_0._3);
+      if ($2 === 0 /* LT */) {
+        return unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+      }
+      if ($2 === 1 /* GT */) {
+        return unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+      }
+      if ($2 === 2 /* EQ */) {
+        return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: $0, _4: f($1)($case_arg_0._4), _5: $case_arg_0._5, _6: $case_arg_0._6 };
+      }
+      $runtime.fail();
+    };
+    return go(m);
+  })(Leaf);
+  const fromFoldableWith = ($a0) => ($a1) => ($a2) => fromFoldableWith$u($a0, $a1, $a2);
+  const unions$u = (dict_0, dict_1) => dict_1.foldl(unionWith(dict_0)($m$Data_$$Function.$$const))(Leaf);
+  const unions = ($a0) => ($a1) => unions$u($a0, $a1);
+  const filter$u = (dict_0, x) => filterWithKey$u(dict_0, (_unused0) => x);
+  const filter = ($a0) => ($a1) => filter$u($a0, $a1);
+  const stepDesc = /*#__PURE__*/ stepDescCps$u((k, v, next) => ({ _1: k, _2: v, _3: next }), (_unused0) => IterDone);
+  return { Leaf: Leaf, Node: Node, SplitLast: SplitLast, Split: Split, IterDone: IterDone, IterNext: IterNext, IterLeaf: IterLeaf, IterEmit: IterEmit, IterNode: IterNode, stepAscCps: stepAscCps, stepAsc: stepAsc, inst_Eq_856: inst_Eq_856, toMapIter: toMapIter, eqMap: eqMap, eq1Map: eq1Map, inst_Ord_870: inst_Ord_870, ordMap: ordMap, ord1Map: ord1Map, stepUnfoldr: stepUnfoldr, toUnfoldable: toUnfoldable, showMap: showMap, singleton: singleton, unsafeNode: unsafeNode, unsafeBalancedNode: unsafeBalancedNode, unsafeSplit: unsafeSplit, unsafeUnionWith: unsafeUnionWith, unionWith: unionWith, semigroupMap: semigroupMap, empty: empty, monoidSemigroupMap: monoidSemigroupMap, functorMap: functorMap, union: union, altMap: altMap, plusMap: plusMap, functorWithIndexMap: functorWithIndexMap, unsafeSplitLast: unsafeSplitLast, unsafeJoinNodes: unsafeJoinNodes, unsafeIntersectionWith: unsafeIntersectionWith, intersectionWith: intersectionWith, applyMap: applyMap, lookup: lookup, mapMaybeWithKey: mapMaybeWithKey, bindMap: bindMap, foldableMap: foldableMap, foldableWithIndexMap: foldableWithIndexMap, traversableMap: traversableMap, traversableWithIndexMap: traversableWithIndexMap, showTree: showTree, lookupGE: lookupGE, insert: insert, fromFoldableWithIndex: fromFoldableWithIndex, stepUnorderedCps: stepUnorderedCps, stepUnordered: stepUnordered, findMin: findMin, lookupGT: lookupGT, insertWith: insertWith, intersection: intersection, mapMaybe: mapMaybe, isEmpty: isEmpty, findMax: findMax, $$delete: $$delete, stepUnfoldrUnordered: stepUnfoldrUnordered, toUnfoldableUnordered: toUnfoldableUnordered, unsafeDifference: unsafeDifference, difference: difference, catMaybes: catMaybes, stepDescCps: stepDescCps, pop: pop, keys: keys, isSubmap: isSubmap, any: any, checkValid: checkValid, foldSubmapBy: foldSubmapBy, foldSubmap: foldSubmap, alter: alter, values: values, size: size, anyWithKey: anyWithKey, update: update, filterWithKey: filterWithKey, lookupLE: lookupLE, submap: submap, fromFoldable: fromFoldable, filterKeys: filterKeys, lookupLT: lookupLT, member: member, fromFoldableWith: fromFoldableWith, unions: unions, filter: filter, stepDesc: stepDesc, stepAscCps$u: stepAscCps$u, inst_Eq_856$u: inst_Eq_856$u, eqMap$u: eqMap$u, showMap$u: showMap$u, singleton$u: singleton$u, unionWith$u: unionWith$u, semigroupMap$u: semigroupMap$u, monoidSemigroupMap$u: monoidSemigroupMap$u, intersectionWith$u: intersectionWith$u, lookup$u: lookup$u, mapMaybeWithKey$u: mapMaybeWithKey$u, showTree$u: showTree$u, lookupGE$u: lookupGE$u, insert$u: insert$u, fromFoldableWithIndex$u: fromFoldableWithIndex$u, stepUnorderedCps$u: stepUnorderedCps$u, lookupGT$u: lookupGT$u, insertWith$u: insertWith$u, mapMaybe$u: mapMaybe$u, delete$u: delete$u, difference$u: difference$u, stepDescCps$u: stepDescCps$u, pop$u: pop$u, isSubmap$u: isSubmap$u, foldSubmapBy$u: foldSubmapBy$u, foldSubmap$u: foldSubmap$u, alter$u: alter$u, update$u: update$u, filterWithKey$u: filterWithKey$u, lookupLE$u: lookupLE$u, submap$u: submap$u, fromFoldable$u: fromFoldable$u, filterKeys$u: filterKeys$u, lookupLT$u: lookupLT$u, member$u: member$u, fromFoldableWith$u: fromFoldableWith$u, unions$u: unions$u, filter$u: filter$u };
+})();
+
+const $m$Data_$$Set = (() => {
+  const eqSet = (dict_0) => ({ eq: (_arg0) => (_arg2) => {
+    if (_arg0 === $m$Data_$$Map_Internal.Leaf) {
+      return _arg2 === $m$Data_$$Map_Internal.Leaf;
+    }
+    return _arg2 !== $m$Data_$$Map_Internal.Leaf && (_arg0._2 === _arg2._2 && (() => {
+      const go$a0$copy = { tag: 2 /* IterNode */, _1: _arg0, _2: $m$Data_$$Map_Internal.IterLeaf };
+      const go$a1$copy = { tag: 2 /* IterNode */, _1: _arg2, _2: $m$Data_$$Map_Internal.IterLeaf };
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const a = go$a0, b = go$a1;
+        const $0 = $m$Data_$$Map_Internal.stepAsc(a);
+        if ($0 !== $m$Data_$$Map_Internal.IterDone) {
+          const $1 = $m$Data_$$Map_Internal.stepAsc(b);
+          if ($1 !== $m$Data_$$Map_Internal.IterDone) {
+            if (dict_0.eq($0._1)($1._1)) {
+              go$a0 = $0._3;
+              go$a1 = $1._3;
+              continue;
+            }
+            return false;
+          }
+          return false;
+        }
+        return true;
+      }
+    })());
+  } });
+  const eq1Set = { eq1: (mdict_0) => (_arg0) => (_arg2) => {
+    if (_arg0 === $m$Data_$$Map_Internal.Leaf) {
+      return _arg2 === $m$Data_$$Map_Internal.Leaf;
+    }
+    return _arg2 !== $m$Data_$$Map_Internal.Leaf && (_arg0._2 === _arg2._2 && (() => {
+      const go$a0$copy = { tag: 2 /* IterNode */, _1: _arg0, _2: $m$Data_$$Map_Internal.IterLeaf };
+      const go$a1$copy = { tag: 2 /* IterNode */, _1: _arg2, _2: $m$Data_$$Map_Internal.IterLeaf };
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const a = go$a0, b = go$a1;
+        const $0 = $m$Data_$$Map_Internal.stepAsc(a);
+        if ($0 !== $m$Data_$$Map_Internal.IterDone) {
+          const $1 = $m$Data_$$Map_Internal.stepAsc(b);
+          if ($1 !== $m$Data_$$Map_Internal.IterDone) {
+            if (mdict_0.eq($0._1)($1._1)) {
+              go$a0 = $0._3;
+              go$a1 = $1._3;
+              continue;
+            }
+            return false;
+          }
+          return false;
+        }
+        return true;
+      }
+    })());
+  } };
+  const toUnfoldable = (dict_0) => {
+    const $0 = dict_0.unfoldr((xs) => {
+      if (xs === $m$Data_List_Types.Nil) {
+        return $m$Data_Maybe.Nothing;
+      }
+      return { _1: { _1: xs._1, _2: xs._2 } };
+    });
+    return (x) => $0((() => {
+      const go = (m$p, z$p) => {
+        if (m$p === $m$Data_$$Map_Internal.Leaf) {
+          return z$p;
+        }
+        return go(m$p._5, { _1: m$p._3, _2: go(m$p._6, z$p) });
+      };
+      return go(x, $m$Data_List_Types.Nil);
+    })());
+  };
+  const showSet = (dict_0) => ({ show: (s) => "(fromFoldable " + $m$Data_Show.showArrayImpl(dict_0.show)($m$Data_Unfoldable.unfoldrArrayImpl($m$Data_Maybe.isNothing)((_arg0) => {
+    if (_arg0 !== $m$Data_Maybe.Nothing) {
+      return _arg0._1;
+    }
+    $runtime.fail();
+  })($m$Data_Tuple.fst)($m$Data_Tuple.snd)((xs) => {
+    if (xs === $m$Data_List_Types.Nil) {
+      return $m$Data_Maybe.Nothing;
+    }
+    return { _1: { _1: xs._1, _2: xs._2 } };
+  })((() => {
+    const go = (m$p, z$p) => {
+      if (m$p === $m$Data_$$Map_Internal.Leaf) {
+        return z$p;
+      }
+      return go(m$p._5, { _1: m$p._3, _2: go(m$p._6, z$p) });
+    };
+    return go(s, $m$Data_List_Types.Nil);
+  })())) + ")" });
+  const ordSet = (dict_0) => {
+    const $cse_6 = eqSet(dict_0.Eq0());
+    return { compare: (s1) => (s2) => {
+      const go = (m$p, z$p) => {
+        if (m$p === $m$Data_$$Map_Internal.Leaf) {
+          return z$p;
+        }
+        return go(m$p._5, { _1: m$p._3, _2: go(m$p._6, z$p) });
+      };
+      const go$1 = (m$p, z$p) => {
+        if (m$p === $m$Data_$$Map_Internal.Leaf) {
+          return z$p;
+        }
+        return go$1(m$p._5, { _1: m$p._3, _2: go$1(m$p._6, z$p) });
+      };
+      const go$2$a0$copy = go(s1, $m$Data_List_Types.Nil);
+      const go$2$a1$copy = go$1(s2, $m$Data_List_Types.Nil);
+      let go$2$a0 = go$2$a0$copy, go$2$a1 = go$2$a1$copy;
+      while (true) {
+        const $clause0 = go$2$a0, $clause1 = go$2$a1;
+        if ($clause0 === $m$Data_List_Types.Nil) {
+          if ($clause1 === $m$Data_List_Types.Nil) {
+            return $m$Data_Ordering.EQ;
+          }
+          return $m$Data_Ordering.LT;
+        }
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          return $m$Data_Ordering.GT;
+        }
+        if ($clause0 !== $m$Data_List_Types.Nil && $clause1 !== $m$Data_List_Types.Nil) {
+          const $0 = dict_0.compare($clause0._1)($clause1._1);
+          if ($0 === 2 /* EQ */) {
+            go$2$a0 = $clause0._2;
+            go$2$a1 = $clause1._2;
+            continue;
+          }
+          return $0;
+        }
+        $runtime.fail();
+      }
+    }, Eq0: ($__unused) => $cse_6 };
+  };
+  const ord1Set = { compare1: (mdict_0) => (s1) => (s2) => {
+    const go = (m$p, z$p) => {
+      if (m$p === $m$Data_$$Map_Internal.Leaf) {
+        return z$p;
+      }
+      return go(m$p._5, { _1: m$p._3, _2: go(m$p._6, z$p) });
+    };
+    const go$1 = (m$p, z$p) => {
+      if (m$p === $m$Data_$$Map_Internal.Leaf) {
+        return z$p;
+      }
+      return go$1(m$p._5, { _1: m$p._3, _2: go$1(m$p._6, z$p) });
+    };
+    const go$2$a0$copy = go(s1, $m$Data_List_Types.Nil);
+    const go$2$a1$copy = go$1(s2, $m$Data_List_Types.Nil);
+    let go$2$a0 = go$2$a0$copy, go$2$a1 = go$2$a1$copy;
+    while (true) {
+      const $clause0 = go$2$a0, $clause1 = go$2$a1;
+      if ($clause0 === $m$Data_List_Types.Nil) {
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          return $m$Data_Ordering.EQ;
+        }
+        return $m$Data_Ordering.LT;
+      }
+      if ($clause1 === $m$Data_List_Types.Nil) {
+        return $m$Data_Ordering.GT;
+      }
+      if ($clause0 !== $m$Data_List_Types.Nil && $clause1 !== $m$Data_List_Types.Nil) {
+        const $0 = mdict_0.compare($clause0._1)($clause1._1);
+        if ($0 === 2 /* EQ */) {
+          go$2$a0 = $clause0._2;
+          go$2$a1 = $clause1._2;
+          continue;
+        }
+        return $0;
+      }
+      $runtime.fail();
+    }
+  }, Eq10: ($__unused) => eq1Set };
+  const empty = $m$Data_$$Map_Internal.Leaf;
+  const union = (dict_0) => $m$Data_$$Map_Internal.union(dict_0);
+  const semigroupSet = (dict_0) => ({ append: $m$Data_$$Map_Internal.union(dict_0) });
+  const monoidSet = (dict_0) => ({ mempty: empty, Semigroup0: ($__unused) => ({ append: $m$Data_$$Map_Internal.union(dict_0) }) });
+  const foldableSet = { foldr: (f) => (x) => {
+    const go$u = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === $m$Data_List_Types.Nil) {
+          return b;
+        }
+        go$a0 = f($case_arg_0._1)(b);
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go = ($a0) => ($a1) => go$u($a0, $a1);
+    const $0 = go(x);
+    const go$1$u = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    };
+    const go$1 = ($a0) => ($a1) => go$1$u($a0, $a1);
+    const $1 = go$1($m$Data_List_Types.Nil);
+    return (x$1) => {
+      const go$2 = (m$p, z$p) => {
+        if (m$p === $m$Data_$$Map_Internal.Leaf) {
+          return z$p;
+        }
+        return go$2(m$p._5, { _1: m$p._3, _2: go$2(m$p._6, z$p) });
+      };
+      return $0($1(go$2(x$1, $m$Data_List_Types.Nil)));
+    };
+  }, foldl: (f) => (x) => {
+    const go$u = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === $m$Data_List_Types.Nil) {
+          return b;
+        }
+        go$a0 = f(b)($case_arg_0._1);
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go = ($a0) => ($a1) => go$u($a0, $a1);
+    const $0 = go(x);
+    return (x$1) => $0((() => {
+      const go$1 = (m$p, z$p) => {
+        if (m$p === $m$Data_$$Map_Internal.Leaf) {
+          return z$p;
+        }
+        return go$1(m$p._5, { _1: m$p._3, _2: go$1(m$p._6, z$p) });
+      };
+      return go$1(x$1, $m$Data_List_Types.Nil);
+    })());
+  }, foldMap: (mdict_0) => (f) => {
+    const $cse_0 = mdict_0.Semigroup0();
+    const go$u = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === $m$Data_List_Types.Nil) {
+          return b;
+        }
+        go$a0 = $cse_0.append(b)(f($case_arg_0._1));
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go = ($a0) => ($a1) => go$u($a0, $a1);
+    const $0 = go(mdict_0.mempty);
+    return (x) => $0((() => {
+      const go$1 = (m$p, z$p) => {
+        if (m$p === $m$Data_$$Map_Internal.Leaf) {
+          return z$p;
+        }
+        return go$1(m$p._5, { _1: m$p._3, _2: go$1(m$p._6, z$p) });
+      };
+      return go$1(x, $m$Data_List_Types.Nil);
+    })());
+  } };
+  const insert$u = (dict_0, a, _arg0) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+        return { _1: 1, _2: 1, _3: a, _4: undefined, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+      }
+      const $0 = dict_0.compare(a)($case_arg_0._3);
+      if ($0 === 0 /* LT */) {
+        return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+      }
+      if ($0 === 1 /* GT */) {
+        return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+      }
+      if ($0 === 2 /* EQ */) {
+        return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: a, _4: undefined, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+      }
+      $runtime.fail();
+    };
+    return go(_arg0);
+  };
+  const insert = ($a0) => ($a1) => ($a2) => insert$u($a0, $a1, $a2);
+  const fromFoldable$u = (dict_0, dict_1) => dict_0.foldl((m) => (a) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+        return { _1: 1, _2: 1, _3: a, _4: undefined, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+      }
+      const $0 = dict_1.compare(a)($case_arg_0._3);
+      if ($0 === 0 /* LT */) {
+        return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+      }
+      if ($0 === 1 /* GT */) {
+        return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+      }
+      if ($0 === 2 /* EQ */) {
+        return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: a, _4: undefined, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+      }
+      $runtime.fail();
+    };
+    return go(m);
+  })($m$Data_$$Map_Internal.Leaf);
+  const fromFoldable = ($a0) => ($a1) => fromFoldable$u($a0, $a1);
+  const isEmpty = $m$Data_$$Map_Internal.isEmpty;
+  const singleton = (a) => ({ _1: 1, _2: 1, _3: a, _4: undefined, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf });
+  const map$u = (dict_0, f) => {
+    const go$u = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === $m$Data_List_Types.Nil) {
+          return b;
+        }
+        const $0 = f($case_arg_0._1);
+        const go$1 = ($case_arg_0$1) => {
+          if ($case_arg_0$1 === $m$Data_$$Map_Internal.Leaf) {
+            return { _1: 1, _2: 1, _3: $0, _4: undefined, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+          }
+          const $1 = dict_0.compare($0)($case_arg_0$1._3);
+          if ($1 === 0 /* LT */) {
+            return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0$1._3, $case_arg_0$1._4, go$1($case_arg_0$1._5), $case_arg_0$1._6);
+          }
+          if ($1 === 1 /* GT */) {
+            return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0$1._3, $case_arg_0$1._4, $case_arg_0$1._5, go$1($case_arg_0$1._6));
+          }
+          if ($1 === 2 /* EQ */) {
+            return { _1: $case_arg_0$1._1, _2: $case_arg_0$1._2, _3: $0, _4: undefined, _5: $case_arg_0$1._5, _6: $case_arg_0$1._6 };
+          }
+          $runtime.fail();
+        };
+        go$a0 = go$1(b);
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go = ($a0) => ($a1) => go$u($a0, $a1);
+    const $0 = go($m$Data_$$Map_Internal.Leaf);
+    return (x) => $0((() => {
+      const go$1 = (m$p, z$p) => {
+        if (m$p === $m$Data_$$Map_Internal.Leaf) {
+          return z$p;
+        }
+        return go$1(m$p._5, { _1: m$p._3, _2: go$1(m$p._6, z$p) });
+      };
+      return go$1(x, $m$Data_List_Types.Nil);
+    })());
+  };
+  const map = ($a0) => ($a1) => map$u($a0, $a1);
+  const checkValid = (dict_0) => $m$Data_$$Map_Internal.checkValid(dict_0);
+  const member$u = (dict_0, k) => {
+    const go = (go$a0$copy) => {
+      let go$a0 = go$a0$copy;
+      while (true) {
+        const $case_arg_0 = go$a0;
+        if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+          return false;
+        }
+        const $0 = dict_0.compare(k)($case_arg_0._3);
+        if ($0 === 0 /* LT */) {
+          go$a0 = $case_arg_0._5;
+          continue;
+        }
+        if ($0 === 1 /* GT */) {
+          go$a0 = $case_arg_0._6;
+          continue;
+        }
+        if ($0 === 2 /* EQ */) {
+          return true;
+        }
+        $runtime.fail();
+      }
+    };
+    return go;
+  };
+  const member = ($a0) => ($a1) => member$u($a0, $a1);
+  const delete$u = (dict_0, k) => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+        return $m$Data_$$Map_Internal.Leaf;
+      }
+      const $0 = dict_0.compare(k)($case_arg_0._3);
+      if ($0 === 0 /* LT */) {
+        return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+      }
+      if ($0 === 1 /* GT */) {
+        return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+      }
+      if ($0 === 2 /* EQ */) {
+        return $m$Data_$$Map_Internal.unsafeJoinNodes($case_arg_0._5, $case_arg_0._6);
+      }
+      $runtime.fail();
+    };
+    return go;
+  };
+  const $$delete = ($a0) => ($a1) => delete$u($a0, $a1);
+  const toggle$u = (dict_0, a, _arg0) => {
+    const $0 = $m$Data_$$Map_Internal.unsafeSplit(dict_0.compare, a, _arg0);
+    if ($0._1 === $m$Data_Maybe.Nothing) {
+      return $m$Data_$$Map_Internal.unsafeBalancedNode(a, undefined, $0._2, $0._3);
+    }
+    return $m$Data_$$Map_Internal.unsafeJoinNodes($0._2, $0._3);
+  };
+  const toggle = ($a0) => ($a1) => ($a2) => toggle$u($a0, $a1, $a2);
+  const size = $m$Data_$$Map_Internal.size;
+  const findMin = (_arg0) => {
+    const $0 = $m$Data_$$Map_Internal.findMin(_arg0);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      return { _1: $0._1.key };
+    }
+    return $m$Data_Maybe.Nothing;
+  };
+  const findMax = (_arg0) => {
+    const $0 = $m$Data_$$Map_Internal.findMax(_arg0);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      return { _1: $0._1.key };
+    }
+    return $m$Data_Maybe.Nothing;
+  };
+  const unions$u = (dict_0, dict_1) => dict_0.foldl($m$Data_$$Map_Internal.union(dict_1))($m$Data_$$Map_Internal.Leaf);
+  const unions = ($a0) => ($a1) => unions$u($a0, $a1);
+  const difference = (dict_0) => $m$Data_$$Map_Internal.difference(dict_0);
+  const subset$u = (dict_0, s1, s2) => $m$Data_$$Map_Internal.unsafeDifference(dict_0.compare, s1, s2) === $m$Data_$$Map_Internal.Leaf;
+  const subset = ($a0) => ($a1) => ($a2) => subset$u($a0, $a1, $a2);
+  const properSubset$u = (dict_0, s1, s2) => !((s1 === $m$Data_$$Map_Internal.Leaf ? 0 : s1._2) === (s2 === $m$Data_$$Map_Internal.Leaf ? 0 : s2._2)) && $m$Data_$$Map_Internal.unsafeDifference(dict_0.compare, s1, s2) === $m$Data_$$Map_Internal.Leaf;
+  const properSubset = ($a0) => ($a1) => ($a2) => properSubset$u($a0, $a1, $a2);
+  const intersection = (dict_0) => $m$Data_$$Map_Internal.intersection(dict_0);
+  const filter = (dict_0) => $m$Data_$$Map_Internal.filterKeys(dict_0);
+  const mapMaybe$u = (dict_0, f) => {
+    const go$u = (go$a0$copy, go$a1$copy) => {
+      let go$a0 = go$a0$copy, go$a1 = go$a1$copy;
+      while (true) {
+        const b = go$a0, $case_arg_0 = go$a1;
+        if ($case_arg_0 === $m$Data_List_Types.Nil) {
+          return b;
+        }
+        const $0 = f($case_arg_0._1);
+        if ($0 === $m$Data_Maybe.Nothing) {
+          go$a0 = b;
+        } else {
+          const $1 = $0._1;
+          const go$1 = ($case_arg_0$1) => {
+            if ($case_arg_0$1 === $m$Data_$$Map_Internal.Leaf) {
+              return { _1: 1, _2: 1, _3: $1, _4: undefined, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+            }
+            const $2 = dict_0.compare($1)($case_arg_0$1._3);
+            if ($2 === 0 /* LT */) {
+              return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0$1._3, $case_arg_0$1._4, go$1($case_arg_0$1._5), $case_arg_0$1._6);
+            }
+            if ($2 === 1 /* GT */) {
+              return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0$1._3, $case_arg_0$1._4, $case_arg_0$1._5, go$1($case_arg_0$1._6));
+            }
+            if ($2 === 2 /* EQ */) {
+              return { _1: $case_arg_0$1._1, _2: $case_arg_0$1._2, _3: $1, _4: undefined, _5: $case_arg_0$1._5, _6: $case_arg_0$1._6 };
+            }
+            $runtime.fail();
+          };
+          go$a0 = go$1(b);
+        }
+        go$a1 = $case_arg_0._2;
+      }
+    };
+    const go = ($a0) => ($a1) => go$u($a0, $a1);
+    const $0 = go($m$Data_$$Map_Internal.Leaf);
+    const go$1$u = (go$1$a0$copy, go$1$a1$copy) => {
+      let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+      while (true) {
+        const $clause0 = go$1$a0, $clause1 = go$1$a1;
+        if ($clause1 === $m$Data_List_Types.Nil) {
+          return $clause0;
+        }
+        go$1$a0 = { _1: $clause1._1, _2: $clause0 };
+        go$1$a1 = $clause1._2;
+      }
+    };
+    const go$1 = ($a0) => ($a1) => go$1$u($a0, $a1);
+    const $1 = go$1($m$Data_List_Types.Nil);
+    return (x) => {
+      const go$2 = (m$p, z$p) => {
+        if (m$p === $m$Data_$$Map_Internal.Leaf) {
+          return z$p;
+        }
+        return go$2(m$p._5, { _1: m$p._3, _2: go$2(m$p._6, z$p) });
+      };
+      return $0($1(go$2(x, $m$Data_List_Types.Nil)));
+    };
+  };
+  const mapMaybe = ($a0) => ($a1) => mapMaybe$u($a0, $a1);
+  const catMaybes = (dict_0) => mapMaybe$u(dict_0, (x) => x);
+  const toMap = (_arg0) => _arg0;
+  const fromMap = (x) => x;
+  return { eqSet: eqSet, eq1Set: eq1Set, toUnfoldable: toUnfoldable, showSet: showSet, ordSet: ordSet, ord1Set: ord1Set, empty: empty, union: union, semigroupSet: semigroupSet, monoidSet: monoidSet, foldableSet: foldableSet, insert: insert, fromFoldable: fromFoldable, isEmpty: isEmpty, singleton: singleton, map: map, checkValid: checkValid, member: member, $$delete: $$delete, toggle: toggle, size: size, findMin: findMin, findMax: findMax, unions: unions, difference: difference, subset: subset, properSubset: properSubset, intersection: intersection, filter: filter, mapMaybe: mapMaybe, catMaybes: catMaybes, toMap: toMap, fromMap: fromMap, insert$u: insert$u, fromFoldable$u: fromFoldable$u, map$u: map$u, member$u: member$u, delete$u: delete$u, toggle$u: toggle$u, unions$u: unions$u, subset$u: subset$u, properSubset$u: properSubset$u, mapMaybe$u: mapMaybe$u };
+})();
+
+const $m$Data_$$Map = (() => {
+  const SemigroupMap = (x) => x;
+  const semigroupSemigroupMap$u = (dict_0, dict_1) => ({ append: (_arg0) => (_arg3) => $m$Data_$$Map_Internal.unsafeUnionWith(dict_0.compare, dict_1.append, _arg0, _arg3) });
+  const semigroupSemigroupMap = ($a0) => ($a1) => semigroupSemigroupMap$u($a0, $a1);
+  const monoidSemigroupMap$u = (dict_0, dict_1) => {
+    const $cse_1 = { append: (_arg0) => (_arg3) => $m$Data_$$Map_Internal.unsafeUnionWith(dict_0.compare, dict_1.append, _arg0, _arg3) };
+    return { mempty: $m$Data_$$Map_Internal.Leaf, Semigroup0: ($__unused) => $cse_1 };
+  };
+  const monoidSemigroupMap = ($a0) => ($a1) => monoidSemigroupMap$u($a0, $a1);
+  const eq1SemigroupMap = (dict_0) => $m$Data_$$Map_Internal.eq1Map(dict_0);
+  const eqSemigroupMap$u = (dict_0, dict_1) => $m$Data_$$Map_Internal.eqMap$u(dict_0, dict_1);
+  const eqSemigroupMap = ($a0) => ($a1) => eqSemigroupMap$u($a0, $a1);
+  const ord1SemigroupMap = (dict_0) => $m$Data_$$Map_Internal.ord1Map(dict_0);
+  const ordSemigroupMap = (dict_0) => $m$Data_$$Map_Internal.ordMap(dict_0);
+  const newtypeSemigroupMap = { Coercible0: ($__unused) => undefined };
+  const showSemigroupMap$u = (dict_0, dict_1) => ({ show: (as) => "(fromFoldable " + $m$Data_Show.showArrayImpl((_arg0) => "(Tuple " + dict_0.show(_arg0._1) + " " + dict_1.show(_arg0._2) + ")")($m$Data_Unfoldable.unfoldrArrayImpl($m$Data_Maybe.isNothing)((_arg0) => {
+    if (_arg0 !== $m$Data_Maybe.Nothing) {
+      return _arg0._1;
+    }
+    $runtime.fail();
+  })($m$Data_Tuple.fst)($m$Data_Tuple.snd)($m$Data_$$Map_Internal.stepUnfoldr)({ tag: 2 /* IterNode */, _1: as, _2: $m$Data_$$Map_Internal.IterLeaf })) + ")" });
+  const showSemigroupMap = ($a0) => ($a1) => showSemigroupMap$u($a0, $a1);
+  const altSemigroupMap = (dict_0) => ({ alt: $m$Data_$$Map_Internal.union(dict_0), Functor0: ($__unused) => $m$Data_$$Map_Internal.functorMap });
+  const plusSemigroupMap = (dict_0) => ({ empty: $m$Data_$$Map_Internal.empty, Alt0: ($__unused) => ({ alt: $m$Data_$$Map_Internal.union(dict_0), Functor0: ($__unused$1) => $m$Data_$$Map_Internal.functorMap }) });
+  const functorSemigroupMap = $m$Data_$$Map_Internal.functorMap;
+  const functorWithIndexSemigroupMap = $m$Data_$$Map_Internal.functorWithIndexMap;
+  const applySemigroupMap = (dict_0) => ({ apply: $m$Data_$$Map_Internal.intersectionWith(dict_0)((x) => x), Functor0: ($__unused) => $m$Data_$$Map_Internal.functorMap });
+  const bindSemigroupMap = (dict_0) => $m$Data_$$Map_Internal.bindMap(dict_0);
+  const foldableSemigroupMap = $m$Data_$$Map_Internal.foldableMap;
+  const foldableWithIndexSemigroupMap = $m$Data_$$Map_Internal.foldableWithIndexMap;
+  const traversableSemigroupMap = $m$Data_$$Map_Internal.traversableMap;
+  const traversableWithIndexSemigroupMap = $m$Data_$$Map_Internal.traversableWithIndexMap;
+  const keys = /*#__PURE__*/ (() => {
+    const go = ($case_arg_0) => {
+      if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+        return $m$Data_$$Map_Internal.Leaf;
+      }
+      return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: $case_arg_0._3, _4: undefined, _5: go($case_arg_0._5), _6: go($case_arg_0._6) };
+    };
+    return (x) => go(x);
+  })();
+  return { SemigroupMap: SemigroupMap, semigroupSemigroupMap: semigroupSemigroupMap, monoidSemigroupMap: monoidSemigroupMap, eq1SemigroupMap: eq1SemigroupMap, eqSemigroupMap: eqSemigroupMap, ord1SemigroupMap: ord1SemigroupMap, ordSemigroupMap: ordSemigroupMap, newtypeSemigroupMap: newtypeSemigroupMap, showSemigroupMap: showSemigroupMap, altSemigroupMap: altSemigroupMap, plusSemigroupMap: plusSemigroupMap, functorSemigroupMap: functorSemigroupMap, functorWithIndexSemigroupMap: functorWithIndexSemigroupMap, applySemigroupMap: applySemigroupMap, bindSemigroupMap: bindSemigroupMap, foldableSemigroupMap: foldableSemigroupMap, foldableWithIndexSemigroupMap: foldableWithIndexSemigroupMap, traversableSemigroupMap: traversableSemigroupMap, traversableWithIndexSemigroupMap: traversableWithIndexSemigroupMap, keys: keys, semigroupSemigroupMap$u: semigroupSemigroupMap$u, monoidSemigroupMap$u: monoidSemigroupMap$u, eqSemigroupMap$u: eqSemigroupMap$u, showSemigroupMap$u: showSemigroupMap$u, alter: $m$Data_$$Map_Internal.alter, any: $m$Data_$$Map_Internal.any, anyWithKey: $m$Data_$$Map_Internal.anyWithKey, catMaybes: $m$Data_$$Map_Internal.catMaybes, checkValid: $m$Data_$$Map_Internal.checkValid, $$delete: $m$Data_$$Map_Internal.$$delete, difference: $m$Data_$$Map_Internal.difference, empty: $m$Data_$$Map_Internal.empty, filter: $m$Data_$$Map_Internal.filter, filterKeys: $m$Data_$$Map_Internal.filterKeys, filterWithKey: $m$Data_$$Map_Internal.filterWithKey, findMax: $m$Data_$$Map_Internal.findMax, findMin: $m$Data_$$Map_Internal.findMin, foldSubmap: $m$Data_$$Map_Internal.foldSubmap, fromFoldable: $m$Data_$$Map_Internal.fromFoldable, fromFoldableWith: $m$Data_$$Map_Internal.fromFoldableWith, fromFoldableWithIndex: $m$Data_$$Map_Internal.fromFoldableWithIndex, insert: $m$Data_$$Map_Internal.insert, insertWith: $m$Data_$$Map_Internal.insertWith, intersection: $m$Data_$$Map_Internal.intersection, intersectionWith: $m$Data_$$Map_Internal.intersectionWith, isEmpty: $m$Data_$$Map_Internal.isEmpty, isSubmap: $m$Data_$$Map_Internal.isSubmap, lookup: $m$Data_$$Map_Internal.lookup, lookupGE: $m$Data_$$Map_Internal.lookupGE, lookupGT: $m$Data_$$Map_Internal.lookupGT, lookupLE: $m$Data_$$Map_Internal.lookupLE, lookupLT: $m$Data_$$Map_Internal.lookupLT, mapMaybe: $m$Data_$$Map_Internal.mapMaybe, mapMaybeWithKey: $m$Data_$$Map_Internal.mapMaybeWithKey, member: $m$Data_$$Map_Internal.member, pop: $m$Data_$$Map_Internal.pop, showTree: $m$Data_$$Map_Internal.showTree, singleton: $m$Data_$$Map_Internal.singleton, size: $m$Data_$$Map_Internal.size, submap: $m$Data_$$Map_Internal.submap, toUnfoldable: $m$Data_$$Map_Internal.toUnfoldable, toUnfoldableUnordered: $m$Data_$$Map_Internal.toUnfoldableUnordered, union: $m$Data_$$Map_Internal.union, unionWith: $m$Data_$$Map_Internal.unionWith, unions: $m$Data_$$Map_Internal.unions, update: $m$Data_$$Map_Internal.update, values: $m$Data_$$Map_Internal.values };
+})();
+
+const $m$Cutlist_UI_State = (() => {
+  const DecodedStock2D = (value0) => ({ tag: 0 /* DecodedStock2D */, _1: value0 });
+  const DecodedStock1D = (value0) => ({ tag: 1 /* DecodedStock1D */, _1: value0 });
+  const storageKey = "frigo.cutlist.v1";
+  const nextGrainState = ($clause0) => {
+    if ($clause0 === "free") {
+      return "length";
+    }
+    if ($clause0 === "length") {
+      return "width";
+    }
+    return "free";
+  };
+  const defaultRenderToggles = { showCuts: true, showOffcuts: true, showBanding: true, showGrain: true };
+  const normalizeMode = ($clause0) => {
+    if ($clause0 === "1d") {
+      return "1d";
+    }
+    return "2d";
+  };
+  const blankProjectState$e = (lang, unit, mode) => {
+    const sheetId = $m$Cutlist_UI_Dom.genUid("sheet")();
+    const partId = $m$Cutlist_UI_Dom.genUid("part")();
+    const barId = $m$Cutlist_UI_Dom.genUid("bar")();
+    const p1dId = $m$Cutlist_UI_Dom.genUid("p1d")();
+    const isImp = unit === "imperial";
+    if (lang === 0 /* En */) {
+      const m = mode === "1d" ? "1d" : "2d";
+      return { mode: m, lang, unit, projectName: m === "1d" ? "Untitled 1D Project" : "Untitled Project", activeProjectId: "", activeStockId: "", dirty: true, settings: { kerf: 32, trim: 0, trimOffcuts: false, minOffcutDim: (() => {
+        if (isImp) {
+          return 1524;
+        }
+        if (!isImp) {
+          return 1500;
+        }
+        $runtime.fail();
+      })(), prioritizeCutSimplicity: false }, stocks: [{ id: sheetId, label: (() => {
+        if (isImp) {
+          return "Plywood 3/4\" (4x8)";
+        }
+        if (!isImp) {
+          return "Plywood 18mm";
+        }
+        $runtime.fail();
+      })(), length: (() => {
+        if (isImp) {
+          return 24384;
+        }
+        if (!isImp) {
+          return 24400;
+        }
+        $runtime.fail();
+      })(), width: (() => {
+        if (isImp) {
+          return 12192;
+        }
+        if (!isImp) {
+          return 12200;
+        }
+        $runtime.fail();
+      })(), qty: 0, cost: 60.0, hasGrain: true, isOffcut: false }], parts: [{ id: partId, label: "Part 1", length: (() => {
+        if (isImp) {
+          return 6096;
+        }
+        if (!isImp) {
+          return 8000;
+        }
+        $runtime.fail();
+      })(), width: (() => {
+        if (isImp) {
+          return 3048;
+        }
+        if (!isImp) {
+          return 4000;
+        }
+        $runtime.fail();
+      })(), qty: 2, canRotate: true, grain: "free", banding: { top: false, bottom: false, left: false, right: false } }], settings1d: { kerf: 32, trim: 0, trimOffcuts: false, minOffcutDim: (() => {
+        if (isImp) {
+          return 3048;
+        }
+        if (!isImp) {
+          return 3000;
+        }
+        $runtime.fail();
+      })() }, stocks1d: [{ id: barId, label: (() => {
+        if (isImp) {
+          return "2x4 Stud 8ft";
+        }
+        if (!isImp) {
+          return "Batten 45x45 (2.4m)";
+        }
+        $runtime.fail();
+      })(), length: (() => {
+        if (isImp) {
+          return 24384;
+        }
+        if (!isImp) {
+          return 24000;
+        }
+        $runtime.fail();
+      })(), qty: 0, cost: 6.0, isOffcut: false }], parts1d: [{ id: p1dId, label: "Piece 1", length: (() => {
+        if (isImp) {
+          return 9144;
+        }
+        if (!isImp) {
+          return 10000;
+        }
+        $runtime.fail();
+      })(), qty: 4 }], render: defaultRenderToggles, activeTabs: $m$Data_$$Map_Internal.Leaf, activeTabs1d: $m$Data_$$Map_Internal.Leaf, selectedCuts: $m$Data_$$Map_Internal.Leaf };
+    }
+    if (lang === 1 /* Fr */) {
+      const m = mode === "1d" ? "1d" : "2d";
+      return { mode: m, lang, unit, projectName: m === "1d" ? "Nouveau débit 1D" : "Nouveau projet", activeProjectId: "", activeStockId: "", dirty: true, settings: { kerf: 32, trim: 0, trimOffcuts: false, minOffcutDim: (() => {
+        if (isImp) {
+          return 1524;
+        }
+        if (!isImp) {
+          return 1500;
+        }
+        $runtime.fail();
+      })(), prioritizeCutSimplicity: false }, stocks: [{ id: sheetId, label: (() => {
+        if (isImp) {
+          return "Plywood 3/4\" (4x8)";
+        }
+        if (!isImp) {
+          return "Contreplaqué 18 mm";
+        }
+        $runtime.fail();
+      })(), length: (() => {
+        if (isImp) {
+          return 24384;
+        }
+        if (!isImp) {
+          return 24400;
+        }
+        $runtime.fail();
+      })(), width: (() => {
+        if (isImp) {
+          return 12192;
+        }
+        if (!isImp) {
+          return 12200;
+        }
+        $runtime.fail();
+      })(), qty: 0, cost: 60.0, hasGrain: true, isOffcut: false }], parts: [{ id: partId, label: "Pièce 1", length: (() => {
+        if (isImp) {
+          return 6096;
+        }
+        if (!isImp) {
+          return 8000;
+        }
+        $runtime.fail();
+      })(), width: (() => {
+        if (isImp) {
+          return 3048;
+        }
+        if (!isImp) {
+          return 4000;
+        }
+        $runtime.fail();
+      })(), qty: 2, canRotate: true, grain: "free", banding: { top: false, bottom: false, left: false, right: false } }], settings1d: { kerf: 32, trim: 0, trimOffcuts: false, minOffcutDim: (() => {
+        if (isImp) {
+          return 3048;
+        }
+        if (!isImp) {
+          return 3000;
+        }
+        $runtime.fail();
+      })() }, stocks1d: [{ id: barId, label: (() => {
+        if (isImp) {
+          return "2x4 Stud 8ft";
+        }
+        if (!isImp) {
+          return "Tasseau 45×45 (2,40 m)";
+        }
+        $runtime.fail();
+      })(), length: (() => {
+        if (isImp) {
+          return 24384;
+        }
+        if (!isImp) {
+          return 24000;
+        }
+        $runtime.fail();
+      })(), qty: 0, cost: 6.0, isOffcut: false }], parts1d: [{ id: p1dId, label: "Montant 1", length: (() => {
+        if (isImp) {
+          return 9144;
+        }
+        if (!isImp) {
+          return 10000;
+        }
+        $runtime.fail();
+      })(), qty: 4 }], render: defaultRenderToggles, activeTabs: $m$Data_$$Map_Internal.Leaf, activeTabs1d: $m$Data_$$Map_Internal.Leaf, selectedCuts: $m$Data_$$Map_Internal.Leaf };
+    }
+    $runtime.fail();
+  };
+  const blankProjectState = (lang) => (unit) => (mode) => {
+    const $0 = $m$Cutlist_UI_Dom.genUid("sheet");
+    return () => {
+      const sheetId = $0();
+      const partId = $m$Cutlist_UI_Dom.genUid("part")();
+      const barId = $m$Cutlist_UI_Dom.genUid("bar")();
+      const p1dId = $m$Cutlist_UI_Dom.genUid("p1d")();
+      const isImp = unit === "imperial";
+      if (lang === 0 /* En */) {
+        const m = mode === "1d" ? "1d" : "2d";
+        return { mode: m, lang, unit, projectName: m === "1d" ? "Untitled 1D Project" : "Untitled Project", activeProjectId: "", activeStockId: "", dirty: true, settings: { kerf: 32, trim: 0, trimOffcuts: false, minOffcutDim: (() => {
+          if (isImp) {
+            return 1524;
+          }
+          if (!isImp) {
+            return 1500;
+          }
+          $runtime.fail();
+        })(), prioritizeCutSimplicity: false }, stocks: [{ id: sheetId, label: (() => {
+          if (isImp) {
+            return "Plywood 3/4\" (4x8)";
+          }
+          if (!isImp) {
+            return "Plywood 18mm";
+          }
+          $runtime.fail();
+        })(), length: (() => {
+          if (isImp) {
+            return 24384;
+          }
+          if (!isImp) {
+            return 24400;
+          }
+          $runtime.fail();
+        })(), width: (() => {
+          if (isImp) {
+            return 12192;
+          }
+          if (!isImp) {
+            return 12200;
+          }
+          $runtime.fail();
+        })(), qty: 0, cost: 60.0, hasGrain: true, isOffcut: false }], parts: [{ id: partId, label: "Part 1", length: (() => {
+          if (isImp) {
+            return 6096;
+          }
+          if (!isImp) {
+            return 8000;
+          }
+          $runtime.fail();
+        })(), width: (() => {
+          if (isImp) {
+            return 3048;
+          }
+          if (!isImp) {
+            return 4000;
+          }
+          $runtime.fail();
+        })(), qty: 2, canRotate: true, grain: "free", banding: { top: false, bottom: false, left: false, right: false } }], settings1d: { kerf: 32, trim: 0, trimOffcuts: false, minOffcutDim: (() => {
+          if (isImp) {
+            return 3048;
+          }
+          if (!isImp) {
+            return 3000;
+          }
+          $runtime.fail();
+        })() }, stocks1d: [{ id: barId, label: (() => {
+          if (isImp) {
+            return "2x4 Stud 8ft";
+          }
+          if (!isImp) {
+            return "Batten 45x45 (2.4m)";
+          }
+          $runtime.fail();
+        })(), length: (() => {
+          if (isImp) {
+            return 24384;
+          }
+          if (!isImp) {
+            return 24000;
+          }
+          $runtime.fail();
+        })(), qty: 0, cost: 6.0, isOffcut: false }], parts1d: [{ id: p1dId, label: "Piece 1", length: (() => {
+          if (isImp) {
+            return 9144;
+          }
+          if (!isImp) {
+            return 10000;
+          }
+          $runtime.fail();
+        })(), qty: 4 }], render: defaultRenderToggles, activeTabs: $m$Data_$$Map_Internal.Leaf, activeTabs1d: $m$Data_$$Map_Internal.Leaf, selectedCuts: $m$Data_$$Map_Internal.Leaf };
+      }
+      if (lang === 1 /* Fr */) {
+        const m = mode === "1d" ? "1d" : "2d";
+        return { mode: m, lang, unit, projectName: m === "1d" ? "Nouveau débit 1D" : "Nouveau projet", activeProjectId: "", activeStockId: "", dirty: true, settings: { kerf: 32, trim: 0, trimOffcuts: false, minOffcutDim: (() => {
+          if (isImp) {
+            return 1524;
+          }
+          if (!isImp) {
+            return 1500;
+          }
+          $runtime.fail();
+        })(), prioritizeCutSimplicity: false }, stocks: [{ id: sheetId, label: (() => {
+          if (isImp) {
+            return "Plywood 3/4\" (4x8)";
+          }
+          if (!isImp) {
+            return "Contreplaqué 18 mm";
+          }
+          $runtime.fail();
+        })(), length: (() => {
+          if (isImp) {
+            return 24384;
+          }
+          if (!isImp) {
+            return 24400;
+          }
+          $runtime.fail();
+        })(), width: (() => {
+          if (isImp) {
+            return 12192;
+          }
+          if (!isImp) {
+            return 12200;
+          }
+          $runtime.fail();
+        })(), qty: 0, cost: 60.0, hasGrain: true, isOffcut: false }], parts: [{ id: partId, label: "Pièce 1", length: (() => {
+          if (isImp) {
+            return 6096;
+          }
+          if (!isImp) {
+            return 8000;
+          }
+          $runtime.fail();
+        })(), width: (() => {
+          if (isImp) {
+            return 3048;
+          }
+          if (!isImp) {
+            return 4000;
+          }
+          $runtime.fail();
+        })(), qty: 2, canRotate: true, grain: "free", banding: { top: false, bottom: false, left: false, right: false } }], settings1d: { kerf: 32, trim: 0, trimOffcuts: false, minOffcutDim: (() => {
+          if (isImp) {
+            return 3048;
+          }
+          if (!isImp) {
+            return 3000;
+          }
+          $runtime.fail();
+        })() }, stocks1d: [{ id: barId, label: (() => {
+          if (isImp) {
+            return "2x4 Stud 8ft";
+          }
+          if (!isImp) {
+            return "Tasseau 45×45 (2,40 m)";
+          }
+          $runtime.fail();
+        })(), length: (() => {
+          if (isImp) {
+            return 24384;
+          }
+          if (!isImp) {
+            return 24000;
+          }
+          $runtime.fail();
+        })(), qty: 0, cost: 6.0, isOffcut: false }], parts1d: [{ id: p1dId, label: "Montant 1", length: (() => {
+          if (isImp) {
+            return 9144;
+          }
+          if (!isImp) {
+            return 10000;
+          }
+          $runtime.fail();
+        })(), qty: 4 }], render: defaultRenderToggles, activeTabs: $m$Data_$$Map_Internal.Leaf, activeTabs1d: $m$Data_$$Map_Internal.Leaf, selectedCuts: $m$Data_$$Map_Internal.Leaf };
+      }
+      $runtime.fail();
+    };
+  };
+  const fieldBool$u = (def, obj, k) => {
+    const $0 = $m$Cutlist_UI_Dom.jsonField(obj)(k);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      const $1 = $m$Cutlist_UI_Dom.jsonAsBoolean($0._1);
+      if ($1 === $m$Data_Maybe.Nothing) {
+        return def;
+      }
+      return $1._1;
+    }
+    return def;
+  };
+  const fieldBool = ($a0) => ($a1) => ($a2) => fieldBool$u($a0, $a1, $a2);
+  const fieldInt$u = (def, obj, k) => {
+    const $0 = $m$Cutlist_UI_Dom.jsonField(obj)(k);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      const $1 = $m$Cutlist_UI_Dom.jsonAsNumber($0._1);
+      if ($1 !== $m$Data_Maybe.Nothing) {
+        return $m$Data_Int.unsafeClamp($m$Data_$$Number.floor($1._1));
+      }
+      return def;
+    }
+    return def;
+  };
+  const fieldInt = ($a0) => ($a1) => ($a2) => fieldInt$u($a0, $a1, $a2);
+  const fieldNum$u = (def, obj, k) => {
+    const $0 = $m$Cutlist_UI_Dom.jsonField(obj)(k);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      const $1 = $m$Cutlist_UI_Dom.jsonAsNumber($0._1);
+      if ($1 === $m$Data_Maybe.Nothing) {
+        return def;
+      }
+      return $1._1;
+    }
+    return def;
+  };
+  const fieldNum = ($a0) => ($a1) => ($a2) => fieldNum$u($a0, $a1, $a2);
+  const fieldStr$u = (def, obj, k) => {
+    const $0 = $m$Cutlist_UI_Dom.jsonField(obj)(k);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      const $1 = $m$Cutlist_UI_Dom.jsonAsString($0._1);
+      if ($1 === $m$Data_Maybe.Nothing) {
+        return def;
+      }
+      return $1._1;
+    }
+    return def;
+  };
+  const fieldStr = ($a0) => ($a1) => ($a2) => fieldStr$u($a0, $a1, $a2);
+  const decodeStock1D$e = (obj) => {
+    const isOff = fieldBool$u(false, obj, "isOffcut");
+    const rawId = fieldStr$u("", obj, "id");
+    const sid = !(rawId === "") ? rawId : $m$Cutlist_UI_Dom.genUid((() => {
+      if (isOff) {
+        return "offcut1d";
+      }
+      if (!isOff) {
+        return "bar";
+      }
+      $runtime.fail();
+    })())();
+    return { id: sid, label: fieldStr$u("", obj, "label"), length: fieldInt$u(0, obj, "length"), qty: (() => {
+      const $0 = fieldInt$u(0, obj, "qty");
+      if (0 < $0) {
+        return $0;
+      }
+      if (0 === $0) {
+        return 0;
+      }
+      return 0;
+    })(), cost: fieldNum$u(0.0, obj, "cost"), isOffcut: isOff };
+  };
+  const decodeStock1D = (obj) => {
+    const isOff = fieldBool$u(false, obj, "isOffcut");
+    const rawId = fieldStr$u("", obj, "id");
+    const $0 = !(rawId === "") ? () => rawId : $m$Cutlist_UI_Dom.genUid((() => {
+      if (isOff) {
+        return "offcut1d";
+      }
+      if (!isOff) {
+        return "bar";
+      }
+      $runtime.fail();
+    })());
+    return () => {
+      const sid = $0();
+      return { id: sid, label: fieldStr$u("", obj, "label"), length: fieldInt$u(0, obj, "length"), qty: (() => {
+        const $1 = fieldInt$u(0, obj, "qty");
+        if (0 < $1) {
+          return $1;
+        }
+        if (0 === $1) {
+          return 0;
+        }
+        return 0;
+      })(), cost: fieldNum$u(0.0, obj, "cost"), isOffcut: isOff };
+    };
+  };
+  const encodeBanding = (b) => "{" + [$m$Cutlist_UI_Dom.jsonQuote("top") + ":" + (b.top ? "true" : "false"), $m$Cutlist_UI_Dom.jsonQuote("bottom") + ":" + (b.bottom ? "true" : "false"), $m$Cutlist_UI_Dom.jsonQuote("left") + ":" + (b.left ? "true" : "false"), $m$Cutlist_UI_Dom.jsonQuote("right") + ":" + (b.right ? "true" : "false")].join(",") + "}";
+  const encodePart2D = (p) => "{" + [$m$Cutlist_UI_Dom.jsonQuote("id") + ":" + $m$Cutlist_UI_Dom.jsonQuote(p.id), $m$Cutlist_UI_Dom.jsonQuote("label") + ":" + $m$Cutlist_UI_Dom.jsonQuote(p.label), $m$Cutlist_UI_Dom.jsonQuote("length") + ":" + ("" + p.length), $m$Cutlist_UI_Dom.jsonQuote("width") + ":" + ("" + p.width), $m$Cutlist_UI_Dom.jsonQuote("qty") + ":" + ("" + p.qty), $m$Cutlist_UI_Dom.jsonQuote("canRotate") + ":" + (p.canRotate ? "true" : "false"), $m$Cutlist_UI_Dom.jsonQuote("grain") + ":" + $m$Cutlist_UI_Dom.jsonQuote(p.grain), $m$Cutlist_UI_Dom.jsonQuote("banding") + ":" + encodeBanding(p.banding)].join(",") + "}";
+  const encodeStock1D = (s) => "{" + [$m$Cutlist_UI_Dom.jsonQuote("id") + ":" + $m$Cutlist_UI_Dom.jsonQuote(s.id), $m$Cutlist_UI_Dom.jsonQuote("label") + ":" + $m$Cutlist_UI_Dom.jsonQuote(s.label), $m$Cutlist_UI_Dom.jsonQuote("length") + ":" + ("" + s.length), $m$Cutlist_UI_Dom.jsonQuote("qty") + ":" + ("" + s.qty), $m$Cutlist_UI_Dom.jsonQuote("cost") + ":" + (() => {
+    const $sn = s.cost;
+    const $ss = "" + $sn;
+    return Number.isInteger($sn) && ($sn > -1e+21 && $sn < 1e+21) ? $ss + ".0" : $ss;
+  })(), $m$Cutlist_UI_Dom.jsonQuote("isOffcut") + ":" + (s.isOffcut ? "true" : "false")].join(",") + "}";
+  const prettyJson = (raw) => {
+    const $0 = $m$Cutlist_UI_Dom.jsonParse(raw);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      return $m$Cutlist_UI_Dom.jsonStringifyPretty($0._1);
+    }
+    return raw;
+  };
+  const serializeStockPayload1D$u = (name, unit, stocks) => {
+    const raw = "{" + [$m$Cutlist_UI_Dom.jsonQuote("version") + ":1", $m$Cutlist_UI_Dom.jsonQuote("mode") + ":" + $m$Cutlist_UI_Dom.jsonQuote("1d"), $m$Cutlist_UI_Dom.jsonQuote("name") + ":" + $m$Cutlist_UI_Dom.jsonQuote(name), $m$Cutlist_UI_Dom.jsonQuote("unit") + ":" + $m$Cutlist_UI_Dom.jsonQuote(unit), $m$Cutlist_UI_Dom.jsonQuote("stocks") + ":[" + (() => {
+      const $arr = stocks;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = encodeStock1D($arr[$i]);
+      }
+      return $res;
+    })().join(",") + "]"].join(",") + "}";
+    const $0 = $m$Cutlist_UI_Dom.jsonParse(raw);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      return $m$Cutlist_UI_Dom.jsonStringifyPretty($0._1);
+    }
+    return raw;
+  };
+  const serializeStockPayload1D = ($a0) => ($a1) => ($a2) => serializeStockPayload1D$u($a0, $a1, $a2);
+  const buildStockSummary1D$u = (lang, stocks) => {
+    if (lang === 0 /* En */) {
+      const offcuts = (() => {
+        const $arr = stocks;
+        const $len = $arr.length;
+        const $res = [];
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const $fe = $arr[$i];
+          const $w0 = $fe;
+          if ($w0.isOffcut) {
+            $res.push($fe);
+          }
+        }
+        return $res;
+      })().length;
+      const bars = stocks.length - offcuts | 0;
+      if (offcuts > 0 && bars > 0) {
+        return "1D · " + bars + " + " + ("" + offcuts) + " offcut";
+      }
+      if (offcuts > 0) {
+        return "1D · " + offcuts + " offcut";
+      }
+      return "1D · " + bars + " items";
+    }
+    if (lang === 1 /* Fr */) {
+      const offcuts = (() => {
+        const $arr = stocks;
+        const $len = $arr.length;
+        const $res = [];
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const $fe = $arr[$i];
+          const $w0 = $fe;
+          if ($w0.isOffcut) {
+            $res.push($fe);
+          }
+        }
+        return $res;
+      })().length;
+      const bars = stocks.length - offcuts | 0;
+      if (offcuts > 0 && bars > 0) {
+        return "1D · " + bars + " + " + ("" + offcuts) + " chute";
+      }
+      if (offcuts > 0) {
+        return "1D · " + offcuts + " chute";
+      }
+      return "1D · " + bars + " lignes";
+    }
+    $runtime.fail();
+  };
+  const buildStockSummary1D = ($a0) => ($a1) => buildStockSummary1D$u($a0, $a1);
+  const readBucketMap$e = (key) => {
+    const mRaw = $m$Cutlist_UI_Dom.storageGet(key)();
+    const $0 = mRaw !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonParse(mRaw._1) : $m$Data_Maybe.Nothing;
+    if ($0 === $m$Data_Maybe.Nothing) {
+      return $m$Data_$$Map_Internal.Leaf;
+    }
+    const $arr = $m$Cutlist_UI_Dom.jsonObjValues($0._1);
+    const $len = $arr.length;
+    let $acc = $m$Data_$$Map_Internal.Leaf;
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      const acc$1 = $acc;
+      const item = $arr[$i];
+      const iid = fieldStr$u("", item, "id");
+      if (iid === "") {
+        $acc = acc$1;
+      } else {
+        const $1 = { id: iid, name: fieldStr$u("", item, "name"), updatedAt: fieldStr$u("", item, "updatedAt"), summary: fieldStr$u("", item, "summary"), payload: fieldStr$u("", item, "payload") };
+        const go = ($case_arg_0) => {
+          if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+            return { _1: 1, _2: 1, _3: iid, _4: $1, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+          }
+          const $2 = $case_arg_0._3;
+          if (iid < $2) {
+            return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+          }
+          if (iid === $2) {
+            return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: iid, _4: $1, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+          }
+          return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+        };
+        $acc = go(acc$1);
+      }
+    }
+    return $acc;
+  };
+  const readBucketMap = (key) => {
+    const $0 = $m$Cutlist_UI_Dom.storageGet(key);
+    return () => {
+      const mRaw = $0();
+      const $1 = mRaw !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonParse(mRaw._1) : $m$Data_Maybe.Nothing;
+      if ($1 === $m$Data_Maybe.Nothing) {
+        return $m$Data_$$Map_Internal.Leaf;
+      }
+      const $arr = $m$Cutlist_UI_Dom.jsonObjValues($1._1);
+      const $len = $arr.length;
+      let $acc = $m$Data_$$Map_Internal.Leaf;
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const acc$1 = $acc;
+        const item = $arr[$i];
+        const iid = fieldStr$u("", item, "id");
+        if (iid === "") {
+          $acc = acc$1;
+        } else {
+          const $2 = { id: iid, name: fieldStr$u("", item, "name"), updatedAt: fieldStr$u("", item, "updatedAt"), summary: fieldStr$u("", item, "summary"), payload: fieldStr$u("", item, "payload") };
+          const go = ($case_arg_0) => {
+            if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+              return { _1: 1, _2: 1, _3: iid, _4: $2, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+            }
+            const $3 = $case_arg_0._3;
+            if (iid < $3) {
+              return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+            }
+            if (iid === $3) {
+              return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: iid, _4: $2, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+            }
+            return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+          };
+          $acc = go(acc$1);
+        }
+      }
+      return $acc;
+    };
+  };
+  const writeBucketMap$u = (key, m) => $m$Cutlist_UI_Dom.storageSet(key)("{" + (() => {
+    const go = (m$p, z$p) => {
+      if (m$p === $m$Data_$$Map_Internal.Leaf) {
+        return z$p;
+      }
+      return go(m$p._5, { _1: m$p._4, _2: go(m$p._6, z$p) });
+    };
+    const $arr = $m$Data_$$Array.fromFoldableImpl((f) => (b) => {
+      const go$1$u = (go$1$a0$copy, go$1$a1$copy) => {
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const b$1 = go$1$a0, $case_arg_0 = go$1$a1;
+          if ($case_arg_0 === $m$Data_List_Types.Nil) {
+            return b$1;
+          }
+          go$1$a0 = f($case_arg_0._1)(b$1);
+          go$1$a1 = $case_arg_0._2;
+        }
+      };
+      const go$1 = ($a0) => ($a1) => go$1$u($a0, $a1);
+      const $0 = go$1(b);
+      const go$2$u = (go$2$a0$copy, go$2$a1$copy) => {
+        let go$2$a0 = go$2$a0$copy, go$2$a1 = go$2$a1$copy;
+        while (true) {
+          const $clause0 = go$2$a0, $clause1 = go$2$a1;
+          if ($clause1 === $m$Data_List_Types.Nil) {
+            return $clause0;
+          }
+          go$2$a0 = { _1: $clause1._1, _2: $clause0 };
+          go$2$a1 = $clause1._2;
+        }
+      };
+      const go$2 = ($a0) => ($a1) => go$2$u($a0, $a1);
+      const $1 = go$2($m$Data_List_Types.Nil);
+      return (x) => $0($1(x));
+    }, go(m, $m$Data_List_Types.Nil));
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      const it = $arr[$i];
+      $res[$i] = $m$Cutlist_UI_Dom.jsonQuote(it.id) + ":{" + [$m$Cutlist_UI_Dom.jsonQuote("id") + ":" + $m$Cutlist_UI_Dom.jsonQuote(it.id), $m$Cutlist_UI_Dom.jsonQuote("name") + ":" + $m$Cutlist_UI_Dom.jsonQuote(it.name), $m$Cutlist_UI_Dom.jsonQuote("updatedAt") + ":" + $m$Cutlist_UI_Dom.jsonQuote(it.updatedAt), $m$Cutlist_UI_Dom.jsonQuote("summary") + ":" + $m$Cutlist_UI_Dom.jsonQuote(it.summary), $m$Cutlist_UI_Dom.jsonQuote("payload") + ":" + $m$Cutlist_UI_Dom.jsonQuote(it.payload)].join(",") + "}";
+    }
+    return $res;
+  })().join(",") + "}");
+  const writeBucketMap = ($a0) => ($a1) => writeBucketMap$u($a0, $a1);
+  const deleteBucketEntry$e = (key, id) => {
+    const m = readBucketMap$e(key);
+    const go = (go$a0$copy) => {
+      let go$a0 = go$a0$copy;
+      while (true) {
+        const $case_arg_0 = go$a0;
+        if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+          return false;
+        }
+        const $0 = $case_arg_0._3;
+        if (id < $0) {
+          go$a0 = $case_arg_0._5;
+          continue;
+        }
+        if (id === $0) {
+          return true;
+        }
+        go$a0 = $case_arg_0._6;
+      }
+    };
+    if (go(m)) {
+      writeBucketMap$u(key, (() => {
+        const go$1 = ($case_arg_0) => {
+          if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+            return $m$Data_$$Map_Internal.Leaf;
+          }
+          const $0 = $case_arg_0._3;
+          if (id < $0) {
+            return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go$1($case_arg_0._5), $case_arg_0._6);
+          }
+          if (id === $0) {
+            return $m$Data_$$Map_Internal.unsafeJoinNodes($case_arg_0._5, $case_arg_0._6);
+          }
+          return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go$1($case_arg_0._6));
+        };
+        return go$1(m);
+      })())();
+      return true;
+    }
+    return false;
+  };
+  const deleteBucketEntry = (key) => (id) => {
+    const $0 = readBucketMap(key);
+    return () => {
+      const m = $0();
+      const go = (go$a0$copy) => {
+        let go$a0 = go$a0$copy;
+        while (true) {
+          const $case_arg_0 = go$a0;
+          if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+            return false;
+          }
+          const $1 = $case_arg_0._3;
+          if (id < $1) {
+            go$a0 = $case_arg_0._5;
+            continue;
+          }
+          if (id === $1) {
+            return true;
+          }
+          go$a0 = $case_arg_0._6;
+        }
+      };
+      if (go(m)) {
+        writeBucketMap$u(key, (() => {
+          const go$1 = ($case_arg_0) => {
+            if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+              return $m$Data_$$Map_Internal.Leaf;
+            }
+            const $1 = $case_arg_0._3;
+            if (id < $1) {
+              return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go$1($case_arg_0._5), $case_arg_0._6);
+            }
+            if (id === $1) {
+              return $m$Data_$$Map_Internal.unsafeJoinNodes($case_arg_0._5, $case_arg_0._6);
+            }
+            return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go$1($case_arg_0._6));
+          };
+          return go$1(m);
+        })())();
+        return true;
+      }
+      return false;
+    };
+  };
+  const projectsKey = "frigo.cutlist.projects.v1";
+  const normalizeGrain$u = ($clause0, $clause1) => {
+    if ($clause0 === "width") {
+      return "width";
+    }
+    if ($clause0 === "length") {
+      return "length";
+    }
+    if ($clause0 === "free") {
+      return "free";
+    }
+    if (!$clause1) {
+      return "length";
+    }
+    if ($clause1) {
+      return "free";
+    }
+    $runtime.fail();
+  };
+  const normalizeGrain = ($a0) => ($a1) => normalizeGrain$u($a0, $a1);
+  const normalizePart2D = (p) => {
+    const g = (() => {
+      if (p.grain === "width") {
+        return "width";
+      }
+      if (p.grain === "length") {
+        return "length";
+      }
+      if (p.grain === "free") {
+        return "free";
+      }
+      if (!p.canRotate) {
+        return "length";
+      }
+      if (p.canRotate) {
+        return "free";
+      }
+      $runtime.fail();
+    })();
+    return { banding: p.banding, canRotate: g === "free", grain: g, id: p.id, label: p.label, length: p.length, qty: (() => {
+      const $0 = p.qty;
+      if (1 < $0) {
+        return p.qty;
+      }
+      if (1 === $0) {
+        return 1;
+      }
+      return 1;
+    })(), width: p.width };
+  };
+  const decodePart1D$e = (obj) => {
+    const rawId = fieldStr$u("", obj, "id");
+    const pid = !(rawId === "") ? rawId : $m$Cutlist_UI_Dom.genUid("p1d")();
+    return { id: pid, label: fieldStr$u("", obj, "label"), length: fieldInt$u(0, obj, "length"), qty: (() => {
+      const $0 = fieldInt$u(1, obj, "qty");
+      if (1 < $0) {
+        return $0;
+      }
+      if (1 === $0) {
+        return 1;
+      }
+      return 1;
+    })() };
+  };
+  const decodePart1D = (obj) => {
+    const rawId = fieldStr$u("", obj, "id");
+    const $0 = !(rawId === "") ? () => rawId : $m$Cutlist_UI_Dom.genUid("p1d");
+    return () => {
+      const pid = $0();
+      return { id: pid, label: fieldStr$u("", obj, "label"), length: fieldInt$u(0, obj, "length"), qty: (() => {
+        const $1 = fieldInt$u(1, obj, "qty");
+        if (1 < $1) {
+          return $1;
+        }
+        if (1 === $1) {
+          return 1;
+        }
+        return 1;
+      })() };
+    };
+  };
+  const encodePart1D = (p) => "{" + [$m$Cutlist_UI_Dom.jsonQuote("id") + ":" + $m$Cutlist_UI_Dom.jsonQuote(p.id), $m$Cutlist_UI_Dom.jsonQuote("label") + ":" + $m$Cutlist_UI_Dom.jsonQuote(p.label), $m$Cutlist_UI_Dom.jsonQuote("length") + ":" + ("" + p.length), $m$Cutlist_UI_Dom.jsonQuote("qty") + ":" + ("" + p.qty)].join(",") + "}";
+  const encodeRender = (r) => "{" + [$m$Cutlist_UI_Dom.jsonQuote("showCuts") + ":" + (r.showCuts ? "true" : "false"), $m$Cutlist_UI_Dom.jsonQuote("showOffcuts") + ":" + (r.showOffcuts ? "true" : "false"), $m$Cutlist_UI_Dom.jsonQuote("showBanding") + ":" + (r.showBanding ? "true" : "false"), $m$Cutlist_UI_Dom.jsonQuote("showGrain") + ":" + (r.showGrain ? "true" : "false")].join(",") + "}";
+  const encodeSettings1D = (s) => "{" + [$m$Cutlist_UI_Dom.jsonQuote("kerf") + ":" + ("" + s.kerf), $m$Cutlist_UI_Dom.jsonQuote("trim") + ":" + ("" + s.trim), $m$Cutlist_UI_Dom.jsonQuote("trimOffcuts") + ":" + (s.trimOffcuts ? "true" : "false"), $m$Cutlist_UI_Dom.jsonQuote("minOffcutDim") + ":" + ("" + s.minOffcutDim)].join(",") + "}";
+  const encodeSettings2D = (s) => "{" + [$m$Cutlist_UI_Dom.jsonQuote("kerf") + ":" + ("" + s.kerf), $m$Cutlist_UI_Dom.jsonQuote("trim") + ":" + ("" + s.trim), $m$Cutlist_UI_Dom.jsonQuote("trimOffcuts") + ":" + (s.trimOffcuts ? "true" : "false"), $m$Cutlist_UI_Dom.jsonQuote("minOffcutDim") + ":" + ("" + s.minOffcutDim), $m$Cutlist_UI_Dom.jsonQuote("prioritizeCutSimplicity") + ":" + (s.prioritizeCutSimplicity ? "true" : "false")].join(",") + "}";
+  const encodeStock2D = (s) => "{" + [$m$Cutlist_UI_Dom.jsonQuote("id") + ":" + $m$Cutlist_UI_Dom.jsonQuote(s.id), $m$Cutlist_UI_Dom.jsonQuote("label") + ":" + $m$Cutlist_UI_Dom.jsonQuote(s.label), $m$Cutlist_UI_Dom.jsonQuote("length") + ":" + ("" + s.length), $m$Cutlist_UI_Dom.jsonQuote("width") + ":" + ("" + s.width), $m$Cutlist_UI_Dom.jsonQuote("qty") + ":" + ("" + s.qty), $m$Cutlist_UI_Dom.jsonQuote("cost") + ":" + (() => {
+    const $sn = s.cost;
+    const $ss = "" + $sn;
+    return Number.isInteger($sn) && ($sn > -1e+21 && $sn < 1e+21) ? $ss + ".0" : $ss;
+  })(), $m$Cutlist_UI_Dom.jsonQuote("hasGrain") + ":" + (s.hasGrain ? "true" : "false"), $m$Cutlist_UI_Dom.jsonQuote("isOffcut") + ":" + (s.isOffcut ? "true" : "false")].join(",") + "}";
+  const serializeAppState = (st) => "{" + [$m$Cutlist_UI_Dom.jsonQuote("mode") + ":" + $m$Cutlist_UI_Dom.jsonQuote(st.mode), $m$Cutlist_UI_Dom.jsonQuote("lang") + ":" + $m$Cutlist_UI_Dom.jsonQuote((() => {
+    if (st.lang === 1 /* Fr */) {
+      return "fr";
+    }
+    if (st.lang === 0 /* En */) {
+      return "en";
+    }
+    $runtime.fail();
+  })()), $m$Cutlist_UI_Dom.jsonQuote("unit") + ":" + $m$Cutlist_UI_Dom.jsonQuote(st.unit), $m$Cutlist_UI_Dom.jsonQuote("projectName") + ":" + $m$Cutlist_UI_Dom.jsonQuote(st.projectName), $m$Cutlist_UI_Dom.jsonQuote("activeProjectId") + ":" + $m$Cutlist_UI_Dom.jsonQuote(st.activeProjectId), $m$Cutlist_UI_Dom.jsonQuote("activeStockId") + ":" + $m$Cutlist_UI_Dom.jsonQuote(st.activeStockId), $m$Cutlist_UI_Dom.jsonQuote("settings") + ":" + encodeSettings2D(st.settings), $m$Cutlist_UI_Dom.jsonQuote("stocks") + ":[" + (() => {
+    const $arr = st.stocks;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = encodeStock2D($arr[$i]);
+    }
+    return $res;
+  })().join(",") + "]", $m$Cutlist_UI_Dom.jsonQuote("parts") + ":[" + (() => {
+    const $arr = st.parts;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = encodePart2D($arr[$i]);
+    }
+    return $res;
+  })().join(",") + "]", $m$Cutlist_UI_Dom.jsonQuote("settings1d") + ":" + encodeSettings1D(st.settings1d), $m$Cutlist_UI_Dom.jsonQuote("stocks1d") + ":[" + (() => {
+    const $arr = st.stocks1d;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = encodeStock1D($arr[$i]);
+    }
+    return $res;
+  })().join(",") + "]", $m$Cutlist_UI_Dom.jsonQuote("parts1d") + ":[" + (() => {
+    const $arr = st.parts1d;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = encodePart1D($arr[$i]);
+    }
+    return $res;
+  })().join(",") + "]", $m$Cutlist_UI_Dom.jsonQuote("render") + ":" + encodeRender(st.render)].join(",") + "}";
+  const persistState = (st) => $m$Cutlist_UI_Dom.storageSet("frigo.cutlist.v1")(serializeAppState(st));
+  const cloneStocksFreshIds = ($xs) => () => {
+    const $arr = $xs;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      const s = $arr[$i];
+      $res[$i] = (() => {
+        const $0 = $m$Cutlist_UI_Dom.genUid(s.isOffcut ? "offcut" : "sheet");
+        const nid = $0();
+        return { ...s, id: nid };
+      })();
+    }
+    return $res;
+  };
+  const listBucketEntries$e = (key) => {
+    const m = readBucketMap$e(key);
+    const go = (m$p, z$p) => {
+      if (m$p === $m$Data_$$Map_Internal.Leaf) {
+        return z$p;
+      }
+      return go(m$p._5, { _1: m$p._4, _2: go(m$p._6, z$p) });
+    };
+    const $arr = $m$Data_$$Array.fromFoldableImpl((f) => (b) => {
+      const go$1$u = (go$1$a0$copy, go$1$a1$copy) => {
+        let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+        while (true) {
+          const b$1 = go$1$a0, $case_arg_0 = go$1$a1;
+          if ($case_arg_0 === $m$Data_List_Types.Nil) {
+            return b$1;
+          }
+          go$1$a0 = f($case_arg_0._1)(b$1);
+          go$1$a1 = $case_arg_0._2;
+        }
+      };
+      const go$1 = ($a0) => ($a1) => go$1$u($a0, $a1);
+      const $0 = go$1(b);
+      const go$2$u = (go$2$a0$copy, go$2$a1$copy) => {
+        let go$2$a0 = go$2$a0$copy, go$2$a1 = go$2$a1$copy;
+        while (true) {
+          const $clause0 = go$2$a0, $clause1 = go$2$a1;
+          if ($clause1 === $m$Data_List_Types.Nil) {
+            return $clause0;
+          }
+          go$2$a0 = { _1: $clause1._1, _2: $clause0 };
+          go$2$a1 = $clause1._2;
+        }
+      };
+      const go$2 = ($a0) => ($a1) => go$2$u($a0, $a1);
+      const $1 = go$2($m$Data_List_Types.Nil);
+      return (x) => $0($1(x));
+    }, go(m, $m$Data_List_Types.Nil));
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      const it = $arr[$i];
+      $res[$i] = { id: it.id, name: it.name, updatedAt: it.updatedAt, summary: it.summary };
+    }
+    const $xs = $res;
+    if ($xs.length < 2) {
+      return $xs;
+    }
+    const $cmpFn = ($sa, $sb) => {
+      const a = $sa;
+      const b = $sb;
+      const $sc = (() => {
+        const $0 = b.updatedAt;
+        const $1 = a.updatedAt;
+        if ($0 < $1) {
+          return $m$Data_Ordering.LT;
+        }
+        if ($0 === $1) {
+          return $m$Data_Ordering.EQ;
+        }
+        return $m$Data_Ordering.GT;
+      })();
+      return $sc === 0 ? -1 : $sc === 2 ? 0 : 1;
+    };
+    if ($xs.includes(undefined)) {
+      return $xs.map(($sv) => [$sv]).sort(($sa1, $sb1) => $cmpFn($sa1[0], $sb1[0])).map(($sv1) => $sv1[0]);
+    }
+    return $xs.slice().sort($cmpFn);
+  };
+  const listBucketEntries = (key) => {
+    const $0 = readBucketMap(key);
+    return () => {
+      const m = $0();
+      const go = (m$p, z$p) => {
+        if (m$p === $m$Data_$$Map_Internal.Leaf) {
+          return z$p;
+        }
+        return go(m$p._5, { _1: m$p._4, _2: go(m$p._6, z$p) });
+      };
+      const $arr = $m$Data_$$Array.fromFoldableImpl((f) => (b) => {
+        const go$1$u = (go$1$a0$copy, go$1$a1$copy) => {
+          let go$1$a0 = go$1$a0$copy, go$1$a1 = go$1$a1$copy;
+          while (true) {
+            const b$1 = go$1$a0, $case_arg_0 = go$1$a1;
+            if ($case_arg_0 === $m$Data_List_Types.Nil) {
+              return b$1;
+            }
+            go$1$a0 = f($case_arg_0._1)(b$1);
+            go$1$a1 = $case_arg_0._2;
+          }
+        };
+        const go$1 = ($a0) => ($a1) => go$1$u($a0, $a1);
+        const $1 = go$1(b);
+        const go$2$u = (go$2$a0$copy, go$2$a1$copy) => {
+          let go$2$a0 = go$2$a0$copy, go$2$a1 = go$2$a1$copy;
+          while (true) {
+            const $clause0 = go$2$a0, $clause1 = go$2$a1;
+            if ($clause1 === $m$Data_List_Types.Nil) {
+              return $clause0;
+            }
+            go$2$a0 = { _1: $clause1._1, _2: $clause0 };
+            go$2$a1 = $clause1._2;
+          }
+        };
+        const go$2 = ($a0) => ($a1) => go$2$u($a0, $a1);
+        const $2 = go$2($m$Data_List_Types.Nil);
+        return (x) => $1($2(x));
+      }, go(m, $m$Data_List_Types.Nil));
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const it = $arr[$i];
+        $res[$i] = { id: it.id, name: it.name, updatedAt: it.updatedAt, summary: it.summary };
+      }
+      const $xs = $res;
+      if ($xs.length < 2) {
+        return $xs;
+      }
+      const $cmpFn = ($sa, $sb) => {
+        const a = $sa;
+        const b = $sb;
+        const $sc = (() => {
+          const $1 = b.updatedAt;
+          const $2 = a.updatedAt;
+          if ($1 < $2) {
+            return $m$Data_Ordering.LT;
+          }
+          if ($1 === $2) {
+            return $m$Data_Ordering.EQ;
+          }
+          return $m$Data_Ordering.GT;
+        })();
+        return $sc === 0 ? -1 : $sc === 2 ? 0 : 1;
+      };
+      if ($xs.includes(undefined)) {
+        return $xs.map(($sv) => [$sv]).sort(($sa1, $sb1) => $cmpFn($sa1[0], $sb1[0])).map(($sv1) => $sv1[0]);
+      }
+      return $xs.slice().sort($cmpFn);
+    };
+  };
+  const loadBucketEntry$e = (key, id) => {
+    const m = readBucketMap$e(key);
+    const go = (go$a0$copy) => {
+      let go$a0 = go$a0$copy;
+      while (true) {
+        const $case_arg_0 = go$a0;
+        if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+          return $m$Data_Maybe.Nothing;
+        }
+        const $0 = $case_arg_0._3;
+        if (id < $0) {
+          go$a0 = $case_arg_0._5;
+          continue;
+        }
+        if (id === $0) {
+          return { _1: $case_arg_0._4 };
+        }
+        go$a0 = $case_arg_0._6;
+      }
+    };
+    const $0 = go(m);
+    if ($0 === $m$Data_Maybe.Nothing) {
+      return { found: false, entry: { id: "", name: "", updatedAt: "", summary: "" }, payload: "" };
+    }
+    return { found: true, entry: { id: $0._1.id, name: $0._1.name, updatedAt: $0._1.updatedAt, summary: $0._1.summary }, payload: $0._1.payload };
+  };
+  const loadBucketEntry = (key) => (id) => {
+    const $0 = readBucketMap(key);
+    return () => {
+      const m = $0();
+      const go = (go$a0$copy) => {
+        let go$a0 = go$a0$copy;
+        while (true) {
+          const $case_arg_0 = go$a0;
+          if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+            return $m$Data_Maybe.Nothing;
+          }
+          const $1 = $case_arg_0._3;
+          if (id < $1) {
+            go$a0 = $case_arg_0._5;
+            continue;
+          }
+          if (id === $1) {
+            return { _1: $case_arg_0._4 };
+          }
+          go$a0 = $case_arg_0._6;
+        }
+      };
+      const $1 = go(m);
+      if ($1 === $m$Data_Maybe.Nothing) {
+        return { found: false, entry: { id: "", name: "", updatedAt: "", summary: "" }, payload: "" };
+      }
+      return { found: true, entry: { id: $1._1.id, name: $1._1.name, updatedAt: $1._1.updatedAt, summary: $1._1.summary }, payload: $1._1.payload };
+    };
+  };
+  const saveBucketEntry$e = (key, prefix, inp) => {
+    const m = readBucketMap$e(key);
+    const trimmedId = inp.id.trim();
+    const entryId = !(trimmedId === "") ? trimmedId : $m$Cutlist_UI_Dom.genUid(prefix)();
+    const updatedAt = $m$Cutlist_UI_Dom.nowIso();
+    const trimmedName = inp.name.trim();
+    const entryName = !(trimmedName === "") ? trimmedName : entryId;
+    writeBucketMap$u(key, (() => {
+      const $0 = { id: entryId, name: entryName, updatedAt, summary: inp.summary, payload: inp.payload };
+      const go = ($case_arg_0) => {
+        if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+          return { _1: 1, _2: 1, _3: entryId, _4: $0, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+        }
+        const $1 = $case_arg_0._3;
+        if (entryId < $1) {
+          return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+        }
+        if (entryId === $1) {
+          return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: entryId, _4: $0, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+        }
+        return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+      };
+      return go(m);
+    })())();
+    return { id: entryId, name: entryName, updatedAt, summary: inp.summary };
+  };
+  const saveBucketEntry = (key) => (prefix) => (inp) => {
+    const $0 = readBucketMap(key);
+    return () => {
+      const m = $0();
+      const trimmedId = inp.id.trim();
+      const entryId = !(trimmedId === "") ? trimmedId : $m$Cutlist_UI_Dom.genUid(prefix)();
+      const updatedAt = $m$Cutlist_UI_Dom.nowIso();
+      const trimmedName = inp.name.trim();
+      const entryName = !(trimmedName === "") ? trimmedName : entryId;
+      writeBucketMap$u(key, (() => {
+        const $1 = { id: entryId, name: entryName, updatedAt, summary: inp.summary, payload: inp.payload };
+        const go = ($case_arg_0) => {
+          if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+            return { _1: 1, _2: 1, _3: entryId, _4: $1, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+          }
+          const $2 = $case_arg_0._3;
+          if (entryId < $2) {
+            return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+          }
+          if (entryId === $2) {
+            return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: entryId, _4: $1, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+          }
+          return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+        };
+        return go(m);
+      })())();
+      return { id: entryId, name: entryName, updatedAt, summary: inp.summary };
+    };
+  };
+  const stocksKey = "frigo.cutlist.stocks.v1";
+  const makeBrowserStorage = /*#__PURE__*/ (() => {
+    const $0 = { listProjects: (onOk) => (_unused4) => {
+      const $0 = listBucketEntries("frigo.cutlist.projects.v1");
+      return () => {
+        const $1 = $0();
+        return onOk($1)();
+      };
+    }, loadProject: (id) => (onOk) => (_unused11) => {
+      const $0 = loadBucketEntry("frigo.cutlist.projects.v1")(id);
+      return () => {
+        const $1 = $0();
+        return onOk($1)();
+      };
+    }, saveProject: (inp) => (onOk) => (_unused18) => {
+      const $0 = saveBucketEntry("frigo.cutlist.projects.v1")("proj")(inp);
+      return () => {
+        const $1 = $0();
+        return onOk($1)();
+      };
+    }, deleteProject: (id) => (onOk) => (_unused25) => {
+      const $0 = deleteBucketEntry("frigo.cutlist.projects.v1")(id);
+      return () => {
+        const $1 = $0();
+        return onOk($1)();
+      };
+    }, listStocks: (onOk) => (_unused31) => {
+      const $0 = listBucketEntries("frigo.cutlist.stocks.v1");
+      return () => {
+        const $1 = $0();
+        return onOk($1)();
+      };
+    }, loadStock: (id) => (onOk) => (_unused38) => {
+      const $0 = loadBucketEntry("frigo.cutlist.stocks.v1")(id);
+      return () => {
+        const $1 = $0();
+        return onOk($1)();
+      };
+    }, saveStock: (inp) => (onOk) => (_unused45) => {
+      const $0 = saveBucketEntry("frigo.cutlist.stocks.v1")("stk")(inp);
+      return () => {
+        const $1 = $0();
+        return onOk($1)();
+      };
+    }, deleteStock: (id) => (onOk) => (_unused52) => {
+      const $0 = deleteBucketEntry("frigo.cutlist.stocks.v1")(id);
+      return () => {
+        const $1 = $0();
+        return onOk($1)();
+      };
+    }, getDataDir: (onOk) => (_unused58) => onOk("") };
+    return () => $0;
+  })();
+  const normalizeStock2D = (s) => ({ cost: s.cost, hasGrain: s.hasGrain, id: s.id, isOffcut: s.isOffcut, label: s.label, length: s.length, qty: (() => {
+    const $0 = s.qty;
+    if (0 < $0) {
+      return s.qty;
+    }
+    if (0 === $0) {
+      return 0;
+    }
+    return 0;
+  })(), width: s.width });
+  const decodeSettings2D$u = (def, s) => ({ kerf: fieldInt$u(def.kerf, s, "kerf"), trim: fieldInt$u(def.trim, s, "trim"), trimOffcuts: fieldBool$u(def.trimOffcuts, s, "trimOffcuts"), minOffcutDim: fieldInt$u(def.minOffcutDim, s, "minOffcutDim"), prioritizeCutSimplicity: fieldBool$u(def.prioritizeCutSimplicity, s, "prioritizeCutSimplicity") });
+  const decodeSettings2D = ($a0) => ($a1) => decodeSettings2D$u($a0, $a1);
+  const supporterKey = "frigo.cutlist.supporter.v1";
+  const isSupporter = /*#__PURE__*/ (() => {
+    const $0 = $m$Cutlist_UI_Dom.storageGet("frigo.cutlist.supporter.v1");
+    return () => {
+      const m = $0();
+      if (m === $m$Data_Maybe.Nothing) {
+        return false;
+      }
+      return m !== $m$Data_Maybe.Nothing && m._1 === "1";
+    };
+  })();
+  const cloneStocks1DFreshIds = ($xs) => () => {
+    const $arr = $xs;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      const s = $arr[$i];
+      $res[$i] = (() => {
+        const $0 = $m$Cutlist_UI_Dom.genUid(s.isOffcut ? "offcut1d" : "bar");
+        const nid = $0();
+        return { ...s, id: nid };
+      })();
+    }
+    return $res;
+  };
+  const normalizeStock1D = (s) => ({ cost: s.cost, id: s.id, isOffcut: s.isOffcut, label: s.label, length: s.length, qty: (() => {
+    const $0 = s.qty;
+    if (0 < $0) {
+      return s.qty;
+    }
+    if (0 === $0) {
+      return 0;
+    }
+    return 0;
+  })() });
+  const decodeSettings1D$u = (def, s) => ({ kerf: fieldInt$u(def.kerf, s, "kerf"), trim: fieldInt$u(def.trim, s, "trim"), trimOffcuts: fieldBool$u(def.trimOffcuts, s, "trimOffcuts"), minOffcutDim: fieldInt$u(def.minOffcutDim, s, "minOffcutDim") });
+  const decodeSettings1D = ($a0) => ($a1) => decodeSettings1D$u($a0, $a1);
+  const markSupporter = /*#__PURE__*/ $m$Cutlist_UI_Dom.storageSet("frigo.cutlist.supporter.v1")("1");
+  const normalizePart1D = (p) => ({ id: p.id, label: p.label, length: p.length, qty: (() => {
+    const $0 = p.qty;
+    if (1 < $0) {
+      return p.qty;
+    }
+    if (1 === $0) {
+      return 1;
+    }
+    return 1;
+  })() });
+  const decodeRenderToggles = (r) => ({ showCuts: fieldBool$u(true, r, "showCuts"), showOffcuts: fieldBool$u(true, r, "showOffcuts"), showBanding: fieldBool$u(true, r, "showBanding"), showGrain: fieldBool$u(true, r, "showGrain") });
+  const currentSolveInput = (st) => ({ unit: st.unit, settings: st.settings, stocks: (() => {
+    const $arr = st.stocks;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = normalizeStock2D($arr[$i]);
+    }
+    return $res;
+  })(), parts: (() => {
+    const $arr = st.parts;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = normalizePart2D($arr[$i]);
+    }
+    return $res;
+  })(), render: { showCuts: st.render.showCuts, showOffcuts: st.render.showOffcuts, showBanding: st.render.showBanding, showGrain: st.render.showGrain, trimPrefix: st.lang === 1 /* Fr */ ? "D" : "T" } });
+  const normalizeUnit = ($clause0) => {
+    if ($clause0 === "imperial") {
+      return "imperial";
+    }
+    if ($clause0 === "cm") {
+      return "cm";
+    }
+    return "metric";
+  };
+  const default1DBlock$e = (presets1d, unit) => {
+    if (0 < presets1d.length) {
+      const $0 = presets1d[0];
+      const $1 = { settings1d: $0.settings, stocks1d: (() => {
+        const $arr = $0.stocks;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          $res[$i] = normalizeStock1D($arr[$i]);
+        }
+        return $res;
+      })(), parts1d: (() => {
+        const $arr = $0.parts;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          $res[$i] = normalizePart1D($arr[$i]);
+        }
+        return $res;
+      })() };
+      return $1;
+    }
+    const barId = $m$Cutlist_UI_Dom.genUid("bar")();
+    const pId = $m$Cutlist_UI_Dom.genUid("p1d")();
+    const isImp = unit === "imperial";
+    return { settings1d: { kerf: 32, trim: 0, trimOffcuts: false, minOffcutDim: (() => {
+      if (isImp) {
+        return 3048;
+      }
+      if (!isImp) {
+        return 3000;
+      }
+      $runtime.fail();
+    })() }, stocks1d: [{ id: barId, label: (() => {
+      if (isImp) {
+        return "2x4 Stud 8ft";
+      }
+      if (!isImp) {
+        return "Tasseau 45×45 (2,40 m)";
+      }
+      $runtime.fail();
+    })(), length: (() => {
+      if (isImp) {
+        return 24384;
+      }
+      if (!isImp) {
+        return 24000;
+      }
+      $runtime.fail();
+    })(), qty: 0, cost: 6.0, isOffcut: false }], parts1d: [{ id: pId, label: "Piece 1", length: (() => {
+      if (isImp) {
+        return 9144;
+      }
+      if (!isImp) {
+        return 11800;
+      }
+      $runtime.fail();
+    })(), qty: 4 }] };
+  };
+  const default1DBlock = (presets1d) => (unit) => {
+    if (0 < presets1d.length) {
+      const $0 = presets1d[0];
+      const $1 = { settings1d: $0.settings, stocks1d: (() => {
+        const $arr = $0.stocks;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          $res[$i] = normalizeStock1D($arr[$i]);
+        }
+        return $res;
+      })(), parts1d: (() => {
+        const $arr = $0.parts;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          $res[$i] = normalizePart1D($arr[$i]);
+        }
+        return $res;
+      })() };
+      return () => $1;
+    }
+    const $0 = $m$Cutlist_UI_Dom.genUid("bar");
+    return () => {
+      const barId = $0();
+      const pId = $m$Cutlist_UI_Dom.genUid("p1d")();
+      const isImp = unit === "imperial";
+      return { settings1d: { kerf: 32, trim: 0, trimOffcuts: false, minOffcutDim: (() => {
+        if (isImp) {
+          return 3048;
+        }
+        if (!isImp) {
+          return 3000;
+        }
+        $runtime.fail();
+      })() }, stocks1d: [{ id: barId, label: (() => {
+        if (isImp) {
+          return "2x4 Stud 8ft";
+        }
+        if (!isImp) {
+          return "Tasseau 45×45 (2,40 m)";
+        }
+        $runtime.fail();
+      })(), length: (() => {
+        if (isImp) {
+          return 24384;
+        }
+        if (!isImp) {
+          return 24000;
+        }
+        $runtime.fail();
+      })(), qty: 0, cost: 6.0, isOffcut: false }], parts1d: [{ id: pId, label: "Piece 1", length: (() => {
+        if (isImp) {
+          return 9144;
+        }
+        if (!isImp) {
+          return 11800;
+        }
+        $runtime.fail();
+      })(), qty: 4 }] };
+    };
+  };
+  const decodeBanding = (obj) => {
+    const $0 = $m$Cutlist_UI_Dom.jsonField(obj)("banding");
+    if ($0 === $m$Data_Maybe.Nothing) {
+      return { top: false, bottom: false, left: false, right: false };
+    }
+    return { top: fieldBool$u(false, $0._1, "top"), bottom: fieldBool$u(false, $0._1, "bottom"), left: fieldBool$u(false, $0._1, "left"), right: fieldBool$u(false, $0._1, "right") };
+  };
+  const decodePart2D$e = (obj) => {
+    const rawId = fieldStr$u("", obj, "id");
+    const pid = !(rawId === "") ? rawId : $m$Cutlist_UI_Dom.genUid("part")();
+    const $0 = fieldStr$u("", obj, "grain");
+    const $1 = fieldBool$u(true, obj, "canRotate");
+    const g = (() => {
+      if ($0 === "width") {
+        return "width";
+      }
+      if ($0 === "length") {
+        return "length";
+      }
+      if ($0 === "free") {
+        return "free";
+      }
+      if (!$1) {
+        return "length";
+      }
+      if ($1) {
+        return "free";
+      }
+      $runtime.fail();
+    })();
+    return { id: pid, label: fieldStr$u("", obj, "label"), length: fieldInt$u(0, obj, "length"), width: fieldInt$u(0, obj, "width"), qty: (() => {
+      const $2 = fieldInt$u(1, obj, "qty");
+      if (1 < $2) {
+        return $2;
+      }
+      if (1 === $2) {
+        return 1;
+      }
+      return 1;
+    })(), canRotate: g === "free", grain: g, banding: decodeBanding(obj) };
+  };
+  const decodePart2D = (obj) => {
+    const rawId = fieldStr$u("", obj, "id");
+    const $0 = !(rawId === "") ? () => rawId : $m$Cutlist_UI_Dom.genUid("part");
+    return () => {
+      const pid = $0();
+      const $1 = fieldStr$u("", obj, "grain");
+      const $2 = fieldBool$u(true, obj, "canRotate");
+      const g = (() => {
+        if ($1 === "width") {
+          return "width";
+        }
+        if ($1 === "length") {
+          return "length";
+        }
+        if ($1 === "free") {
+          return "free";
+        }
+        if (!$2) {
+          return "length";
+        }
+        if ($2) {
+          return "free";
+        }
+        $runtime.fail();
+      })();
+      return { id: pid, label: fieldStr$u("", obj, "label"), length: fieldInt$u(0, obj, "length"), width: fieldInt$u(0, obj, "width"), qty: (() => {
+        const $3 = fieldInt$u(1, obj, "qty");
+        if (1 < $3) {
+          return $3;
+        }
+        if (1 === $3) {
+          return 1;
+        }
+        return 1;
+      })(), canRotate: g === "free", grain: g, banding: decodeBanding(obj) };
+    };
+  };
+  const decodeStock2D$e = (obj) => {
+    const isOff = fieldBool$u(false, obj, "isOffcut");
+    const rawId = fieldStr$u("", obj, "id");
+    const sid = !(rawId === "") ? rawId : $m$Cutlist_UI_Dom.genUid((() => {
+      if (isOff) {
+        return "offcut";
+      }
+      if (!isOff) {
+        return "sheet";
+      }
+      $runtime.fail();
+    })())();
+    return { id: sid, label: fieldStr$u("", obj, "label"), length: fieldInt$u(0, obj, "length"), width: fieldInt$u(0, obj, "width"), qty: (() => {
+      const $0 = fieldInt$u(0, obj, "qty");
+      if (0 < $0) {
+        return $0;
+      }
+      if (0 === $0) {
+        return 0;
+      }
+      return 0;
+    })(), cost: fieldNum$u(0.0, obj, "cost"), hasGrain: fieldBool$u(false, obj, "hasGrain"), isOffcut: isOff };
+  };
+  const decodeStock2D = (obj) => {
+    const isOff = fieldBool$u(false, obj, "isOffcut");
+    const rawId = fieldStr$u("", obj, "id");
+    const $0 = !(rawId === "") ? () => rawId : $m$Cutlist_UI_Dom.genUid((() => {
+      if (isOff) {
+        return "offcut";
+      }
+      if (!isOff) {
+        return "sheet";
+      }
+      $runtime.fail();
+    })());
+    return () => {
+      const sid = $0();
+      return { id: sid, label: fieldStr$u("", obj, "label"), length: fieldInt$u(0, obj, "length"), width: fieldInt$u(0, obj, "width"), qty: (() => {
+        const $1 = fieldInt$u(0, obj, "qty");
+        if (0 < $1) {
+          return $1;
+        }
+        if (0 === $1) {
+          return 0;
+        }
+        return 0;
+      })(), cost: fieldNum$u(0.0, obj, "cost"), hasGrain: fieldBool$u(false, obj, "hasGrain"), isOffcut: isOff };
+    };
+  };
+  const presetToState$u = (preset, lang, d1) => ({ mode: "2d", lang, unit: preset.unit === "imperial" ? "imperial" : preset.unit === "cm" ? "cm" : "metric", projectName: lang === 1 /* Fr */ ? preset.nameFr : preset.nameEn, activeProjectId: "", activeStockId: "", dirty: false, settings: preset.settings, stocks: (() => {
+    const $arr = preset.stocks;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = normalizeStock2D($arr[$i]);
+    }
+    return $res;
+  })(), parts: (() => {
+    const $arr = preset.parts;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = normalizePart2D($arr[$i]);
+    }
+    return $res;
+  })(), settings1d: d1.settings1d, stocks1d: (() => {
+    const $arr = d1.stocks1d;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = normalizeStock1D($arr[$i]);
+    }
+    return $res;
+  })(), parts1d: (() => {
+    const $arr = d1.parts1d;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = normalizePart1D($arr[$i]);
+    }
+    return $res;
+  })(), render: defaultRenderToggles, activeTabs: $m$Data_$$Map_Internal.Leaf, activeTabs1d: $m$Data_$$Map_Internal.Leaf, selectedCuts: $m$Data_$$Map_Internal.Leaf });
+  const presetToState = ($a0) => ($a1) => ($a2) => presetToState$u($a0, $a1, $a2);
+  const loadInitialState$e = (presets, presets1d) => {
+    const browserLang = (() => {
+      const a$p = $m$Cutlist_UI_Dom.defaultBrowserLang();
+      if (a$p === "fr") {
+        return $m$Cutlist_UI_I18n.Fr;
+      }
+      return $m$Cutlist_UI_I18n.En;
+    })();
+    const mRaw = $m$Cutlist_UI_Dom.storageGet("frigo.cutlist.v1")();
+    const $0 = mRaw !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonParse(mRaw._1) : $m$Data_Maybe.Nothing;
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      const $1 = $m$Cutlist_UI_Dom.jsonField($0._1)("stocks");
+      const $2 = $1 !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonAsArray($1._1) : $m$Data_Maybe.Nothing;
+      const $3 = $m$Cutlist_UI_Dom.jsonField($0._1)("parts");
+      const $4 = $3 !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonAsArray($3._1) : $m$Data_Maybe.Nothing;
+      const $5 = $m$Cutlist_UI_Dom.jsonField($0._1)("settings");
+      if ($2 !== $m$Data_Maybe.Nothing && ($4 !== $m$Data_Maybe.Nothing && $5 !== $m$Data_Maybe.Nothing)) {
+        const $6 = fieldStr$u("metric", $0._1, "unit");
+        const unit = $6 === "imperial" ? "imperial" : $6 === "cm" ? "cm" : "metric";
+        const lang = fieldStr$u((() => {
+          if (browserLang === 1 /* Fr */) {
+            return "fr";
+          }
+          if (browserLang === 0 /* En */) {
+            return "en";
+          }
+          $runtime.fail();
+        })(), $0._1, "lang") === "fr" ? $m$Cutlist_UI_I18n.Fr : $m$Cutlist_UI_I18n.En;
+        const d1 = default1DBlock$e(presets1d, unit);
+        const $arr$i0 = $2._1;
+        const $len$i0 = $arr$i0.length;
+        const $res$i0 = new Array($len$i0);
+        for (let $i = 0; $i < $len$i0; $i = $i + 1) {
+          $res$i0[$i] = decodeStock2D$e($arr$i0[$i]);
+        }
+        const stocks2d = $res$i0;
+        const $arr$i1 = $4._1;
+        const $len$i1 = $arr$i1.length;
+        const $res$i1 = new Array($len$i1);
+        for (let $i = 0; $i < $len$i1; $i = $i + 1) {
+          $res$i1[$i] = decodePart2D$e($arr$i1[$i]);
+        }
+        const parts2d = $res$i1;
+        const $7 = $m$Cutlist_UI_Dom.jsonField($0._1)("stocks1d");
+        const $8 = $7 !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonAsArray($7._1) : $m$Data_Maybe.Nothing;
+        const stocks1d = (() => {
+          if ($8 !== $m$Data_Maybe.Nothing) {
+            const $arr = $8._1;
+            const $len = $arr.length;
+            const $res = new Array($len);
+            for (let $i = 0; $i < $len; $i = $i + 1) {
+              $res[$i] = decodeStock1D$e($arr[$i]);
+            }
+            return $res;
+          }
+          return d1.stocks1d;
+        })();
+        const $9 = $m$Cutlist_UI_Dom.jsonField($0._1)("parts1d");
+        const $10 = $9 !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonAsArray($9._1) : $m$Data_Maybe.Nothing;
+        const parts1d = (() => {
+          if ($10 !== $m$Data_Maybe.Nothing) {
+            const $arr = $10._1;
+            const $len = $arr.length;
+            const $res = new Array($len);
+            for (let $i = 0; $i < $len; $i = $i + 1) {
+              $res[$i] = decodePart1D$e($arr[$i]);
+            }
+            return $res;
+          }
+          return d1.parts1d;
+        })();
+        const fallbackName = lang === 1 /* Fr */ ? "Mon projet" : "My Cutlist";
+        const pName = fieldStr$u(fallbackName, $0._1, "projectName");
+        return { mode: fieldStr$u("2d", $0._1, "mode") === "1d" ? "1d" : "2d", lang, unit, projectName: pName === "" ? fallbackName : pName, activeProjectId: fieldStr$u("", $0._1, "activeProjectId"), activeStockId: fieldStr$u("", $0._1, "activeStockId"), dirty: false, settings: decodeSettings2D$u(0 < presets.length ? presets[0].settings : { kerf: 32, trim: 0, trimOffcuts: false, minOffcutDim: 1500, prioritizeCutSimplicity: false }, $5._1), stocks: stocks2d, parts: parts2d, settings1d: (() => {
+          const $11 = $m$Cutlist_UI_Dom.jsonField($0._1)("settings1d");
+          if ($11 !== $m$Data_Maybe.Nothing) {
+            return decodeSettings1D$u(d1.settings1d, $11._1);
+          }
+          return d1.settings1d;
+        })(), stocks1d, parts1d, render: (() => {
+          const $11 = $m$Cutlist_UI_Dom.jsonField($0._1)("render");
+          if ($11 !== $m$Data_Maybe.Nothing) {
+            const r = $11._1;
+            return { showCuts: fieldBool$u(true, r, "showCuts"), showOffcuts: fieldBool$u(true, r, "showOffcuts"), showBanding: fieldBool$u(true, r, "showBanding"), showGrain: fieldBool$u(true, r, "showGrain") };
+          }
+          return defaultRenderToggles;
+        })(), activeTabs: $m$Data_$$Map_Internal.Leaf, activeTabs1d: $m$Data_$$Map_Internal.Leaf, selectedCuts: $m$Data_$$Map_Internal.Leaf };
+      }
+      if (0 < presets.length) {
+        const $6 = presets[0];
+        const d1 = default1DBlock$e(presets1d, $6.unit === "imperial" ? "imperial" : $6.unit === "cm" ? "cm" : "metric");
+        return presetToState$u($6, browserLang, d1);
+      }
+      return blankProjectState$e(browserLang, "metric", "2d");
+    }
+    if (0 < presets.length) {
+      const $1 = presets[0];
+      const d1 = default1DBlock$e(presets1d, $1.unit === "imperial" ? "imperial" : $1.unit === "cm" ? "cm" : "metric");
+      return presetToState$u($1, browserLang, d1);
+    }
+    return blankProjectState$e(browserLang, "metric", "2d");
+  };
+  const loadInitialState = ($a0) => ($a1) => () => loadInitialState$e($a0, $a1);
+  const currentSolve1DInput = (st) => ({ unit: st.unit, trimPrefix: st.lang === 1 /* Fr */ ? "D" : "T", settings: st.settings1d, stocks: (() => {
+    const $arr = st.stocks1d;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = normalizeStock1D($arr[$i]);
+    }
+    return $res;
+  })(), parts: (() => {
+    const $arr = st.parts1d;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = normalizePart1D($arr[$i]);
+    }
+    return $res;
+  })() });
+  const decodeProjectIntoState$e = (raw, fallbackName, entryId, asCopy, st) => {
+    const $0 = $m$Cutlist_UI_Dom.jsonParse(raw);
+    if ($0 === $m$Data_Maybe.Nothing) {
+      return $m$Data_Maybe.Nothing;
+    }
+    const $1 = $0._1;
+    const $2 = $m$Cutlist_UI_Dom.jsonField($1)("stocks");
+    const mStocks2d = $2 !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonAsArray($2._1) : $m$Data_Maybe.Nothing;
+    const $3 = $m$Cutlist_UI_Dom.jsonField($1)("parts");
+    const mParts2d = $3 !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonAsArray($3._1) : $m$Data_Maybe.Nothing;
+    const $4 = $m$Cutlist_UI_Dom.jsonField($1)("stocks1d");
+    const mStocks1d = $4 !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonAsArray($4._1) : $m$Data_Maybe.Nothing;
+    const $5 = $m$Cutlist_UI_Dom.jsonField($1)("parts1d");
+    const mParts1d = $5 !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonAsArray($5._1) : $m$Data_Maybe.Nothing;
+    const has2d = mStocks2d !== $m$Data_Maybe.Nothing && mParts2d !== $m$Data_Maybe.Nothing;
+    const has1d = mStocks1d !== $m$Data_Maybe.Nothing && mParts1d !== $m$Data_Maybe.Nothing;
+    if (!has2d && !has1d) {
+      return $m$Data_Maybe.Nothing;
+    }
+    const stocks2d = (() => {
+      if (mStocks2d !== $m$Data_Maybe.Nothing && has2d) {
+        const $arr = mStocks2d._1;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          $res[$i] = decodeStock2D$e($arr[$i]);
+        }
+        return $res;
+      }
+      const $6 = st.stocks;
+      return $6;
+    })();
+    const parts2d = (() => {
+      if (mParts2d !== $m$Data_Maybe.Nothing && has2d) {
+        const $arr = mParts2d._1;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          $res[$i] = decodePart2D$e($arr[$i]);
+        }
+        return $res;
+      }
+      return st.parts;
+    })();
+    const stocks1d = (() => {
+      if (mStocks1d !== $m$Data_Maybe.Nothing && has1d) {
+        const $arr = mStocks1d._1;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          $res[$i] = decodeStock1D$e($arr[$i]);
+        }
+        return $res;
+      }
+      return st.stocks1d;
+    })();
+    const parts1d = (() => {
+      if (mParts1d !== $m$Data_Maybe.Nothing && has1d) {
+        const $arr = mParts1d._1;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          $res[$i] = decodePart1D$e($arr[$i]);
+        }
+        return $res;
+      }
+      return st.parts1d;
+    })();
+    if (st.lang === 0 /* En */) {
+      const jsonName = fieldStr$u("", $1, "projectName");
+      const baseName = !(fallbackName === "") ? fallbackName : !(jsonName === "") ? jsonName : "Untitled Project";
+      return { _1: { ...st, mode: fieldStr$u(has1d && !has2d ? "1d" : "2d", $1, "mode") === "1d" ? "1d" : "2d", unit: (() => {
+        const $6 = fieldStr$u(st.unit, $1, "unit");
+        if ($6 === "imperial") {
+          return "imperial";
+        }
+        if ($6 === "cm") {
+          return "cm";
+        }
+        return "metric";
+      })(), projectName: asCopy ? baseName + " (copy)" : baseName, activeProjectId: asCopy ? "" : entryId, activeStockId: "", dirty: asCopy, settings: (() => {
+        const $6 = $m$Cutlist_UI_Dom.jsonField($1)("settings");
+        if ($6 !== $m$Data_Maybe.Nothing) {
+          return decodeSettings2D$u(st.settings, $6._1);
+        }
+        return st.settings;
+      })(), stocks: stocks2d, parts: parts2d, settings1d: (() => {
+        const $6 = $m$Cutlist_UI_Dom.jsonField($1)("settings1d");
+        if ($6 !== $m$Data_Maybe.Nothing) {
+          return decodeSettings1D$u(st.settings1d, $6._1);
+        }
+        return st.settings1d;
+      })(), stocks1d, parts1d, selectedCuts: $m$Data_$$Map_Internal.Leaf, activeTabs: $m$Data_$$Map_Internal.Leaf, activeTabs1d: $m$Data_$$Map_Internal.Leaf } };
+    }
+    if (st.lang === 1 /* Fr */) {
+      const jsonName = fieldStr$u("", $1, "projectName");
+      const baseName = !(fallbackName === "") ? fallbackName : !(jsonName === "") ? jsonName : "Nouveau projet";
+      return { _1: { ...st, mode: fieldStr$u(has1d && !has2d ? "1d" : "2d", $1, "mode") === "1d" ? "1d" : "2d", unit: (() => {
+        const $6 = fieldStr$u(st.unit, $1, "unit");
+        if ($6 === "imperial") {
+          return "imperial";
+        }
+        if ($6 === "cm") {
+          return "cm";
+        }
+        return "metric";
+      })(), projectName: asCopy ? baseName + " (copie)" : baseName, activeProjectId: asCopy ? "" : entryId, activeStockId: "", dirty: asCopy, settings: (() => {
+        const $6 = $m$Cutlist_UI_Dom.jsonField($1)("settings");
+        if ($6 !== $m$Data_Maybe.Nothing) {
+          return decodeSettings2D$u(st.settings, $6._1);
+        }
+        return st.settings;
+      })(), stocks: stocks2d, parts: parts2d, settings1d: (() => {
+        const $6 = $m$Cutlist_UI_Dom.jsonField($1)("settings1d");
+        if ($6 !== $m$Data_Maybe.Nothing) {
+          return decodeSettings1D$u(st.settings1d, $6._1);
+        }
+        return st.settings1d;
+      })(), stocks1d, parts1d, selectedCuts: $m$Data_$$Map_Internal.Leaf, activeTabs: $m$Data_$$Map_Internal.Leaf, activeTabs1d: $m$Data_$$Map_Internal.Leaf } };
+    }
+    $runtime.fail();
+  };
+  const decodeProjectIntoState = (raw) => (fallbackName) => (entryId) => (asCopy) => (st) => {
+    const $0 = $m$Cutlist_UI_Dom.jsonParse(raw);
+    if ($0 === $m$Data_Maybe.Nothing) {
+      return () => $m$Data_Maybe.Nothing;
+    }
+    const $1 = $0._1;
+    const $2 = $m$Cutlist_UI_Dom.jsonField($1)("stocks");
+    const mStocks2d = $2 !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonAsArray($2._1) : $m$Data_Maybe.Nothing;
+    const $3 = $m$Cutlist_UI_Dom.jsonField($1)("parts");
+    const mParts2d = $3 !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonAsArray($3._1) : $m$Data_Maybe.Nothing;
+    const $4 = $m$Cutlist_UI_Dom.jsonField($1)("stocks1d");
+    const mStocks1d = $4 !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonAsArray($4._1) : $m$Data_Maybe.Nothing;
+    const $5 = $m$Cutlist_UI_Dom.jsonField($1)("parts1d");
+    const mParts1d = $5 !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonAsArray($5._1) : $m$Data_Maybe.Nothing;
+    const has2d = mStocks2d !== $m$Data_Maybe.Nothing && mParts2d !== $m$Data_Maybe.Nothing;
+    const has1d = mStocks1d !== $m$Data_Maybe.Nothing && mParts1d !== $m$Data_Maybe.Nothing;
+    if (!has2d && !has1d) {
+      return () => $m$Data_Maybe.Nothing;
+    }
+    const $6 = mStocks2d !== $m$Data_Maybe.Nothing && has2d ? () => {
+      const $arr = mStocks2d._1;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = decodeStock2D$e($arr[$i]);
+      }
+      return $res;
+    } : () => st.stocks;
+    return () => {
+      const stocks2d = $6();
+      const parts2d = (() => {
+        if (mParts2d !== $m$Data_Maybe.Nothing && has2d) {
+          const $arr = mParts2d._1;
+          const $len = $arr.length;
+          const $res = new Array($len);
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            $res[$i] = decodePart2D$e($arr[$i]);
+          }
+          return $res;
+        }
+        return st.parts;
+      })();
+      const stocks1d = (() => {
+        if (mStocks1d !== $m$Data_Maybe.Nothing && has1d) {
+          const $arr = mStocks1d._1;
+          const $len = $arr.length;
+          const $res = new Array($len);
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            $res[$i] = decodeStock1D$e($arr[$i]);
+          }
+          return $res;
+        }
+        return st.stocks1d;
+      })();
+      const parts1d = (() => {
+        if (mParts1d !== $m$Data_Maybe.Nothing && has1d) {
+          const $arr = mParts1d._1;
+          const $len = $arr.length;
+          const $res = new Array($len);
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            $res[$i] = decodePart1D$e($arr[$i]);
+          }
+          return $res;
+        }
+        return st.parts1d;
+      })();
+      if (st.lang === 0 /* En */) {
+        const jsonName = fieldStr$u("", $1, "projectName");
+        const baseName = !(fallbackName === "") ? fallbackName : !(jsonName === "") ? jsonName : "Untitled Project";
+        return { _1: { ...st, mode: fieldStr$u(has1d && !has2d ? "1d" : "2d", $1, "mode") === "1d" ? "1d" : "2d", unit: (() => {
+          const $7 = fieldStr$u(st.unit, $1, "unit");
+          if ($7 === "imperial") {
+            return "imperial";
+          }
+          if ($7 === "cm") {
+            return "cm";
+          }
+          return "metric";
+        })(), projectName: asCopy ? baseName + " (copy)" : baseName, activeProjectId: asCopy ? "" : entryId, activeStockId: "", dirty: asCopy, settings: (() => {
+          const $7 = $m$Cutlist_UI_Dom.jsonField($1)("settings");
+          if ($7 !== $m$Data_Maybe.Nothing) {
+            return decodeSettings2D$u(st.settings, $7._1);
+          }
+          return st.settings;
+        })(), stocks: stocks2d, parts: parts2d, settings1d: (() => {
+          const $7 = $m$Cutlist_UI_Dom.jsonField($1)("settings1d");
+          if ($7 !== $m$Data_Maybe.Nothing) {
+            return decodeSettings1D$u(st.settings1d, $7._1);
+          }
+          return st.settings1d;
+        })(), stocks1d, parts1d, selectedCuts: $m$Data_$$Map_Internal.Leaf, activeTabs: $m$Data_$$Map_Internal.Leaf, activeTabs1d: $m$Data_$$Map_Internal.Leaf } };
+      }
+      if (st.lang === 1 /* Fr */) {
+        const jsonName = fieldStr$u("", $1, "projectName");
+        const baseName = !(fallbackName === "") ? fallbackName : !(jsonName === "") ? jsonName : "Nouveau projet";
+        return { _1: { ...st, mode: fieldStr$u(has1d && !has2d ? "1d" : "2d", $1, "mode") === "1d" ? "1d" : "2d", unit: (() => {
+          const $7 = fieldStr$u(st.unit, $1, "unit");
+          if ($7 === "imperial") {
+            return "imperial";
+          }
+          if ($7 === "cm") {
+            return "cm";
+          }
+          return "metric";
+        })(), projectName: asCopy ? baseName + " (copie)" : baseName, activeProjectId: asCopy ? "" : entryId, activeStockId: "", dirty: asCopy, settings: (() => {
+          const $7 = $m$Cutlist_UI_Dom.jsonField($1)("settings");
+          if ($7 !== $m$Data_Maybe.Nothing) {
+            return decodeSettings2D$u(st.settings, $7._1);
+          }
+          return st.settings;
+        })(), stocks: stocks2d, parts: parts2d, settings1d: (() => {
+          const $7 = $m$Cutlist_UI_Dom.jsonField($1)("settings1d");
+          if ($7 !== $m$Data_Maybe.Nothing) {
+            return decodeSettings1D$u(st.settings1d, $7._1);
+          }
+          return st.settings1d;
+        })(), stocks1d, parts1d, selectedCuts: $m$Data_$$Map_Internal.Leaf, activeTabs: $m$Data_$$Map_Internal.Leaf, activeTabs1d: $m$Data_$$Map_Internal.Leaf } };
+      }
+      $runtime.fail();
+    };
+  };
+  const serializeProjectPayload = (st) => {
+    const raw = "{" + [$m$Cutlist_UI_Dom.jsonQuote("version") + ":1", $m$Cutlist_UI_Dom.jsonQuote("mode") + ":" + $m$Cutlist_UI_Dom.jsonQuote(st.mode), $m$Cutlist_UI_Dom.jsonQuote("projectName") + ":" + $m$Cutlist_UI_Dom.jsonQuote(st.projectName), $m$Cutlist_UI_Dom.jsonQuote("unit") + ":" + $m$Cutlist_UI_Dom.jsonQuote(st.unit), $m$Cutlist_UI_Dom.jsonQuote("settings") + ":" + encodeSettings2D(st.settings), $m$Cutlist_UI_Dom.jsonQuote("stocks") + ":[" + (() => {
+      const $arr = st.stocks;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = encodeStock2D($arr[$i]);
+      }
+      return $res;
+    })().join(",") + "]", $m$Cutlist_UI_Dom.jsonQuote("parts") + ":[" + (() => {
+      const $arr = st.parts;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = encodePart2D($arr[$i]);
+      }
+      return $res;
+    })().join(",") + "]", $m$Cutlist_UI_Dom.jsonQuote("settings1d") + ":" + encodeSettings1D(st.settings1d), $m$Cutlist_UI_Dom.jsonQuote("stocks1d") + ":[" + (() => {
+      const $arr = st.stocks1d;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = encodeStock1D($arr[$i]);
+      }
+      return $res;
+    })().join(",") + "]", $m$Cutlist_UI_Dom.jsonQuote("parts1d") + ":[" + (() => {
+      const $arr = st.parts1d;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = encodePart1D($arr[$i]);
+      }
+      return $res;
+    })().join(",") + "]"].join(",") + "}";
+    const $0 = $m$Cutlist_UI_Dom.jsonParse(raw);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      return $m$Cutlist_UI_Dom.jsonStringifyPretty($0._1);
+    }
+    return raw;
+  };
+  const buildProjectSummary = (st) => {
+    if (st.lang === 0 /* En */) {
+      if (st.mode === "1d") {
+        return "1D · " + (() => {
+          const $arr = st.parts1d;
+          const $len = $arr.length;
+          let $acc = 0;
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            const acc$1 = $acc;
+            const p = $arr[$i];
+            const $0 = p.qty;
+            if (0 < $0) {
+              $acc = acc$1 + p.qty | 0;
+            } else if (0 === $0) {
+              $acc = acc$1 + 0 | 0;
+            } else {
+              $acc = acc$1 + 0 | 0;
+            }
+          }
+          return $acc;
+        })() + " parts · " + ("" + st.stocks1d.length) + " items";
+      }
+      return "" + (() => {
+        const $arr = st.parts;
+        const $len = $arr.length;
+        let $acc = 0;
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const acc$1 = $acc;
+          const p = $arr[$i];
+          const $0 = p.qty;
+          if (0 < $0) {
+            $acc = acc$1 + p.qty | 0;
+          } else if (0 === $0) {
+            $acc = acc$1 + 0 | 0;
+          } else {
+            $acc = acc$1 + 0 | 0;
+          }
+        }
+        return $acc;
+      })() + " parts · " + ("" + st.stocks.length) + " items";
+    }
+    if (st.lang === 1 /* Fr */) {
+      if (st.mode === "1d") {
+        return "1D · " + (() => {
+          const $arr = st.parts1d;
+          const $len = $arr.length;
+          let $acc = 0;
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            const acc$1 = $acc;
+            const p = $arr[$i];
+            const $0 = p.qty;
+            if (0 < $0) {
+              $acc = acc$1 + p.qty | 0;
+            } else if (0 === $0) {
+              $acc = acc$1 + 0 | 0;
+            } else {
+              $acc = acc$1 + 0 | 0;
+            }
+          }
+          return $acc;
+        })() + " pièces · " + ("" + st.stocks1d.length) + " lignes";
+      }
+      return "" + (() => {
+        const $arr = st.parts;
+        const $len = $arr.length;
+        let $acc = 0;
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const acc$1 = $acc;
+          const p = $arr[$i];
+          const $0 = p.qty;
+          if (0 < $0) {
+            $acc = acc$1 + p.qty | 0;
+          } else if (0 === $0) {
+            $acc = acc$1 + 0 | 0;
+          } else {
+            $acc = acc$1 + 0 | 0;
+          }
+        }
+        return $acc;
+      })() + " pièces · " + ("" + st.stocks.length) + " lignes";
+    }
+    $runtime.fail();
+  };
+  const preset1DToState$u = (preset, lang, prev) => ({ mode: "1d", lang, unit: preset.unit === "imperial" ? "imperial" : preset.unit === "cm" ? "cm" : "metric", projectName: lang === 1 /* Fr */ ? preset.nameFr : preset.nameEn, activeProjectId: "", activeStockId: "", dirty: false, settings: prev.settings, stocks: (() => {
+    const $arr = prev.stocks;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = normalizeStock2D($arr[$i]);
+    }
+    return $res;
+  })(), parts: (() => {
+    const $arr = prev.parts;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = normalizePart2D($arr[$i]);
+    }
+    return $res;
+  })(), settings1d: preset.settings, stocks1d: (() => {
+    const $arr = preset.stocks;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = normalizeStock1D($arr[$i]);
+    }
+    return $res;
+  })(), parts1d: (() => {
+    const $arr = preset.parts;
+    const $len = $arr.length;
+    const $res = new Array($len);
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      $res[$i] = normalizePart1D($arr[$i]);
+    }
+    return $res;
+  })(), render: prev.render, activeTabs: $m$Data_$$Map_Internal.Leaf, activeTabs1d: $m$Data_$$Map_Internal.Leaf, selectedCuts: $m$Data_$$Map_Internal.Leaf });
+  const preset1DToState = ($a0) => ($a1) => ($a2) => preset1DToState$u($a0, $a1, $a2);
+  const decodeStockPayload$e = (raw) => {
+    const $0 = $m$Cutlist_UI_Dom.jsonParse(raw);
+    if ($0 === $m$Data_Maybe.Nothing) {
+      return $m$Data_Maybe.Nothing;
+    }
+    const $1 = $m$Cutlist_UI_Dom.jsonField($0._1)("stocks");
+    const $2 = $1 !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonAsArray($1._1) : $m$Data_Maybe.Nothing;
+    if ($2 === $m$Data_Maybe.Nothing) {
+      return $m$Data_Maybe.Nothing;
+    }
+    if (fieldStr$u("2d", $0._1, "mode") === "1d") {
+      const $arr = $2._1;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = decodeStock1D$e($arr[$i]);
+      }
+      const xs = $res;
+      return { _1: { tag: 1 /* DecodedStock1D */, _1: xs } };
+    }
+    const $arr$i0 = $2._1;
+    const $len$i0 = $arr$i0.length;
+    const $res$i0 = new Array($len$i0);
+    for (let $i = 0; $i < $len$i0; $i = $i + 1) {
+      $res$i0[$i] = decodeStock2D$e($arr$i0[$i]);
+    }
+    const xs = $res$i0;
+    return { _1: { tag: 0 /* DecodedStock2D */, _1: xs } };
+  };
+  const decodeStockPayload = (raw) => {
+    const $0 = $m$Cutlist_UI_Dom.jsonParse(raw);
+    if ($0 === $m$Data_Maybe.Nothing) {
+      return () => $m$Data_Maybe.Nothing;
+    }
+    const $1 = $m$Cutlist_UI_Dom.jsonField($0._1)("stocks");
+    const $2 = $1 !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.jsonAsArray($1._1) : $m$Data_Maybe.Nothing;
+    if ($2 === $m$Data_Maybe.Nothing) {
+      return () => $m$Data_Maybe.Nothing;
+    }
+    if (fieldStr$u("2d", $0._1, "mode") === "1d") {
+      const $3 = () => {
+        const $arr = $2._1;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          $res[$i] = decodeStock1D$e($arr[$i]);
+        }
+        return $res;
+      };
+      return () => {
+        const xs = $3();
+        return { _1: { tag: 1 /* DecodedStock1D */, _1: xs } };
+      };
+    }
+    const $3 = () => {
+      const $arr = $2._1;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = decodeStock2D$e($arr[$i]);
+      }
+      return $res;
+    };
+    return () => {
+      const xs = $3();
+      return { _1: { tag: 0 /* DecodedStock2D */, _1: xs } };
+    };
+  };
+  const serializeStockPayload2D$u = (name, unit, stocks) => {
+    const raw = "{" + [$m$Cutlist_UI_Dom.jsonQuote("version") + ":1", $m$Cutlist_UI_Dom.jsonQuote("mode") + ":" + $m$Cutlist_UI_Dom.jsonQuote("2d"), $m$Cutlist_UI_Dom.jsonQuote("name") + ":" + $m$Cutlist_UI_Dom.jsonQuote(name), $m$Cutlist_UI_Dom.jsonQuote("unit") + ":" + $m$Cutlist_UI_Dom.jsonQuote(unit), $m$Cutlist_UI_Dom.jsonQuote("stocks") + ":[" + (() => {
+      const $arr = stocks;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        $res[$i] = encodeStock2D($arr[$i]);
+      }
+      return $res;
+    })().join(",") + "]"].join(",") + "}";
+    const $0 = $m$Cutlist_UI_Dom.jsonParse(raw);
+    if ($0 !== $m$Data_Maybe.Nothing) {
+      return $m$Cutlist_UI_Dom.jsonStringifyPretty($0._1);
+    }
+    return raw;
+  };
+  const serializeStockPayload2D = ($a0) => ($a1) => ($a2) => serializeStockPayload2D$u($a0, $a1, $a2);
+  const buildStockSummary2D$u = (lang, stocks) => {
+    if (lang === 0 /* En */) {
+      const offcuts = (() => {
+        const $arr = stocks;
+        const $len = $arr.length;
+        const $res = [];
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const $fe = $arr[$i];
+          const $w0 = $fe;
+          if ($w0.isOffcut) {
+            $res.push($fe);
+          }
+        }
+        return $res;
+      })().length;
+      const sheets = stocks.length - offcuts | 0;
+      if (offcuts > 0 && sheets > 0) {
+        return "" + sheets + " + " + ("" + offcuts) + " offcut";
+      }
+      if (offcuts > 0) {
+        return "" + offcuts + " offcut";
+      }
+      return "" + sheets + " items";
+    }
+    if (lang === 1 /* Fr */) {
+      const offcuts = (() => {
+        const $arr = stocks;
+        const $len = $arr.length;
+        const $res = [];
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const $fe = $arr[$i];
+          const $w0 = $fe;
+          if ($w0.isOffcut) {
+            $res.push($fe);
+          }
+        }
+        return $res;
+      })().length;
+      const sheets = stocks.length - offcuts | 0;
+      if (offcuts > 0 && sheets > 0) {
+        return "" + sheets + " + " + ("" + offcuts) + " chute";
+      }
+      if (offcuts > 0) {
+        return "" + offcuts + " chute";
+      }
+      return "" + sheets + " lignes";
+    }
+    $runtime.fail();
+  };
+  const buildStockSummary2D = ($a0) => ($a1) => buildStockSummary2D$u($a0, $a1);
+  return { DecodedStock2D: DecodedStock2D, DecodedStock1D: DecodedStock1D, storageKey: storageKey, nextGrainState: nextGrainState, defaultRenderToggles: defaultRenderToggles, normalizeMode: normalizeMode, blankProjectState: blankProjectState, fieldBool: fieldBool, fieldInt: fieldInt, fieldNum: fieldNum, fieldStr: fieldStr, decodeStock1D: decodeStock1D, encodeBanding: encodeBanding, encodePart2D: encodePart2D, encodeStock1D: encodeStock1D, prettyJson: prettyJson, serializeStockPayload1D: serializeStockPayload1D, buildStockSummary1D: buildStockSummary1D, readBucketMap: readBucketMap, writeBucketMap: writeBucketMap, deleteBucketEntry: deleteBucketEntry, projectsKey: projectsKey, normalizeGrain: normalizeGrain, normalizePart2D: normalizePart2D, decodePart1D: decodePart1D, encodePart1D: encodePart1D, encodeRender: encodeRender, encodeSettings1D: encodeSettings1D, encodeSettings2D: encodeSettings2D, encodeStock2D: encodeStock2D, serializeAppState: serializeAppState, persistState: persistState, cloneStocksFreshIds: cloneStocksFreshIds, listBucketEntries: listBucketEntries, loadBucketEntry: loadBucketEntry, saveBucketEntry: saveBucketEntry, stocksKey: stocksKey, makeBrowserStorage: makeBrowserStorage, normalizeStock2D: normalizeStock2D, decodeSettings2D: decodeSettings2D, supporterKey: supporterKey, isSupporter: isSupporter, cloneStocks1DFreshIds: cloneStocks1DFreshIds, normalizeStock1D: normalizeStock1D, decodeSettings1D: decodeSettings1D, markSupporter: markSupporter, normalizePart1D: normalizePart1D, decodeRenderToggles: decodeRenderToggles, currentSolveInput: currentSolveInput, normalizeUnit: normalizeUnit, default1DBlock: default1DBlock, decodeBanding: decodeBanding, decodePart2D: decodePart2D, decodeStock2D: decodeStock2D, presetToState: presetToState, loadInitialState: loadInitialState, currentSolve1DInput: currentSolve1DInput, decodeProjectIntoState: decodeProjectIntoState, serializeProjectPayload: serializeProjectPayload, buildProjectSummary: buildProjectSummary, preset1DToState: preset1DToState, decodeStockPayload: decodeStockPayload, serializeStockPayload2D: serializeStockPayload2D, buildStockSummary2D: buildStockSummary2D, blankProjectState$e: blankProjectState$e, fieldBool$u: fieldBool$u, fieldInt$u: fieldInt$u, fieldNum$u: fieldNum$u, fieldStr$u: fieldStr$u, decodeStock1D$e: decodeStock1D$e, serializeStockPayload1D$u: serializeStockPayload1D$u, buildStockSummary1D$u: buildStockSummary1D$u, readBucketMap$e: readBucketMap$e, writeBucketMap$u: writeBucketMap$u, deleteBucketEntry$e: deleteBucketEntry$e, normalizeGrain$u: normalizeGrain$u, decodePart1D$e: decodePart1D$e, listBucketEntries$e: listBucketEntries$e, loadBucketEntry$e: loadBucketEntry$e, saveBucketEntry$e: saveBucketEntry$e, decodeSettings2D$u: decodeSettings2D$u, decodeSettings1D$u: decodeSettings1D$u, default1DBlock$e: default1DBlock$e, decodePart2D$e: decodePart2D$e, decodeStock2D$e: decodeStock2D$e, presetToState$u: presetToState$u, loadInitialState$e: loadInitialState$e, decodeProjectIntoState$e: decodeProjectIntoState$e, preset1DToState$u: preset1DToState$u, decodeStockPayload$e: decodeStockPayload$e, serializeStockPayload2D$u: serializeStockPayload2D$u, buildStockSummary2D$u: buildStockSummary2D$u };
+})();
+
+const $m$Cutlist_UI_Modals = (() => {
+  const UpdIdle = 0 /* UpdIdle */;
+  const UpdChecking = 1 /* UpdChecking */;
+  const UpdUpToDate = 2 /* UpdUpToDate */;
+  const UpdOffline = 3 /* UpdOffline */;
+  const UpdAvailable = 4 /* UpdAvailable */;
+  const UpdInstalling = 5 /* UpdInstalling */;
+  const UpdError = 6 /* UpdError */;
+  const eqUpdatePhase = { eq: ($x) => ($y) => {
+    if ($x === 0 /* UpdIdle */) {
+      return $y === 0 /* UpdIdle */;
+    }
+    if ($x === 1 /* UpdChecking */) {
+      return $y === 1 /* UpdChecking */;
+    }
+    if ($x === 2 /* UpdUpToDate */) {
+      return $y === 2 /* UpdUpToDate */;
+    }
+    if ($x === 3 /* UpdOffline */) {
+      return $y === 3 /* UpdOffline */;
+    }
+    if ($x === 4 /* UpdAvailable */) {
+      return $y === 4 /* UpdAvailable */;
+    }
+    if ($x === 5 /* UpdInstalling */) {
+      return $y === 5 /* UpdInstalling */;
+    }
+    return $x === 6 /* UpdError */ && $y === 6 /* UpdError */;
+  } };
+  const onEl$e = (root, sel, fn) => {
+    const mEl = $m$Cutlist_UI_Dom.query(root)(sel)();
+    if (mEl === $m$Data_Maybe.Nothing) {
+      return undefined;
+    }
+    fn(mEl._1)();
+    const f$p = (x) => x;
+    return f$p();
+  };
+  const onEl = (root) => (sel) => (fn) => {
+    const $0 = $m$Cutlist_UI_Dom.query(root)(sel);
+    return () => {
+      const mEl = $0();
+      if (mEl === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      fn(mEl._1)();
+      const f$p = (x) => x;
+      return f$p();
+    };
+  };
+  const showModal$e = (innerHtml, wireFn, extraClass) => {
+    const mModal = $m$Cutlist_UI_Dom.getById("csv-modal")();
+    if (mModal === $m$Data_Maybe.Nothing) {
+      return undefined;
+    }
+    const $0 = mModal._1;
+    $m$Cutlist_UI_Dom.setHtml($0)("<div class=\"modal-backdrop\"><div class=\"modal-box " + extraClass + "\">" + innerHtml + "</div></div>")();
+    $m$Cutlist_UI_Dom.setHidden($0)(false)();
+    const $1 = $m$Cutlist_UI_Dom.setHidden($0)(true);
+    const close = () => {
+      $1();
+      return $m$Cutlist_UI_Dom.setHtml($0)("")();
+    };
+    (() => {
+      const mEl = $m$Cutlist_UI_Dom.query($0)(".modal-backdrop")();
+      if (mEl === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      $m$Cutlist_UI_Dom.onClickBackdrop(mEl._1)("modal-backdrop")(close)();
+      const f$p = (x) => x;
+      return f$p();
+    })();
+    wireFn($0)(close)();
+    const f$p = (x) => x;
+    return f$p();
+  };
+  const showModal = (innerHtml) => (wireFn) => (extraClass) => {
+    const $0 = $m$Cutlist_UI_Dom.getById("csv-modal");
+    return () => {
+      const mModal = $0();
+      if (mModal === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      const $1 = mModal._1;
+      $m$Cutlist_UI_Dom.setHtml($1)("<div class=\"modal-backdrop\"><div class=\"modal-box " + extraClass + "\">" + innerHtml + "</div></div>")();
+      $m$Cutlist_UI_Dom.setHidden($1)(false)();
+      const $2 = $m$Cutlist_UI_Dom.setHidden($1)(true);
+      const close = () => {
+        $2();
+        return $m$Cutlist_UI_Dom.setHtml($1)("")();
+      };
+      (() => {
+        const mEl = $m$Cutlist_UI_Dom.query($1)(".modal-backdrop")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClickBackdrop(mEl._1)("modal-backdrop")(close)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      wireFn($1)(close)();
+      const f$p = (x) => x;
+      return f$p();
+    };
+  };
+  const openSaveStockModal$e = (env) => {
+    const $0 = env.stateRef;
+    const st = $0.value;
+    const savedStocks = env.savedStocksRef.value;
+    const t = (() => {
+      if (st.lang === 0 /* En */) {
+        return $m$Cutlist_UI_I18n.enTranslations;
+      }
+      if (st.lang === 1 /* Fr */) {
+        return $m$Cutlist_UI_I18n.frTranslations;
+      }
+      $runtime.fail();
+    })();
+    const is1D = st.mode === "1d";
+    const curLen = (() => {
+      if (is1D) {
+        return st.stocks1d.length;
+      }
+      if (!is1D) {
+        return st.stocks.length;
+      }
+      $runtime.fail();
+    })();
+    if (curLen === 0) {
+      return $m$Cutlist_UI_Dom.showToast(t.stockEmptyWarn)();
+    }
+    const $1 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (s) => s.id === st.activeStockId, savedStocks);
+    const mExisting = $1 !== $m$Data_Maybe.Nothing ? { _1: savedStocks[$1._1] } : $m$Data_Maybe.Nothing;
+    const $2 = ["<h3>" + $m$Cutlist_UI_I18n.esc(t.stockSaveModalTitle) + "</h3>", "<label class=\"modal-field\"><span>" + $m$Cutlist_UI_I18n.esc(t.stockSaveNameLabel) + "</span>", "<input type=\"text\" id=\"stock-save-name\" value=\"" + $m$Cutlist_UI_I18n.esc(mExisting !== $m$Data_Maybe.Nothing ? mExisting._1.name : !(st.projectName === "") ? st.projectName : "Stock") + "\" placeholder=\"" + $m$Cutlist_UI_I18n.esc((() => {
+      if (is1D) {
+        return t.stockSavePlaceholder1D;
+      }
+      if (!is1D) {
+        return t.stockSavePlaceholder;
+      }
+      $runtime.fail();
+    })()) + "\" /></label>", "<p class=\"muted small\">" + curLen + " " + $m$Cutlist_UI_I18n.esc(t.stocksCount) + " (" + $m$Cutlist_UI_I18n.esc((() => {
+      if (is1D) {
+        return $m$Cutlist_UI_State.buildStockSummary1D$u(st.lang, st.stocks1d);
+      }
+      if (!is1D) {
+        return $m$Cutlist_UI_State.buildStockSummary2D$u(st.lang, st.stocks);
+      }
+      $runtime.fail();
+    })()) + ")</p>", "<p class=\"modal-err\" id=\"stock-save-err\"></p>", "<div class=\"modal-actions\">", "<button class=\"btn-secondary\" id=\"stock-save-cancel\">" + $m$Cutlist_UI_I18n.esc(t.cancelBtn) + "</button>", mExisting !== $m$Data_Maybe.Nothing ? "<button class=\"btn-secondary\" id=\"stock-save-new\">" + $m$Cutlist_UI_I18n.esc(t.stockSaveAsNew) + "</button><button class=\"btn-primary\" id=\"stock-save-update\">" + $m$Cutlist_UI_I18n.esc(t.stockSaveUpdate) + "</button>" : "<button class=\"btn-primary\" id=\"stock-save-new\">" + $m$Cutlist_UI_I18n.esc(t.stockSaveBtn) + "</button>", "</div>"].join("");
+    const mModal = $m$Cutlist_UI_Dom.getById("csv-modal")();
+    if (mModal === $m$Data_Maybe.Nothing) {
+      return undefined;
+    }
+    const $3 = mModal._1;
+    (() => {
+      $m$Cutlist_UI_Dom.setHtml($3)("<div class=\"modal-backdrop\"><div class=\"modal-box \">" + $2 + "</div></div>")();
+      $m$Cutlist_UI_Dom.setHidden($3)(false)();
+      const $4 = $m$Cutlist_UI_Dom.setHidden($3)(true);
+      const close = () => {
+        $4();
+        return $m$Cutlist_UI_Dom.setHtml($3)("")();
+      };
+      (() => {
+        const mEl = $m$Cutlist_UI_Dom.query($3)(".modal-backdrop")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClickBackdrop(mEl._1)("modal-backdrop")(close)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      onEl$e($3, "#stock-save-name", $m$Cutlist_UI_Dom.focusSelect);
+      const doSave = (targetId) => {
+        const $5 = $m$Cutlist_UI_Dom.query($3)("#stock-save-name");
+        return () => {
+          const mInp = $5();
+          const rawName = mInp !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.getValue(mInp._1)() : "";
+          const name = rawName.trim();
+          if (name === "") {
+            const mEl = $m$Cutlist_UI_Dom.query($3)("#stock-save-err")();
+            if (mEl === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.setText(mEl._1)(t.stockNameReqWarn)();
+            const f$p = (x) => x;
+            return f$p();
+          }
+          const curSt = env.stateRef.value;
+          return env.api.storage.saveStock({ id: targetId, name, summary: (() => {
+            if (is1D) {
+              return $m$Cutlist_UI_State.buildStockSummary1D$u(curSt.lang, curSt.stocks1d);
+            }
+            if (!is1D) {
+              return $m$Cutlist_UI_State.buildStockSummary2D$u(curSt.lang, curSt.stocks);
+            }
+            $runtime.fail();
+          })(), payload: (() => {
+            if (is1D) {
+              return $m$Cutlist_UI_State.serializeStockPayload1D$u(name, curSt.unit, curSt.stocks1d);
+            }
+            if (!is1D) {
+              return $m$Cutlist_UI_State.serializeStockPayload2D$u(name, curSt.unit, curSt.stocks);
+            }
+            $runtime.fail();
+          })() })((saved) => {
+            const $6 = env.stateRef;
+            return () => {
+              const $7$i0 = $6.value;
+              $6.value = { activeProjectId: $7$i0.activeProjectId, activeStockId: saved.id, activeTabs: $7$i0.activeTabs, activeTabs1d: $7$i0.activeTabs1d, dirty: $7$i0.dirty, lang: $7$i0.lang, mode: $7$i0.mode, parts: $7$i0.parts, parts1d: $7$i0.parts1d, projectName: $7$i0.projectName, render: $7$i0.render, selectedCuts: $7$i0.selectedCuts, settings: $7$i0.settings, settings1d: $7$i0.settings1d, stocks: $7$i0.stocks, stocks1d: $7$i0.stocks1d, unit: $7$i0.unit };
+              const $7 = env.stateRef.value;
+              $m$Cutlist_UI_Dom.storageSet("frigo.cutlist.v1")($m$Cutlist_UI_State.serializeAppState($7))();
+              return env.api.storage.listStocks((stks) => {
+                const $8 = env.savedStocksRef;
+                return () => {
+                  $8.value = stks;
+                  env.renderStockLibraryBar();
+                  close();
+                  return $m$Cutlist_UI_Dom.showToast(t.stockSavedToast + " : " + saved.name)();
+                };
+              })((_unused205) => {
+                const $8 = env.renderStockLibraryBar;
+                return () => {
+                  $8();
+                  close();
+                  return $m$Cutlist_UI_Dom.showToast(t.stockSavedToast + " : " + saved.name)();
+                };
+              })();
+            };
+          })((err) => {
+            const $6 = $m$Cutlist_UI_Dom.query($3)("#stock-save-err");
+            return () => {
+              const mEl = $6();
+              if (mEl === $m$Data_Maybe.Nothing) {
+                return undefined;
+              }
+              $m$Cutlist_UI_Dom.setText(mEl._1)(t.storageErrPrefix + " " + err)();
+              const f$p = (x) => x;
+              return f$p();
+            };
+          })();
+        };
+      };
+      (() => {
+        const mEl = $m$Cutlist_UI_Dom.query($3)("#stock-save-cancel")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl._1)(close)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      (() => {
+        const mEl = $m$Cutlist_UI_Dom.query($3)("#stock-save-new")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl._1)(doSave(""))();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      if (mExisting !== $m$Data_Maybe.Nothing) {
+        const mEl = $m$Cutlist_UI_Dom.query($3)("#stock-save-update")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl._1)(doSave(mExisting._1.id))();
+        const f$p = (x) => x;
+        return f$p();
+      }
+      return undefined;
+    })();
+    const f$p = (x) => x;
+    return f$p();
+  };
+  const openSaveStockModal = (env) => {
+    const $0 = env.stateRef;
+    return () => {
+      const st = $0.value;
+      const savedStocks = env.savedStocksRef.value;
+      const t = (() => {
+        if (st.lang === 0 /* En */) {
+          return $m$Cutlist_UI_I18n.enTranslations;
+        }
+        if (st.lang === 1 /* Fr */) {
+          return $m$Cutlist_UI_I18n.frTranslations;
+        }
+        $runtime.fail();
+      })();
+      const is1D = st.mode === "1d";
+      const curLen = (() => {
+        if (is1D) {
+          return st.stocks1d.length;
+        }
+        if (!is1D) {
+          return st.stocks.length;
+        }
+        $runtime.fail();
+      })();
+      if (curLen === 0) {
+        return $m$Cutlist_UI_Dom.showToast(t.stockEmptyWarn)();
+      }
+      const $1 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (s) => s.id === st.activeStockId, savedStocks);
+      const mExisting = $1 !== $m$Data_Maybe.Nothing ? { _1: savedStocks[$1._1] } : $m$Data_Maybe.Nothing;
+      const $2 = ["<h3>" + $m$Cutlist_UI_I18n.esc(t.stockSaveModalTitle) + "</h3>", "<label class=\"modal-field\"><span>" + $m$Cutlist_UI_I18n.esc(t.stockSaveNameLabel) + "</span>", "<input type=\"text\" id=\"stock-save-name\" value=\"" + $m$Cutlist_UI_I18n.esc(mExisting !== $m$Data_Maybe.Nothing ? mExisting._1.name : !(st.projectName === "") ? st.projectName : "Stock") + "\" placeholder=\"" + $m$Cutlist_UI_I18n.esc((() => {
+        if (is1D) {
+          return t.stockSavePlaceholder1D;
+        }
+        if (!is1D) {
+          return t.stockSavePlaceholder;
+        }
+        $runtime.fail();
+      })()) + "\" /></label>", "<p class=\"muted small\">" + curLen + " " + $m$Cutlist_UI_I18n.esc(t.stocksCount) + " (" + $m$Cutlist_UI_I18n.esc((() => {
+        if (is1D) {
+          return $m$Cutlist_UI_State.buildStockSummary1D$u(st.lang, st.stocks1d);
+        }
+        if (!is1D) {
+          return $m$Cutlist_UI_State.buildStockSummary2D$u(st.lang, st.stocks);
+        }
+        $runtime.fail();
+      })()) + ")</p>", "<p class=\"modal-err\" id=\"stock-save-err\"></p>", "<div class=\"modal-actions\">", "<button class=\"btn-secondary\" id=\"stock-save-cancel\">" + $m$Cutlist_UI_I18n.esc(t.cancelBtn) + "</button>", mExisting !== $m$Data_Maybe.Nothing ? "<button class=\"btn-secondary\" id=\"stock-save-new\">" + $m$Cutlist_UI_I18n.esc(t.stockSaveAsNew) + "</button><button class=\"btn-primary\" id=\"stock-save-update\">" + $m$Cutlist_UI_I18n.esc(t.stockSaveUpdate) + "</button>" : "<button class=\"btn-primary\" id=\"stock-save-new\">" + $m$Cutlist_UI_I18n.esc(t.stockSaveBtn) + "</button>", "</div>"].join("");
+      const mModal = $m$Cutlist_UI_Dom.getById("csv-modal")();
+      if (mModal === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      const $3 = mModal._1;
+      (() => {
+        $m$Cutlist_UI_Dom.setHtml($3)("<div class=\"modal-backdrop\"><div class=\"modal-box \">" + $2 + "</div></div>")();
+        $m$Cutlist_UI_Dom.setHidden($3)(false)();
+        const $4 = $m$Cutlist_UI_Dom.setHidden($3)(true);
+        const close = () => {
+          $4();
+          return $m$Cutlist_UI_Dom.setHtml($3)("")();
+        };
+        (() => {
+          const mEl = $m$Cutlist_UI_Dom.query($3)(".modal-backdrop")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClickBackdrop(mEl._1)("modal-backdrop")(close)();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        onEl$e($3, "#stock-save-name", $m$Cutlist_UI_Dom.focusSelect);
+        const doSave = (targetId) => {
+          const $5 = $m$Cutlist_UI_Dom.query($3)("#stock-save-name");
+          return () => {
+            const mInp = $5();
+            const rawName = mInp !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.getValue(mInp._1)() : "";
+            const name = rawName.trim();
+            if (name === "") {
+              const mEl = $m$Cutlist_UI_Dom.query($3)("#stock-save-err")();
+              if (mEl === $m$Data_Maybe.Nothing) {
+                return undefined;
+              }
+              $m$Cutlist_UI_Dom.setText(mEl._1)(t.stockNameReqWarn)();
+              const f$p = (x) => x;
+              return f$p();
+            }
+            const curSt = env.stateRef.value;
+            return env.api.storage.saveStock({ id: targetId, name, summary: (() => {
+              if (is1D) {
+                return $m$Cutlist_UI_State.buildStockSummary1D$u(curSt.lang, curSt.stocks1d);
+              }
+              if (!is1D) {
+                return $m$Cutlist_UI_State.buildStockSummary2D$u(curSt.lang, curSt.stocks);
+              }
+              $runtime.fail();
+            })(), payload: (() => {
+              if (is1D) {
+                return $m$Cutlist_UI_State.serializeStockPayload1D$u(name, curSt.unit, curSt.stocks1d);
+              }
+              if (!is1D) {
+                return $m$Cutlist_UI_State.serializeStockPayload2D$u(name, curSt.unit, curSt.stocks);
+              }
+              $runtime.fail();
+            })() })((saved) => {
+              const $6 = env.stateRef;
+              return () => {
+                const $7$i0 = $6.value;
+                $6.value = { activeProjectId: $7$i0.activeProjectId, activeStockId: saved.id, activeTabs: $7$i0.activeTabs, activeTabs1d: $7$i0.activeTabs1d, dirty: $7$i0.dirty, lang: $7$i0.lang, mode: $7$i0.mode, parts: $7$i0.parts, parts1d: $7$i0.parts1d, projectName: $7$i0.projectName, render: $7$i0.render, selectedCuts: $7$i0.selectedCuts, settings: $7$i0.settings, settings1d: $7$i0.settings1d, stocks: $7$i0.stocks, stocks1d: $7$i0.stocks1d, unit: $7$i0.unit };
+                const $7 = env.stateRef.value;
+                $m$Cutlist_UI_Dom.storageSet("frigo.cutlist.v1")($m$Cutlist_UI_State.serializeAppState($7))();
+                return env.api.storage.listStocks((stks) => {
+                  const $8 = env.savedStocksRef;
+                  return () => {
+                    $8.value = stks;
+                    env.renderStockLibraryBar();
+                    close();
+                    return $m$Cutlist_UI_Dom.showToast(t.stockSavedToast + " : " + saved.name)();
+                  };
+                })((_unused205) => {
+                  const $8 = env.renderStockLibraryBar;
+                  return () => {
+                    $8();
+                    close();
+                    return $m$Cutlist_UI_Dom.showToast(t.stockSavedToast + " : " + saved.name)();
+                  };
+                })();
+              };
+            })((err) => {
+              const $6 = $m$Cutlist_UI_Dom.query($3)("#stock-save-err");
+              return () => {
+                const mEl = $6();
+                if (mEl === $m$Data_Maybe.Nothing) {
+                  return undefined;
+                }
+                $m$Cutlist_UI_Dom.setText(mEl._1)(t.storageErrPrefix + " " + err)();
+                const f$p = (x) => x;
+                return f$p();
+              };
+            })();
+          };
+        };
+        (() => {
+          const mEl = $m$Cutlist_UI_Dom.query($3)("#stock-save-cancel")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl._1)(close)();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        (() => {
+          const mEl = $m$Cutlist_UI_Dom.query($3)("#stock-save-new")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl._1)(doSave(""))();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        if (mExisting !== $m$Data_Maybe.Nothing) {
+          const mEl = $m$Cutlist_UI_Dom.query($3)("#stock-save-update")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl._1)(doSave(mExisting._1.id))();
+          const f$p = (x) => x;
+          return f$p();
+        }
+        return undefined;
+      })();
+      const f$p = (x) => x;
+      return f$p();
+    };
+  };
+  const openManageStocksModal$e = (env) => {
+    let renameRef = "";
+    let confirmDelRef = "";
+    const renderList$e = (modal, close) => {
+      const $0 = env.stateRef;
+      const st = $0.value;
+      const savedStocks = env.savedStocksRef.value;
+      const renameId = renameRef;
+      const confirmDelId = confirmDelRef;
+      const t = (() => {
+        if (st.lang === 0 /* En */) {
+          return $m$Cutlist_UI_I18n.enTranslations;
+        }
+        if (st.lang === 1 /* Fr */) {
+          return $m$Cutlist_UI_I18n.frTranslations;
+        }
+        $runtime.fail();
+      })();
+      const langStr = (() => {
+        if (st.lang === 1 /* Fr */) {
+          return "fr";
+        }
+        if (st.lang === 0 /* En */) {
+          return "en";
+        }
+        $runtime.fail();
+      })();
+      const listHtml = savedStocks.length === 0 ? "<p class=\"muted small empty-list-msg\">" + $m$Cutlist_UI_I18n.esc(t.stocksModalEmpty) + "</p>" : "<div class=\"lib-list\">" + (() => {
+        const $arr = savedStocks;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const s = $arr[$i];
+          $res[$i] = (() => {
+            const isRenaming = renameId === s.id;
+            const isDelConfirm = confirmDelId === s.id;
+            return "<div class=\"lib-row\" data-stk-row=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\"><div class=\"lib-row-main\">" + (() => {
+              if (isRenaming) {
+                return "<div class=\"inline-rename\"><input type=\"text\" class=\"in-text\" data-rename-input=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\" value=\"" + $m$Cutlist_UI_I18n.esc(s.name) + "\" /><button class=\"btn-mini btn-mini-accent\" data-rename-ok=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\">" + $m$Cutlist_UI_I18n.esc(t.okBtn) + "</button><button class=\"btn-mini\" data-rename-cancel>" + $m$Cutlist_UI_I18n.esc(t.cancelBtn) + "</button></div>";
+              }
+              if (!isRenaming) {
+                const $1 = "<span class=\"tag-green\">" + $m$Cutlist_UI_I18n.esc(t.projectsActiveTag) + "</span>";
+                return "<div class=\"lib-row-title\"><strong>" + $m$Cutlist_UI_I18n.esc(s.name) + "</strong>" + (st.activeStockId === s.id ? $1 : "") + "</div><div class=\"lib-row-meta muted small\">" + $m$Cutlist_UI_I18n.esc(s.summary) + (!(s.updatedAt === "") ? " · " + $m$Cutlist_UI_I18n.esc($m$Cutlist_UI_Dom.formatIsoDate(s.updatedAt)(langStr)) : "") + "</div>";
+              }
+              $runtime.fail();
+            })() + "</div><div class=\"lib-row-actions\"><button class=\"btn-mini btn-mini-accent\" data-stk-load=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\">" + $m$Cutlist_UI_I18n.esc(t.stockLoad) + "</button><button class=\"btn-mini\" data-stk-append=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.stockAppendTip) + "\">+</button><button class=\"btn-mini\" data-stk-rename=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\">" + $m$Cutlist_UI_I18n.esc(t.projectsRename) + "</button><button class=\"btn-mini " + (isDelConfirm ? "btn-mini-danger" : "") + "\" data-stk-del=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\">" + $m$Cutlist_UI_I18n.esc((() => {
+              if (isDelConfirm) {
+                return t.projectsConfirmDelete;
+              }
+              if (!isDelConfirm) {
+                return t.projectsDelete;
+              }
+              $runtime.fail();
+            })()) + "</button></div></div>";
+          })();
+        }
+        return $res;
+      })().join("") + "</div>";
+      const mEl = $m$Cutlist_UI_Dom.query(modal)(".modal-box")();
+      if (mEl === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      $m$Cutlist_UI_Dom.setHtml(mEl._1)(["<div class=\"modal-head\">", "<h3>" + $m$Cutlist_UI_I18n.esc(t.stocksModalTitle) + " (" + ("" + savedStocks.length) + ")</h3>", "<button class=\"btn-mini btn-mini-accent\" id=\"stk-modal-save-cur\">" + $m$Cutlist_UI_I18n.esc(t.stockSaveBtn) + "</button>", "</div>", listHtml, "<div class=\"modal-actions\" style=\"margin-top: 14px;\">", "<button class=\"btn-primary\" id=\"stk-modal-close\">" + $m$Cutlist_UI_I18n.esc(t.closeBtn) + "</button>", "</div>"].join(""))();
+      (() => {
+        const mEl$1 = $m$Cutlist_UI_Dom.query(mEl._1)("#stk-modal-close")();
+        if (mEl$1 === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl$1._1)(close)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      (() => {
+        const mEl$1 = $m$Cutlist_UI_Dom.query(mEl._1)("#stk-modal-save-cur")();
+        if (mEl$1 === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+          close();
+          return openSaveStockModal$e(env);
+        })();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      const loadBtns = $m$Cutlist_UI_Dom.queryAll(mEl._1)("[data-stk-load]")();
+      (() => {
+        const $arr = loadBtns;
+        let $acc = () => undefined;
+        for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+          $acc = ((x) => {
+            const $1 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+              const $1 = $m$Cutlist_UI_Dom.getData(x)("stkLoad");
+              return () => {
+                const sid = $1();
+                return env.loadSavedStockIntoProject(sid)("replace")((_unused217) => close)();
+              };
+            })());
+            return (b) => () => {
+              $1();
+              const f$p = (x$1) => x$1;
+              const a$p = b();
+              return f$p(a$p);
+            };
+          })($arr[$i])($acc);
+        }
+        return $acc;
+      })()();
+      const appBtns = $m$Cutlist_UI_Dom.queryAll(mEl._1)("[data-stk-append]")();
+      (() => {
+        const $arr = appBtns;
+        let $acc = () => undefined;
+        for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+          $acc = ((x) => {
+            const $1 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+              const $1 = $m$Cutlist_UI_Dom.getData(x)("stkAppend");
+              return () => {
+                const sid = $1();
+                return env.loadSavedStockIntoProject(sid)("append")((_unused234) => close)();
+              };
+            })());
+            return (b) => () => {
+              $1();
+              const f$p = (x$1) => x$1;
+              const a$p = b();
+              return f$p(a$p);
+            };
+          })($arr[$i])($acc);
+        }
+        return $acc;
+      })()();
+      const renBtns = $m$Cutlist_UI_Dom.queryAll(mEl._1)("[data-stk-rename]")();
+      (() => {
+        const $arr = renBtns;
+        let $acc = () => undefined;
+        for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+          $acc = ((x) => {
+            const $1 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+              const $1 = $m$Cutlist_UI_Dom.getData(x)("stkRename");
+              return () => {
+                const sid = $1();
+                renameRef = sid;
+                confirmDelRef = "";
+                renderList$e(modal, close);
+                return onEl$e(modal, "[data-rename-input=\"" + sid + "\"]", $m$Cutlist_UI_Dom.focusSelect);
+              };
+            })());
+            return (b) => () => {
+              $1();
+              const f$p = (x$1) => x$1;
+              const a$p = b();
+              return f$p(a$p);
+            };
+          })($arr[$i])($acc);
+        }
+        return $acc;
+      })()();
+      (() => {
+        const mEl$1 = $m$Cutlist_UI_Dom.query(mEl._1)("[data-rename-cancel]")();
+        if (mEl$1 === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+          renameRef = "";
+          return renderList$e(modal, close);
+        })();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      const okBtns = $m$Cutlist_UI_Dom.queryAll(mEl._1)("[data-rename-ok]")();
+      (() => {
+        const $arr = okBtns;
+        let $acc = () => undefined;
+        for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+          $acc = ((x) => {
+            const $1 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+              const $1 = $m$Cutlist_UI_Dom.getData(x)("renameOk");
+              return () => {
+                const sid = $1();
+                const mInp = $m$Cutlist_UI_Dom.query(modal)("[data-rename-input=\"" + sid + "\"]")();
+                const rawVal = mInp !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.getValue(mInp._1)() : "";
+                const newName = rawVal.trim();
+                const $2 = env.api.storage.loadStock(sid)((loaded) => {
+                  if (loaded.found) {
+                    return env.api.storage.saveStock({ id: sid, name: newName, summary: loaded.entry.summary, payload: (() => {
+                      const $2 = $m$Cutlist_UI_Dom.jsonParse(loaded.payload);
+                      if ($2 !== $m$Data_Maybe.Nothing) {
+                        return $m$Cutlist_UI_Dom.jsonStringifyPretty($m$Cutlist_UI_Dom.jsonSetField($2._1)("name")(newName));
+                      }
+                      return loaded.payload;
+                    })() })((_unused332) => env.api.storage.listStocks((stks) => {
+                      const $2 = env.savedStocksRef;
+                      return () => {
+                        $2.value = stks;
+                        env.renderStockLibraryBar();
+                        $m$Cutlist_UI_Dom.showToast(t.stockRenamedToast)();
+                        renameRef = "";
+                        return renderList$e(modal, close);
+                      };
+                    })((err) => {
+                      const $2 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                      return () => {
+                        $2();
+                        renameRef = "";
+                        return renderList$e(modal, close);
+                      };
+                    }))((err) => {
+                      const $2 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                      return () => {
+                        $2();
+                        renameRef = "";
+                        return renderList$e(modal, close);
+                      };
+                    });
+                  }
+                  return () => {
+                    renameRef = "";
+                    return renderList$e(modal, close);
+                  };
+                })((err) => {
+                  const $2 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                  return () => {
+                    $2();
+                    renameRef = "";
+                    return renderList$e(modal, close);
+                  };
+                });
+                if (!(newName === "")) {
+                  return $2();
+                }
+                return undefined;
+              };
+            })());
+            return (b) => () => {
+              $1();
+              const f$p = (x$1) => x$1;
+              const a$p = b();
+              return f$p(a$p);
+            };
+          })($arr[$i])($acc);
+        }
+        return $acc;
+      })()();
+      const delBtns = $m$Cutlist_UI_Dom.queryAll(mEl._1)("[data-stk-del]")();
+      (() => {
+        const $arr = delBtns;
+        let $acc = () => undefined;
+        for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+          $acc = ((x) => {
+            const $1 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+              const $1 = $m$Cutlist_UI_Dom.getData(x)("stkDel");
+              return () => {
+                const sid = $1();
+                const curConfirm = confirmDelRef;
+                if (!(curConfirm === sid)) {
+                  confirmDelRef = sid;
+                  renameRef = "";
+                  return renderList$e(modal, close);
+                }
+                return env.api.storage.deleteStock(sid)((_unused439) => {
+                  const $2 = env.stateRef;
+                  return () => {
+                    const curSt = $2.value;
+                    if (curSt.activeStockId === sid) {
+                      const $3$i0 = env.stateRef.value;
+                      env.stateRef.value = { activeProjectId: $3$i0.activeProjectId, activeStockId: "", activeTabs: $3$i0.activeTabs, activeTabs1d: $3$i0.activeTabs1d, dirty: $3$i0.dirty, lang: $3$i0.lang, mode: $3$i0.mode, parts: $3$i0.parts, parts1d: $3$i0.parts1d, projectName: $3$i0.projectName, render: $3$i0.render, selectedCuts: $3$i0.selectedCuts, settings: $3$i0.settings, settings1d: $3$i0.settings1d, stocks: $3$i0.stocks, stocks1d: $3$i0.stocks1d, unit: $3$i0.unit };
+                      const $3 = env.stateRef.value;
+                      $m$Cutlist_UI_Dom.storageSet("frigo.cutlist.v1")($m$Cutlist_UI_State.serializeAppState($3))();
+                    }
+                    return env.api.storage.listStocks((stks) => {
+                      const $3 = env.savedStocksRef;
+                      return () => {
+                        $3.value = stks;
+                        env.renderStockLibraryBar();
+                        $m$Cutlist_UI_Dom.showToast(t.stockDeletedToast)();
+                        confirmDelRef = "";
+                        return renderList$e(modal, close);
+                      };
+                    })((err) => {
+                      const $3 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                      return () => {
+                        $3();
+                        confirmDelRef = "";
+                        return renderList$e(modal, close);
+                      };
+                    })();
+                  };
+                })((err) => {
+                  const $2 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                  return () => {
+                    $2();
+                    confirmDelRef = "";
+                    return renderList$e(modal, close);
+                  };
+                })();
+              };
+            })());
+            return (b) => () => {
+              $1();
+              const f$p = (x$1) => x$1;
+              const a$p = b();
+              return f$p(a$p);
+            };
+          })($arr[$i])($acc);
+        }
+        return $acc;
+      })()();
+      const f$p = (x) => x;
+      return f$p();
+    };
+    const renderList = (modal) => (close) => {
+      const $0 = env.stateRef;
+      return () => {
+        const st = $0.value;
+        const savedStocks = env.savedStocksRef.value;
+        const renameId = renameRef;
+        const confirmDelId = confirmDelRef;
+        const t = (() => {
+          if (st.lang === 0 /* En */) {
+            return $m$Cutlist_UI_I18n.enTranslations;
+          }
+          if (st.lang === 1 /* Fr */) {
+            return $m$Cutlist_UI_I18n.frTranslations;
+          }
+          $runtime.fail();
+        })();
+        const langStr = (() => {
+          if (st.lang === 1 /* Fr */) {
+            return "fr";
+          }
+          if (st.lang === 0 /* En */) {
+            return "en";
+          }
+          $runtime.fail();
+        })();
+        const listHtml = savedStocks.length === 0 ? "<p class=\"muted small empty-list-msg\">" + $m$Cutlist_UI_I18n.esc(t.stocksModalEmpty) + "</p>" : "<div class=\"lib-list\">" + (() => {
+          const $arr = savedStocks;
+          const $len = $arr.length;
+          const $res = new Array($len);
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            const s = $arr[$i];
+            $res[$i] = (() => {
+              const isRenaming = renameId === s.id;
+              const isDelConfirm = confirmDelId === s.id;
+              return "<div class=\"lib-row\" data-stk-row=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\"><div class=\"lib-row-main\">" + (() => {
+                if (isRenaming) {
+                  return "<div class=\"inline-rename\"><input type=\"text\" class=\"in-text\" data-rename-input=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\" value=\"" + $m$Cutlist_UI_I18n.esc(s.name) + "\" /><button class=\"btn-mini btn-mini-accent\" data-rename-ok=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\">" + $m$Cutlist_UI_I18n.esc(t.okBtn) + "</button><button class=\"btn-mini\" data-rename-cancel>" + $m$Cutlist_UI_I18n.esc(t.cancelBtn) + "</button></div>";
+                }
+                if (!isRenaming) {
+                  const $1 = "<span class=\"tag-green\">" + $m$Cutlist_UI_I18n.esc(t.projectsActiveTag) + "</span>";
+                  return "<div class=\"lib-row-title\"><strong>" + $m$Cutlist_UI_I18n.esc(s.name) + "</strong>" + (st.activeStockId === s.id ? $1 : "") + "</div><div class=\"lib-row-meta muted small\">" + $m$Cutlist_UI_I18n.esc(s.summary) + (!(s.updatedAt === "") ? " · " + $m$Cutlist_UI_I18n.esc($m$Cutlist_UI_Dom.formatIsoDate(s.updatedAt)(langStr)) : "") + "</div>";
+                }
+                $runtime.fail();
+              })() + "</div><div class=\"lib-row-actions\"><button class=\"btn-mini btn-mini-accent\" data-stk-load=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\">" + $m$Cutlist_UI_I18n.esc(t.stockLoad) + "</button><button class=\"btn-mini\" data-stk-append=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.stockAppendTip) + "\">+</button><button class=\"btn-mini\" data-stk-rename=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\">" + $m$Cutlist_UI_I18n.esc(t.projectsRename) + "</button><button class=\"btn-mini " + (isDelConfirm ? "btn-mini-danger" : "") + "\" data-stk-del=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\">" + $m$Cutlist_UI_I18n.esc((() => {
+                if (isDelConfirm) {
+                  return t.projectsConfirmDelete;
+                }
+                if (!isDelConfirm) {
+                  return t.projectsDelete;
+                }
+                $runtime.fail();
+              })()) + "</button></div></div>";
+            })();
+          }
+          return $res;
+        })().join("") + "</div>";
+        const mEl = $m$Cutlist_UI_Dom.query(modal)(".modal-box")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.setHtml(mEl._1)(["<div class=\"modal-head\">", "<h3>" + $m$Cutlist_UI_I18n.esc(t.stocksModalTitle) + " (" + ("" + savedStocks.length) + ")</h3>", "<button class=\"btn-mini btn-mini-accent\" id=\"stk-modal-save-cur\">" + $m$Cutlist_UI_I18n.esc(t.stockSaveBtn) + "</button>", "</div>", listHtml, "<div class=\"modal-actions\" style=\"margin-top: 14px;\">", "<button class=\"btn-primary\" id=\"stk-modal-close\">" + $m$Cutlist_UI_I18n.esc(t.closeBtn) + "</button>", "</div>"].join(""))();
+        (() => {
+          const mEl$1 = $m$Cutlist_UI_Dom.query(mEl._1)("#stk-modal-close")();
+          if (mEl$1 === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl$1._1)(close)();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        (() => {
+          const mEl$1 = $m$Cutlist_UI_Dom.query(mEl._1)("#stk-modal-save-cur")();
+          if (mEl$1 === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+            close();
+            return openSaveStockModal$e(env);
+          })();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        const loadBtns = $m$Cutlist_UI_Dom.queryAll(mEl._1)("[data-stk-load]")();
+        (() => {
+          const $arr = loadBtns;
+          let $acc = () => undefined;
+          for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+            $acc = ((x) => {
+              const $1 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+                const $1 = $m$Cutlist_UI_Dom.getData(x)("stkLoad");
+                return () => {
+                  const sid = $1();
+                  return env.loadSavedStockIntoProject(sid)("replace")((_unused217) => close)();
+                };
+              })());
+              return (b) => () => {
+                $1();
+                const f$p = (x$1) => x$1;
+                const a$p = b();
+                return f$p(a$p);
+              };
+            })($arr[$i])($acc);
+          }
+          return $acc;
+        })()();
+        const appBtns = $m$Cutlist_UI_Dom.queryAll(mEl._1)("[data-stk-append]")();
+        (() => {
+          const $arr = appBtns;
+          let $acc = () => undefined;
+          for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+            $acc = ((x) => {
+              const $1 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+                const $1 = $m$Cutlist_UI_Dom.getData(x)("stkAppend");
+                return () => {
+                  const sid = $1();
+                  return env.loadSavedStockIntoProject(sid)("append")((_unused234) => close)();
+                };
+              })());
+              return (b) => () => {
+                $1();
+                const f$p = (x$1) => x$1;
+                const a$p = b();
+                return f$p(a$p);
+              };
+            })($arr[$i])($acc);
+          }
+          return $acc;
+        })()();
+        const renBtns = $m$Cutlist_UI_Dom.queryAll(mEl._1)("[data-stk-rename]")();
+        (() => {
+          const $arr = renBtns;
+          let $acc = () => undefined;
+          for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+            $acc = ((x) => {
+              const $1 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+                const $1 = $m$Cutlist_UI_Dom.getData(x)("stkRename");
+                return () => {
+                  const sid = $1();
+                  renameRef = sid;
+                  confirmDelRef = "";
+                  renderList$e(modal, close);
+                  return onEl$e(modal, "[data-rename-input=\"" + sid + "\"]", $m$Cutlist_UI_Dom.focusSelect);
+                };
+              })());
+              return (b) => () => {
+                $1();
+                const f$p = (x$1) => x$1;
+                const a$p = b();
+                return f$p(a$p);
+              };
+            })($arr[$i])($acc);
+          }
+          return $acc;
+        })()();
+        (() => {
+          const mEl$1 = $m$Cutlist_UI_Dom.query(mEl._1)("[data-rename-cancel]")();
+          if (mEl$1 === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+            renameRef = "";
+            return renderList$e(modal, close);
+          })();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        const okBtns = $m$Cutlist_UI_Dom.queryAll(mEl._1)("[data-rename-ok]")();
+        (() => {
+          const $arr = okBtns;
+          let $acc = () => undefined;
+          for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+            $acc = ((x) => {
+              const $1 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+                const $1 = $m$Cutlist_UI_Dom.getData(x)("renameOk");
+                return () => {
+                  const sid = $1();
+                  const mInp = $m$Cutlist_UI_Dom.query(modal)("[data-rename-input=\"" + sid + "\"]")();
+                  const rawVal = mInp !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.getValue(mInp._1)() : "";
+                  const newName = rawVal.trim();
+                  const $2 = env.api.storage.loadStock(sid)((loaded) => {
+                    if (loaded.found) {
+                      return env.api.storage.saveStock({ id: sid, name: newName, summary: loaded.entry.summary, payload: (() => {
+                        const $2 = $m$Cutlist_UI_Dom.jsonParse(loaded.payload);
+                        if ($2 !== $m$Data_Maybe.Nothing) {
+                          return $m$Cutlist_UI_Dom.jsonStringifyPretty($m$Cutlist_UI_Dom.jsonSetField($2._1)("name")(newName));
+                        }
+                        return loaded.payload;
+                      })() })((_unused332) => env.api.storage.listStocks((stks) => {
+                        const $2 = env.savedStocksRef;
+                        return () => {
+                          $2.value = stks;
+                          env.renderStockLibraryBar();
+                          $m$Cutlist_UI_Dom.showToast(t.stockRenamedToast)();
+                          renameRef = "";
+                          return renderList$e(modal, close);
+                        };
+                      })((err) => {
+                        const $2 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                        return () => {
+                          $2();
+                          renameRef = "";
+                          return renderList$e(modal, close);
+                        };
+                      }))((err) => {
+                        const $2 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                        return () => {
+                          $2();
+                          renameRef = "";
+                          return renderList$e(modal, close);
+                        };
+                      });
+                    }
+                    return () => {
+                      renameRef = "";
+                      return renderList$e(modal, close);
+                    };
+                  })((err) => {
+                    const $2 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                    return () => {
+                      $2();
+                      renameRef = "";
+                      return renderList$e(modal, close);
+                    };
+                  });
+                  if (!(newName === "")) {
+                    return $2();
+                  }
+                  return undefined;
+                };
+              })());
+              return (b) => () => {
+                $1();
+                const f$p = (x$1) => x$1;
+                const a$p = b();
+                return f$p(a$p);
+              };
+            })($arr[$i])($acc);
+          }
+          return $acc;
+        })()();
+        const delBtns = $m$Cutlist_UI_Dom.queryAll(mEl._1)("[data-stk-del]")();
+        (() => {
+          const $arr = delBtns;
+          let $acc = () => undefined;
+          for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+            $acc = ((x) => {
+              const $1 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+                const $1 = $m$Cutlist_UI_Dom.getData(x)("stkDel");
+                return () => {
+                  const sid = $1();
+                  const curConfirm = confirmDelRef;
+                  if (!(curConfirm === sid)) {
+                    confirmDelRef = sid;
+                    renameRef = "";
+                    return renderList$e(modal, close);
+                  }
+                  return env.api.storage.deleteStock(sid)((_unused439) => {
+                    const $2 = env.stateRef;
+                    return () => {
+                      const curSt = $2.value;
+                      if (curSt.activeStockId === sid) {
+                        const $3$i0 = env.stateRef.value;
+                        env.stateRef.value = { activeProjectId: $3$i0.activeProjectId, activeStockId: "", activeTabs: $3$i0.activeTabs, activeTabs1d: $3$i0.activeTabs1d, dirty: $3$i0.dirty, lang: $3$i0.lang, mode: $3$i0.mode, parts: $3$i0.parts, parts1d: $3$i0.parts1d, projectName: $3$i0.projectName, render: $3$i0.render, selectedCuts: $3$i0.selectedCuts, settings: $3$i0.settings, settings1d: $3$i0.settings1d, stocks: $3$i0.stocks, stocks1d: $3$i0.stocks1d, unit: $3$i0.unit };
+                        const $3 = env.stateRef.value;
+                        $m$Cutlist_UI_Dom.storageSet("frigo.cutlist.v1")($m$Cutlist_UI_State.serializeAppState($3))();
+                      }
+                      return env.api.storage.listStocks((stks) => {
+                        const $3 = env.savedStocksRef;
+                        return () => {
+                          $3.value = stks;
+                          env.renderStockLibraryBar();
+                          $m$Cutlist_UI_Dom.showToast(t.stockDeletedToast)();
+                          confirmDelRef = "";
+                          return renderList$e(modal, close);
+                        };
+                      })((err) => {
+                        const $3 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                        return () => {
+                          $3();
+                          confirmDelRef = "";
+                          return renderList$e(modal, close);
+                        };
+                      })();
+                    };
+                  })((err) => {
+                    const $2 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                    return () => {
+                      $2();
+                      confirmDelRef = "";
+                      return renderList$e(modal, close);
+                    };
+                  })();
+                };
+              })());
+              return (b) => () => {
+                $1();
+                const f$p = (x$1) => x$1;
+                const a$p = b();
+                return f$p(a$p);
+              };
+            })($arr[$i])($acc);
+          }
+          return $acc;
+        })()();
+        const f$p = (x) => x;
+        return f$p();
+      };
+    };
+    return showModal$e("", renderList, "modal-wide");
+  };
+  const openManageStocksModal = ($a0) => () => openManageStocksModal$e($a0);
+  const openApplyCutModal$e = (env) => {
+    const $0 = env.stateRef;
+    const st = $0.value;
+    const savedStocks = env.savedStocksRef.value;
+    const mRes2d = env.lastResultRef.value;
+    const mRes1d = env.lastResult1DRef.value;
+    const t = (() => {
+      if (st.lang === 0 /* En */) {
+        return $m$Cutlist_UI_I18n.enTranslations;
+      }
+      if (st.lang === 1 /* Fr */) {
+        return $m$Cutlist_UI_I18n.frTranslations;
+      }
+      $runtime.fail();
+    })();
+    const is1D = st.mode === "1d";
+    const usedIds = (() => {
+      if (is1D) {
+        if (mRes1d !== $m$Data_Maybe.Nothing) {
+          const $arr = mRes1d._1.bars;
+          const $len = $arr.length;
+          const $res = new Array($len);
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            const $w0 = $arr[$i];
+            $res[$i] = $w0.stockId;
+          }
+          return $res;
+        }
+        return [];
+      }
+      if (!is1D) {
+        if (mRes2d !== $m$Data_Maybe.Nothing) {
+          const $arr = mRes2d._1.sheets;
+          const $len = $arr.length;
+          const $res = new Array($len);
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            const $w0 = $arr[$i];
+            $res[$i] = $w0.stockId;
+          }
+          return $res;
+        }
+        return [];
+      }
+      $runtime.fail();
+    })();
+    const $arr$i1 = usedIds;
+    const $len$i1 = $arr$i1.length;
+    let $acc$i0 = $m$Data_$$Map_Internal.Leaf;
+    for (let $i = 0; $i < $len$i1; $i = $i + 1) {
+      const acc$1 = $acc$i0;
+      const sid = $arr$i1[$i];
+      const go = ($case_arg_0) => {
+        if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+          return { _1: 1, _2: 1, _3: sid, _4: 1, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+        }
+        const $1 = $case_arg_0._3;
+        if (sid < $1) {
+          return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+        }
+        if (sid === $1) {
+          return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: sid, _4: $case_arg_0._4 + 1 | 0, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+        }
+        return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+      };
+      $acc$i0 = go(acc$1);
+    }
+    const usedByStockId = $acc$i0;
+    const finiteRows = (() => {
+      if (is1D) {
+        return $m$Control_Bind.arrayBind(st.stocks1d)((x) => {
+          const $1 = x.id;
+          const go = (go$a0$copy) => {
+            let go$a0 = go$a0$copy;
+            while (true) {
+              const $case_arg_0 = go$a0;
+              if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                return $m$Data_Maybe.Nothing;
+              }
+              const $2 = $case_arg_0._3;
+              if ($1 < $2) {
+                go$a0 = $case_arg_0._5;
+                continue;
+              }
+              if ($1 === $2) {
+                return { _1: $case_arg_0._4 };
+              }
+              go$a0 = $case_arg_0._6;
+            }
+          };
+          const $2 = go(usedByStockId);
+          if ($2 === $m$Data_Maybe.Nothing) {
+            if (0 > 0 && x.qty > 0) {
+              return [{ label: x.label, used: 0, remaining: (() => {
+                const $3 = x.qty - 0 | 0;
+                if (0 < $3) {
+                  return $3;
+                }
+                if (0 === $3) {
+                  return 0;
+                }
+                return 0;
+              })() }];
+            }
+            return [];
+          }
+          const u = $2._1;
+          if (u > 0 && x.qty > 0) {
+            return [{ label: x.label, used: u, remaining: (() => {
+              const $3 = x.qty - u | 0;
+              if (0 < $3) {
+                return $3;
+              }
+              if (0 === $3) {
+                return 0;
+              }
+              return 0;
+            })() }];
+          }
+          return [];
+        });
+      }
+      if (!is1D) {
+        return $m$Control_Bind.arrayBind(st.stocks)((x) => {
+          const $1 = x.id;
+          const go = (go$a0$copy) => {
+            let go$a0 = go$a0$copy;
+            while (true) {
+              const $case_arg_0 = go$a0;
+              if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                return $m$Data_Maybe.Nothing;
+              }
+              const $2 = $case_arg_0._3;
+              if ($1 < $2) {
+                go$a0 = $case_arg_0._5;
+                continue;
+              }
+              if ($1 === $2) {
+                return { _1: $case_arg_0._4 };
+              }
+              go$a0 = $case_arg_0._6;
+            }
+          };
+          const $2 = go(usedByStockId);
+          if ($2 === $m$Data_Maybe.Nothing) {
+            if (0 > 0 && x.qty > 0) {
+              return [{ label: x.label, used: 0, remaining: (() => {
+                const $3 = x.qty - 0 | 0;
+                if (0 < $3) {
+                  return $3;
+                }
+                if (0 === $3) {
+                  return 0;
+                }
+                return 0;
+              })() }];
+            }
+            return [];
+          }
+          const u = $2._1;
+          if (u > 0 && x.qty > 0) {
+            return [{ label: x.label, used: u, remaining: (() => {
+              const $3 = x.qty - u | 0;
+              if (0 < $3) {
+                return $3;
+              }
+              if (0 === $3) {
+                return 0;
+              }
+              return 0;
+            })() }];
+          }
+          return [];
+        });
+      }
+      $runtime.fail();
+    })();
+    const reusableCount = (() => {
+      if (is1D) {
+        if (mRes1d !== $m$Data_Maybe.Nothing) {
+          return (() => {
+            const $arr = mRes1d._1.bars;
+            const $len = $arr.length;
+            const $res = [];
+            for (let $i = 0; $i < $len; $i = $i + 1) {
+              const $fe = $arr[$i];
+              const b = $fe;
+              if (b.reusable && b.leftover > 0) {
+                $res.push($fe);
+              }
+            }
+            return $res;
+          })().length;
+        }
+        return 0;
+      }
+      if (!is1D) {
+        if (mRes2d !== $m$Data_Maybe.Nothing) {
+          const $arr = mRes2d._1.sheets;
+          const $len = $arr.length;
+          let $acc = 0;
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            const acc$1 = $acc;
+            const sh = $arr[$i];
+            $acc = acc$1 + sh.reusableOffcuts.length | 0;
+          }
+          return $acc;
+        }
+        return 0;
+      }
+      $runtime.fail();
+    })();
+    const $1 = ["<h3>" + $m$Cutlist_UI_I18n.esc(t.applyCutTitle) + "</h3>", "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc(t.applyCutIntro) + "</p>", finiteRows.length === 0 ? "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc(t.applyCutNoFinite) + "</p>" : "<p class=\"small bold\" style=\"margin: 8px 0 4px;\">" + $m$Cutlist_UI_I18n.esc(t.applyCutDeductTitle) + " :</p><ul class=\"pro-list\">" + (() => {
+      const $arr = finiteRows;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const ch = $arr[$i];
+        $res[$i] = "<li><strong>−" + ch.used + "</strong> × " + $m$Cutlist_UI_I18n.esc(ch.label) + " (" + (ch.remaining > 0 ? "" + ch.remaining + " " + $m$Cutlist_UI_I18n.esc(t.applyCutRemain) : "<em>" + $m$Cutlist_UI_I18n.esc(t.applyCutExhausted) + "</em>") + ")</li>";
+      }
+      return $res;
+    })().join("") + "</ul>", (() => {
+      const $1 = "<label class=\"chk-pill\" style=\"margin-top: 10px;\"><input type=\"checkbox\" id=\"apply-cut-add-offcuts\" checked /><span>" + $m$Cutlist_UI_I18n.esc(t.applyCutAddOffcuts) + " (" + ("" + reusableCount) + ")</span></label>";
+      if (reusableCount > 0) {
+        return $1;
+      }
+      return "";
+    })(), savedStocks.length === 0 ? "" : "<label class=\"modal-field\" style=\"margin-top: 10px;\"><span>" + $m$Cutlist_UI_I18n.esc(t.applyCutSaveLibLabel) + "</span><select id=\"apply-cut-lib-target\"><option value=\"\">" + $m$Cutlist_UI_I18n.esc(t.applyCutSaveLibNone) + "</option>" + (() => {
+      const $arr = savedStocks;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const s = $arr[$i];
+        $res[$i] = "<option value=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\" " + (st.activeStockId === s.id ? "selected" : "") + ">" + $m$Cutlist_UI_I18n.esc(s.name) + "</option>";
+      }
+      return $res;
+    })().join("") + "</select></label>", "<div class=\"modal-actions\" style=\"margin-top: 14px;\">", "<button class=\"btn-secondary\" id=\"apply-cut-cancel\">" + $m$Cutlist_UI_I18n.esc(t.cancelBtn) + "</button>", "<button class=\"btn-primary\" id=\"apply-cut-confirm\">" + $m$Cutlist_UI_I18n.esc(t.applyCutConfirm) + "</button>", "</div>"].join("");
+    const $2 = $m$Cutlist_UI_Dom.getById("csv-modal");
+    if (usedIds.length !== 0) {
+      const mModal = $2();
+      if (mModal === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      const $3 = mModal._1;
+      (() => {
+        $m$Cutlist_UI_Dom.setHtml($3)("<div class=\"modal-backdrop\"><div class=\"modal-box \">" + $1 + "</div></div>")();
+        $m$Cutlist_UI_Dom.setHidden($3)(false)();
+        const $4 = $m$Cutlist_UI_Dom.setHidden($3)(true);
+        const close = () => {
+          $4();
+          return $m$Cutlist_UI_Dom.setHtml($3)("")();
+        };
+        (() => {
+          const mEl = $m$Cutlist_UI_Dom.query($3)(".modal-backdrop")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClickBackdrop(mEl._1)("modal-backdrop")(close)();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        (() => {
+          const mEl = $m$Cutlist_UI_Dom.query($3)("#apply-cut-cancel")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl._1)(close)();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        const mEl = $m$Cutlist_UI_Dom.query($3)("#apply-cut-confirm")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl._1)((() => {
+          const $5 = $m$Cutlist_UI_Dom.query($3)("#apply-cut-add-offcuts");
+          return () => {
+            const mChk = $5();
+            const addOffcuts = mChk !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.getChecked(mChk._1)() : false;
+            const mSel = $m$Cutlist_UI_Dom.query($3)("#apply-cut-lib-target")();
+            const libTargetId = mSel !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.getValue(mSel._1)() : "";
+            const curSt = env.stateRef.value;
+            const offcutWord = curSt.lang === 1 /* Fr */ ? "Chute" : "Offcut";
+            const finishAfterSave = () => {
+              close();
+              env.renderSidebar();
+              env.recomputeAndRenderOutput();
+              return $m$Cutlist_UI_Dom.showToast(t.applyCutDoneToast)();
+            };
+            if (is1D) {
+              if (mRes1d === $m$Data_Maybe.Nothing) {
+                return close();
+              }
+              const $arr$i0 = curSt.stocks1d;
+              const $len$i0 = $arr$i0.length;
+              let $acc = $m$Data_$$Map_Internal.Leaf;
+              for (let $i = 0; $i < $len$i0; $i = $i + 1) {
+                const $w0 = $arr$i0[$i];
+                const m = $acc;
+                const a = $w0.id;
+                const go = ($case_arg_0) => {
+                  if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                    return { _1: 1, _2: 1, _3: a, _4: undefined, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+                  }
+                  const $6 = $case_arg_0._3;
+                  if (a < $6) {
+                    return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+                  }
+                  if (a === $6) {
+                    return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: a, _4: undefined, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+                  }
+                  return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+                };
+                $acc = go(m);
+              }
+              const existingIds = $acc;
+              const $arr = env.api.applyCutToStock1D(addOffcuts)(offcutWord)(curSt.stocks1d)(mRes1d._1.bars);
+              const $len = $arr.length;
+              const $res = new Array($len);
+              for (let $i = 0; $i < $len; $i = $i + 1) {
+                const s = $arr[$i];
+                $res[$i] = (() => {
+                  const $6 = s.id;
+                  const go = (go$a0$copy) => {
+                    let go$a0 = go$a0$copy;
+                    while (true) {
+                      const $case_arg_0 = go$a0;
+                      if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                        return false;
+                      }
+                      const $7 = $case_arg_0._3;
+                      if ($6 < $7) {
+                        go$a0 = $case_arg_0._5;
+                        continue;
+                      }
+                      if ($6 === $7) {
+                        return true;
+                      }
+                      go$a0 = $case_arg_0._6;
+                    }
+                  };
+                  if (go(existingIds)) {
+                    return () => s;
+                  }
+                  const $7 = $m$Cutlist_UI_Dom.genUid("offcut1d");
+                  return () => {
+                    const nid = $7();
+                    return { ...s, id: nid };
+                  };
+                })()();
+              }
+              const nextStocks = $res;
+              const $6$i0 = env.stateRef.value;
+              env.stateRef.value = { activeProjectId: $6$i0.activeProjectId, activeStockId: $6$i0.activeStockId, activeTabs: $6$i0.activeTabs, activeTabs1d: $6$i0.activeTabs1d, dirty: $6$i0.dirty, lang: $6$i0.lang, mode: $6$i0.mode, parts: $6$i0.parts, parts1d: $6$i0.parts1d, projectName: $6$i0.projectName, render: $6$i0.render, selectedCuts: $6$i0.selectedCuts, settings: $6$i0.settings, settings1d: $6$i0.settings1d, stocks: $6$i0.stocks, stocks1d: nextStocks, unit: $6$i0.unit };
+              env.markDirty();
+              const curSaved = env.savedStocksRef.value;
+              const $6 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (x) => x.id === libTargetId, curSaved);
+              if ($6 !== $m$Data_Maybe.Nothing) {
+                const $7 = curSaved[$6._1];
+                if (!(libTargetId === "")) {
+                  return env.api.storage.saveStock({ id: $7.id, name: $7.name, summary: $m$Cutlist_UI_State.buildStockSummary1D$u(curSt.lang, nextStocks), payload: $m$Cutlist_UI_State.serializeStockPayload1D$u($7.name, curSt.unit, nextStocks) })((_unused388) => env.api.storage.listStocks((stks) => {
+                    const $8 = env.savedStocksRef;
+                    return () => {
+                      $8.value = stks;
+                      return finishAfterSave();
+                    };
+                  })((_unused402) => finishAfterSave))((err) => {
+                    const $8 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                    return () => {
+                      $8();
+                      return finishAfterSave();
+                    };
+                  })();
+                }
+                return finishAfterSave();
+              }
+              return finishAfterSave();
+            }
+            if (!is1D) {
+              if (mRes2d === $m$Data_Maybe.Nothing) {
+                return close();
+              }
+              const $arr$i0 = curSt.stocks;
+              const $len$i0 = $arr$i0.length;
+              let $acc = $m$Data_$$Map_Internal.Leaf;
+              for (let $i = 0; $i < $len$i0; $i = $i + 1) {
+                const $w0 = $arr$i0[$i];
+                const m = $acc;
+                const a = $w0.id;
+                const go = ($case_arg_0) => {
+                  if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                    return { _1: 1, _2: 1, _3: a, _4: undefined, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+                  }
+                  const $6 = $case_arg_0._3;
+                  if (a < $6) {
+                    return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+                  }
+                  if (a === $6) {
+                    return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: a, _4: undefined, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+                  }
+                  return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+                };
+                $acc = go(m);
+              }
+              const existingIds = $acc;
+              const $arr = env.api.applyCutToStock2D(addOffcuts)(offcutWord)(curSt.stocks)(mRes2d._1.sheets);
+              const $len = $arr.length;
+              const $res = new Array($len);
+              for (let $i = 0; $i < $len; $i = $i + 1) {
+                const s = $arr[$i];
+                $res[$i] = (() => {
+                  const $6 = s.id;
+                  const go = (go$a0$copy) => {
+                    let go$a0 = go$a0$copy;
+                    while (true) {
+                      const $case_arg_0 = go$a0;
+                      if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                        return false;
+                      }
+                      const $7 = $case_arg_0._3;
+                      if ($6 < $7) {
+                        go$a0 = $case_arg_0._5;
+                        continue;
+                      }
+                      if ($6 === $7) {
+                        return true;
+                      }
+                      go$a0 = $case_arg_0._6;
+                    }
+                  };
+                  if (go(existingIds)) {
+                    return () => s;
+                  }
+                  const $7 = $m$Cutlist_UI_Dom.genUid("offcut");
+                  return () => {
+                    const nid = $7();
+                    return { ...s, id: nid };
+                  };
+                })()();
+              }
+              const nextStocks = $res;
+              const $6$i0 = env.stateRef.value;
+              env.stateRef.value = { activeProjectId: $6$i0.activeProjectId, activeStockId: $6$i0.activeStockId, activeTabs: $6$i0.activeTabs, activeTabs1d: $6$i0.activeTabs1d, dirty: $6$i0.dirty, lang: $6$i0.lang, mode: $6$i0.mode, parts: $6$i0.parts, parts1d: $6$i0.parts1d, projectName: $6$i0.projectName, render: $6$i0.render, selectedCuts: $6$i0.selectedCuts, settings: $6$i0.settings, settings1d: $6$i0.settings1d, stocks: nextStocks, stocks1d: $6$i0.stocks1d, unit: $6$i0.unit };
+              env.markDirty();
+              const curSaved = env.savedStocksRef.value;
+              const $6 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (x) => x.id === libTargetId, curSaved);
+              if ($6 !== $m$Data_Maybe.Nothing) {
+                const $7 = curSaved[$6._1];
+                if (!(libTargetId === "")) {
+                  return env.api.storage.saveStock({ id: $7.id, name: $7.name, summary: $m$Cutlist_UI_State.buildStockSummary2D$u(curSt.lang, nextStocks), payload: $m$Cutlist_UI_State.serializeStockPayload2D$u($7.name, curSt.unit, nextStocks) })((_unused496) => env.api.storage.listStocks((stks) => {
+                    const $8 = env.savedStocksRef;
+                    return () => {
+                      $8.value = stks;
+                      return finishAfterSave();
+                    };
+                  })((_unused510) => finishAfterSave))((err) => {
+                    const $8 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                    return () => {
+                      $8();
+                      return finishAfterSave();
+                    };
+                  })();
+                }
+                return finishAfterSave();
+              }
+              return finishAfterSave();
+            }
+            $runtime.fail();
+          };
+        })())();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      const f$p = (x) => x;
+      return f$p();
+    }
+    return undefined;
+  };
+  const openApplyCutModal = (env) => {
+    const $0 = env.stateRef;
+    return () => {
+      const st = $0.value;
+      const savedStocks = env.savedStocksRef.value;
+      const mRes2d = env.lastResultRef.value;
+      const mRes1d = env.lastResult1DRef.value;
+      const t = (() => {
+        if (st.lang === 0 /* En */) {
+          return $m$Cutlist_UI_I18n.enTranslations;
+        }
+        if (st.lang === 1 /* Fr */) {
+          return $m$Cutlist_UI_I18n.frTranslations;
+        }
+        $runtime.fail();
+      })();
+      const is1D = st.mode === "1d";
+      const usedIds = (() => {
+        if (is1D) {
+          if (mRes1d !== $m$Data_Maybe.Nothing) {
+            const $arr = mRes1d._1.bars;
+            const $len = $arr.length;
+            const $res = new Array($len);
+            for (let $i = 0; $i < $len; $i = $i + 1) {
+              const $w0 = $arr[$i];
+              $res[$i] = $w0.stockId;
+            }
+            return $res;
+          }
+          return [];
+        }
+        if (!is1D) {
+          if (mRes2d !== $m$Data_Maybe.Nothing) {
+            const $arr = mRes2d._1.sheets;
+            const $len = $arr.length;
+            const $res = new Array($len);
+            for (let $i = 0; $i < $len; $i = $i + 1) {
+              const $w0 = $arr[$i];
+              $res[$i] = $w0.stockId;
+            }
+            return $res;
+          }
+          return [];
+        }
+        $runtime.fail();
+      })();
+      const $arr$i1 = usedIds;
+      const $len$i1 = $arr$i1.length;
+      let $acc$i0 = $m$Data_$$Map_Internal.Leaf;
+      for (let $i = 0; $i < $len$i1; $i = $i + 1) {
+        const acc$1 = $acc$i0;
+        const sid = $arr$i1[$i];
+        const go = ($case_arg_0) => {
+          if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+            return { _1: 1, _2: 1, _3: sid, _4: 1, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+          }
+          const $1 = $case_arg_0._3;
+          if (sid < $1) {
+            return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+          }
+          if (sid === $1) {
+            return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: sid, _4: $case_arg_0._4 + 1 | 0, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+          }
+          return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+        };
+        $acc$i0 = go(acc$1);
+      }
+      const usedByStockId = $acc$i0;
+      const finiteRows = (() => {
+        if (is1D) {
+          return $m$Control_Bind.arrayBind(st.stocks1d)((x) => {
+            const $1 = x.id;
+            const go = (go$a0$copy) => {
+              let go$a0 = go$a0$copy;
+              while (true) {
+                const $case_arg_0 = go$a0;
+                if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                  return $m$Data_Maybe.Nothing;
+                }
+                const $2 = $case_arg_0._3;
+                if ($1 < $2) {
+                  go$a0 = $case_arg_0._5;
+                  continue;
+                }
+                if ($1 === $2) {
+                  return { _1: $case_arg_0._4 };
+                }
+                go$a0 = $case_arg_0._6;
+              }
+            };
+            const $2 = go(usedByStockId);
+            if ($2 === $m$Data_Maybe.Nothing) {
+              if (0 > 0 && x.qty > 0) {
+                return [{ label: x.label, used: 0, remaining: (() => {
+                  const $3 = x.qty - 0 | 0;
+                  if (0 < $3) {
+                    return $3;
+                  }
+                  if (0 === $3) {
+                    return 0;
+                  }
+                  return 0;
+                })() }];
+              }
+              return [];
+            }
+            const u = $2._1;
+            if (u > 0 && x.qty > 0) {
+              return [{ label: x.label, used: u, remaining: (() => {
+                const $3 = x.qty - u | 0;
+                if (0 < $3) {
+                  return $3;
+                }
+                if (0 === $3) {
+                  return 0;
+                }
+                return 0;
+              })() }];
+            }
+            return [];
+          });
+        }
+        if (!is1D) {
+          return $m$Control_Bind.arrayBind(st.stocks)((x) => {
+            const $1 = x.id;
+            const go = (go$a0$copy) => {
+              let go$a0 = go$a0$copy;
+              while (true) {
+                const $case_arg_0 = go$a0;
+                if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                  return $m$Data_Maybe.Nothing;
+                }
+                const $2 = $case_arg_0._3;
+                if ($1 < $2) {
+                  go$a0 = $case_arg_0._5;
+                  continue;
+                }
+                if ($1 === $2) {
+                  return { _1: $case_arg_0._4 };
+                }
+                go$a0 = $case_arg_0._6;
+              }
+            };
+            const $2 = go(usedByStockId);
+            if ($2 === $m$Data_Maybe.Nothing) {
+              if (0 > 0 && x.qty > 0) {
+                return [{ label: x.label, used: 0, remaining: (() => {
+                  const $3 = x.qty - 0 | 0;
+                  if (0 < $3) {
+                    return $3;
+                  }
+                  if (0 === $3) {
+                    return 0;
+                  }
+                  return 0;
+                })() }];
+              }
+              return [];
+            }
+            const u = $2._1;
+            if (u > 0 && x.qty > 0) {
+              return [{ label: x.label, used: u, remaining: (() => {
+                const $3 = x.qty - u | 0;
+                if (0 < $3) {
+                  return $3;
+                }
+                if (0 === $3) {
+                  return 0;
+                }
+                return 0;
+              })() }];
+            }
+            return [];
+          });
+        }
+        $runtime.fail();
+      })();
+      const reusableCount = (() => {
+        if (is1D) {
+          if (mRes1d !== $m$Data_Maybe.Nothing) {
+            return (() => {
+              const $arr = mRes1d._1.bars;
+              const $len = $arr.length;
+              const $res = [];
+              for (let $i = 0; $i < $len; $i = $i + 1) {
+                const $fe = $arr[$i];
+                const b = $fe;
+                if (b.reusable && b.leftover > 0) {
+                  $res.push($fe);
+                }
+              }
+              return $res;
+            })().length;
+          }
+          return 0;
+        }
+        if (!is1D) {
+          if (mRes2d !== $m$Data_Maybe.Nothing) {
+            const $arr = mRes2d._1.sheets;
+            const $len = $arr.length;
+            let $acc = 0;
+            for (let $i = 0; $i < $len; $i = $i + 1) {
+              const acc$1 = $acc;
+              const sh = $arr[$i];
+              $acc = acc$1 + sh.reusableOffcuts.length | 0;
+            }
+            return $acc;
+          }
+          return 0;
+        }
+        $runtime.fail();
+      })();
+      const $1 = ["<h3>" + $m$Cutlist_UI_I18n.esc(t.applyCutTitle) + "</h3>", "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc(t.applyCutIntro) + "</p>", finiteRows.length === 0 ? "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc(t.applyCutNoFinite) + "</p>" : "<p class=\"small bold\" style=\"margin: 8px 0 4px;\">" + $m$Cutlist_UI_I18n.esc(t.applyCutDeductTitle) + " :</p><ul class=\"pro-list\">" + (() => {
+        const $arr = finiteRows;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const ch = $arr[$i];
+          $res[$i] = "<li><strong>−" + ch.used + "</strong> × " + $m$Cutlist_UI_I18n.esc(ch.label) + " (" + (ch.remaining > 0 ? "" + ch.remaining + " " + $m$Cutlist_UI_I18n.esc(t.applyCutRemain) : "<em>" + $m$Cutlist_UI_I18n.esc(t.applyCutExhausted) + "</em>") + ")</li>";
+        }
+        return $res;
+      })().join("") + "</ul>", (() => {
+        const $1 = "<label class=\"chk-pill\" style=\"margin-top: 10px;\"><input type=\"checkbox\" id=\"apply-cut-add-offcuts\" checked /><span>" + $m$Cutlist_UI_I18n.esc(t.applyCutAddOffcuts) + " (" + ("" + reusableCount) + ")</span></label>";
+        if (reusableCount > 0) {
+          return $1;
+        }
+        return "";
+      })(), savedStocks.length === 0 ? "" : "<label class=\"modal-field\" style=\"margin-top: 10px;\"><span>" + $m$Cutlist_UI_I18n.esc(t.applyCutSaveLibLabel) + "</span><select id=\"apply-cut-lib-target\"><option value=\"\">" + $m$Cutlist_UI_I18n.esc(t.applyCutSaveLibNone) + "</option>" + (() => {
+        const $arr = savedStocks;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const s = $arr[$i];
+          $res[$i] = "<option value=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\" " + (st.activeStockId === s.id ? "selected" : "") + ">" + $m$Cutlist_UI_I18n.esc(s.name) + "</option>";
+        }
+        return $res;
+      })().join("") + "</select></label>", "<div class=\"modal-actions\" style=\"margin-top: 14px;\">", "<button class=\"btn-secondary\" id=\"apply-cut-cancel\">" + $m$Cutlist_UI_I18n.esc(t.cancelBtn) + "</button>", "<button class=\"btn-primary\" id=\"apply-cut-confirm\">" + $m$Cutlist_UI_I18n.esc(t.applyCutConfirm) + "</button>", "</div>"].join("");
+      const $2 = $m$Cutlist_UI_Dom.getById("csv-modal");
+      if (usedIds.length !== 0) {
+        const mModal = $2();
+        if (mModal === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        const $3 = mModal._1;
+        (() => {
+          $m$Cutlist_UI_Dom.setHtml($3)("<div class=\"modal-backdrop\"><div class=\"modal-box \">" + $1 + "</div></div>")();
+          $m$Cutlist_UI_Dom.setHidden($3)(false)();
+          const $4 = $m$Cutlist_UI_Dom.setHidden($3)(true);
+          const close = () => {
+            $4();
+            return $m$Cutlist_UI_Dom.setHtml($3)("")();
+          };
+          (() => {
+            const mEl = $m$Cutlist_UI_Dom.query($3)(".modal-backdrop")();
+            if (mEl === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClickBackdrop(mEl._1)("modal-backdrop")(close)();
+            const f$p = (x) => x;
+            return f$p();
+          })();
+          (() => {
+            const mEl = $m$Cutlist_UI_Dom.query($3)("#apply-cut-cancel")();
+            if (mEl === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl._1)(close)();
+            const f$p = (x) => x;
+            return f$p();
+          })();
+          const mEl = $m$Cutlist_UI_Dom.query($3)("#apply-cut-confirm")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl._1)((() => {
+            const $5 = $m$Cutlist_UI_Dom.query($3)("#apply-cut-add-offcuts");
+            return () => {
+              const mChk = $5();
+              const addOffcuts = mChk !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.getChecked(mChk._1)() : false;
+              const mSel = $m$Cutlist_UI_Dom.query($3)("#apply-cut-lib-target")();
+              const libTargetId = mSel !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.getValue(mSel._1)() : "";
+              const curSt = env.stateRef.value;
+              const offcutWord = curSt.lang === 1 /* Fr */ ? "Chute" : "Offcut";
+              const finishAfterSave = () => {
+                close();
+                env.renderSidebar();
+                env.recomputeAndRenderOutput();
+                return $m$Cutlist_UI_Dom.showToast(t.applyCutDoneToast)();
+              };
+              if (is1D) {
+                if (mRes1d === $m$Data_Maybe.Nothing) {
+                  return close();
+                }
+                const $arr$i0 = curSt.stocks1d;
+                const $len$i0 = $arr$i0.length;
+                let $acc = $m$Data_$$Map_Internal.Leaf;
+                for (let $i = 0; $i < $len$i0; $i = $i + 1) {
+                  const $w0 = $arr$i0[$i];
+                  const m = $acc;
+                  const a = $w0.id;
+                  const go = ($case_arg_0) => {
+                    if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                      return { _1: 1, _2: 1, _3: a, _4: undefined, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+                    }
+                    const $6 = $case_arg_0._3;
+                    if (a < $6) {
+                      return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+                    }
+                    if (a === $6) {
+                      return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: a, _4: undefined, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+                    }
+                    return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+                  };
+                  $acc = go(m);
+                }
+                const existingIds = $acc;
+                const $arr = env.api.applyCutToStock1D(addOffcuts)(offcutWord)(curSt.stocks1d)(mRes1d._1.bars);
+                const $len = $arr.length;
+                const $res = new Array($len);
+                for (let $i = 0; $i < $len; $i = $i + 1) {
+                  const s = $arr[$i];
+                  $res[$i] = (() => {
+                    const $6 = s.id;
+                    const go = (go$a0$copy) => {
+                      let go$a0 = go$a0$copy;
+                      while (true) {
+                        const $case_arg_0 = go$a0;
+                        if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                          return false;
+                        }
+                        const $7 = $case_arg_0._3;
+                        if ($6 < $7) {
+                          go$a0 = $case_arg_0._5;
+                          continue;
+                        }
+                        if ($6 === $7) {
+                          return true;
+                        }
+                        go$a0 = $case_arg_0._6;
+                      }
+                    };
+                    if (go(existingIds)) {
+                      return () => s;
+                    }
+                    const $7 = $m$Cutlist_UI_Dom.genUid("offcut1d");
+                    return () => {
+                      const nid = $7();
+                      return { ...s, id: nid };
+                    };
+                  })()();
+                }
+                const nextStocks = $res;
+                const $6$i0 = env.stateRef.value;
+                env.stateRef.value = { activeProjectId: $6$i0.activeProjectId, activeStockId: $6$i0.activeStockId, activeTabs: $6$i0.activeTabs, activeTabs1d: $6$i0.activeTabs1d, dirty: $6$i0.dirty, lang: $6$i0.lang, mode: $6$i0.mode, parts: $6$i0.parts, parts1d: $6$i0.parts1d, projectName: $6$i0.projectName, render: $6$i0.render, selectedCuts: $6$i0.selectedCuts, settings: $6$i0.settings, settings1d: $6$i0.settings1d, stocks: $6$i0.stocks, stocks1d: nextStocks, unit: $6$i0.unit };
+                env.markDirty();
+                const curSaved = env.savedStocksRef.value;
+                const $6 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (x) => x.id === libTargetId, curSaved);
+                if ($6 !== $m$Data_Maybe.Nothing) {
+                  const $7 = curSaved[$6._1];
+                  if (!(libTargetId === "")) {
+                    return env.api.storage.saveStock({ id: $7.id, name: $7.name, summary: $m$Cutlist_UI_State.buildStockSummary1D$u(curSt.lang, nextStocks), payload: $m$Cutlist_UI_State.serializeStockPayload1D$u($7.name, curSt.unit, nextStocks) })((_unused388) => env.api.storage.listStocks((stks) => {
+                      const $8 = env.savedStocksRef;
+                      return () => {
+                        $8.value = stks;
+                        return finishAfterSave();
+                      };
+                    })((_unused402) => finishAfterSave))((err) => {
+                      const $8 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                      return () => {
+                        $8();
+                        return finishAfterSave();
+                      };
+                    })();
+                  }
+                  return finishAfterSave();
+                }
+                return finishAfterSave();
+              }
+              if (!is1D) {
+                if (mRes2d === $m$Data_Maybe.Nothing) {
+                  return close();
+                }
+                const $arr$i0 = curSt.stocks;
+                const $len$i0 = $arr$i0.length;
+                let $acc = $m$Data_$$Map_Internal.Leaf;
+                for (let $i = 0; $i < $len$i0; $i = $i + 1) {
+                  const $w0 = $arr$i0[$i];
+                  const m = $acc;
+                  const a = $w0.id;
+                  const go = ($case_arg_0) => {
+                    if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                      return { _1: 1, _2: 1, _3: a, _4: undefined, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+                    }
+                    const $6 = $case_arg_0._3;
+                    if (a < $6) {
+                      return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+                    }
+                    if (a === $6) {
+                      return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: a, _4: undefined, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+                    }
+                    return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+                  };
+                  $acc = go(m);
+                }
+                const existingIds = $acc;
+                const $arr = env.api.applyCutToStock2D(addOffcuts)(offcutWord)(curSt.stocks)(mRes2d._1.sheets);
+                const $len = $arr.length;
+                const $res = new Array($len);
+                for (let $i = 0; $i < $len; $i = $i + 1) {
+                  const s = $arr[$i];
+                  $res[$i] = (() => {
+                    const $6 = s.id;
+                    const go = (go$a0$copy) => {
+                      let go$a0 = go$a0$copy;
+                      while (true) {
+                        const $case_arg_0 = go$a0;
+                        if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                          return false;
+                        }
+                        const $7 = $case_arg_0._3;
+                        if ($6 < $7) {
+                          go$a0 = $case_arg_0._5;
+                          continue;
+                        }
+                        if ($6 === $7) {
+                          return true;
+                        }
+                        go$a0 = $case_arg_0._6;
+                      }
+                    };
+                    if (go(existingIds)) {
+                      return () => s;
+                    }
+                    const $7 = $m$Cutlist_UI_Dom.genUid("offcut");
+                    return () => {
+                      const nid = $7();
+                      return { ...s, id: nid };
+                    };
+                  })()();
+                }
+                const nextStocks = $res;
+                const $6$i0 = env.stateRef.value;
+                env.stateRef.value = { activeProjectId: $6$i0.activeProjectId, activeStockId: $6$i0.activeStockId, activeTabs: $6$i0.activeTabs, activeTabs1d: $6$i0.activeTabs1d, dirty: $6$i0.dirty, lang: $6$i0.lang, mode: $6$i0.mode, parts: $6$i0.parts, parts1d: $6$i0.parts1d, projectName: $6$i0.projectName, render: $6$i0.render, selectedCuts: $6$i0.selectedCuts, settings: $6$i0.settings, settings1d: $6$i0.settings1d, stocks: nextStocks, stocks1d: $6$i0.stocks1d, unit: $6$i0.unit };
+                env.markDirty();
+                const curSaved = env.savedStocksRef.value;
+                const $6 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (x) => x.id === libTargetId, curSaved);
+                if ($6 !== $m$Data_Maybe.Nothing) {
+                  const $7 = curSaved[$6._1];
+                  if (!(libTargetId === "")) {
+                    return env.api.storage.saveStock({ id: $7.id, name: $7.name, summary: $m$Cutlist_UI_State.buildStockSummary2D$u(curSt.lang, nextStocks), payload: $m$Cutlist_UI_State.serializeStockPayload2D$u($7.name, curSt.unit, nextStocks) })((_unused496) => env.api.storage.listStocks((stks) => {
+                      const $8 = env.savedStocksRef;
+                      return () => {
+                        $8.value = stks;
+                        return finishAfterSave();
+                      };
+                    })((_unused510) => finishAfterSave))((err) => {
+                      const $8 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                      return () => {
+                        $8();
+                        return finishAfterSave();
+                      };
+                    })();
+                  }
+                  return finishAfterSave();
+                }
+                return finishAfterSave();
+              }
+              $runtime.fail();
+            };
+          })())();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        const f$p = (x) => x;
+        return f$p();
+      }
+      return undefined;
+    };
+  };
+  const openProjectsModal$e = (env) => {
+    let filterRef = "";
+    let renameRef = "";
+    let confirmDelRef = "";
+    let showSaveAsRef = false;
+    const renderBody$e = (modal, close) => {
+      const $0 = env.stateRef;
+      const st = $0.value;
+      const savedProjects = env.savedProjectsRef.value;
+      const dataDir = env.dataDirRef.value;
+      const filterText = filterRef;
+      const renameId = renameRef;
+      const confirmDelId = confirmDelRef;
+      const showSaveAs = showSaveAsRef;
+      const t = (() => {
+        if (st.lang === 0 /* En */) {
+          return $m$Cutlist_UI_I18n.enTranslations;
+        }
+        if (st.lang === 1 /* Fr */) {
+          return $m$Cutlist_UI_I18n.frTranslations;
+        }
+        $runtime.fail();
+      })();
+      const langStr = (() => {
+        if (st.lang === 1 /* Fr */) {
+          return "fr";
+        }
+        if (st.lang === 0 /* En */) {
+          return "en";
+        }
+        $runtime.fail();
+      })();
+      const q = filterText.trim().toLowerCase();
+      const filtered = (() => {
+        if (q === "") {
+          return savedProjects;
+        }
+        const $arr = savedProjects;
+        const $len = $arr.length;
+        const $res = [];
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const $fe = $arr[$i];
+          const p = $fe;
+          if ($m$Data_$$String_CodeUnits.contains(q)(p.name.toLowerCase()) || $m$Data_$$String_CodeUnits.contains(q)(p.summary.toLowerCase())) {
+            $res.push($fe);
+          }
+        }
+        return $res;
+      })();
+      const dirBanner = !(dataDir === "") ? "<p class=\"dir-banner mono small\"><strong>" + $m$Cutlist_UI_I18n.esc(t.projectsDirLabel) + "</strong> " + $m$Cutlist_UI_I18n.esc(dataDir) + "</p>" : "<p class=\"muted small\" style=\"margin: 0 0 10px;\">" + $m$Cutlist_UI_I18n.esc(t.projectsBrowserHint) + "</p>";
+      const $1 = "<div class=\"save-as-bar\"><input type=\"text\" class=\"in-text\" id=\"proj-save-as-input\" value=\"" + $m$Cutlist_UI_I18n.esc(st.projectName) + " " + $m$Cutlist_UI_I18n.esc(t.copySuffix) + "\" placeholder=\"" + $m$Cutlist_UI_I18n.esc(t.projectsSaveAsPlaceholder) + "\" /><button class=\"btn-mini btn-mini-accent\" id=\"proj-save-as-ok\">" + $m$Cutlist_UI_I18n.esc(t.okBtn) + "</button><button class=\"btn-mini\" id=\"proj-save-as-cancel\">" + $m$Cutlist_UI_I18n.esc(t.cancelBtn) + "</button></div>";
+      const saveAsBar = showSaveAs ? $1 : "";
+      const listHtml = filtered.length === 0 ? "<p class=\"muted small empty-list-msg\">" + $m$Cutlist_UI_I18n.esc(t.projectsModalEmpty) + "</p>" : "<div class=\"lib-list\">" + (() => {
+        const $arr = filtered;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const p = $arr[$i];
+          $res[$i] = (() => {
+            const isRenaming = renameId === p.id;
+            const isDelConfirm = confirmDelId === p.id;
+            const isActive = st.activeProjectId === p.id;
+            return (isActive ? "<div class=\"lib-row is-active\"><div class=\"lib-row-main\">" : "<div class=\"lib-row \"><div class=\"lib-row-main\">") + (() => {
+              if (isRenaming) {
+                return "<div class=\"inline-rename\"><input type=\"text\" class=\"in-text\" data-proj-rename-input=\"" + $m$Cutlist_UI_I18n.esc(p.id) + "\" value=\"" + $m$Cutlist_UI_I18n.esc(p.name) + "\" /><button class=\"btn-mini btn-mini-accent\" data-proj-rename-ok=\"" + $m$Cutlist_UI_I18n.esc(p.id) + "\">" + $m$Cutlist_UI_I18n.esc(t.okBtn) + "</button><button class=\"btn-mini\" data-proj-rename-cancel>" + $m$Cutlist_UI_I18n.esc(t.cancelBtn) + "</button></div>";
+              }
+              if (!isRenaming) {
+                const $2 = "<span class=\"tag-green\">" + $m$Cutlist_UI_I18n.esc(t.projectsActiveTag) + "</span>";
+                return "<div class=\"lib-row-title\"><strong>" + $m$Cutlist_UI_I18n.esc(p.name) + "</strong>" + (isActive ? $2 : "") + "</div><div class=\"lib-row-meta muted small\">" + $m$Cutlist_UI_I18n.esc(p.summary) + (!(p.updatedAt === "") ? " · " + $m$Cutlist_UI_I18n.esc($m$Cutlist_UI_Dom.formatIsoDate(p.updatedAt)(langStr)) : "") + "</div>";
+              }
+              $runtime.fail();
+            })() + "</div><div class=\"lib-row-actions\"><button class=\"btn-mini btn-mini-accent\" data-proj-open=\"" + $m$Cutlist_UI_I18n.esc(p.id) + "\">" + $m$Cutlist_UI_I18n.esc(t.projectsOpen) + "</button><button class=\"btn-mini\" data-proj-dup=\"" + $m$Cutlist_UI_I18n.esc(p.id) + "\">" + $m$Cutlist_UI_I18n.esc(t.projectsDuplicate) + "</button><button class=\"btn-mini\" data-proj-rename=\"" + $m$Cutlist_UI_I18n.esc(p.id) + "\">" + $m$Cutlist_UI_I18n.esc(t.projectsRename) + "</button><button class=\"btn-mini " + (isDelConfirm ? "btn-mini-danger" : "") + "\" data-proj-del=\"" + $m$Cutlist_UI_I18n.esc(p.id) + "\">" + $m$Cutlist_UI_I18n.esc((() => {
+              if (isDelConfirm) {
+                return t.projectsConfirmDelete;
+              }
+              if (!isDelConfirm) {
+                return t.projectsDelete;
+              }
+              $runtime.fail();
+            })()) + "</button></div></div>";
+          })();
+        }
+        return $res;
+      })().join("") + "</div>";
+      const mEl = $m$Cutlist_UI_Dom.query(modal)(".modal-box")();
+      if (mEl === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      const $2 = mEl._1;
+      $m$Cutlist_UI_Dom.setHtml($2)(["<div class=\"modal-head\">", "<h3>" + $m$Cutlist_UI_I18n.esc(t.projectsModalTitle) + " (" + ("" + savedProjects.length) + ")</h3>", "<div class=\"head-btns\">", "<button class=\"btn-mini btn-mini-accent\" id=\"proj-modal-save-as\">" + $m$Cutlist_UI_I18n.esc(t.projectsSaveAs) + "</button>", "<button class=\"btn-mini\" id=\"proj-modal-export\">" + $m$Cutlist_UI_I18n.esc(t.saveJson) + "</button>", "<button class=\"btn-mini\" id=\"proj-modal-import\">" + $m$Cutlist_UI_I18n.esc(t.loadJson) + "</button>", "</div></div>", dirBanner, saveAsBar, (() => {
+        const $3 = "<input type=\"text\" class=\"in-text proj-search-input\" id=\"proj-search-input\" value=\"" + $m$Cutlist_UI_I18n.esc(filterText) + "\" placeholder=\"" + $m$Cutlist_UI_I18n.esc(t.projectsSearchPlaceholder) + "\" />";
+        if (savedProjects.length >= 4) {
+          return $3;
+        }
+        return "";
+      })(), listHtml, "<div class=\"modal-actions\" style=\"margin-top: 14px;\">", "<button class=\"btn-primary\" id=\"proj-modal-close\">" + $m$Cutlist_UI_I18n.esc(t.closeBtn) + "</button>", "</div>"].join(""))();
+      (() => {
+        const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#proj-modal-close")();
+        if (mEl$1 === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl$1._1)(close)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      (() => {
+        const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#proj-modal-export")();
+        if (mEl$1 === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl$1._1)(env.exportCurrentProjectJson)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      (() => {
+        const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#proj-modal-import")();
+        if (mEl$1 === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+          close();
+          return env.triggerImportJsonFile();
+        })();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      (() => {
+        const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#proj-modal-save-as")();
+        if (mEl$1 === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+          const $3 = showSaveAsRef;
+          showSaveAsRef = !$3;
+          renderBody$e(modal, close);
+          return onEl$e($2, "#proj-save-as-input", $m$Cutlist_UI_Dom.focusSelect);
+        })();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      (() => {
+        const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#proj-save-as-cancel")();
+        if (mEl$1 === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+          showSaveAsRef = false;
+          return renderBody$e(modal, close);
+        })();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      (() => {
+        const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#proj-save-as-ok")();
+        if (mEl$1 === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl$1._1)((() => {
+          const $3 = $m$Cutlist_UI_Dom.query($2)("#proj-save-as-input");
+          return () => {
+            const mInp = $3();
+            const rawVal = mInp !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.getValue(mInp._1)() : "";
+            const val = rawVal.trim();
+            const $4 = env.saveCurrentProject({ _1: val })((_unused340) => () => {
+              showSaveAsRef = false;
+              return renderBody$e(modal, close);
+            });
+            if (!(val === "")) {
+              return $4();
+            }
+            return undefined;
+          };
+        })())();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      (() => {
+        const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#proj-search-input")();
+        if (mEl$1 === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onInput(mEl$1._1)((val) => () => {
+          filterRef = val;
+          renderBody$e(modal, close);
+          const mEl$2 = $m$Cutlist_UI_Dom.query($2)("#proj-search-input")();
+          if (mEl$2 === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.focusEnd(mEl$2._1)((() => {
+            const $cps = val;
+            let $cpn = 0;
+            for (let $cpi = 0, $cpl = $cps.length; $cpi < $cpl; $cpn = $cpn + 1 | 0) {
+              $cpi = $cpi + ($cps.codePointAt($cpi) > 65535 ? 2 : 1) | 0;
+            }
+            return $cpn;
+          })())();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      const openBtns = $m$Cutlist_UI_Dom.queryAll($2)("[data-proj-open]")();
+      (() => {
+        const $arr = openBtns;
+        let $acc = () => undefined;
+        for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+          $acc = ((x) => {
+            const $3 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+              const $3 = $m$Cutlist_UI_Dom.getData(x)("projOpen");
+              return () => {
+                const pid = $3();
+                return env.openSavedProject(pid)(false)((ok) => {
+                  if (ok) {
+                    return close;
+                  }
+                  return () => undefined;
+                })();
+              };
+            })());
+            return (b) => () => {
+              $3();
+              const f$p = (x$1) => x$1;
+              const a$p = b();
+              return f$p(a$p);
+            };
+          })($arr[$i])($acc);
+        }
+        return $acc;
+      })()();
+      const dupBtns = $m$Cutlist_UI_Dom.queryAll($2)("[data-proj-dup]")();
+      (() => {
+        const $arr = dupBtns;
+        let $acc = () => undefined;
+        for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+          $acc = ((x) => {
+            const $3 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+              const $3 = $m$Cutlist_UI_Dom.getData(x)("projDup");
+              return () => {
+                const pid = $3();
+                return env.openSavedProject(pid)(true)((ok) => {
+                  if (ok) {
+                    return close;
+                  }
+                  return () => undefined;
+                })();
+              };
+            })());
+            return (b) => () => {
+              $3();
+              const f$p = (x$1) => x$1;
+              const a$p = b();
+              return f$p(a$p);
+            };
+          })($arr[$i])($acc);
+        }
+        return $acc;
+      })()();
+      const renBtns = $m$Cutlist_UI_Dom.queryAll($2)("[data-proj-rename]")();
+      (() => {
+        const $arr = renBtns;
+        let $acc = () => undefined;
+        for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+          $acc = ((x) => {
+            const $3 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+              const $3 = $m$Cutlist_UI_Dom.getData(x)("projRename");
+              return () => {
+                const pid = $3();
+                renameRef = pid;
+                confirmDelRef = "";
+                renderBody$e(modal, close);
+                return onEl$e($2, "[data-proj-rename-input=\"" + pid + "\"]", $m$Cutlist_UI_Dom.focusSelect);
+              };
+            })());
+            return (b) => () => {
+              $3();
+              const f$p = (x$1) => x$1;
+              const a$p = b();
+              return f$p(a$p);
+            };
+          })($arr[$i])($acc);
+        }
+        return $acc;
+      })()();
+      (() => {
+        const mEl$1 = $m$Cutlist_UI_Dom.query($2)("[data-proj-rename-cancel]")();
+        if (mEl$1 === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+          renameRef = "";
+          return renderBody$e(modal, close);
+        })();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      const renOkBtns = $m$Cutlist_UI_Dom.queryAll($2)("[data-proj-rename-ok]")();
+      (() => {
+        const $arr = renOkBtns;
+        let $acc = () => undefined;
+        for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+          $acc = ((x) => {
+            const $3 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+              const $3 = $m$Cutlist_UI_Dom.getData(x)("projRenameOk");
+              return () => {
+                const pid = $3();
+                const mInp = $m$Cutlist_UI_Dom.query($2)("[data-proj-rename-input=\"" + pid + "\"]")();
+                const rawVal = mInp !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.getValue(mInp._1)() : "";
+                const newName = rawVal.trim();
+                const $4 = env.api.storage.loadProject(pid)((loaded) => {
+                  if (loaded.found) {
+                    return env.api.storage.saveProject({ id: pid, name: newName, summary: loaded.entry.summary, payload: (() => {
+                      const $4 = $m$Cutlist_UI_Dom.jsonParse(loaded.payload);
+                      if ($4 !== $m$Data_Maybe.Nothing) {
+                        return $m$Cutlist_UI_Dom.jsonStringifyPretty($m$Cutlist_UI_Dom.jsonSetField($4._1)("projectName")(newName));
+                      }
+                      return loaded.payload;
+                    })() })((_unused488) => {
+                      const $4 = env.stateRef;
+                      return () => {
+                        const curSt = $4.value;
+                        if (curSt.activeProjectId === pid) {
+                          const $5 = env.stateRef.value;
+                          env.stateRef.value = { activeProjectId: $5.activeProjectId, activeStockId: $5.activeStockId, activeTabs: $5.activeTabs, activeTabs1d: $5.activeTabs1d, dirty: $5.dirty, lang: $5.lang, mode: $5.mode, parts: $5.parts, parts1d: $5.parts1d, projectName: newName, render: $5.render, selectedCuts: $5.selectedCuts, settings: $5.settings, settings1d: $5.settings1d, stocks: $5.stocks, stocks1d: $5.stocks1d, unit: $5.unit };
+                          env.renderHeader();
+                        }
+                        return env.api.storage.listProjects((projs) => {
+                          const $5 = env.savedProjectsRef;
+                          return () => {
+                            $5.value = projs;
+                            env.updateSaveButtonBadge();
+                            $m$Cutlist_UI_Dom.showToast(t.projectsRenamedToast)();
+                            renameRef = "";
+                            return renderBody$e(modal, close);
+                          };
+                        })((err) => {
+                          const $5 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                          return () => {
+                            $5();
+                            renameRef = "";
+                            return renderBody$e(modal, close);
+                          };
+                        })();
+                      };
+                    })((err) => {
+                      const $4 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                      return () => {
+                        $4();
+                        renameRef = "";
+                        return renderBody$e(modal, close);
+                      };
+                    });
+                  }
+                  return () => {
+                    renameRef = "";
+                    return renderBody$e(modal, close);
+                  };
+                })((err) => {
+                  const $4 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                  return () => {
+                    $4();
+                    renameRef = "";
+                    return renderBody$e(modal, close);
+                  };
+                });
+                if (!(newName === "")) {
+                  return $4();
+                }
+                return undefined;
+              };
+            })());
+            return (b) => () => {
+              $3();
+              const f$p = (x$1) => x$1;
+              const a$p = b();
+              return f$p(a$p);
+            };
+          })($arr[$i])($acc);
+        }
+        return $acc;
+      })()();
+      const delBtns = $m$Cutlist_UI_Dom.queryAll($2)("[data-proj-del]")();
+      (() => {
+        const $arr = delBtns;
+        let $acc = () => undefined;
+        for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+          $acc = ((x) => {
+            const $3 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+              const $3 = $m$Cutlist_UI_Dom.getData(x)("projDel");
+              return () => {
+                const pid = $3();
+                const curConfirm = confirmDelRef;
+                if (!(curConfirm === pid)) {
+                  confirmDelRef = pid;
+                  renameRef = "";
+                  return renderBody$e(modal, close);
+                }
+                return env.api.storage.deleteProject(pid)((_unused620) => {
+                  const $4 = env.stateRef;
+                  return () => {
+                    const curSt = $4.value;
+                    if (curSt.activeProjectId === pid) {
+                      const $5$i0 = env.stateRef.value;
+                      env.stateRef.value = { activeProjectId: "", activeStockId: $5$i0.activeStockId, activeTabs: $5$i0.activeTabs, activeTabs1d: $5$i0.activeTabs1d, dirty: $5$i0.dirty, lang: $5$i0.lang, mode: $5$i0.mode, parts: $5$i0.parts, parts1d: $5$i0.parts1d, projectName: $5$i0.projectName, render: $5$i0.render, selectedCuts: $5$i0.selectedCuts, settings: $5$i0.settings, settings1d: $5$i0.settings1d, stocks: $5$i0.stocks, stocks1d: $5$i0.stocks1d, unit: $5$i0.unit };
+                      const $5 = env.stateRef.value;
+                      $m$Cutlist_UI_Dom.storageSet("frigo.cutlist.v1")($m$Cutlist_UI_State.serializeAppState($5))();
+                    }
+                    return env.api.storage.listProjects((projs) => {
+                      const $5 = env.savedProjectsRef;
+                      return () => {
+                        $5.value = projs;
+                        env.updateSaveButtonBadge();
+                        $m$Cutlist_UI_Dom.showToast(t.projectsDeletedToast)();
+                        confirmDelRef = "";
+                        return renderBody$e(modal, close);
+                      };
+                    })((err) => {
+                      const $5 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                      return () => {
+                        $5();
+                        confirmDelRef = "";
+                        return renderBody$e(modal, close);
+                      };
+                    })();
+                  };
+                })((err) => {
+                  const $4 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                  return () => {
+                    $4();
+                    confirmDelRef = "";
+                    return renderBody$e(modal, close);
+                  };
+                })();
+              };
+            })());
+            return (b) => () => {
+              $3();
+              const f$p = (x$1) => x$1;
+              const a$p = b();
+              return f$p(a$p);
+            };
+          })($arr[$i])($acc);
+        }
+        return $acc;
+      })()();
+      const f$p = (x) => x;
+      return f$p();
+    };
+    const renderBody = (modal) => (close) => {
+      const $0 = env.stateRef;
+      return () => {
+        const st = $0.value;
+        const savedProjects = env.savedProjectsRef.value;
+        const dataDir = env.dataDirRef.value;
+        const filterText = filterRef;
+        const renameId = renameRef;
+        const confirmDelId = confirmDelRef;
+        const showSaveAs = showSaveAsRef;
+        const t = (() => {
+          if (st.lang === 0 /* En */) {
+            return $m$Cutlist_UI_I18n.enTranslations;
+          }
+          if (st.lang === 1 /* Fr */) {
+            return $m$Cutlist_UI_I18n.frTranslations;
+          }
+          $runtime.fail();
+        })();
+        const langStr = (() => {
+          if (st.lang === 1 /* Fr */) {
+            return "fr";
+          }
+          if (st.lang === 0 /* En */) {
+            return "en";
+          }
+          $runtime.fail();
+        })();
+        const q = filterText.trim().toLowerCase();
+        const filtered = (() => {
+          if (q === "") {
+            return savedProjects;
+          }
+          const $arr = savedProjects;
+          const $len = $arr.length;
+          const $res = [];
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            const $fe = $arr[$i];
+            const p = $fe;
+            if ($m$Data_$$String_CodeUnits.contains(q)(p.name.toLowerCase()) || $m$Data_$$String_CodeUnits.contains(q)(p.summary.toLowerCase())) {
+              $res.push($fe);
+            }
+          }
+          return $res;
+        })();
+        const dirBanner = !(dataDir === "") ? "<p class=\"dir-banner mono small\"><strong>" + $m$Cutlist_UI_I18n.esc(t.projectsDirLabel) + "</strong> " + $m$Cutlist_UI_I18n.esc(dataDir) + "</p>" : "<p class=\"muted small\" style=\"margin: 0 0 10px;\">" + $m$Cutlist_UI_I18n.esc(t.projectsBrowserHint) + "</p>";
+        const $1 = "<div class=\"save-as-bar\"><input type=\"text\" class=\"in-text\" id=\"proj-save-as-input\" value=\"" + $m$Cutlist_UI_I18n.esc(st.projectName) + " " + $m$Cutlist_UI_I18n.esc(t.copySuffix) + "\" placeholder=\"" + $m$Cutlist_UI_I18n.esc(t.projectsSaveAsPlaceholder) + "\" /><button class=\"btn-mini btn-mini-accent\" id=\"proj-save-as-ok\">" + $m$Cutlist_UI_I18n.esc(t.okBtn) + "</button><button class=\"btn-mini\" id=\"proj-save-as-cancel\">" + $m$Cutlist_UI_I18n.esc(t.cancelBtn) + "</button></div>";
+        const saveAsBar = showSaveAs ? $1 : "";
+        const listHtml = filtered.length === 0 ? "<p class=\"muted small empty-list-msg\">" + $m$Cutlist_UI_I18n.esc(t.projectsModalEmpty) + "</p>" : "<div class=\"lib-list\">" + (() => {
+          const $arr = filtered;
+          const $len = $arr.length;
+          const $res = new Array($len);
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            const p = $arr[$i];
+            $res[$i] = (() => {
+              const isRenaming = renameId === p.id;
+              const isDelConfirm = confirmDelId === p.id;
+              const isActive = st.activeProjectId === p.id;
+              return (isActive ? "<div class=\"lib-row is-active\"><div class=\"lib-row-main\">" : "<div class=\"lib-row \"><div class=\"lib-row-main\">") + (() => {
+                if (isRenaming) {
+                  return "<div class=\"inline-rename\"><input type=\"text\" class=\"in-text\" data-proj-rename-input=\"" + $m$Cutlist_UI_I18n.esc(p.id) + "\" value=\"" + $m$Cutlist_UI_I18n.esc(p.name) + "\" /><button class=\"btn-mini btn-mini-accent\" data-proj-rename-ok=\"" + $m$Cutlist_UI_I18n.esc(p.id) + "\">" + $m$Cutlist_UI_I18n.esc(t.okBtn) + "</button><button class=\"btn-mini\" data-proj-rename-cancel>" + $m$Cutlist_UI_I18n.esc(t.cancelBtn) + "</button></div>";
+                }
+                if (!isRenaming) {
+                  const $2 = "<span class=\"tag-green\">" + $m$Cutlist_UI_I18n.esc(t.projectsActiveTag) + "</span>";
+                  return "<div class=\"lib-row-title\"><strong>" + $m$Cutlist_UI_I18n.esc(p.name) + "</strong>" + (isActive ? $2 : "") + "</div><div class=\"lib-row-meta muted small\">" + $m$Cutlist_UI_I18n.esc(p.summary) + (!(p.updatedAt === "") ? " · " + $m$Cutlist_UI_I18n.esc($m$Cutlist_UI_Dom.formatIsoDate(p.updatedAt)(langStr)) : "") + "</div>";
+                }
+                $runtime.fail();
+              })() + "</div><div class=\"lib-row-actions\"><button class=\"btn-mini btn-mini-accent\" data-proj-open=\"" + $m$Cutlist_UI_I18n.esc(p.id) + "\">" + $m$Cutlist_UI_I18n.esc(t.projectsOpen) + "</button><button class=\"btn-mini\" data-proj-dup=\"" + $m$Cutlist_UI_I18n.esc(p.id) + "\">" + $m$Cutlist_UI_I18n.esc(t.projectsDuplicate) + "</button><button class=\"btn-mini\" data-proj-rename=\"" + $m$Cutlist_UI_I18n.esc(p.id) + "\">" + $m$Cutlist_UI_I18n.esc(t.projectsRename) + "</button><button class=\"btn-mini " + (isDelConfirm ? "btn-mini-danger" : "") + "\" data-proj-del=\"" + $m$Cutlist_UI_I18n.esc(p.id) + "\">" + $m$Cutlist_UI_I18n.esc((() => {
+                if (isDelConfirm) {
+                  return t.projectsConfirmDelete;
+                }
+                if (!isDelConfirm) {
+                  return t.projectsDelete;
+                }
+                $runtime.fail();
+              })()) + "</button></div></div>";
+            })();
+          }
+          return $res;
+        })().join("") + "</div>";
+        const mEl = $m$Cutlist_UI_Dom.query(modal)(".modal-box")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        const $2 = mEl._1;
+        $m$Cutlist_UI_Dom.setHtml($2)(["<div class=\"modal-head\">", "<h3>" + $m$Cutlist_UI_I18n.esc(t.projectsModalTitle) + " (" + ("" + savedProjects.length) + ")</h3>", "<div class=\"head-btns\">", "<button class=\"btn-mini btn-mini-accent\" id=\"proj-modal-save-as\">" + $m$Cutlist_UI_I18n.esc(t.projectsSaveAs) + "</button>", "<button class=\"btn-mini\" id=\"proj-modal-export\">" + $m$Cutlist_UI_I18n.esc(t.saveJson) + "</button>", "<button class=\"btn-mini\" id=\"proj-modal-import\">" + $m$Cutlist_UI_I18n.esc(t.loadJson) + "</button>", "</div></div>", dirBanner, saveAsBar, (() => {
+          const $3 = "<input type=\"text\" class=\"in-text proj-search-input\" id=\"proj-search-input\" value=\"" + $m$Cutlist_UI_I18n.esc(filterText) + "\" placeholder=\"" + $m$Cutlist_UI_I18n.esc(t.projectsSearchPlaceholder) + "\" />";
+          if (savedProjects.length >= 4) {
+            return $3;
+          }
+          return "";
+        })(), listHtml, "<div class=\"modal-actions\" style=\"margin-top: 14px;\">", "<button class=\"btn-primary\" id=\"proj-modal-close\">" + $m$Cutlist_UI_I18n.esc(t.closeBtn) + "</button>", "</div>"].join(""))();
+        (() => {
+          const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#proj-modal-close")();
+          if (mEl$1 === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl$1._1)(close)();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        (() => {
+          const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#proj-modal-export")();
+          if (mEl$1 === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl$1._1)(env.exportCurrentProjectJson)();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        (() => {
+          const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#proj-modal-import")();
+          if (mEl$1 === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+            close();
+            return env.triggerImportJsonFile();
+          })();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        (() => {
+          const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#proj-modal-save-as")();
+          if (mEl$1 === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+            const $3 = showSaveAsRef;
+            showSaveAsRef = !$3;
+            renderBody$e(modal, close);
+            return onEl$e($2, "#proj-save-as-input", $m$Cutlist_UI_Dom.focusSelect);
+          })();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        (() => {
+          const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#proj-save-as-cancel")();
+          if (mEl$1 === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+            showSaveAsRef = false;
+            return renderBody$e(modal, close);
+          })();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        (() => {
+          const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#proj-save-as-ok")();
+          if (mEl$1 === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl$1._1)((() => {
+            const $3 = $m$Cutlist_UI_Dom.query($2)("#proj-save-as-input");
+            return () => {
+              const mInp = $3();
+              const rawVal = mInp !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.getValue(mInp._1)() : "";
+              const val = rawVal.trim();
+              const $4 = env.saveCurrentProject({ _1: val })((_unused340) => () => {
+                showSaveAsRef = false;
+                return renderBody$e(modal, close);
+              });
+              if (!(val === "")) {
+                return $4();
+              }
+              return undefined;
+            };
+          })())();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        (() => {
+          const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#proj-search-input")();
+          if (mEl$1 === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onInput(mEl$1._1)((val) => () => {
+            filterRef = val;
+            renderBody$e(modal, close);
+            const mEl$2 = $m$Cutlist_UI_Dom.query($2)("#proj-search-input")();
+            if (mEl$2 === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.focusEnd(mEl$2._1)((() => {
+              const $cps = val;
+              let $cpn = 0;
+              for (let $cpi = 0, $cpl = $cps.length; $cpi < $cpl; $cpn = $cpn + 1 | 0) {
+                $cpi = $cpi + ($cps.codePointAt($cpi) > 65535 ? 2 : 1) | 0;
+              }
+              return $cpn;
+            })())();
+            const f$p = (x) => x;
+            return f$p();
+          })();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        const openBtns = $m$Cutlist_UI_Dom.queryAll($2)("[data-proj-open]")();
+        (() => {
+          const $arr = openBtns;
+          let $acc = () => undefined;
+          for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+            $acc = ((x) => {
+              const $3 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+                const $3 = $m$Cutlist_UI_Dom.getData(x)("projOpen");
+                return () => {
+                  const pid = $3();
+                  return env.openSavedProject(pid)(false)((ok) => {
+                    if (ok) {
+                      return close;
+                    }
+                    return () => undefined;
+                  })();
+                };
+              })());
+              return (b) => () => {
+                $3();
+                const f$p = (x$1) => x$1;
+                const a$p = b();
+                return f$p(a$p);
+              };
+            })($arr[$i])($acc);
+          }
+          return $acc;
+        })()();
+        const dupBtns = $m$Cutlist_UI_Dom.queryAll($2)("[data-proj-dup]")();
+        (() => {
+          const $arr = dupBtns;
+          let $acc = () => undefined;
+          for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+            $acc = ((x) => {
+              const $3 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+                const $3 = $m$Cutlist_UI_Dom.getData(x)("projDup");
+                return () => {
+                  const pid = $3();
+                  return env.openSavedProject(pid)(true)((ok) => {
+                    if (ok) {
+                      return close;
+                    }
+                    return () => undefined;
+                  })();
+                };
+              })());
+              return (b) => () => {
+                $3();
+                const f$p = (x$1) => x$1;
+                const a$p = b();
+                return f$p(a$p);
+              };
+            })($arr[$i])($acc);
+          }
+          return $acc;
+        })()();
+        const renBtns = $m$Cutlist_UI_Dom.queryAll($2)("[data-proj-rename]")();
+        (() => {
+          const $arr = renBtns;
+          let $acc = () => undefined;
+          for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+            $acc = ((x) => {
+              const $3 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+                const $3 = $m$Cutlist_UI_Dom.getData(x)("projRename");
+                return () => {
+                  const pid = $3();
+                  renameRef = pid;
+                  confirmDelRef = "";
+                  renderBody$e(modal, close);
+                  return onEl$e($2, "[data-proj-rename-input=\"" + pid + "\"]", $m$Cutlist_UI_Dom.focusSelect);
+                };
+              })());
+              return (b) => () => {
+                $3();
+                const f$p = (x$1) => x$1;
+                const a$p = b();
+                return f$p(a$p);
+              };
+            })($arr[$i])($acc);
+          }
+          return $acc;
+        })()();
+        (() => {
+          const mEl$1 = $m$Cutlist_UI_Dom.query($2)("[data-proj-rename-cancel]")();
+          if (mEl$1 === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+            renameRef = "";
+            return renderBody$e(modal, close);
+          })();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        const renOkBtns = $m$Cutlist_UI_Dom.queryAll($2)("[data-proj-rename-ok]")();
+        (() => {
+          const $arr = renOkBtns;
+          let $acc = () => undefined;
+          for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+            $acc = ((x) => {
+              const $3 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+                const $3 = $m$Cutlist_UI_Dom.getData(x)("projRenameOk");
+                return () => {
+                  const pid = $3();
+                  const mInp = $m$Cutlist_UI_Dom.query($2)("[data-proj-rename-input=\"" + pid + "\"]")();
+                  const rawVal = mInp !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.getValue(mInp._1)() : "";
+                  const newName = rawVal.trim();
+                  const $4 = env.api.storage.loadProject(pid)((loaded) => {
+                    if (loaded.found) {
+                      return env.api.storage.saveProject({ id: pid, name: newName, summary: loaded.entry.summary, payload: (() => {
+                        const $4 = $m$Cutlist_UI_Dom.jsonParse(loaded.payload);
+                        if ($4 !== $m$Data_Maybe.Nothing) {
+                          return $m$Cutlist_UI_Dom.jsonStringifyPretty($m$Cutlist_UI_Dom.jsonSetField($4._1)("projectName")(newName));
+                        }
+                        return loaded.payload;
+                      })() })((_unused488) => {
+                        const $4 = env.stateRef;
+                        return () => {
+                          const curSt = $4.value;
+                          if (curSt.activeProjectId === pid) {
+                            const $5 = env.stateRef.value;
+                            env.stateRef.value = { activeProjectId: $5.activeProjectId, activeStockId: $5.activeStockId, activeTabs: $5.activeTabs, activeTabs1d: $5.activeTabs1d, dirty: $5.dirty, lang: $5.lang, mode: $5.mode, parts: $5.parts, parts1d: $5.parts1d, projectName: newName, render: $5.render, selectedCuts: $5.selectedCuts, settings: $5.settings, settings1d: $5.settings1d, stocks: $5.stocks, stocks1d: $5.stocks1d, unit: $5.unit };
+                            env.renderHeader();
+                          }
+                          return env.api.storage.listProjects((projs) => {
+                            const $5 = env.savedProjectsRef;
+                            return () => {
+                              $5.value = projs;
+                              env.updateSaveButtonBadge();
+                              $m$Cutlist_UI_Dom.showToast(t.projectsRenamedToast)();
+                              renameRef = "";
+                              return renderBody$e(modal, close);
+                            };
+                          })((err) => {
+                            const $5 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                            return () => {
+                              $5();
+                              renameRef = "";
+                              return renderBody$e(modal, close);
+                            };
+                          })();
+                        };
+                      })((err) => {
+                        const $4 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                        return () => {
+                          $4();
+                          renameRef = "";
+                          return renderBody$e(modal, close);
+                        };
+                      });
+                    }
+                    return () => {
+                      renameRef = "";
+                      return renderBody$e(modal, close);
+                    };
+                  })((err) => {
+                    const $4 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                    return () => {
+                      $4();
+                      renameRef = "";
+                      return renderBody$e(modal, close);
+                    };
+                  });
+                  if (!(newName === "")) {
+                    return $4();
+                  }
+                  return undefined;
+                };
+              })());
+              return (b) => () => {
+                $3();
+                const f$p = (x$1) => x$1;
+                const a$p = b();
+                return f$p(a$p);
+              };
+            })($arr[$i])($acc);
+          }
+          return $acc;
+        })()();
+        const delBtns = $m$Cutlist_UI_Dom.queryAll($2)("[data-proj-del]")();
+        (() => {
+          const $arr = delBtns;
+          let $acc = () => undefined;
+          for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+            $acc = ((x) => {
+              const $3 = $m$Cutlist_UI_Dom.onClick(x)((() => {
+                const $3 = $m$Cutlist_UI_Dom.getData(x)("projDel");
+                return () => {
+                  const pid = $3();
+                  const curConfirm = confirmDelRef;
+                  if (!(curConfirm === pid)) {
+                    confirmDelRef = pid;
+                    renameRef = "";
+                    return renderBody$e(modal, close);
+                  }
+                  return env.api.storage.deleteProject(pid)((_unused620) => {
+                    const $4 = env.stateRef;
+                    return () => {
+                      const curSt = $4.value;
+                      if (curSt.activeProjectId === pid) {
+                        const $5$i0 = env.stateRef.value;
+                        env.stateRef.value = { activeProjectId: "", activeStockId: $5$i0.activeStockId, activeTabs: $5$i0.activeTabs, activeTabs1d: $5$i0.activeTabs1d, dirty: $5$i0.dirty, lang: $5$i0.lang, mode: $5$i0.mode, parts: $5$i0.parts, parts1d: $5$i0.parts1d, projectName: $5$i0.projectName, render: $5$i0.render, selectedCuts: $5$i0.selectedCuts, settings: $5$i0.settings, settings1d: $5$i0.settings1d, stocks: $5$i0.stocks, stocks1d: $5$i0.stocks1d, unit: $5$i0.unit };
+                        const $5 = env.stateRef.value;
+                        $m$Cutlist_UI_Dom.storageSet("frigo.cutlist.v1")($m$Cutlist_UI_State.serializeAppState($5))();
+                      }
+                      return env.api.storage.listProjects((projs) => {
+                        const $5 = env.savedProjectsRef;
+                        return () => {
+                          $5.value = projs;
+                          env.updateSaveButtonBadge();
+                          $m$Cutlist_UI_Dom.showToast(t.projectsDeletedToast)();
+                          confirmDelRef = "";
+                          return renderBody$e(modal, close);
+                        };
+                      })((err) => {
+                        const $5 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                        return () => {
+                          $5();
+                          confirmDelRef = "";
+                          return renderBody$e(modal, close);
+                        };
+                      })();
+                    };
+                  })((err) => {
+                    const $4 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + " " + err);
+                    return () => {
+                      $4();
+                      confirmDelRef = "";
+                      return renderBody$e(modal, close);
+                    };
+                  })();
+                };
+              })());
+              return (b) => () => {
+                $3();
+                const f$p = (x$1) => x$1;
+                const a$p = b();
+                return f$p(a$p);
+              };
+            })($arr[$i])($acc);
+          }
+          return $acc;
+        })()();
+        const f$p = (x) => x;
+        return f$p();
+      };
+    };
+    return showModal$e("", renderBody, "modal-wide");
+  };
+  const openProjectsModal = ($a0) => () => openProjectsModal$e($a0);
+  const openCsvModal$e = (env) => {
+    const $0 = env.stateRef;
+    const st = $0.value;
+    const t = (() => {
+      if (st.lang === 0 /* En */) {
+        return $m$Cutlist_UI_I18n.enTranslations;
+      }
+      if (st.lang === 1 /* Fr */) {
+        return $m$Cutlist_UI_I18n.frTranslations;
+      }
+      $runtime.fail();
+    })();
+    const is1D = st.mode === "1d";
+    const $1 = ["<h3>" + $m$Cutlist_UI_I18n.esc(t.csvModalTitle) + "</h3>", "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc((() => {
+      if (is1D) {
+        return t.csvModalHint1D;
+      }
+      if (!is1D) {
+        return t.csvModalHint;
+      }
+      $runtime.fail();
+    })()) + "</p>", "<textarea id=\"csv-textarea\" rows=\"8\" placeholder=\"" + $m$Cutlist_UI_I18n.esc((() => {
+      if (is1D) {
+        return t.csvPlaceholder1D;
+      }
+      if (!is1D) {
+        return t.csvPlaceholder;
+      }
+      $runtime.fail();
+    })()) + "\"></textarea>", "<p class=\"modal-err\" id=\"csv-err\"></p>", "<div class=\"modal-actions\">", "<button class=\"btn-secondary\" id=\"csv-cancel\">" + $m$Cutlist_UI_I18n.esc(t.csvCancel) + "</button>", "<button class=\"btn-primary\" id=\"csv-confirm\">" + $m$Cutlist_UI_I18n.esc(t.csvImport) + "</button>", "</div>"].join("");
+    const mModal = $m$Cutlist_UI_Dom.getById("csv-modal")();
+    if (mModal === $m$Data_Maybe.Nothing) {
+      return undefined;
+    }
+    const $2 = mModal._1;
+    (() => {
+      $m$Cutlist_UI_Dom.setHtml($2)("<div class=\"modal-backdrop\"><div class=\"modal-box \">" + $1 + "</div></div>")();
+      $m$Cutlist_UI_Dom.setHidden($2)(false)();
+      const $3 = $m$Cutlist_UI_Dom.setHidden($2)(true);
+      const close = () => {
+        $3();
+        return $m$Cutlist_UI_Dom.setHtml($2)("")();
+      };
+      (() => {
+        const mEl = $m$Cutlist_UI_Dom.query($2)(".modal-backdrop")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClickBackdrop(mEl._1)("modal-backdrop")(close)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      (() => {
+        const mEl = $m$Cutlist_UI_Dom.query($2)("#csv-cancel")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl._1)(close)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      const mEl = $m$Cutlist_UI_Dom.query($2)("#csv-confirm")();
+      if (mEl === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      $m$Cutlist_UI_Dom.onClick(mEl._1)((() => {
+        const $4 = $m$Cutlist_UI_Dom.query($2)("#csv-textarea");
+        return () => {
+          const mTa = $4();
+          const raw = mTa !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.getValue(mTa._1)() : "";
+          const curSt = env.stateRef.value;
+          if (is1D) {
+            const parsed = env.api.parseCsv1D(curSt.unit)(curSt.parts1d.length)(raw);
+            if (parsed.length === 0) {
+              const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#csv-err")();
+              if (mEl$1 === $m$Data_Maybe.Nothing) {
+                return undefined;
+              }
+              $m$Cutlist_UI_Dom.setText(mEl$1._1)(t.csvEmptyWarn)();
+              const f$p = (x) => x;
+              return f$p();
+            }
+            const $5 = env.stateRef.value;
+            env.stateRef.value = { activeProjectId: $5.activeProjectId, activeStockId: $5.activeStockId, activeTabs: $5.activeTabs, activeTabs1d: $5.activeTabs1d, dirty: $5.dirty, lang: $5.lang, mode: $5.mode, parts: $5.parts, parts1d: $5.parts1d.concat((() => {
+              const $arr = parsed;
+              const $len = $arr.length;
+              const $res = new Array($len);
+              for (let $i = 0; $i < $len; $i = $i + 1) {
+                $res[$i] = $m$Cutlist_UI_State.normalizePart1D($arr[$i]);
+              }
+              return $res;
+            })()), projectName: $5.projectName, render: $5.render, selectedCuts: $5.selectedCuts, settings: $5.settings, settings1d: $5.settings1d, stocks: $5.stocks, stocks1d: $5.stocks1d, unit: $5.unit };
+            env.markDirty();
+            close();
+            env.renderSidebar();
+            return env.recomputeAndRenderOutput();
+          }
+          if (!is1D) {
+            const parsed = env.api.parseCsv(curSt.unit)(curSt.parts.length)(raw);
+            if (parsed.length === 0) {
+              const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#csv-err")();
+              if (mEl$1 === $m$Data_Maybe.Nothing) {
+                return undefined;
+              }
+              $m$Cutlist_UI_Dom.setText(mEl$1._1)(t.csvEmptyWarn)();
+              const f$p = (x) => x;
+              return f$p();
+            }
+            const $5 = env.stateRef.value;
+            env.stateRef.value = { activeProjectId: $5.activeProjectId, activeStockId: $5.activeStockId, activeTabs: $5.activeTabs, activeTabs1d: $5.activeTabs1d, dirty: $5.dirty, lang: $5.lang, mode: $5.mode, parts: $5.parts.concat((() => {
+              const $arr = parsed;
+              const $len = $arr.length;
+              const $res = new Array($len);
+              for (let $i = 0; $i < $len; $i = $i + 1) {
+                $res[$i] = $m$Cutlist_UI_State.normalizePart2D($arr[$i]);
+              }
+              return $res;
+            })()), parts1d: $5.parts1d, projectName: $5.projectName, render: $5.render, selectedCuts: $5.selectedCuts, settings: $5.settings, settings1d: $5.settings1d, stocks: $5.stocks, stocks1d: $5.stocks1d, unit: $5.unit };
+            env.markDirty();
+            close();
+            env.renderSidebar();
+            return env.recomputeAndRenderOutput();
+          }
+          $runtime.fail();
+        };
+      })())();
+      const f$p = (x) => x;
+      return f$p();
+    })();
+    const f$p = (x) => x;
+    return f$p();
+  };
+  const openCsvModal = (env) => {
+    const $0 = env.stateRef;
+    return () => {
+      const st = $0.value;
+      const t = (() => {
+        if (st.lang === 0 /* En */) {
+          return $m$Cutlist_UI_I18n.enTranslations;
+        }
+        if (st.lang === 1 /* Fr */) {
+          return $m$Cutlist_UI_I18n.frTranslations;
+        }
+        $runtime.fail();
+      })();
+      const is1D = st.mode === "1d";
+      const $1 = ["<h3>" + $m$Cutlist_UI_I18n.esc(t.csvModalTitle) + "</h3>", "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc((() => {
+        if (is1D) {
+          return t.csvModalHint1D;
+        }
+        if (!is1D) {
+          return t.csvModalHint;
+        }
+        $runtime.fail();
+      })()) + "</p>", "<textarea id=\"csv-textarea\" rows=\"8\" placeholder=\"" + $m$Cutlist_UI_I18n.esc((() => {
+        if (is1D) {
+          return t.csvPlaceholder1D;
+        }
+        if (!is1D) {
+          return t.csvPlaceholder;
+        }
+        $runtime.fail();
+      })()) + "\"></textarea>", "<p class=\"modal-err\" id=\"csv-err\"></p>", "<div class=\"modal-actions\">", "<button class=\"btn-secondary\" id=\"csv-cancel\">" + $m$Cutlist_UI_I18n.esc(t.csvCancel) + "</button>", "<button class=\"btn-primary\" id=\"csv-confirm\">" + $m$Cutlist_UI_I18n.esc(t.csvImport) + "</button>", "</div>"].join("");
+      const mModal = $m$Cutlist_UI_Dom.getById("csv-modal")();
+      if (mModal === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      const $2 = mModal._1;
+      (() => {
+        $m$Cutlist_UI_Dom.setHtml($2)("<div class=\"modal-backdrop\"><div class=\"modal-box \">" + $1 + "</div></div>")();
+        $m$Cutlist_UI_Dom.setHidden($2)(false)();
+        const $3 = $m$Cutlist_UI_Dom.setHidden($2)(true);
+        const close = () => {
+          $3();
+          return $m$Cutlist_UI_Dom.setHtml($2)("")();
+        };
+        (() => {
+          const mEl = $m$Cutlist_UI_Dom.query($2)(".modal-backdrop")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClickBackdrop(mEl._1)("modal-backdrop")(close)();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        (() => {
+          const mEl = $m$Cutlist_UI_Dom.query($2)("#csv-cancel")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl._1)(close)();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        const mEl = $m$Cutlist_UI_Dom.query($2)("#csv-confirm")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl._1)((() => {
+          const $4 = $m$Cutlist_UI_Dom.query($2)("#csv-textarea");
+          return () => {
+            const mTa = $4();
+            const raw = mTa !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.getValue(mTa._1)() : "";
+            const curSt = env.stateRef.value;
+            if (is1D) {
+              const parsed = env.api.parseCsv1D(curSt.unit)(curSt.parts1d.length)(raw);
+              if (parsed.length === 0) {
+                const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#csv-err")();
+                if (mEl$1 === $m$Data_Maybe.Nothing) {
+                  return undefined;
+                }
+                $m$Cutlist_UI_Dom.setText(mEl$1._1)(t.csvEmptyWarn)();
+                const f$p = (x) => x;
+                return f$p();
+              }
+              const $5 = env.stateRef.value;
+              env.stateRef.value = { activeProjectId: $5.activeProjectId, activeStockId: $5.activeStockId, activeTabs: $5.activeTabs, activeTabs1d: $5.activeTabs1d, dirty: $5.dirty, lang: $5.lang, mode: $5.mode, parts: $5.parts, parts1d: $5.parts1d.concat((() => {
+                const $arr = parsed;
+                const $len = $arr.length;
+                const $res = new Array($len);
+                for (let $i = 0; $i < $len; $i = $i + 1) {
+                  $res[$i] = $m$Cutlist_UI_State.normalizePart1D($arr[$i]);
+                }
+                return $res;
+              })()), projectName: $5.projectName, render: $5.render, selectedCuts: $5.selectedCuts, settings: $5.settings, settings1d: $5.settings1d, stocks: $5.stocks, stocks1d: $5.stocks1d, unit: $5.unit };
+              env.markDirty();
+              close();
+              env.renderSidebar();
+              return env.recomputeAndRenderOutput();
+            }
+            if (!is1D) {
+              const parsed = env.api.parseCsv(curSt.unit)(curSt.parts.length)(raw);
+              if (parsed.length === 0) {
+                const mEl$1 = $m$Cutlist_UI_Dom.query($2)("#csv-err")();
+                if (mEl$1 === $m$Data_Maybe.Nothing) {
+                  return undefined;
+                }
+                $m$Cutlist_UI_Dom.setText(mEl$1._1)(t.csvEmptyWarn)();
+                const f$p = (x) => x;
+                return f$p();
+              }
+              const $5 = env.stateRef.value;
+              env.stateRef.value = { activeProjectId: $5.activeProjectId, activeStockId: $5.activeStockId, activeTabs: $5.activeTabs, activeTabs1d: $5.activeTabs1d, dirty: $5.dirty, lang: $5.lang, mode: $5.mode, parts: $5.parts.concat((() => {
+                const $arr = parsed;
+                const $len = $arr.length;
+                const $res = new Array($len);
+                for (let $i = 0; $i < $len; $i = $i + 1) {
+                  $res[$i] = $m$Cutlist_UI_State.normalizePart2D($arr[$i]);
+                }
+                return $res;
+              })()), parts1d: $5.parts1d, projectName: $5.projectName, render: $5.render, selectedCuts: $5.selectedCuts, settings: $5.settings, settings1d: $5.settings1d, stocks: $5.stocks, stocks1d: $5.stocks1d, unit: $5.unit };
+              env.markDirty();
+              close();
+              env.renderSidebar();
+              return env.recomputeAndRenderOutput();
+            }
+            $runtime.fail();
+          };
+        })())();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      const f$p = (x) => x;
+      return f$p();
+    };
+  };
+  const openProModal$e = (env) => {
+    const $0 = env.stateRef;
+    const st = $0.value;
+    const $1 = (() => {
+      if (st.lang === 0 /* En */) {
+        return ["<h3>" + $m$Cutlist_UI_I18n.esc("CutList Pro (One-Time License, No Subscription)") + "</h3>", "<p class=\"small\">" + $m$Cutlist_UI_I18n.esc("The core 2D and 1D optimizer stays free, fast, and 100% local in your browser. A standalone offline Desktop app (Windows / Linux / macOS) is available with:") + "</p>", "<ul class=\"pro-list\">" + (() => {
+          const $arr = ["100% offline workshop desktop app (Windows, Linux, macOS) with native Rust solver", "Local disk project files and reusable named wood stocks (sheets, solid lumber, battens, offcuts)", "Lightweight direct vector PDF export, step-by-step cut sequence, and DXF export", "No account, no subscription, your files stay readable .json on your computer"];
+          const $len = $arr.length;
+          const $res = new Array($len);
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            const item = $arr[$i];
+            $res[$i] = "<li>" + $m$Cutlist_UI_I18n.esc(item) + "</li>";
+          }
+          return $res;
+        })().join("") + "</ul>", "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc("Missing something specific for your shop? Share feedback directly from the button next door.") + "</p>", "<div class=\"modal-actions\">", "<button class=\"btn-secondary\" id=\"modal-close\">" + $m$Cutlist_UI_I18n.esc("Close") + "</button>", "<button class=\"btn-primary\" id=\"btn-download-desktop\">" + $m$Cutlist_UI_I18n.esc("Download Desktop app") + "</button>", "</div>"].join("");
+      }
+      if (st.lang === 1 /* Fr */) {
+        return ["<h3>" + $m$Cutlist_UI_I18n.esc("CutList Bureau hors ligne (sans abonnement)") + "</h3>", "<p class=\"small\">" + $m$Cutlist_UI_I18n.esc("Le cœur de CutList (2D et 1D) reste gratuit, rapide et 100 % local dans votre navigateur. Une version bureau hors ligne autonome (Windows, Linux, macOS) inclut :") + "</p>", "<ul class=\"pro-list\">" + (() => {
+          const $arr = ["Application bureau 100 % hors ligne (Windows, Linux, macOS) avec moteur natif Rust", "Enregistrement local sur disque de vos projets et de vos stocks bois nommés (panneaux, massif, tasseaux, chutes)", "Export PDF vectoriel direct très léger, ordre de coupe pas-à-pas et export DXF", "Sans compte et sans abonnement, vos fichiers restent en .json lisible sur votre ordinateur"];
+          const $len = $arr.length;
+          const $res = new Array($len);
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            const item = $arr[$i];
+            $res[$i] = "<li>" + $m$Cutlist_UI_I18n.esc(item) + "</li>";
+          }
+          return $res;
+        })().join("") + "</ul>", "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc("Il vous manque une fonction précise à l'atelier ? Partagez votre retour via le bouton Avis.") + "</p>", "<div class=\"modal-actions\">", "<button class=\"btn-secondary\" id=\"modal-close\">" + $m$Cutlist_UI_I18n.esc("Fermer") + "</button>", "<button class=\"btn-primary\" id=\"btn-download-desktop\">" + $m$Cutlist_UI_I18n.esc("Télécharger la version bureau") + "</button>", "</div>"].join("");
+      }
+      $runtime.fail();
+    })();
+    const mModal = $m$Cutlist_UI_Dom.getById("csv-modal")();
+    if (mModal === $m$Data_Maybe.Nothing) {
+      return undefined;
+    }
+    const $2 = mModal._1;
+    (() => {
+      $m$Cutlist_UI_Dom.setHtml($2)("<div class=\"modal-backdrop\"><div class=\"modal-box \">" + $1 + "</div></div>")();
+      $m$Cutlist_UI_Dom.setHidden($2)(false)();
+      const $3 = $m$Cutlist_UI_Dom.setHidden($2)(true);
+      const close = () => {
+        $3();
+        return $m$Cutlist_UI_Dom.setHtml($2)("")();
+      };
+      (() => {
+        const mEl = $m$Cutlist_UI_Dom.query($2)(".modal-backdrop")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClickBackdrop(mEl._1)("modal-backdrop")(close)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      (() => {
+        const mEl = $m$Cutlist_UI_Dom.query($2)("#modal-close")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl._1)(close)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      const mEl = $m$Cutlist_UI_Dom.query($2)("#btn-download-desktop")();
+      if (mEl === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      $m$Cutlist_UI_Dom.onClick(mEl._1)(env.openExternalLink("https://github.com/frigo-dev/cutlist-releases/releases/latest"))();
+      const f$p = (x) => x;
+      return f$p();
+    })();
+    const f$p = (x) => x;
+    return f$p();
+  };
+  const openProModal = (env) => {
+    const $0 = env.stateRef;
+    return () => {
+      const st = $0.value;
+      const $1 = (() => {
+        if (st.lang === 0 /* En */) {
+          return ["<h3>" + $m$Cutlist_UI_I18n.esc("CutList Pro (One-Time License, No Subscription)") + "</h3>", "<p class=\"small\">" + $m$Cutlist_UI_I18n.esc("The core 2D and 1D optimizer stays free, fast, and 100% local in your browser. A standalone offline Desktop app (Windows / Linux / macOS) is available with:") + "</p>", "<ul class=\"pro-list\">" + (() => {
+            const $arr = ["100% offline workshop desktop app (Windows, Linux, macOS) with native Rust solver", "Local disk project files and reusable named wood stocks (sheets, solid lumber, battens, offcuts)", "Lightweight direct vector PDF export, step-by-step cut sequence, and DXF export", "No account, no subscription, your files stay readable .json on your computer"];
+            const $len = $arr.length;
+            const $res = new Array($len);
+            for (let $i = 0; $i < $len; $i = $i + 1) {
+              const item = $arr[$i];
+              $res[$i] = "<li>" + $m$Cutlist_UI_I18n.esc(item) + "</li>";
+            }
+            return $res;
+          })().join("") + "</ul>", "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc("Missing something specific for your shop? Share feedback directly from the button next door.") + "</p>", "<div class=\"modal-actions\">", "<button class=\"btn-secondary\" id=\"modal-close\">" + $m$Cutlist_UI_I18n.esc("Close") + "</button>", "<button class=\"btn-primary\" id=\"btn-download-desktop\">" + $m$Cutlist_UI_I18n.esc("Download Desktop app") + "</button>", "</div>"].join("");
+        }
+        if (st.lang === 1 /* Fr */) {
+          return ["<h3>" + $m$Cutlist_UI_I18n.esc("CutList Bureau hors ligne (sans abonnement)") + "</h3>", "<p class=\"small\">" + $m$Cutlist_UI_I18n.esc("Le cœur de CutList (2D et 1D) reste gratuit, rapide et 100 % local dans votre navigateur. Une version bureau hors ligne autonome (Windows, Linux, macOS) inclut :") + "</p>", "<ul class=\"pro-list\">" + (() => {
+            const $arr = ["Application bureau 100 % hors ligne (Windows, Linux, macOS) avec moteur natif Rust", "Enregistrement local sur disque de vos projets et de vos stocks bois nommés (panneaux, massif, tasseaux, chutes)", "Export PDF vectoriel direct très léger, ordre de coupe pas-à-pas et export DXF", "Sans compte et sans abonnement, vos fichiers restent en .json lisible sur votre ordinateur"];
+            const $len = $arr.length;
+            const $res = new Array($len);
+            for (let $i = 0; $i < $len; $i = $i + 1) {
+              const item = $arr[$i];
+              $res[$i] = "<li>" + $m$Cutlist_UI_I18n.esc(item) + "</li>";
+            }
+            return $res;
+          })().join("") + "</ul>", "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc("Il vous manque une fonction précise à l'atelier ? Partagez votre retour via le bouton Avis.") + "</p>", "<div class=\"modal-actions\">", "<button class=\"btn-secondary\" id=\"modal-close\">" + $m$Cutlist_UI_I18n.esc("Fermer") + "</button>", "<button class=\"btn-primary\" id=\"btn-download-desktop\">" + $m$Cutlist_UI_I18n.esc("Télécharger la version bureau") + "</button>", "</div>"].join("");
+        }
+        $runtime.fail();
+      })();
+      const mModal = $m$Cutlist_UI_Dom.getById("csv-modal")();
+      if (mModal === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      const $2 = mModal._1;
+      (() => {
+        $m$Cutlist_UI_Dom.setHtml($2)("<div class=\"modal-backdrop\"><div class=\"modal-box \">" + $1 + "</div></div>")();
+        $m$Cutlist_UI_Dom.setHidden($2)(false)();
+        const $3 = $m$Cutlist_UI_Dom.setHidden($2)(true);
+        const close = () => {
+          $3();
+          return $m$Cutlist_UI_Dom.setHtml($2)("")();
+        };
+        (() => {
+          const mEl = $m$Cutlist_UI_Dom.query($2)(".modal-backdrop")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClickBackdrop(mEl._1)("modal-backdrop")(close)();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        (() => {
+          const mEl = $m$Cutlist_UI_Dom.query($2)("#modal-close")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl._1)(close)();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        const mEl = $m$Cutlist_UI_Dom.query($2)("#btn-download-desktop")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl._1)(env.openExternalLink("https://github.com/frigo-dev/cutlist-releases/releases/latest"))();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      const f$p = (x) => x;
+      return f$p();
+    };
+  };
+  const openSupportModal$e = (env) => {
+    const $0 = env.stateRef;
+    const st = $0.value;
+    const t = (() => {
+      if (st.lang === 0 /* En */) {
+        return $m$Cutlist_UI_I18n.enTranslations;
+      }
+      if (st.lang === 1 /* Fr */) {
+        return $m$Cutlist_UI_I18n.frTranslations;
+      }
+      $runtime.fail();
+    })();
+    const $1 = ["<h3>♥ " + $m$Cutlist_UI_I18n.esc(t.supportModalTitle) + "</h3>", "<p class=\"small\">" + $m$Cutlist_UI_I18n.esc(t.supportModalIntro) + "</p>", "<div class=\"support-cta-row\">", "<button class=\"btn-kofi\" id=\"btn-open-kofi\">♥ " + $m$Cutlist_UI_I18n.esc(t.supportOpenKofi) + "</button>", "<button class=\"btn-secondary\" id=\"btn-copy-kofi\">" + $m$Cutlist_UI_I18n.esc(t.supportCopyLink) + "</button>", "</div>", "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc(t.supportOfflineNote) + "</p>", "<hr class=\"support-divider\" />", "<p class=\"small bold\" style=\"margin:0 0 4px;\">" + $m$Cutlist_UI_I18n.esc(t.supportAlreadyTitle) + "</p>", "<p class=\"muted small\" style=\"margin:0;\">" + $m$Cutlist_UI_I18n.esc(t.supportAlreadyHint) + "</p>", "<div class=\"support-code-row\">", "<input type=\"text\" id=\"support-code-input\" placeholder=\"" + $m$Cutlist_UI_I18n.esc(t.supportCodePlaceholder) + "\" autocomplete=\"off\" />", "<button class=\"btn-secondary\" id=\"btn-unlock-support\">" + $m$Cutlist_UI_I18n.esc(t.supportUnlockBtn) + "</button>", "</div>", "<p class=\"modal-err\" id=\"support-code-err\"></p>", "<div class=\"modal-actions\" style=\"margin-top:12px;\">", "<button class=\"btn-ghost\" id=\"modal-close\">" + $m$Cutlist_UI_I18n.esc(t.closeBtn) + "</button>", "</div>"].join("");
+    const mModal = $m$Cutlist_UI_Dom.getById("csv-modal")();
+    if (mModal === $m$Data_Maybe.Nothing) {
+      return undefined;
+    }
+    const $2 = mModal._1;
+    (() => {
+      $m$Cutlist_UI_Dom.setHtml($2)("<div class=\"modal-backdrop\"><div class=\"modal-box \">" + $1 + "</div></div>")();
+      $m$Cutlist_UI_Dom.setHidden($2)(false)();
+      const $3 = $m$Cutlist_UI_Dom.setHidden($2)(true);
+      const close = () => {
+        $3();
+        return $m$Cutlist_UI_Dom.setHtml($2)("")();
+      };
+      (() => {
+        const mEl = $m$Cutlist_UI_Dom.query($2)(".modal-backdrop")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClickBackdrop(mEl._1)("modal-backdrop")(close)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      (() => {
+        const mEl = $m$Cutlist_UI_Dom.query($2)("#btn-open-kofi")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl._1)(env.openExternalLink("https://ko-fi.com/frigodev"))();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      (() => {
+        const mEl = $m$Cutlist_UI_Dom.query($2)("#btn-copy-kofi")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl._1)($m$Cutlist_UI_Dom.copyToClipboard("https://ko-fi.com/frigodev")($m$Cutlist_UI_Dom.showToast(t.copiedToast)))();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      const $4 = $m$Cutlist_UI_Dom.query($2)("#support-code-input");
+      const tryUnlock = () => {
+        const mInp = $4();
+        const raw = mInp !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.getValue(mInp._1)() : "";
+        if (!$m$Cutlist_UI_I18n.isValidSupporterCode(raw)) {
+          const mEl = $m$Cutlist_UI_Dom.query($2)("#support-code-err")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.setText(mEl._1)(t.supportCodeInvalid)();
+          const f$p = (x) => x;
+          return f$p();
+        }
+        $m$Cutlist_UI_State.markSupporter();
+        close();
+        env.renderHeader();
+        return $m$Cutlist_UI_Dom.showToast(t.supportThankYouToast)();
+      };
+      (() => {
+        const mEl = $m$Cutlist_UI_Dom.query($2)("#btn-unlock-support")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl._1)(tryUnlock)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      (() => {
+        const mEl = $m$Cutlist_UI_Dom.query($2)("#support-code-input")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onEnterKey(mEl._1)(tryUnlock)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      const mEl = $m$Cutlist_UI_Dom.query($2)("#modal-close")();
+      if (mEl === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      $m$Cutlist_UI_Dom.onClick(mEl._1)(close)();
+      const f$p = (x) => x;
+      return f$p();
+    })();
+    const f$p = (x) => x;
+    return f$p();
+  };
+  const openSupportModal = (env) => {
+    const $0 = env.stateRef;
+    return () => {
+      const st = $0.value;
+      const t = (() => {
+        if (st.lang === 0 /* En */) {
+          return $m$Cutlist_UI_I18n.enTranslations;
+        }
+        if (st.lang === 1 /* Fr */) {
+          return $m$Cutlist_UI_I18n.frTranslations;
+        }
+        $runtime.fail();
+      })();
+      const $1 = ["<h3>♥ " + $m$Cutlist_UI_I18n.esc(t.supportModalTitle) + "</h3>", "<p class=\"small\">" + $m$Cutlist_UI_I18n.esc(t.supportModalIntro) + "</p>", "<div class=\"support-cta-row\">", "<button class=\"btn-kofi\" id=\"btn-open-kofi\">♥ " + $m$Cutlist_UI_I18n.esc(t.supportOpenKofi) + "</button>", "<button class=\"btn-secondary\" id=\"btn-copy-kofi\">" + $m$Cutlist_UI_I18n.esc(t.supportCopyLink) + "</button>", "</div>", "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc(t.supportOfflineNote) + "</p>", "<hr class=\"support-divider\" />", "<p class=\"small bold\" style=\"margin:0 0 4px;\">" + $m$Cutlist_UI_I18n.esc(t.supportAlreadyTitle) + "</p>", "<p class=\"muted small\" style=\"margin:0;\">" + $m$Cutlist_UI_I18n.esc(t.supportAlreadyHint) + "</p>", "<div class=\"support-code-row\">", "<input type=\"text\" id=\"support-code-input\" placeholder=\"" + $m$Cutlist_UI_I18n.esc(t.supportCodePlaceholder) + "\" autocomplete=\"off\" />", "<button class=\"btn-secondary\" id=\"btn-unlock-support\">" + $m$Cutlist_UI_I18n.esc(t.supportUnlockBtn) + "</button>", "</div>", "<p class=\"modal-err\" id=\"support-code-err\"></p>", "<div class=\"modal-actions\" style=\"margin-top:12px;\">", "<button class=\"btn-ghost\" id=\"modal-close\">" + $m$Cutlist_UI_I18n.esc(t.closeBtn) + "</button>", "</div>"].join("");
+      const mModal = $m$Cutlist_UI_Dom.getById("csv-modal")();
+      if (mModal === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      const $2 = mModal._1;
+      (() => {
+        $m$Cutlist_UI_Dom.setHtml($2)("<div class=\"modal-backdrop\"><div class=\"modal-box \">" + $1 + "</div></div>")();
+        $m$Cutlist_UI_Dom.setHidden($2)(false)();
+        const $3 = $m$Cutlist_UI_Dom.setHidden($2)(true);
+        const close = () => {
+          $3();
+          return $m$Cutlist_UI_Dom.setHtml($2)("")();
+        };
+        (() => {
+          const mEl = $m$Cutlist_UI_Dom.query($2)(".modal-backdrop")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClickBackdrop(mEl._1)("modal-backdrop")(close)();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        (() => {
+          const mEl = $m$Cutlist_UI_Dom.query($2)("#btn-open-kofi")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl._1)(env.openExternalLink("https://ko-fi.com/frigodev"))();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        (() => {
+          const mEl = $m$Cutlist_UI_Dom.query($2)("#btn-copy-kofi")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl._1)($m$Cutlist_UI_Dom.copyToClipboard("https://ko-fi.com/frigodev")($m$Cutlist_UI_Dom.showToast(t.copiedToast)))();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        const $4 = $m$Cutlist_UI_Dom.query($2)("#support-code-input");
+        const tryUnlock = () => {
+          const mInp = $4();
+          const raw = mInp !== $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Dom.getValue(mInp._1)() : "";
+          if (!$m$Cutlist_UI_I18n.isValidSupporterCode(raw)) {
+            const mEl = $m$Cutlist_UI_Dom.query($2)("#support-code-err")();
+            if (mEl === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.setText(mEl._1)(t.supportCodeInvalid)();
+            const f$p = (x) => x;
+            return f$p();
+          }
+          $m$Cutlist_UI_State.markSupporter();
+          close();
+          env.renderHeader();
+          return $m$Cutlist_UI_Dom.showToast(t.supportThankYouToast)();
+        };
+        (() => {
+          const mEl = $m$Cutlist_UI_Dom.query($2)("#btn-unlock-support")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl._1)(tryUnlock)();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        (() => {
+          const mEl = $m$Cutlist_UI_Dom.query($2)("#support-code-input")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onEnterKey(mEl._1)(tryUnlock)();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        const mEl = $m$Cutlist_UI_Dom.query($2)("#modal-close")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl._1)(close)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      const f$p = (x) => x;
+      return f$p();
+    };
+  };
+  const openUpdatesModal$e = (env) => {
+    const hasUpd = $m$Cutlist_UI_Dom.hasUpdater();
+    if (hasUpd) {
+      let verRef = "...";
+      let phaseRef = UpdIdle;
+      let statusRef = $m$Data_Maybe.Nothing;
+      let errRef = "";
+      const renderBody$e = (modal, close) => {
+        const $0 = env.stateRef;
+        const st = $0.value;
+        const installedVer = verRef;
+        const phase = phaseRef;
+        const mStatus = statusRef;
+        const errText = errRef;
+        const t = (() => {
+          if (st.lang === 0 /* En */) {
+            return $m$Cutlist_UI_I18n.enTranslations;
+          }
+          if (st.lang === 1 /* Fr */) {
+            return $m$Cutlist_UI_I18n.frTranslations;
+          }
+          $runtime.fail();
+        })();
+        const stateHtml = (() => {
+          if (phase === 0 /* UpdIdle */) {
+            return "";
+          }
+          if (phase === 1 /* UpdChecking */) {
+            return "<p class=\"small muted\">" + $m$Cutlist_UI_I18n.esc(t.updatesChecking) + "</p>";
+          }
+          if (phase === 2 /* UpdUpToDate */) {
+            return "<div class=\"update-box update-ok\"><strong>✓ " + $m$Cutlist_UI_I18n.esc(t.updatesUpToDate) + " (v" + $m$Cutlist_UI_I18n.esc(installedVer) + ")</strong></div>";
+          }
+          if (phase === 3 /* UpdOffline */) {
+            return "<div class=\"update-box update-muted\">" + $m$Cutlist_UI_I18n.esc(t.updatesOffline) + "</div>";
+          }
+          if (phase === 4 /* UpdAvailable */) {
+            if (mStatus !== $m$Data_Maybe.Nothing) {
+              const $1 = "<pre class=\"summary-pre\" style=\"margin:8px 0 0;max-height:160px;overflow:auto;\">" + $m$Cutlist_UI_I18n.esc(mStatus._1.body) + "</pre>";
+              return "<div class=\"update-box update-avail\"><strong>" + $m$Cutlist_UI_I18n.esc(t.updatesAvailablePrefix) + " v" + $m$Cutlist_UI_I18n.esc(mStatus._1.version) + "</strong>" + (!(mStatus._1.body === "") ? $1 : "") + "</div>";
+            }
+            return "";
+          }
+          if (phase === 5 /* UpdInstalling */) {
+            return "<div class=\"update-box update-avail\"><strong>" + $m$Cutlist_UI_I18n.esc(t.updatesInstalling) + "</strong></div>";
+          }
+          if (phase === 6 /* UpdError */) {
+            return "<div class=\"update-box update-err\">" + $m$Cutlist_UI_I18n.esc(t.updatesInstallErrPrefix) + " " + $m$Cutlist_UI_I18n.esc(errText) + "</div>";
+          }
+          $runtime.fail();
+        })();
+        const actionBtn = phase === 4 /* UpdAvailable */ ? "<button class=\"btn-primary\" id=\"btn-upd-install\">" + $m$Cutlist_UI_I18n.esc(t.updatesInstallBtn) + "</button>" : (phase === 1 /* UpdChecking */ || phase === 5 /* UpdInstalling */ ? "<button class=\"btn-primary\" id=\"btn-upd-check\" disabled>" : "<button class=\"btn-primary\" id=\"btn-upd-check\" >") + $m$Cutlist_UI_I18n.esc(t.updatesCheckBtn) + "</button>";
+        const mEl = $m$Cutlist_UI_Dom.query(modal)(".modal-box")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        (() => {
+          $m$Cutlist_UI_Dom.setHtml(mEl._1)(["<h3>" + $m$Cutlist_UI_I18n.esc(t.updatesModalTitle) + "</h3>", "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc(t.updatesModalIntro) + "</p>", "<p class=\"small\"><strong>" + $m$Cutlist_UI_I18n.esc(t.updatesInstalledLabel) + "</strong> <span class=\"mono\">v" + $m$Cutlist_UI_I18n.esc(installedVer) + "</span></p>", stateHtml, "<p class=\"muted small\" style=\"margin-top:10px;\">" + $m$Cutlist_UI_I18n.esc(t.updatesManualHint) + " <span class=\"mono\">" + $m$Cutlist_UI_I18n.esc("https://github.com/frigo-dev/cutlist-releases/releases/latest") + "</span><button class=\"btn-mini\" id=\"btn-upd-copy-url\" style=\"margin-left:6px;\">" + $m$Cutlist_UI_I18n.esc(t.updatesCopyLink) + "</button></p>", "<div class=\"modal-actions\" style=\"margin-top:14px;\">", (phase === 5 /* UpdInstalling */ ? "<button class=\"btn-secondary\" id=\"btn-upd-close\" disabled>" : "<button class=\"btn-secondary\" id=\"btn-upd-close\" >") + $m$Cutlist_UI_I18n.esc(t.closeBtn) + "</button>", actionBtn, "</div>"].join(""))();
+          (() => {
+            const mEl$1 = $m$Cutlist_UI_Dom.query(mEl._1)("#btn-upd-close")();
+            if (mEl$1 === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl$1._1)(close)();
+            const f$p = (x) => x;
+            return f$p();
+          })();
+          (() => {
+            const mEl$1 = $m$Cutlist_UI_Dom.query(mEl._1)("#btn-upd-copy-url")();
+            if (mEl$1 === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl$1._1)($m$Cutlist_UI_Dom.copyToClipboard("https://github.com/frigo-dev/cutlist-releases/releases/latest")($m$Cutlist_UI_Dom.showToast(t.copiedToast)))();
+            const f$p = (x) => x;
+            return f$p();
+          })();
+          (() => {
+            const mEl$1 = $m$Cutlist_UI_Dom.query(mEl._1)("#btn-upd-check")();
+            if (mEl$1 === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+              phaseRef = UpdChecking;
+              errRef = "";
+              renderBody$e(modal, close);
+              return $m$Cutlist_UI_Dom.updaterCheck((res) => () => {
+                statusRef = { _1: res };
+                if (!(res.currentVersion === "")) {
+                  verRef = res.currentVersion;
+                }
+                if (res.available) {
+                  phaseRef = UpdAvailable;
+                } else if (res.offline) {
+                  phaseRef = UpdOffline;
+                } else {
+                  phaseRef = UpdUpToDate;
+                }
+                return renderBody$e(modal, close);
+              })((err) => () => {
+                phaseRef = UpdOffline;
+                errRef = err;
+                return renderBody$e(modal, close);
+              })();
+            })();
+            const f$p = (x) => x;
+            return f$p();
+          })();
+          const mEl$1 = $m$Cutlist_UI_Dom.query(mEl._1)("#btn-upd-install")();
+          if (mEl$1 === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+            phaseRef = UpdInstalling;
+            errRef = "";
+            renderBody$e(modal, close);
+            return $m$Cutlist_UI_Dom.updaterInstall((err) => () => {
+              phaseRef = UpdError;
+              errRef = err;
+              return renderBody$e(modal, close);
+            })();
+          })();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        const f$p = (x) => x;
+        return f$p();
+      };
+      const renderBody = (modal) => (close) => {
+        const $0 = env.stateRef;
+        return () => {
+          const st = $0.value;
+          const installedVer = verRef;
+          const phase = phaseRef;
+          const mStatus = statusRef;
+          const errText = errRef;
+          const t = (() => {
+            if (st.lang === 0 /* En */) {
+              return $m$Cutlist_UI_I18n.enTranslations;
+            }
+            if (st.lang === 1 /* Fr */) {
+              return $m$Cutlist_UI_I18n.frTranslations;
+            }
+            $runtime.fail();
+          })();
+          const stateHtml = (() => {
+            if (phase === 0 /* UpdIdle */) {
+              return "";
+            }
+            if (phase === 1 /* UpdChecking */) {
+              return "<p class=\"small muted\">" + $m$Cutlist_UI_I18n.esc(t.updatesChecking) + "</p>";
+            }
+            if (phase === 2 /* UpdUpToDate */) {
+              return "<div class=\"update-box update-ok\"><strong>✓ " + $m$Cutlist_UI_I18n.esc(t.updatesUpToDate) + " (v" + $m$Cutlist_UI_I18n.esc(installedVer) + ")</strong></div>";
+            }
+            if (phase === 3 /* UpdOffline */) {
+              return "<div class=\"update-box update-muted\">" + $m$Cutlist_UI_I18n.esc(t.updatesOffline) + "</div>";
+            }
+            if (phase === 4 /* UpdAvailable */) {
+              if (mStatus !== $m$Data_Maybe.Nothing) {
+                const $1 = "<pre class=\"summary-pre\" style=\"margin:8px 0 0;max-height:160px;overflow:auto;\">" + $m$Cutlist_UI_I18n.esc(mStatus._1.body) + "</pre>";
+                return "<div class=\"update-box update-avail\"><strong>" + $m$Cutlist_UI_I18n.esc(t.updatesAvailablePrefix) + " v" + $m$Cutlist_UI_I18n.esc(mStatus._1.version) + "</strong>" + (!(mStatus._1.body === "") ? $1 : "") + "</div>";
+              }
+              return "";
+            }
+            if (phase === 5 /* UpdInstalling */) {
+              return "<div class=\"update-box update-avail\"><strong>" + $m$Cutlist_UI_I18n.esc(t.updatesInstalling) + "</strong></div>";
+            }
+            if (phase === 6 /* UpdError */) {
+              return "<div class=\"update-box update-err\">" + $m$Cutlist_UI_I18n.esc(t.updatesInstallErrPrefix) + " " + $m$Cutlist_UI_I18n.esc(errText) + "</div>";
+            }
+            $runtime.fail();
+          })();
+          const actionBtn = phase === 4 /* UpdAvailable */ ? "<button class=\"btn-primary\" id=\"btn-upd-install\">" + $m$Cutlist_UI_I18n.esc(t.updatesInstallBtn) + "</button>" : (phase === 1 /* UpdChecking */ || phase === 5 /* UpdInstalling */ ? "<button class=\"btn-primary\" id=\"btn-upd-check\" disabled>" : "<button class=\"btn-primary\" id=\"btn-upd-check\" >") + $m$Cutlist_UI_I18n.esc(t.updatesCheckBtn) + "</button>";
+          const mEl = $m$Cutlist_UI_Dom.query(modal)(".modal-box")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          (() => {
+            $m$Cutlist_UI_Dom.setHtml(mEl._1)(["<h3>" + $m$Cutlist_UI_I18n.esc(t.updatesModalTitle) + "</h3>", "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc(t.updatesModalIntro) + "</p>", "<p class=\"small\"><strong>" + $m$Cutlist_UI_I18n.esc(t.updatesInstalledLabel) + "</strong> <span class=\"mono\">v" + $m$Cutlist_UI_I18n.esc(installedVer) + "</span></p>", stateHtml, "<p class=\"muted small\" style=\"margin-top:10px;\">" + $m$Cutlist_UI_I18n.esc(t.updatesManualHint) + " <span class=\"mono\">" + $m$Cutlist_UI_I18n.esc("https://github.com/frigo-dev/cutlist-releases/releases/latest") + "</span><button class=\"btn-mini\" id=\"btn-upd-copy-url\" style=\"margin-left:6px;\">" + $m$Cutlist_UI_I18n.esc(t.updatesCopyLink) + "</button></p>", "<div class=\"modal-actions\" style=\"margin-top:14px;\">", (phase === 5 /* UpdInstalling */ ? "<button class=\"btn-secondary\" id=\"btn-upd-close\" disabled>" : "<button class=\"btn-secondary\" id=\"btn-upd-close\" >") + $m$Cutlist_UI_I18n.esc(t.closeBtn) + "</button>", actionBtn, "</div>"].join(""))();
+            (() => {
+              const mEl$1 = $m$Cutlist_UI_Dom.query(mEl._1)("#btn-upd-close")();
+              if (mEl$1 === $m$Data_Maybe.Nothing) {
+                return undefined;
+              }
+              $m$Cutlist_UI_Dom.onClick(mEl$1._1)(close)();
+              const f$p = (x) => x;
+              return f$p();
+            })();
+            (() => {
+              const mEl$1 = $m$Cutlist_UI_Dom.query(mEl._1)("#btn-upd-copy-url")();
+              if (mEl$1 === $m$Data_Maybe.Nothing) {
+                return undefined;
+              }
+              $m$Cutlist_UI_Dom.onClick(mEl$1._1)($m$Cutlist_UI_Dom.copyToClipboard("https://github.com/frigo-dev/cutlist-releases/releases/latest")($m$Cutlist_UI_Dom.showToast(t.copiedToast)))();
+              const f$p = (x) => x;
+              return f$p();
+            })();
+            (() => {
+              const mEl$1 = $m$Cutlist_UI_Dom.query(mEl._1)("#btn-upd-check")();
+              if (mEl$1 === $m$Data_Maybe.Nothing) {
+                return undefined;
+              }
+              $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+                phaseRef = UpdChecking;
+                errRef = "";
+                renderBody$e(modal, close);
+                return $m$Cutlist_UI_Dom.updaterCheck((res) => () => {
+                  statusRef = { _1: res };
+                  if (!(res.currentVersion === "")) {
+                    verRef = res.currentVersion;
+                  }
+                  if (res.available) {
+                    phaseRef = UpdAvailable;
+                  } else if (res.offline) {
+                    phaseRef = UpdOffline;
+                  } else {
+                    phaseRef = UpdUpToDate;
+                  }
+                  return renderBody$e(modal, close);
+                })((err) => () => {
+                  phaseRef = UpdOffline;
+                  errRef = err;
+                  return renderBody$e(modal, close);
+                })();
+              })();
+              const f$p = (x) => x;
+              return f$p();
+            })();
+            const mEl$1 = $m$Cutlist_UI_Dom.query(mEl._1)("#btn-upd-install")();
+            if (mEl$1 === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+              phaseRef = UpdInstalling;
+              errRef = "";
+              renderBody$e(modal, close);
+              return $m$Cutlist_UI_Dom.updaterInstall((err) => () => {
+                phaseRef = UpdError;
+                errRef = err;
+                return renderBody$e(modal, close);
+              })();
+            })();
+            const f$p = (x) => x;
+            return f$p();
+          })();
+          const f$p = (x) => x;
+          return f$p();
+        };
+      };
+      const mModal = $m$Cutlist_UI_Dom.getById("csv-modal")();
+      if (mModal === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      const $0 = mModal._1;
+      $m$Cutlist_UI_Dom.setHtml($0)("<div class=\"modal-backdrop\"><div class=\"modal-box \"></div></div>")();
+      $m$Cutlist_UI_Dom.setHidden($0)(false)();
+      const $1$i0 = $m$Cutlist_UI_Dom.setHidden($0)(true);
+      const close = () => {
+        $1$i0();
+        return $m$Cutlist_UI_Dom.setHtml($0)("")();
+      };
+      (() => {
+        const mEl = $m$Cutlist_UI_Dom.query($0)(".modal-backdrop")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClickBackdrop(mEl._1)("modal-backdrop")(close)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      renderBody$e($0, close);
+      $m$Cutlist_UI_Dom.updaterGetVersion((v) => () => {
+        verRef = v;
+        const hid = $m$Cutlist_UI_Dom.getHidden($0)();
+        const $2 = renderBody($0)(close);
+        if (!hid) {
+          return $2();
+        }
+        return undefined;
+      })();
+      const f$p = (x) => x;
+      return f$p();
+    }
+    return undefined;
+  };
+  const openUpdatesModal = ($a0) => () => openUpdatesModal$e($a0);
+  const openFeedbackModal$e = (env) => {
+    const $0 = env.stateRef;
+    const st = $0.value;
+    const mRes2d = env.lastResultRef.value;
+    const mRes1d = env.lastResult1DRef.value;
+    const t = (() => {
+      if (st.lang === 0 /* En */) {
+        return $m$Cutlist_UI_I18n.enTranslations;
+      }
+      if (st.lang === 1 /* Fr */) {
+        return $m$Cutlist_UI_I18n.frTranslations;
+      }
+      $runtime.fail();
+    })();
+    const summaryText = (() => {
+      if (st.mode === "1d") {
+        if (mRes1d !== $m$Data_Maybe.Nothing) {
+          return st.projectName + " (1D, " + st.unit + "): " + ("" + mRes1d._1.metrics.barsUsed) + " bars, " + mRes1d._1.metrics.efficiencyText + " yield, " + ("" + mRes1d._1.metrics.totalPartsPlaced) + "/" + ("" + mRes1d._1.metrics.totalPartsRequested) + " parts, " + ("" + mRes1d._1.metrics.totalCutCount) + " cuts (" + mRes1d._1.strategy + ").";
+        }
+        return st.projectName;
+      }
+      if (mRes2d !== $m$Data_Maybe.Nothing) {
+        return st.projectName + " (2D, " + st.unit + "): " + ("" + mRes2d._1.metrics.sheetsUsed) + " sheets, " + mRes2d._1.metrics.efficiencyText + " yield, " + ("" + mRes2d._1.metrics.totalPartsPlaced) + "/" + ("" + mRes2d._1.metrics.totalPartsRequested) + " parts, " + ("" + mRes2d._1.metrics.totalCutCount) + " cuts (" + mRes2d._1.strategy + ").";
+      }
+      return st.projectName;
+    })();
+    const $1 = ["<h3>" + $m$Cutlist_UI_I18n.esc(t.feedbackModalTitle) + "</h3>", "<p class=\"small\">" + $m$Cutlist_UI_I18n.esc(t.feedbackModalBody) + "</p>", "<pre class=\"summary-pre mono\">" + $m$Cutlist_UI_I18n.esc(summaryText) + "</pre>", "<div class=\"modal-actions\">", "<button class=\"btn-secondary\" id=\"btn-copy-summary\">" + $m$Cutlist_UI_I18n.esc(t.copySummaryBtn) + "</button>", "<button class=\"btn-primary\" id=\"modal-close\">" + $m$Cutlist_UI_I18n.esc(t.closeBtn) + "</button>", "</div>"].join("");
+    const mModal = $m$Cutlist_UI_Dom.getById("csv-modal")();
+    if (mModal === $m$Data_Maybe.Nothing) {
+      return undefined;
+    }
+    const $2 = mModal._1;
+    (() => {
+      $m$Cutlist_UI_Dom.setHtml($2)("<div class=\"modal-backdrop\"><div class=\"modal-box \">" + $1 + "</div></div>")();
+      $m$Cutlist_UI_Dom.setHidden($2)(false)();
+      const $3 = $m$Cutlist_UI_Dom.setHidden($2)(true);
+      const close = () => {
+        $3();
+        return $m$Cutlist_UI_Dom.setHtml($2)("")();
+      };
+      (() => {
+        const mEl = $m$Cutlist_UI_Dom.query($2)(".modal-backdrop")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClickBackdrop(mEl._1)("modal-backdrop")(close)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      (() => {
+        const mEl = $m$Cutlist_UI_Dom.query($2)("#btn-copy-summary")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl._1)($m$Cutlist_UI_Dom.copyToClipboard(summaryText)($m$Cutlist_UI_Dom.showToast(t.copiedToast)))();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      const mEl = $m$Cutlist_UI_Dom.query($2)("#modal-close")();
+      if (mEl === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      $m$Cutlist_UI_Dom.onClick(mEl._1)(close)();
+      const f$p = (x) => x;
+      return f$p();
+    })();
+    const f$p = (x) => x;
+    return f$p();
+  };
+  const openFeedbackModal = (env) => {
+    const $0 = env.stateRef;
+    return () => {
+      const st = $0.value;
+      const mRes2d = env.lastResultRef.value;
+      const mRes1d = env.lastResult1DRef.value;
+      const t = (() => {
+        if (st.lang === 0 /* En */) {
+          return $m$Cutlist_UI_I18n.enTranslations;
+        }
+        if (st.lang === 1 /* Fr */) {
+          return $m$Cutlist_UI_I18n.frTranslations;
+        }
+        $runtime.fail();
+      })();
+      const summaryText = (() => {
+        if (st.mode === "1d") {
+          if (mRes1d !== $m$Data_Maybe.Nothing) {
+            return st.projectName + " (1D, " + st.unit + "): " + ("" + mRes1d._1.metrics.barsUsed) + " bars, " + mRes1d._1.metrics.efficiencyText + " yield, " + ("" + mRes1d._1.metrics.totalPartsPlaced) + "/" + ("" + mRes1d._1.metrics.totalPartsRequested) + " parts, " + ("" + mRes1d._1.metrics.totalCutCount) + " cuts (" + mRes1d._1.strategy + ").";
+          }
+          return st.projectName;
+        }
+        if (mRes2d !== $m$Data_Maybe.Nothing) {
+          return st.projectName + " (2D, " + st.unit + "): " + ("" + mRes2d._1.metrics.sheetsUsed) + " sheets, " + mRes2d._1.metrics.efficiencyText + " yield, " + ("" + mRes2d._1.metrics.totalPartsPlaced) + "/" + ("" + mRes2d._1.metrics.totalPartsRequested) + " parts, " + ("" + mRes2d._1.metrics.totalCutCount) + " cuts (" + mRes2d._1.strategy + ").";
+        }
+        return st.projectName;
+      })();
+      const $1 = ["<h3>" + $m$Cutlist_UI_I18n.esc(t.feedbackModalTitle) + "</h3>", "<p class=\"small\">" + $m$Cutlist_UI_I18n.esc(t.feedbackModalBody) + "</p>", "<pre class=\"summary-pre mono\">" + $m$Cutlist_UI_I18n.esc(summaryText) + "</pre>", "<div class=\"modal-actions\">", "<button class=\"btn-secondary\" id=\"btn-copy-summary\">" + $m$Cutlist_UI_I18n.esc(t.copySummaryBtn) + "</button>", "<button class=\"btn-primary\" id=\"modal-close\">" + $m$Cutlist_UI_I18n.esc(t.closeBtn) + "</button>", "</div>"].join("");
+      const mModal = $m$Cutlist_UI_Dom.getById("csv-modal")();
+      if (mModal === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      const $2 = mModal._1;
+      (() => {
+        $m$Cutlist_UI_Dom.setHtml($2)("<div class=\"modal-backdrop\"><div class=\"modal-box \">" + $1 + "</div></div>")();
+        $m$Cutlist_UI_Dom.setHidden($2)(false)();
+        const $3 = $m$Cutlist_UI_Dom.setHidden($2)(true);
+        const close = () => {
+          $3();
+          return $m$Cutlist_UI_Dom.setHtml($2)("")();
+        };
+        (() => {
+          const mEl = $m$Cutlist_UI_Dom.query($2)(".modal-backdrop")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClickBackdrop(mEl._1)("modal-backdrop")(close)();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        (() => {
+          const mEl = $m$Cutlist_UI_Dom.query($2)("#btn-copy-summary")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl._1)($m$Cutlist_UI_Dom.copyToClipboard(summaryText)($m$Cutlist_UI_Dom.showToast(t.copiedToast)))();
+          const f$p = (x) => x;
+          return f$p();
+        })();
+        const mEl = $m$Cutlist_UI_Dom.query($2)("#modal-close")();
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return undefined;
+        }
+        $m$Cutlist_UI_Dom.onClick(mEl._1)(close)();
+        const f$p = (x) => x;
+        return f$p();
+      })();
+      const f$p = (x) => x;
+      return f$p();
+    };
+  };
+  return { UpdIdle: UpdIdle, UpdChecking: UpdChecking, UpdUpToDate: UpdUpToDate, UpdOffline: UpdOffline, UpdAvailable: UpdAvailable, UpdInstalling: UpdInstalling, UpdError: UpdError, eqUpdatePhase: eqUpdatePhase, onEl: onEl, showModal: showModal, openSaveStockModal: openSaveStockModal, openManageStocksModal: openManageStocksModal, openApplyCutModal: openApplyCutModal, openProjectsModal: openProjectsModal, openCsvModal: openCsvModal, openProModal: openProModal, openSupportModal: openSupportModal, openUpdatesModal: openUpdatesModal, openFeedbackModal: openFeedbackModal, onEl$e: onEl$e, showModal$e: showModal$e, openSaveStockModal$e: openSaveStockModal$e, openManageStocksModal$e: openManageStocksModal$e, openApplyCutModal$e: openApplyCutModal$e, openProjectsModal$e: openProjectsModal$e, openCsvModal$e: openCsvModal$e, openProModal$e: openProModal$e, openSupportModal$e: openSupportModal$e, openUpdatesModal$e: openUpdatesModal$e, openFeedbackModal$e: openFeedbackModal$e };
+})();
+
+const $m$Cutlist_UI_View = (() => {
+  const renderHeaderHtml = (p) => {
+    const st = p.state;
+    const t = (() => {
+      if (st.lang === 0 /* En */) {
+        return $m$Cutlist_UI_I18n.enTranslations;
+      }
+      if (st.lang === 1 /* Fr */) {
+        return $m$Cutlist_UI_I18n.frTranslations;
+      }
+      $runtime.fail();
+    })();
+    return ["<div class=\"header-left\">", "<div class=\"brand\">", "<img class=\"brand-logo\" src=\"./icon.svg\" alt=\"\" aria-hidden=\"true\" width=\"38\" height=\"38\" />", "<div>", "<div class=\"brand-row\">", "<h1>CutList</h1>", "<div class=\"mode-switch\" role=\"group\" aria-label=\"Optimization mode\">", (st.mode === "2d" ? "<button class=\"active\" data-mode=\"2d\">" : "<button class=\"\" data-mode=\"2d\">") + $m$Cutlist_UI_I18n.esc(t.mode2d) + "</button>", (st.mode === "1d" ? "<button class=\"active\" data-mode=\"1d\">" : "<button class=\"\" data-mode=\"1d\">") + $m$Cutlist_UI_I18n.esc(t.mode1d) + "</button>", "</div>", "<input class=\"project-name-input\" id=\"project-name-input\" type=\"text\" value=\"" + $m$Cutlist_UI_I18n.esc(st.projectName) + "\" placeholder=\"" + $m$Cutlist_UI_I18n.esc(t.projectPlaceholder) + "\" aria-label=\"" + $m$Cutlist_UI_I18n.esc(t.projectPlaceholder) + "\" />", "</div>", "<p class=\"brand-sub\">" + $m$Cutlist_UI_I18n.esc(t.subtitle) + " · <span class=\"badge-soft\">" + $m$Cutlist_UI_I18n.esc(p.isDesktop ? t.desktopBadge : t.noAccount) + "</span></p>", "</div>", "</div>", "</div>", "<div class=\"header-right\">", "<div class=\"preset-group\">", "<button class=\"chip-btn chip-new\" id=\"btn-new-project\">+ " + $m$Cutlist_UI_I18n.esc(t.newProject) + "</button>", "<span class=\"group-label\">" + $m$Cutlist_UI_I18n.esc(t.presets) + ":</span>", st.mode === "1d" ? (() => {
+      const $arr = p.presets1d;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const pr = $arr[$i];
+        $res[$i] = "<button class=\"chip-btn\" data-preset=\"" + $m$Cutlist_UI_I18n.esc(pr.id) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(st.lang === 1 /* Fr */ ? pr.descFr : pr.descEn) + "\">" + $m$Cutlist_UI_I18n.esc(st.lang === 1 /* Fr */ ? pr.nameFr : pr.nameEn) + "</button>";
+      }
+      return $res;
+    })().join("") : (() => {
+      const $arr = p.presets;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const pr = $arr[$i];
+        $res[$i] = "<button class=\"chip-btn\" data-preset=\"" + $m$Cutlist_UI_I18n.esc(pr.id) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(st.lang === 1 /* Fr */ ? pr.descFr : pr.descEn) + "\">" + $m$Cutlist_UI_I18n.esc(st.lang === 1 /* Fr */ ? pr.nameFr : pr.nameEn) + "</button>";
+      }
+      return $res;
+    })().join(""), "</div>", "<div class=\"segmented\" role=\"group\" aria-label=\"Unit system\">", st.unit === "metric" ? "<button class=\"active\" data-unit=\"metric\">mm</button>" : "<button class=\"\" data-unit=\"metric\">mm</button>", st.unit === "cm" ? "<button class=\"active\" data-unit=\"cm\">cm</button>" : "<button class=\"\" data-unit=\"cm\">cm</button>", st.unit === "imperial" ? "<button class=\"active\" data-unit=\"imperial\">in</button>" : "<button class=\"\" data-unit=\"imperial\">in</button>", "</div>", "<div class=\"segmented\" role=\"group\" aria-label=\"Language\">", st.lang === 0 /* En */ ? "<button class=\"active\" data-lang=\"en\">EN</button>" : "<button class=\"\" data-lang=\"en\">EN</button>", st.lang === 1 /* Fr */ ? "<button class=\"active\" data-lang=\"fr\">FR</button>" : "<button class=\"\" data-lang=\"fr\">FR</button>", "</div>", "<div class=\"header-actions\">", (st.dirty ? "<button class=\"btn-secondary is-dirty\" id=\"btn-save-project\" title=\"Ctrl/Cmd+S\">" : "<button class=\"btn-secondary \" id=\"btn-save-project\" title=\"Ctrl/Cmd+S\">") + $m$Cutlist_UI_I18n.esc(t.saveProject) + (st.dirty ? " •" : "") + "</button>", "<button class=\"btn-secondary\" id=\"btn-open-projects\">" + $m$Cutlist_UI_I18n.esc(t.projectsBtn) + " (" + ("" + p.savedProjectsCount) + ")</button>", "<button class=\"btn-primary\" id=\"btn-export-pdf\">" + $m$Cutlist_UI_I18n.esc(t.exportPdf) + "</button>", "<button class=\"btn-secondary\" id=\"btn-print\">" + $m$Cutlist_UI_I18n.esc(t.printBtn) + "</button>", "<button class=\"btn-ghost\" id=\"btn-feedback\">" + $m$Cutlist_UI_I18n.esc(t.feedbackBtn) + "</button>", p.isDesktop && p.hasUpdater ? "<button class=\"btn-ghost\" id=\"btn-updates\">" + $m$Cutlist_UI_I18n.esc(t.updatesBtn) + "</button>" : p.isDesktop ? "" : "<button class=\"btn-pro\" id=\"btn-pro\">" + $m$Cutlist_UI_I18n.esc(t.proBtn) + "</button>", p.supporter ? "" : "<button class=\"btn-support\" id=\"btn-support\" title=\"" + $m$Cutlist_UI_I18n.esc(t.supportBtnTip) + "\">♥ " + $m$Cutlist_UI_I18n.esc(t.supportBtn) + "</button>", "<input type=\"file\" id=\"input-load-json\" accept=\".json,application/json\" hidden />", "</div>", "</div>"].join("");
+  };
+  const renderStockLibraryBarHtml$u = (st, savedStocks) => {
+    const t = (() => {
+      if (st.lang === 0 /* En */) {
+        return $m$Cutlist_UI_I18n.enTranslations;
+      }
+      if (st.lang === 1 /* Fr */) {
+        return $m$Cutlist_UI_I18n.frTranslations;
+      }
+      $runtime.fail();
+    })();
+    const n = savedStocks.length;
+    const dis = n === 0 ? "disabled" : "";
+    return ["<div class=\"stock-lib-row\">", "<select class=\"stock-lib-select\" id=\"stock-lib-select\" " + dis + ">" + (n === 0 ? "<option value=\"\">" + $m$Cutlist_UI_I18n.esc(t.stockLibEmpty) + "</option>" : "<option value=\"\">" + $m$Cutlist_UI_I18n.esc(t.stockLibPlaceholder) + " (" + ("" + n) + ")</option>" + (() => {
+      const $arr = savedStocks;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const s = $arr[$i];
+        $res[$i] = "<option value=\"" + $m$Cutlist_UI_I18n.esc(s.id) + "\" " + (st.activeStockId === s.id ? "selected" : "") + ">" + $m$Cutlist_UI_I18n.esc(s.name) + (!(s.summary === "") ? " (" + $m$Cutlist_UI_I18n.esc(s.summary) + ")" : "") + "</option>";
+      }
+      return $res;
+    })().join("")) + "</select>", "<button class=\"btn-mini\" id=\"btn-stock-load\" title=\"" + $m$Cutlist_UI_I18n.esc(t.stockLoadTip) + "\" " + dis + ">" + $m$Cutlist_UI_I18n.esc(t.stockLoad) + "</button>", "<button class=\"btn-mini\" id=\"btn-stock-append\" title=\"" + $m$Cutlist_UI_I18n.esc(t.stockAppendTip) + "\" " + dis + ">+</button>", "</div>", "<div class=\"stock-lib-actions\">", "<button class=\"btn-mini btn-mini-accent\" id=\"btn-stock-save\">" + $m$Cutlist_UI_I18n.esc(t.stockSaveBtn) + "</button>", "<button class=\"btn-mini\" id=\"btn-stock-reset\" title=\"" + $m$Cutlist_UI_I18n.esc(t.stockResetTip) + "\">" + $m$Cutlist_UI_I18n.esc(t.stockResetBtn) + "</button>", "<button class=\"btn-mini\" id=\"btn-stock-manage\">" + $m$Cutlist_UI_I18n.esc(t.stockManageBtn) + " (" + ("" + n) + ")</button>", "</div>"].join("");
+  };
+  const renderStockLibraryBarHtml = ($a0) => ($a1) => renderStockLibraryBarHtml$u($a0, $a1);
+  const renderSidebar1DHtml$u = (fmtBare, st) => {
+    const t = (() => {
+      if (st.lang === 0 /* En */) {
+        return $m$Cutlist_UI_I18n.enTranslations;
+      }
+      if (st.lang === 1 /* Fr */) {
+        return $m$Cutlist_UI_I18n.frTranslations;
+      }
+      $runtime.fail();
+    })();
+    const unitSuffix = st.unit === "imperial" ? "\"" : st.unit === "cm" ? "cm" : "mm";
+    return ["<section class=\"panel-card\">", "<div class=\"card-head\"><h2>" + $m$Cutlist_UI_I18n.esc(t.shopSettings1D) + "</h2></div>", "<div class=\"settings-grid\">", "<label><span>" + $m$Cutlist_UI_I18n.esc(t.kerf) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set1d-kerf\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings1d.kerf)) + "\" /></label>", "<label><span>" + $m$Cutlist_UI_I18n.esc(t.trim1d) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set1d-trim\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings1d.trim)) + "\" /></label>", "<label title=\"" + $m$Cutlist_UI_I18n.esc(t.minOffcut1dTip) + "\"><span>" + $m$Cutlist_UI_I18n.esc(t.minOffcut) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set1d-min-offcut\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings1d.minOffcutDim)) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.minOffcut1dTip) + "\" /></label>", "</div></section>", "<section class=\"panel-card\">", "<div class=\"card-head\"><h2>" + $m$Cutlist_UI_I18n.esc(t.stockTitle1D) + "</h2>", "<div class=\"head-btns\">", "<button class=\"btn-mini\" id=\"btn-add-bar1d\">" + $m$Cutlist_UI_I18n.esc(t.addBar1D) + "</button>", "<button class=\"btn-mini btn-mini-green\" id=\"btn-add-offcut1d\">" + $m$Cutlist_UI_I18n.esc(t.addOffcut) + "</button>", "</div></div>", "<div class=\"stock-lib-bar\" id=\"stock-lib-bar\"></div>", "<div class=\"table-wrap\"><table class=\"edit-table\"><thead><tr>", "<th>" + $m$Cutlist_UI_I18n.esc(t.colName) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colLen) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colQty) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colPrice) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colFlags) + "</th>", "</tr></thead><tbody>" + (() => {
+      const $arr = st.stocks1d;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const idx = $i;
+        const s = $arr[$i];
+        $res[$i] = ["<tr data-stock1d-idx=\"" + idx + "\" class=\"" + (s.isOffcut ? "row-offcut" : "") + "\">", "<td><input class=\"in-text\" type=\"text\" data-sf1d=\"label\" value=\"" + $m$Cutlist_UI_I18n.esc(s.label) + "\" /></td>", "<td><input class=\"in-dim\" type=\"text\" data-sf1d=\"length\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(s.length)) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.mathTip) + "\" /></td>", (s.qty > 0 ? "<td><input class=\"in-qty\" type=\"number\" min=\"0\" data-sf1d=\"qty\" value=\"" + s.qty + "\" placeholder=\"" : "<td><input class=\"in-qty\" type=\"number\" min=\"0\" data-sf1d=\"qty\" value=\"\" placeholder=\"") + $m$Cutlist_UI_I18n.esc(t.unlimited) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.qtyTip) + "\" /></td>", "<td><input class=\"in-cost\" type=\"number\" min=\"0\" step=\"0.5\" data-sf1d=\"cost\" value=\"" + (() => {
+          const $sn = s.cost;
+          const $ss = "" + $sn;
+          return Number.isInteger($sn) && ($sn > -1e+21 && $sn < 1e+21) ? $ss + ".0" : $ss;
+        })() + "\" /></td>", "<td class=\"cell-actions\">", (s.isOffcut ? "<button class=\"icon-toggle on-green\" data-s1dtoggle=\"isOffcut\" title=\"" : "<button class=\"icon-toggle \" data-s1dtoggle=\"isOffcut\" title=\"") + $m$Cutlist_UI_I18n.esc(t.offcutTip) + "\">♻</button>", "<button class=\"icon-del\" data-s1ddel=\"" + idx + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.delTip) + "\">×</button>", "</td></tr>"].join("");
+      }
+      return $res;
+    })().join("") + "</tbody></table></div></section>", "<section class=\"panel-card\">", "<div class=\"card-head\"><h2>" + $m$Cutlist_UI_I18n.esc(t.partsTitle1D) + "</h2>", "<div class=\"head-btns\">", "<button class=\"btn-mini\" id=\"btn-paste-csv\">" + $m$Cutlist_UI_I18n.esc(t.pasteCsv) + "</button>", "<button class=\"btn-mini btn-mini-accent\" id=\"btn-add-part1d\">" + $m$Cutlist_UI_I18n.esc(t.addPart) + "</button>", "</div></div>", "<div class=\"table-wrap\"><table class=\"edit-table\"><thead><tr>", "<th>" + $m$Cutlist_UI_I18n.esc(t.colName) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colLen) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colQty) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colFlags) + "</th>", "</tr></thead><tbody>" + (() => {
+      const $arr = st.parts1d;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const idx = $i;
+        const p = $arr[$i];
+        $res[$i] = ["<tr data-part1d-idx=\"" + idx + "\">", "<td><input class=\"in-text\" type=\"text\" data-pf1d=\"label\" value=\"" + $m$Cutlist_UI_I18n.esc(p.label) + "\" /></td>", "<td><input class=\"in-dim\" type=\"text\" data-pf1d=\"length\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(p.length)) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.mathTip) + "\" /></td>", "<td><input class=\"in-qty\" type=\"number\" min=\"1\" data-pf1d=\"qty\" value=\"" + p.qty + "\" /></td>", "<td class=\"cell-actions\">", "<button class=\"icon-dup\" data-p1ddup=\"" + idx + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.dupTip) + "\">⧉</button>", "<button class=\"icon-del\" data-p1ddel=\"" + idx + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.delTip) + "\">×</button>", "</td></tr>"].join("");
+      }
+      return $res;
+    })().join("") + "</tbody></table></div></section>"].join("");
+  };
+  const renderSidebar1DHtml = ($a0) => ($a1) => renderSidebar1DHtml$u($a0, $a1);
+  const renderSidebar2DHtml$u = (fmtBare, st) => {
+    const t = (() => {
+      if (st.lang === 0 /* En */) {
+        return $m$Cutlist_UI_I18n.enTranslations;
+      }
+      if (st.lang === 1 /* Fr */) {
+        return $m$Cutlist_UI_I18n.frTranslations;
+      }
+      $runtime.fail();
+    })();
+    const unitSuffix = st.unit === "imperial" ? "\"" : st.unit === "cm" ? "cm" : "mm";
+    return ["<section class=\"panel-card\">", "<div class=\"card-head\"><h2>" + $m$Cutlist_UI_I18n.esc(t.shopSettings) + "</h2></div>", "<div class=\"settings-grid\">", "<label><span>" + $m$Cutlist_UI_I18n.esc(t.kerf) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set-kerf\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings.kerf)) + "\" /></label>", "<label><span>" + $m$Cutlist_UI_I18n.esc(t.trim) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set-trim\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings.trim)) + "\" /></label>", "<label title=\"" + $m$Cutlist_UI_I18n.esc(t.minOffcutTip) + "\"><span>" + $m$Cutlist_UI_I18n.esc(t.minOffcut) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set-min-offcut\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings.minOffcutDim)) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.minOffcutTip) + "\" /></label>", "<label><span>" + $m$Cutlist_UI_I18n.esc(t.priority) + "</span>", "<select id=\"set-priority\">", (!st.settings.prioritizeCutSimplicity ? "<option value=\"waste\" selected>" : "<option value=\"waste\" >") + $m$Cutlist_UI_I18n.esc(t.minWaste) + "</option>", (st.settings.prioritizeCutSimplicity ? "<option value=\"cuts\" selected>" : "<option value=\"cuts\" >") + $m$Cutlist_UI_I18n.esc(t.simplerCuts) + "</option>", "</select></label>", "</div></section>", "<section class=\"panel-card\">", "<div class=\"card-head\"><h2>" + $m$Cutlist_UI_I18n.esc(t.stockTitle) + "</h2>", "<div class=\"head-btns\">", "<button class=\"btn-mini\" id=\"btn-add-sheet\">" + $m$Cutlist_UI_I18n.esc(t.addSheet) + "</button>", "<button class=\"btn-mini btn-mini-green\" id=\"btn-add-offcut\">" + $m$Cutlist_UI_I18n.esc(t.addOffcut) + "</button>", "</div></div>", "<div class=\"stock-lib-bar\" id=\"stock-lib-bar\"></div>", "<div class=\"table-wrap\"><table class=\"edit-table\"><thead><tr>", "<th>" + $m$Cutlist_UI_I18n.esc(t.colName) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colLen) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colWid) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colQty) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colPrice) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colFlags) + "</th>", "</tr></thead><tbody>" + (() => {
+      const $arr = st.stocks;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const idx = $i;
+        const s = $arr[$i];
+        $res[$i] = ["<tr data-stock-idx=\"" + idx + "\" class=\"" + (s.isOffcut ? "row-offcut" : "") + "\">", "<td><input class=\"in-text\" type=\"text\" data-sf=\"label\" value=\"" + $m$Cutlist_UI_I18n.esc(s.label) + "\" /></td>", "<td><input class=\"in-dim\" type=\"text\" data-sf=\"length\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(s.length)) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.mathTip) + "\" /></td>", "<td><input class=\"in-dim\" type=\"text\" data-sf=\"width\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(s.width)) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.mathTip) + "\" /></td>", (s.qty > 0 ? "<td><input class=\"in-qty\" type=\"number\" min=\"0\" data-sf=\"qty\" value=\"" + s.qty + "\" placeholder=\"" : "<td><input class=\"in-qty\" type=\"number\" min=\"0\" data-sf=\"qty\" value=\"\" placeholder=\"") + $m$Cutlist_UI_I18n.esc(t.unlimited) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.qtyTip) + "\" /></td>", "<td><input class=\"in-cost\" type=\"number\" min=\"0\" step=\"0.5\" data-sf=\"cost\" value=\"" + (() => {
+          const $sn = s.cost;
+          const $ss = "" + $sn;
+          return Number.isInteger($sn) && ($sn > -1e+21 && $sn < 1e+21) ? $ss + ".0" : $ss;
+        })() + "\" /></td>", "<td class=\"cell-actions\">", (s.hasGrain ? "<button class=\"icon-toggle on\" data-stoggle=\"hasGrain\" title=\"" : "<button class=\"icon-toggle \" data-stoggle=\"hasGrain\" title=\"") + $m$Cutlist_UI_I18n.esc(t.grainTip) + "\">▤</button>", (s.isOffcut ? "<button class=\"icon-toggle on-green\" data-stoggle=\"isOffcut\" title=\"" : "<button class=\"icon-toggle \" data-stoggle=\"isOffcut\" title=\"") + $m$Cutlist_UI_I18n.esc(t.offcutTip) + "\">♻</button>", "<button class=\"icon-del\" data-sdel=\"" + idx + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.delTip) + "\">×</button>", "</td></tr>"].join("");
+      }
+      return $res;
+    })().join("") + "</tbody></table></div></section>", "<section class=\"panel-card\">", "<div class=\"card-head\"><h2>" + $m$Cutlist_UI_I18n.esc(t.partsTitle) + "</h2>", "<div class=\"head-btns\">", "<button class=\"btn-mini\" id=\"btn-paste-csv\">" + $m$Cutlist_UI_I18n.esc(t.pasteCsv) + "</button>", "<button class=\"btn-mini btn-mini-accent\" id=\"btn-add-part\">" + $m$Cutlist_UI_I18n.esc(t.addPart) + "</button>", "</div></div>", "<div class=\"table-wrap\"><table class=\"edit-table\"><thead><tr>", "<th>" + $m$Cutlist_UI_I18n.esc(t.colName) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colLen) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colWid) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colQty) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colGrain) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colBanding) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colFlags) + "</th>", "</tr></thead><tbody>" + (() => {
+      const $arr = st.parts;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const idx = $i;
+        const p = $arr[$i];
+        $res[$i] = (() => {
+          const $0 = (() => {
+            if (p.grain === "width") {
+              return "width";
+            }
+            if (p.grain === "length") {
+              return "length";
+            }
+            if (p.grain === "free") {
+              return "free";
+            }
+            if (!p.canRotate) {
+              return "length";
+            }
+            if (p.canRotate) {
+              return "free";
+            }
+            $runtime.fail();
+          })();
+          const gv = (() => {
+            if (st.lang === 0 /* En */) {
+              if ($0 === "length") {
+                return { cls: "grain-btn grain-len", label: "↔ Grain L", tip: "Grain locked along Length: part Length follows sheet grain (click to switch to Width)" };
+              }
+              if ($0 === "width") {
+                return { cls: "grain-btn grain-wid", label: "↕ Grain W", tip: "Grain locked along Width: part rotated 90 deg so its Width follows sheet grain (click to unlock)" };
+              }
+              return { cls: "grain-btn", label: "↻ Free", tip: "Free grain: part may rotate 90 deg for better yield (click to lock grain)" };
+            }
+            if (st.lang === 1 /* Fr */) {
+              if ($0 === "length") {
+                return { cls: "grain-btn grain-len", label: "↔ Fil L", tip: "Fil dans la Longueur : la longueur de la pièce suit le fil du panneau (cliquer pour basculer sur Largeur)" };
+              }
+              if ($0 === "width") {
+                return { cls: "grain-btn grain-wid", label: "↕ Fil l", tip: "Fil dans la Largeur : la pièce est pivotée à 90° pour que sa largeur suive le fil du panneau (cliquer pour libérer)" };
+              }
+              return { cls: "grain-btn", label: "↻ Libre", tip: "Fil libre : rotation 90° autorisée pour optimiser la découpe (cliquer pour verrouiller le fil)" };
+            }
+            $runtime.fail();
+          })();
+          return ["<tr data-part-idx=\"" + idx + "\">", "<td><input class=\"in-text\" type=\"text\" data-pf=\"label\" value=\"" + $m$Cutlist_UI_I18n.esc(p.label) + "\" /></td>", "<td><input class=\"in-dim\" type=\"text\" data-pf=\"length\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(p.length)) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.mathTip) + "\" /></td>", "<td><input class=\"in-dim\" type=\"text\" data-pf=\"width\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(p.width)) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.mathTip) + "\" /></td>", "<td><input class=\"in-qty\" type=\"number\" min=\"1\" data-pf=\"qty\" value=\"" + p.qty + "\" /></td>", "<td><button class=\"" + gv.cls + "\" data-pgrain=\"" + ("" + idx) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(gv.tip) + "\">" + $m$Cutlist_UI_I18n.esc(gv.label) + "</button></td>", "<td class=\"cell-banding\"><div class=\"band-box\" title=\"" + $m$Cutlist_UI_I18n.esc(t.colBanding) + "\">", p.banding.top ? "<button class=\"band-edge band-top on\" data-band=\"top\" aria-label=\"Top edge\"></button>" : "<button class=\"band-edge band-top \" data-band=\"top\" aria-label=\"Top edge\"></button>", p.banding.right ? "<button class=\"band-edge band-right on\" data-band=\"right\" aria-label=\"Right edge\"></button>" : "<button class=\"band-edge band-right \" data-band=\"right\" aria-label=\"Right edge\"></button>", p.banding.bottom ? "<button class=\"band-edge band-bottom on\" data-band=\"bottom\" aria-label=\"Bottom edge\"></button>" : "<button class=\"band-edge band-bottom \" data-band=\"bottom\" aria-label=\"Bottom edge\"></button>", p.banding.left ? "<button class=\"band-edge band-left on\" data-band=\"left\" aria-label=\"Left edge\"></button>" : "<button class=\"band-edge band-left \" data-band=\"left\" aria-label=\"Left edge\"></button>", "</div></td>", "<td class=\"cell-actions\">", "<button class=\"icon-dup\" data-pdup=\"" + idx + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.dupTip) + "\">⧉</button>", "<button class=\"icon-del\" data-pdel=\"" + idx + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.delTip) + "\">×</button>", "</td></tr>"].join("");
+        })();
+      }
+      return $res;
+    })().join("") + "</tbody></table></div></section>"].join("");
+  };
+  const renderSidebar2DHtml = ($a0) => ($a1) => renderSidebar2DHtml$u($a0, $a1);
+  const renderOutput1DHtml = (p) => {
+    const st = p.state;
+    const t = (() => {
+      if (st.lang === 0 /* En */) {
+        return $m$Cutlist_UI_I18n.enTranslations;
+      }
+      if (st.lang === 1 /* Fr */) {
+        return $m$Cutlist_UI_I18n.frTranslations;
+      }
+      $runtime.fail();
+    })();
+    return ["<div class=\"print-only print-header\">", "<h1>" + $m$Cutlist_UI_I18n.esc(t.printTitle) + " (1D) · " + $m$Cutlist_UI_I18n.esc(st.projectName) + "</h1>", "<p>" + $m$Cutlist_UI_I18n.esc(t.printSummary) + " : " + ("" + p.result.metrics.barsUsed) + " " + $m$Cutlist_UI_I18n.esc(t.kpiBars.toLowerCase()) + ", " + $m$Cutlist_UI_I18n.esc(p.result.metrics.efficiencyText) + " " + $m$Cutlist_UI_I18n.esc(t.kpiEff.toLowerCase()) + ", " + $m$Cutlist_UI_I18n.esc(t.kpiCuts1D) + " : " + ("" + p.result.metrics.totalCutCount) + ".</p>", "</div>", "<section class=\"kpi-grid kpi-grid-5\">", "<div class=\"kpi-card\"><span class=\"kpi-label\">" + $m$Cutlist_UI_I18n.esc(t.kpiBars) + "</span><strong class=\"kpi-val\">" + ("" + p.result.metrics.barsUsed) + "</strong><span class=\"kpi-sub\">" + $m$Cutlist_UI_I18n.esc(p.result.metrics.offcutsUsed > 0 ? "" + p.result.metrics.freshBarsUsed + " " + t.freshLabel + " + " + ("" + p.result.metrics.offcutsUsed) + " " + t.offcutLabel : "" + p.result.metrics.totalPartsPlaced + "/" + ("" + p.result.metrics.totalPartsRequested) + " " + t.partsCount) + "</span></div>", (p.result.metrics.efficiencyPct >= 80.0 ? "<div class=\"kpi-card kpi-good\"><span class=\"kpi-label\">" : p.result.metrics.efficiencyPct >= 60.0 ? "<div class=\"kpi-card kpi-warn\"><span class=\"kpi-label\">" : "<div class=\"kpi-card kpi-low\"><span class=\"kpi-label\">") + $m$Cutlist_UI_I18n.esc(t.kpiEff) + "</span><strong class=\"kpi-val\">" + $m$Cutlist_UI_I18n.esc(p.result.metrics.efficiencyText) + "</strong><span class=\"kpi-sub\">" + $m$Cutlist_UI_I18n.esc(p.result.metrics.usedLengthText) + " / " + $m$Cutlist_UI_I18n.esc(p.result.metrics.wasteLengthText) + "</span></div>", "<div class=\"kpi-card\"><span class=\"kpi-label\">" + $m$Cutlist_UI_I18n.esc(t.kpiCost) + "</span><strong class=\"kpi-val\">" + $m$Cutlist_UI_I18n.esc(p.result.metrics.totalCostText) + "</strong><span class=\"kpi-sub\">" + ("" + p.result.metrics.freshBarsUsed) + " " + $m$Cutlist_UI_I18n.esc(t.freshLabel) + "</span></div>", "<div class=\"kpi-card\"><span class=\"kpi-label\">" + $m$Cutlist_UI_I18n.esc(t.kpiCuts1D) + "</span><strong class=\"kpi-val\">" + ("" + p.result.metrics.totalCutCount) + "</strong><span class=\"kpi-sub\">" + ("" + p.result.metrics.totalPartsPlaced) + " " + $m$Cutlist_UI_I18n.esc(t.partsCount) + "</span></div>", "<div class=\"kpi-card\"><span class=\"kpi-label\">" + $m$Cutlist_UI_I18n.esc(t.kpiOffcuts) + "</span><strong class=\"kpi-val\">" + $m$Cutlist_UI_I18n.esc(p.result.metrics.reusableOffcutText) + "</strong><span class=\"kpi-sub\">≥ " + $m$Cutlist_UI_I18n.esc(p.api.formatDim(st.unit)(st.settings1d.minOffcutDim)) + "</span></div>", "</section>", p.result.unplaced.length === 0 ? "" : ["<div class=\"alert-banner\"><strong>" + $m$Cutlist_UI_I18n.esc(t.unplacedTitle) + " (" + ("" + p.result.metrics.totalPartsUnplaced) + ") :</strong><ul>", (() => {
+      const $arr = p.result.unplaced;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const u = $arr[$i];
+        $res[$i] = "<li><b>" + $m$Cutlist_UI_I18n.esc(u.label) + "</b> (" + ("" + u.qty) + " × " + $m$Cutlist_UI_I18n.esc(p.api.formatDim(st.unit)(u.length)) + ") : " + $m$Cutlist_UI_I18n.esc((() => {
+          if (st.lang === 0 /* En */) {
+            return u.reason;
+          }
+          if (st.lang === 1 /* Fr */) {
+            if (u.reason === "No stock sheets configured") {
+              return "Aucun panneau ou planche en stock configuré";
+            }
+            if (u.reason === "Stock sheet quantity exhausted") {
+              return "Quantité de panneaux ou planches en stock épuisée";
+            }
+            if (u.reason === "Exceeds sheet length along locked grain direction") {
+              return "Dépasse la longueur du panneau dans le sens du fil verrouillé";
+            }
+            if (u.reason === "Exceeds sheet dimensions along locked grain direction") {
+              return "Dépasse les dimensions utiles du panneau dans le sens du fil verrouillé";
+            }
+            if (u.reason === "Larger than usable area of all available stock sheets") {
+              return "Plus grande que la zone utile de tous les panneaux disponibles";
+            }
+            if (u.reason === "Does not fit usable sheet bounds") {
+              return "Ne rentre pas dans la zone utile du panneau";
+            }
+            if (u.reason === "No stock bars configured") {
+              return "Aucune barre ou tasseau en stock configuré";
+            }
+            if (u.reason === "Stock bar quantity exhausted") {
+              return "Quantité de barres ou tasseaux en stock épuisée";
+            }
+            if (u.reason === "Exceeds usable length of all available stock bars") {
+              return "Dépasse la longueur utile de toutes les barres disponibles";
+            }
+            return u.reason;
+          }
+          $runtime.fail();
+        })()) + "</li>";
+      }
+      return $res;
+    })().join(""), "</ul></div>"].join(""), "<div class=\"overlay-bar no-print\">", "<div class=\"overlay-toggles\"><span class=\"group-label\">" + $m$Cutlist_UI_I18n.esc(t.mode1d) + "</span></div>", "<div class=\"overlay-right\">", (() => {
+      const $0 = "<button class=\"btn-mini btn-mini-green\" id=\"btn-apply-cut-stock\">" + $m$Cutlist_UI_I18n.esc(t.applyCutBtn) + "</button>";
+      if (!(p.result.bars.length === 0)) {
+        return $0;
+      }
+      return "";
+    })(), "<span class=\"perf-pill mono\" title=\"" + $m$Cutlist_UI_I18n.esc(p.api.engineLabel) + "\">" + $m$Cutlist_UI_I18n.esc(p.result.strategy) + " · " + $m$Cutlist_UI_Dom.formatFixed1(p.solveMs) + " ms</span>", "</div></div>", p.result.bars.length === 0 ? "<div class=\"sheets-stack\"><div class=\"empty-state\">" + $m$Cutlist_UI_I18n.esc(t.emptyState1D) + "</div></div>" : "<div class=\"sheets-stack\">" + (() => {
+      const $arr = p.result.bars;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const b = $arr[$i];
+        $res[$i] = (() => {
+          const $0 = b.barIndex;
+          const go = (go$a0$copy) => {
+            let go$a0 = go$a0$copy;
+            while (true) {
+              const $case_arg_0 = go$a0;
+              if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                return $m$Data_Maybe.Nothing;
+              }
+              const $1$r = $case_arg_0._3;
+              if ($0 < $1$r) {
+                go$a0 = $case_arg_0._5;
+              } else if ($0 === $1$r) {
+                return { _1: $case_arg_0._4 };
+              } else {
+                go$a0 = $case_arg_0._6;
+              }
+            }
+          };
+          const $1 = go(st.activeTabs1d);
+          const tab = $1 === $m$Data_Maybe.Nothing ? "cuts" : $1._1;
+          return ["<article class=\"sheet-card\" data-bar1d-card=\"" + b.barIndex + "\">", "<div class=\"sheet-head\"><div class=\"sheet-title\">", "<span class=\"sheet-num\">" + $m$Cutlist_UI_I18n.esc(t.barLabel) + " #" + ("" + b.barIndex) + "</span>", "<h3>" + $m$Cutlist_UI_I18n.esc(b.stockLabel) + "</h3>", "<span class=\"mono muted\">" + $m$Cutlist_UI_I18n.esc(b.dimText) + "</span>", (() => {
+            const $2 = "<span class=\"tag-green\">" + $m$Cutlist_UI_I18n.esc(t.offcutBadge) + "</span>";
+            if (b.isOffcut) {
+              return $2;
+            }
+            return "";
+          })(), "</div><div class=\"sheet-meta\">", "<span class=\"eff-badge\">" + $m$Cutlist_UI_I18n.esc(b.efficiencyText) + "</span>", "<span class=\"muted small\">" + b.partCount + " " + $m$Cutlist_UI_I18n.esc(t.partsCount) + " · " + ("" + b.cutCount) + " " + $m$Cutlist_UI_I18n.esc(t.cutsCount) + "</span>", (() => {
+            const $2 = "<button class=\"btn-mini btn-mini-green no-print\" data-save-offcut1d=\"" + b.barIndex + "\">" + $m$Cutlist_UI_I18n.esc(t.addOffcut1DBtn) + " (" + $m$Cutlist_UI_I18n.esc(b.leftoverText) + ")</button>";
+            if (b.reusable && b.leftover > 0) {
+              return $2;
+            }
+            return "";
+          })(), "</div></div>", "<div class=\"svg-stage\">" + b.svg + "</div>", "<div class=\"sheet-details\">", "<div class=\"detail-tabs no-print\">", (tab === "cuts" ? "<button class=\"active\" data-tab1d-bar=\"" : "<button class=\"\" data-tab1d-bar=\"") + ("" + b.barIndex) + "\" data-tab1d=\"cuts\">" + $m$Cutlist_UI_I18n.esc(t.cutSeqTab) + " (" + ("" + b.cutCount) + ")</button>", (tab === "parts" ? "<button class=\"active\" data-tab1d-bar=\"" : "<button class=\"\" data-tab1d-bar=\"") + ("" + b.barIndex) + "\" data-tab1d=\"parts\">" + $m$Cutlist_UI_I18n.esc(t.partsTab1D) + " (" + ("" + b.partCount) + ")</button>", "</div>", tab === "cuts" ? "<div class=\"tab-panel open\">" : "<div class=\"tab-panel print-show\">", "<div class=\"cuts-scroll-wrap\"><table class=\"cuts-table\"><thead><tr>", "<th>" + $m$Cutlist_UI_I18n.esc(t.cutColIdx) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.cutColDir) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.cutColStop1D) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.cutColPos1D) + "</th>", "</tr></thead><tbody>" + (() => {
+            const $arr1 = b.cuts;
+            const $len1 = $arr1.length;
+            const $res1 = new Array($len1);
+            for (let $i1 = 0; $i1 < $len1; $i1 = $i1 + 1) {
+              const c = $arr1[$i1];
+              $res1[$i1] = (c.isTrim ? "<tr class=\"cut-step-trim\"><td class=\"mono\">" : "<tr class=\"\"><td class=\"mono\">") + $m$Cutlist_UI_I18n.esc(c.isTrim ? (st.lang === 1 /* Fr */ ? "D" : "T") + ("" + c.seqNum) : "#" + c.seqNum) + "</td><td><span class=\"cut-pill " + (c.isTrim ? "pill-trim" : "pill-v") + "\">" + $m$Cutlist_UI_I18n.esc((() => {
+                if (c.isTrim) {
+                  if (c.seqNum === 1) {
+                    return t.cutTrimStart1D;
+                  }
+                  return t.cutTrimEnd1D;
+                }
+                return c.label;
+              })()) + "</span></td><td class=\"mono bold\">" + $m$Cutlist_UI_I18n.esc(c.measureText) + "</td><td class=\"mono muted\">" + $m$Cutlist_UI_I18n.esc(c.positionText) + "</td></tr>";
+            }
+            return $res1;
+          })().join("") + "</tbody></table></div></div>", (tab === "parts" ? "<div class=\"tab-panel open\"><div class=\"pills-wrap\">" : "<div class=\"tab-panel \"><div class=\"pills-wrap\">") + (() => {
+            const $arr1 = b.parts;
+            const $len1 = $arr1.length;
+            const $res1 = new Array($len1);
+            for (let $i1 = 0; $i1 < $len1; $i1 = $i1 + 1) {
+              const pp = $arr1[$i1];
+              $res1[$i1] = "<span class=\"part-pill\">" + $m$Cutlist_UI_I18n.esc(pp.label) + " <span class=\"mono\">" + $m$Cutlist_UI_I18n.esc(pp.dimText) + "</span></span>";
+            }
+            return $res1;
+          })().join("") + "</div></div>", "</div></article>"].join("");
+        })();
+      }
+      return $res;
+    })().join("") + "</div>"].join("");
+  };
+  const renderOutput2DHtml = (p) => {
+    const st = p.state;
+    const res = p.result;
+    const m = res.metrics;
+    const t = (() => {
+      const $0 = st.lang;
+      if ($0 === 0 /* En */) {
+        return $m$Cutlist_UI_I18n.enTranslations;
+      }
+      if ($0 === 1 /* Fr */) {
+        return $m$Cutlist_UI_I18n.frTranslations;
+      }
+      $runtime.fail();
+    })();
+    return ["<div class=\"print-only print-header\">", (() => {
+      const $0 = $m$Cutlist_UI_I18n.esc(t.printTitle);
+      const $1 = $m$Cutlist_UI_I18n.esc(st.projectName);
+      const $2 = $1 + "</h1>";
+      const $3 = " · " + $2;
+      const $4 = $0 + $3;
+      return "<h1>" + $4;
+    })(), (() => {
+      const $0 = $m$Cutlist_UI_I18n.esc(t.printSummary);
+      const $1 = "" + m.sheetsUsed;
+      const $2 = $m$Cutlist_UI_I18n.esc(t.kpiSheets.toLowerCase());
+      const $3 = $m$Cutlist_UI_I18n.esc(m.efficiencyText);
+      const $4 = $m$Cutlist_UI_I18n.esc(t.kpiEff.toLowerCase());
+      const $5 = $m$Cutlist_UI_I18n.esc(t.kpiBanding);
+      const $6 = $m$Cutlist_UI_I18n.esc(m.totalEdgeBandingText);
+      const $7 = $m$Cutlist_UI_I18n.esc(t.kpiCuts);
+      const $8 = "" + m.totalCutCount;
+      const $9 = $m$Cutlist_UI_I18n.esc(m.totalCutLengthText);
+      const $10 = $9 + ").</p>";
+      const $11 = " (" + $10;
+      const $12 = $8 + $11;
+      const $13 = " : " + $12;
+      const $14 = $7 + $13;
+      const $15 = ", " + $14;
+      const $16 = $6 + $15;
+      const $17 = " : " + $16;
+      const $18 = $5 + $17;
+      const $19 = ", " + $18;
+      const $20 = $4 + $19;
+      const $21 = " " + $20;
+      const $22 = $3 + $21;
+      const $23 = ", " + $22;
+      const $24 = $2 + $23;
+      const $25 = " " + $24;
+      const $26 = $1 + $25;
+      const $27 = " : " + $26;
+      const $28 = $0 + $27;
+      return "<p>" + $28;
+    })(), "</div>", "<section class=\"kpi-grid\">", (() => {
+      const $0 = $m$Cutlist_UI_I18n.esc(t.kpiSheets);
+      const $1 = "" + m.sheetsUsed;
+      const $2 = $m$Cutlist_UI_I18n.esc((() => {
+        const $2 = m.offcutsUsed;
+        const $3 = $2 > 0;
+        if ($3) {
+          const $4 = "" + m.freshSheetsUsed;
+          const $5 = t.freshLabel;
+          const $6 = "" + m.offcutsUsed;
+          const $7 = t.offcutLabel;
+          const $8 = " " + $7;
+          const $9 = $6 + $8;
+          const $10 = " + " + $9;
+          const $11 = $5 + $10;
+          const $12 = " " + $11;
+          return $4 + $12;
+        }
+        const $4 = "" + m.totalPartsPlaced;
+        const $5 = "" + m.totalPartsRequested;
+        const $6 = t.partsCount;
+        const $7 = " " + $6;
+        const $8 = $5 + $7;
+        const $9 = "/" + $8;
+        return $4 + $9;
+      })());
+      const $3 = $2 + "</span></div>";
+      const $4 = "</strong><span class=\"kpi-sub\">" + $3;
+      const $5 = $1 + $4;
+      const $6 = "</span><strong class=\"kpi-val\">" + $5;
+      const $7 = $0 + $6;
+      return "<div class=\"kpi-card\"><span class=\"kpi-label\">" + $7;
+    })(), (() => {
+      const $0 = m.efficiencyPct;
+      const $1 = $0 >= 75.0;
+      const $2 = $1 ? "kpi-good" : m.efficiencyPct >= 55.0 ? "kpi-warn" : "kpi-low";
+      const $3 = $m$Cutlist_UI_I18n.esc(t.kpiEff);
+      const $4 = $m$Cutlist_UI_I18n.esc(m.efficiencyText);
+      const $5 = $m$Cutlist_UI_I18n.esc(m.usedAreaText);
+      const $6 = $m$Cutlist_UI_I18n.esc(m.wasteAreaText);
+      const $7 = $6 + "</span></div>";
+      const $8 = " / " + $7;
+      const $9 = $5 + $8;
+      const $10 = "</strong><span class=\"kpi-sub\">" + $9;
+      const $11 = $4 + $10;
+      const $12 = "</span><strong class=\"kpi-val\">" + $11;
+      const $13 = $3 + $12;
+      const $14 = "\"><span class=\"kpi-label\">" + $13;
+      const $15 = $2 + $14;
+      return "<div class=\"kpi-card " + $15;
+    })(), (() => {
+      const $0 = $m$Cutlist_UI_I18n.esc(t.kpiCost);
+      const $1 = $m$Cutlist_UI_I18n.esc(m.totalCostText);
+      const $2 = "" + m.freshSheetsUsed;
+      const $3 = $m$Cutlist_UI_I18n.esc(t.freshLabel);
+      const $4 = $3 + "</span></div>";
+      const $5 = " " + $4;
+      const $6 = $2 + $5;
+      const $7 = "</strong><span class=\"kpi-sub\">" + $6;
+      const $8 = $1 + $7;
+      const $9 = "</span><strong class=\"kpi-val\">" + $8;
+      const $10 = $0 + $9;
+      return "<div class=\"kpi-card\"><span class=\"kpi-label\">" + $10;
+    })(), (() => {
+      const $0 = $m$Cutlist_UI_I18n.esc(t.kpiBanding);
+      const $1 = $m$Cutlist_UI_I18n.esc(m.totalEdgeBandingText);
+      const $2 = $m$Cutlist_UI_I18n.esc(t.colBanding);
+      const $3 = $2 + "</span></div>";
+      const $4 = "</strong><span class=\"kpi-sub\">" + $3;
+      const $5 = $1 + $4;
+      const $6 = "</span><strong class=\"kpi-val\">" + $5;
+      const $7 = $0 + $6;
+      return "<div class=\"kpi-card\"><span class=\"kpi-label\">" + $7;
+    })(), (() => {
+      const $0 = $m$Cutlist_UI_I18n.esc(t.kpiCuts);
+      const $1 = "" + m.totalCutCount;
+      const $2 = $m$Cutlist_UI_I18n.esc(m.totalCutLengthText);
+      const $3 = $2 + "</span></div>";
+      const $4 = "</strong><span class=\"kpi-sub\">" + $3;
+      const $5 = $1 + $4;
+      const $6 = "</span><strong class=\"kpi-val\">" + $5;
+      const $7 = $0 + $6;
+      return "<div class=\"kpi-card\"><span class=\"kpi-label\">" + $7;
+    })(), (() => {
+      const $0 = $m$Cutlist_UI_I18n.esc(t.kpiOffcuts);
+      const $1 = $m$Cutlist_UI_I18n.esc(m.reusableOffcutAreaText);
+      const $2 = $m$Cutlist_UI_I18n.esc(p.api.formatDim(st.unit)(st.settings.minOffcutDim));
+      const $3 = $2 + "</span></div>";
+      const $4 = "</strong><span class=\"kpi-sub\">≥ " + $3;
+      const $5 = $1 + $4;
+      const $6 = "</span><strong class=\"kpi-val\">" + $5;
+      const $7 = $0 + $6;
+      return "<div class=\"kpi-card\"><span class=\"kpi-label\">" + $7;
+    })(), "</section>", res.unplaced.length === 0 ? "" : [(() => {
+      const $2 = $m$Cutlist_UI_I18n.esc(t.unplacedTitle);
+      const $3 = "" + m.totalPartsUnplaced;
+      const $4 = $3 + ") :</strong><ul>";
+      const $5 = " (" + $4;
+      const $6 = $2 + $5;
+      return "<div class=\"alert-banner\"><strong>" + $6;
+    })(), (() => {
+      const $arr = res.unplaced;
+      const $len = $arr.length;
+      const $res1 = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const u = $arr[$i];
+        $res1[$i] = (() => {
+          const $2 = $m$Cutlist_UI_I18n.esc(u.label);
+          const $3 = "" + u.qty;
+          const $4 = $m$Cutlist_UI_I18n.esc(p.api.formatDimBare(st.unit)(u.length));
+          const $5 = $m$Cutlist_UI_I18n.esc(p.api.formatDim(st.unit)(u.width));
+          const $6 = $m$Cutlist_UI_I18n.esc((() => {
+            const $6 = st.lang;
+            const $7 = u.reason;
+            if ($6 === 0 /* En */) {
+              return $7;
+            }
+            if ($6 === 1 /* Fr */) {
+              if ($7 === "No stock sheets configured") {
+                return "Aucun panneau ou planche en stock configuré";
+              }
+              if ($7 === "Stock sheet quantity exhausted") {
+                return "Quantité de panneaux ou planches en stock épuisée";
+              }
+              if ($7 === "Exceeds sheet length along locked grain direction") {
+                return "Dépasse la longueur du panneau dans le sens du fil verrouillé";
+              }
+              if ($7 === "Exceeds sheet dimensions along locked grain direction") {
+                return "Dépasse les dimensions utiles du panneau dans le sens du fil verrouillé";
+              }
+              if ($7 === "Larger than usable area of all available stock sheets") {
+                return "Plus grande que la zone utile de tous les panneaux disponibles";
+              }
+              if ($7 === "Does not fit usable sheet bounds") {
+                return "Ne rentre pas dans la zone utile du panneau";
+              }
+              if ($7 === "No stock bars configured") {
+                return "Aucune barre ou tasseau en stock configuré";
+              }
+              if ($7 === "Stock bar quantity exhausted") {
+                return "Quantité de barres ou tasseaux en stock épuisée";
+              }
+              if ($7 === "Exceeds usable length of all available stock bars") {
+                return "Dépasse la longueur utile de toutes les barres disponibles";
+              }
+              return $7;
+            }
+            $runtime.fail();
+          })());
+          const $7 = $6 + "</li>";
+          const $8 = ") : " + $7;
+          const $9 = $5 + $8;
+          const $10 = " × " + $9;
+          const $11 = $4 + $10;
+          const $12 = " × " + $11;
+          const $13 = $3 + $12;
+          const $14 = "</b> (" + $13;
+          const $15 = $2 + $14;
+          return "<li><b>" + $15;
+        })();
+      }
+      return $res1;
+    })().join(""), "</ul></div>"].join(""), "<div class=\"overlay-bar no-print\">", "<div class=\"overlay-toggles\">", (() => {
+      const $0 = $m$Cutlist_UI_I18n.esc(t.viewOverlays);
+      const $1 = $0 + " :</span>";
+      return "<span class=\"group-label\">" + $1;
+    })(), (() => {
+      const $0 = st.render.showCuts;
+      const $1 = $0 ? "checked" : "";
+      const $2 = $m$Cutlist_UI_I18n.esc(t.showCuts);
+      const $3 = $2 + "</label>";
+      const $4 = " /> " + $3;
+      const $5 = $1 + $4;
+      return "<label class=\"chk-pill\"><input type=\"checkbox\" data-render=\"showCuts\" " + $5;
+    })(), (() => {
+      const $0 = st.render.showOffcuts;
+      const $1 = $0 ? "checked" : "";
+      const $2 = $m$Cutlist_UI_I18n.esc(t.showOffcuts);
+      const $3 = $2 + "</label>";
+      const $4 = " /> " + $3;
+      const $5 = $1 + $4;
+      return "<label class=\"chk-pill\"><input type=\"checkbox\" data-render=\"showOffcuts\" " + $5;
+    })(), (() => {
+      const $0 = st.render.showBanding;
+      const $1 = $0 ? "checked" : "";
+      const $2 = $m$Cutlist_UI_I18n.esc(t.showBanding);
+      const $3 = $2 + "</label>";
+      const $4 = " /> " + $3;
+      const $5 = $1 + $4;
+      return "<label class=\"chk-pill\"><input type=\"checkbox\" data-render=\"showBanding\" " + $5;
+    })(), (() => {
+      const $0 = st.render.showGrain;
+      const $1 = $0 ? "checked" : "";
+      const $2 = $m$Cutlist_UI_I18n.esc(t.showGrain);
+      const $3 = $2 + "</label>";
+      const $4 = " /> " + $3;
+      const $5 = $1 + $4;
+      return "<label class=\"chk-pill\"><input type=\"checkbox\" data-render=\"showGrain\" " + $5;
+    })(), "</div><div class=\"overlay-right\">", (() => {
+      const $0 = res.sheets;
+      const $1 = !($0.length === 0);
+      const $2 = $m$Cutlist_UI_I18n.esc(t.applyCutBtn);
+      const $3 = $2 + "</button>";
+      const $4 = "<button class=\"btn-mini btn-mini-green\" id=\"btn-apply-cut-stock\">" + $3;
+      if ($1) {
+        return $4;
+      }
+      return "";
+    })(), (() => {
+      const $0 = $m$Cutlist_UI_I18n.esc(p.api.engineLabel);
+      const $1 = $m$Cutlist_UI_I18n.esc(res.strategy);
+      const $2 = $m$Cutlist_UI_Dom.formatFixed1(p.solveMs);
+      const $3 = $2 + " ms</span>";
+      const $4 = " · " + $3;
+      const $5 = $1 + $4;
+      const $6 = "\">" + $5;
+      const $7 = $0 + $6;
+      return "<span class=\"perf-pill mono\" title=\"" + $7;
+    })(), "</div></div>", (() => {
+      const $0 = res.sheets;
+      const $1 = $0.length === 0;
+      const $2 = (() => {
+        if ($1) {
+          const $2 = $m$Cutlist_UI_I18n.esc(t.emptyState);
+          const $3 = $2 + "</div>";
+          return "<div class=\"empty-state\">" + $3;
+        }
+        return (() => {
+          const $arr = res.sheets;
+          const $len = $arr.length;
+          const $res1 = new Array($len);
+          for (let $i = 0; $i < $len; $i = $i + 1) {
+            const sh = $arr[$i];
+            $res1[$i] = (() => {
+              const $2 = sh.sheetIndex;
+              const go = (go$a0$copy) => {
+                let go$a0 = go$a0$copy;
+                while (true) {
+                  const $case_arg_0 = go$a0;
+                  if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                    return $m$Data_Maybe.Nothing;
+                  }
+                  const $3$r = $case_arg_0._3;
+                  if ($2 < $3$r) {
+                    go$a0 = $case_arg_0._5;
+                  } else if ($2 === $3$r) {
+                    return { _1: $case_arg_0._4 };
+                  } else {
+                    go$a0 = $case_arg_0._6;
+                  }
+                }
+              };
+              const $3 = go(st.activeTabs);
+              const tab = $3 === $m$Data_Maybe.Nothing ? "cuts" : $3._1;
+              const $4 = sh.sheetIndex;
+              const go$1 = (go$1$a0$copy) => {
+                let go$1$a0 = go$1$a0$copy;
+                while (true) {
+                  const $case_arg_0 = go$1$a0;
+                  if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                    return $m$Data_Maybe.Nothing;
+                  }
+                  const $5$r = $case_arg_0._3;
+                  if ($4 < $5$r) {
+                    go$1$a0 = $case_arg_0._5;
+                  } else if ($4 === $5$r) {
+                    return { _1: $case_arg_0._4 };
+                  } else {
+                    go$1$a0 = $case_arg_0._6;
+                  }
+                }
+              };
+              const $5 = go$1(st.selectedCuts);
+              const rawSel = $5 === $m$Data_Maybe.Nothing ? 0 : $5._1;
+              const $6 = rawSel >= 1;
+              const $7 = sh.cutCount;
+              const $8 = rawSel <= $7;
+              const $9 = $6 && $8;
+              const selCutIdx = $9 ? rawSel : 0;
+              const $10 = selCutIdx > 0;
+              const mSelCut = (() => {
+                if ($10) {
+                  const $11 = (c) => {
+                    const $11 = c.index;
+                    return $11 === selCutIdx;
+                  };
+                  const $12 = sh.cuts;
+                  const $13 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, $11, $12);
+                  if ($13 !== $m$Data_Maybe.Nothing) {
+                    return { _1: $12[$13._1] };
+                  }
+                  return $m$Data_Maybe.Nothing;
+                }
+                return $m$Data_Maybe.Nothing;
+              })();
+              const $11 = (c) => !c.isTrim;
+              const $12 = sh.cuts;
+              const realCutCount = (() => {
+                const $arr1 = $12;
+                const $len1 = $arr1.length;
+                const $res2 = [];
+                for (let $i1 = 0; $i1 < $len1; $i1 = $i1 + 1) {
+                  const $fe = $arr1[$i1];
+                  if ($11($fe)) {
+                    $res2.push($fe);
+                  }
+                }
+                return $res2;
+              })().length;
+              return ["<article class=\"sheet-card\" data-sheet-card=\"" + ("" + sh.sheetIndex + "\">"), "<div class=\"sheet-head\"><div class=\"sheet-title\">", (() => {
+                const $13 = $m$Cutlist_UI_I18n.esc(t.sheetLabel);
+                const $14 = "" + sh.sheetIndex;
+                const $15 = $14 + "</span>";
+                const $16 = " #" + $15;
+                const $17 = $13 + $16;
+                return "<span class=\"sheet-num\">" + $17;
+              })(), (() => {
+                const $13 = $m$Cutlist_UI_I18n.esc(sh.stockLabel);
+                const $14 = $13 + "</h3>";
+                return "<h3>" + $14;
+              })(), (() => {
+                const $13 = $m$Cutlist_UI_I18n.esc(sh.dimText);
+                const $14 = $13 + "</span>";
+                return "<span class=\"mono muted\">" + $14;
+              })(), (() => {
+                const $13 = sh.isOffcut;
+                const $14 = $m$Cutlist_UI_I18n.esc(t.offcutBadge);
+                const $15 = $14 + "</span>";
+                const $16 = "<span class=\"tag-green\">" + $15;
+                if ($13) {
+                  return $16;
+                }
+                return "";
+              })(), (() => {
+                const $13 = sh.hasGrain;
+                const $14 = $m$Cutlist_UI_I18n.esc(t.grainBadge);
+                const $15 = $14 + "</span>";
+                const $16 = "<span class=\"tag-wood\">" + $15;
+                if ($13) {
+                  return $16;
+                }
+                return "";
+              })(), "</div><div class=\"sheet-meta\">", (() => {
+                const $13 = $m$Cutlist_UI_I18n.esc(sh.efficiencyText);
+                const $14 = $13 + "</span>";
+                return "<span class=\"eff-badge\">" + $14;
+              })(), (() => {
+                const $13 = "" + sh.partCount;
+                const $14 = $m$Cutlist_UI_I18n.esc(t.partsCount);
+                const $15 = "" + sh.cutCount;
+                const $16 = $m$Cutlist_UI_I18n.esc(t.cutsCount);
+                const $17 = $16 + "</span>";
+                const $18 = " " + $17;
+                const $19 = $15 + $18;
+                const $20 = " · " + $19;
+                const $21 = $14 + $20;
+                const $22 = " " + $21;
+                const $23 = $13 + $22;
+                return "<span class=\"muted small\">" + $23;
+              })(), (() => {
+                const $13 = sh.reusableOffcuts;
+                const $14 = !($13.length === 0);
+                const $15 = "" + sh.sheetIndex;
+                const $16 = $m$Cutlist_UI_I18n.esc(t.addOffcutsBtn);
+                const $17 = $16 + "</button>";
+                const $18 = "\">" + $17;
+                const $19 = $15 + $18;
+                const $20 = "<button class=\"btn-mini btn-mini-green no-print\" data-save-offcuts=\"" + $19;
+                if ($14) {
+                  return $20;
+                }
+                return "";
+              })(), (() => {
+                const $13 = "" + sh.sheetIndex;
+                const $14 = $m$Cutlist_UI_I18n.esc(t.downloadDxf);
+                const $15 = $14 + "</button>";
+                const $16 = "\">" + $15;
+                const $17 = $13 + $16;
+                return "<button class=\"btn-mini no-print\" data-dl-dxf=\"" + $17;
+              })(), "</div></div>", "<div class=\"svg-stage\" data-svg-stage=\"" + ("" + sh.sheetIndex + ("\">" + (sh.svg + "</div>"))), (() => {
+                const $13 = sh.cutCount;
+                const $14 = $13 > 0;
+                const $15 = ["<div class=\"cut-stepper no-print\" data-stepper-sheet=\"" + ("" + sh.sheetIndex + "\">"), "<div class=\"stepper-controls\">", (() => {
+                  const $15 = "" + sh.sheetIndex;
+                  const $16 = $m$Cutlist_UI_I18n.esc(t.stepperPrev);
+                  const $17 = $16 + "\">←</button>";
+                  const $18 = "\" title=\"" + $17;
+                  const $19 = $15 + $18;
+                  return "<button class=\"btn-mini\" data-step-dir=\"prev\" data-step-sheet=\"" + $19;
+                })(), (() => {
+                  const $15 = "" + sh.sheetIndex;
+                  const $16 = $m$Cutlist_UI_I18n.esc(t.stepperNext);
+                  const $17 = $16 + "\">→</button>";
+                  const $18 = "\" title=\"" + $17;
+                  const $19 = $15 + $18;
+                  return "<button class=\"btn-mini\" data-step-dir=\"next\" data-step-sheet=\"" + $19;
+                })(), "</div>", (() => {
+                  const $15 = "" + sh.sheetIndex;
+                  const $16 = (() => {
+                    if (mSelCut !== $m$Data_Maybe.Nothing) {
+                      const $16 = mSelCut._1;
+                      return [(() => {
+                        const $17 = $m$Cutlist_UI_I18n.esc($m$Cutlist_UI_I18n.cutStepBadge$u(st.lang, $16));
+                        const $18 = !$16.isTrim;
+                        const $19 = "" + realCutCount;
+                        const $20 = " / " + $19;
+                        const $21 = $18 ? $20 : "";
+                        const $22 = $21 + "</span>";
+                        const $23 = $17 + $22;
+                        return "<span class=\"stepper-badge\">" + $23;
+                      })(), (() => {
+                        const $17 = (() => {
+                          if ($16.isTrim) {
+                            return "pill-trim";
+                          }
+                          if (!$16.isTrim) {
+                            const $17 = $16.orientation;
+                            const $18 = $17 === "horizontal";
+                            if ($18) {
+                              return "pill-h";
+                            }
+                            return "pill-v";
+                          }
+                          $runtime.fail();
+                        })();
+                        const $18 = $m$Cutlist_UI_I18n.esc($m$Cutlist_UI_I18n.cutKindLabel$u(st.lang, $16));
+                        const $19 = $18 + "</span>";
+                        const $20 = "\">" + $19;
+                        const $21 = $17 + $20;
+                        return "<span class=\"cut-pill " + $21;
+                      })(), (() => {
+                        const $17 = $m$Cutlist_UI_I18n.esc(t.stepperFence);
+                        const $18 = $m$Cutlist_UI_I18n.esc($16.fenceText);
+                        const $19 = $18 + "</strong></span>";
+                        const $20 = " : <strong class=\"mono\">" + $19;
+                        const $21 = $17 + $20;
+                        return "<span class=\"stepper-measure\">" + $21;
+                      })(), (() => {
+                        const $17 = $m$Cutlist_UI_I18n.esc($16.spanText);
+                        const $18 = $17 + ")</span>";
+                        return "<span class=\"mono muted small\">(" + $18;
+                      })()].join("");
+                    }
+                    const $16 = $m$Cutlist_UI_I18n.esc(t.stepperIdle);
+                    const $17 = "" + realCutCount;
+                    const $18 = $m$Cutlist_UI_I18n.esc(t.cutsCount);
+                    const $19 = $18 + "</span>";
+                    const $20 = " " + $19;
+                    const $21 = $17 + $20;
+                    const $22 = " " + $21;
+                    const $23 = $16 + $22;
+                    return "<span class=\"muted small\">" + $23;
+                  })();
+                  const $17 = $16 + "</div>";
+                  const $18 = "\">" + $17;
+                  const $19 = $15 + $18;
+                  return "<div class=\"stepper-info\" data-stepper-info=\"" + $19;
+                })(), (() => {
+                  const $15 = selCutIdx > 0;
+                  const $16 = "" + sh.sheetIndex;
+                  const $17 = $m$Cutlist_UI_I18n.esc(t.stepperClear);
+                  const $18 = $17 + "</button>";
+                  const $19 = "\">" + $18;
+                  const $20 = $16 + $19;
+                  const $21 = "<button class=\"btn-mini\" data-step-dir=\"clear\" data-step-sheet=\"" + $20;
+                  if ($15) {
+                    return $21;
+                  }
+                  return "";
+                })(), "</div>"].join("");
+                if ($14) {
+                  return $15;
+                }
+                return "";
+              })(), "<div class=\"sheet-details\">", "<div class=\"detail-tabs no-print\">", (() => {
+                const $13 = tab === "cuts";
+                const $14 = $13 ? "active" : "";
+                const $15 = "" + sh.sheetIndex;
+                const $16 = $m$Cutlist_UI_I18n.esc(t.cutSeqTab);
+                const $17 = "" + sh.cutCount;
+                const $18 = $17 + ")</button>";
+                const $19 = " (" + $18;
+                const $20 = $16 + $19;
+                const $21 = "\" data-tab=\"cuts\">" + $20;
+                const $22 = $15 + $21;
+                const $23 = "\" data-tab-sheet=\"" + $22;
+                const $24 = $14 + $23;
+                return "<button class=\"" + $24;
+              })(), (() => {
+                const $13 = tab === "parts";
+                const $14 = $13 ? "active" : "";
+                const $15 = "" + sh.sheetIndex;
+                const $16 = $m$Cutlist_UI_I18n.esc(t.partsTab);
+                const $17 = "" + sh.partCount;
+                const $18 = $17 + ")</button>";
+                const $19 = " (" + $18;
+                const $20 = $16 + $19;
+                const $21 = "\" data-tab=\"parts\">" + $20;
+                const $22 = $15 + $21;
+                const $23 = "\" data-tab-sheet=\"" + $22;
+                const $24 = $14 + $23;
+                return "<button class=\"" + $24;
+              })(), (() => {
+                const $13 = tab === "offcuts";
+                const $14 = $13 ? "active" : "";
+                const $15 = "" + sh.sheetIndex;
+                const $16 = $m$Cutlist_UI_I18n.esc(t.offcutsTab);
+                const $17 = "" + sh.reusableOffcuts.length;
+                const $18 = "" + sh.offcuts.length;
+                const $19 = $18 + ")</button>";
+                const $20 = "/" + $19;
+                const $21 = $17 + $20;
+                const $22 = " (" + $21;
+                const $23 = $16 + $22;
+                const $24 = "\" data-tab=\"offcuts\">" + $23;
+                const $25 = $15 + $24;
+                const $26 = "\" data-tab-sheet=\"" + $25;
+                const $27 = $14 + $26;
+                return "<button class=\"" + $27;
+              })(), "</div>", "<div class=\"tab-panel " + ((tab === "cuts" ? "open" : "print-show") + "\">"), (() => {
+                const $13 = $m$Cutlist_UI_I18n.esc(t.hoverHint);
+                const $14 = $13 + "</p>";
+                return "<p class=\"hint-line no-print\">" + $14;
+              })(), "<div class=\"cuts-scroll-wrap\"><table class=\"cuts-table\"><thead><tr>", (() => {
+                const $13 = $m$Cutlist_UI_I18n.esc(t.cutColIdx);
+                const $14 = $m$Cutlist_UI_I18n.esc(t.cutColDir);
+                const $15 = $m$Cutlist_UI_I18n.esc(t.cutColFence);
+                const $16 = $m$Cutlist_UI_I18n.esc(t.cutColSpan);
+                const $17 = $m$Cutlist_UI_I18n.esc(t.cutColPanel);
+                const $18 = $17 + "</th>";
+                const $19 = "</th><th>" + $18;
+                const $20 = $16 + $19;
+                const $21 = "</th><th>" + $20;
+                const $22 = $15 + $21;
+                const $23 = "</th><th>" + $22;
+                const $24 = $14 + $23;
+                const $25 = "</th><th>" + $24;
+                const $26 = $13 + $25;
+                return "<th>" + $26;
+              })(), (() => {
+                const $13 = (() => {
+                  const $arr1 = sh.cuts;
+                  const $len1 = $arr1.length;
+                  const $res2 = new Array($len1);
+                  for (let $i1 = 0; $i1 < $len1; $i1 = $i1 + 1) {
+                    const c = $arr1[$i1];
+                    $res2[$i1] = (() => {
+                      const $13 = c.isTrim;
+                      const $14 = $13 ? "cut-step-trim" : "";
+                      const $15 = c.index;
+                      const $16 = selCutIdx === $15;
+                      const $17 = $16 ? "is-selected" : "";
+                      const $18 = "" + sh.sheetIndex;
+                      const $19 = "" + c.index;
+                      const $20 = $m$Cutlist_UI_I18n.esc($m$Cutlist_UI_I18n.cutStepBadge$u(st.lang, c));
+                      const $21 = c.isTrim ? "pill-trim" : c.orientation === "horizontal" ? "pill-h" : "pill-v";
+                      const $22 = $m$Cutlist_UI_I18n.esc($m$Cutlist_UI_I18n.cutKindLabel$u(st.lang, c));
+                      const $23 = $m$Cutlist_UI_I18n.esc(c.fenceText);
+                      const $24 = $m$Cutlist_UI_I18n.esc(c.spanText);
+                      const $25 = $m$Cutlist_UI_I18n.esc(c.regionText);
+                      const $26 = $25 + "</td></tr>";
+                      const $27 = "<td class=\"mono muted\">" + $26;
+                      const $28 = "</td>" + $27;
+                      const $29 = $24 + $28;
+                      const $30 = "<td class=\"mono\">" + $29;
+                      const $31 = "</td>" + $30;
+                      const $32 = $23 + $31;
+                      const $33 = "<td class=\"mono bold\">" + $32;
+                      const $34 = "</span></td>" + $33;
+                      const $35 = $22 + $34;
+                      const $36 = "\">" + $35;
+                      const $37 = $21 + $36;
+                      const $38 = "<td><span class=\"cut-pill " + $37;
+                      const $39 = "</td>" + $38;
+                      const $40 = $20 + $39;
+                      const $41 = "<td class=\"mono\">" + $40;
+                      const $42 = "\">" + $41;
+                      const $43 = $19 + $42;
+                      const $44 = "\" data-cut-idx=\"" + $43;
+                      const $45 = $18 + $44;
+                      const $46 = "\" data-sheet-idx=\"" + $45;
+                      const $47 = $17 + $46;
+                      const $48 = " " + $47;
+                      const $49 = $14 + $48;
+                      return "<tr class=\"cut-step-row " + $49;
+                    })();
+                  }
+                  return $res2;
+                })().join("");
+                const $14 = $13 + "</tbody></table></div></div>";
+                return "</tr></thead><tbody>" + $14;
+              })(), (() => {
+                const $13 = tab === "parts";
+                const $14 = $13 ? "open" : "";
+                const $15 = (() => {
+                  const $arr1 = sh.parts;
+                  const $len1 = $arr1.length;
+                  const $res2 = new Array($len1);
+                  for (let $i1 = 0; $i1 < $len1; $i1 = $i1 + 1) {
+                    const pp = $arr1[$i1];
+                    $res2[$i1] = (() => {
+                      const $15 = $m$Cutlist_UI_I18n.esc(pp.label);
+                      const $16 = $m$Cutlist_UI_I18n.esc(pp.dimText);
+                      const $17 = pp.rotated;
+                      const $18 = $m$Cutlist_UI_I18n.esc(t.rotatedTag);
+                      const $19 = $18 + ")</em>";
+                      const $20 = " <em>(" + $19;
+                      const $21 = $17 ? $20 : "";
+                      const $22 = $21 + "</span>";
+                      const $23 = "</span>" + $22;
+                      const $24 = $16 + $23;
+                      const $25 = " <span class=\"mono\">" + $24;
+                      const $26 = $15 + $25;
+                      return "<span class=\"part-pill\">" + $26;
+                    })();
+                  }
+                  return $res2;
+                })().join("");
+                const $16 = $15 + "</div></div>";
+                const $17 = "\"><div class=\"pills-wrap\">" + $16;
+                const $18 = $14 + $17;
+                return "<div class=\"tab-panel " + $18;
+              })(), (() => {
+                const $13 = tab === "offcuts";
+                const $14 = $13 ? "open" : "";
+                const $15 = sh.offcuts;
+                const $16 = $15.length === 0;
+                const $17 = $16 ? "<p class=\"muted\">-</p>" : (() => {
+                  const $arr1 = sh.offcuts;
+                  const $len1 = $arr1.length;
+                  const $res2 = new Array($len1);
+                  for (let $i1 = 0; $i1 < $len1; $i1 = $i1 + 1) {
+                    const o = $arr1[$i1];
+                    $res2[$i1] = (() => {
+                      const $17 = o.reusable;
+                      const $18 = $17 ? "is-reusable" : "";
+                      const $19 = $m$Cutlist_UI_I18n.esc(o.dimText);
+                      const $20 = $m$Cutlist_UI_I18n.esc(o.reusable ? t.reusableTag : t.scrapTag);
+                      const $21 = $20 + "</em></span>";
+                      const $22 = " <em>" + $21;
+                      const $23 = $19 + $22;
+                      const $24 = "\">" + $23;
+                      const $25 = $18 + $24;
+                      return "<span class=\"offcut-pill " + $25;
+                    })();
+                  }
+                  return $res2;
+                })().join("");
+                const $18 = $17 + "</div></div>";
+                const $19 = "\"><div class=\"pills-wrap\">" + $18;
+                const $20 = $14 + $19;
+                return "<div class=\"tab-panel " + $20;
+              })(), "</div></article>"].join("");
+            })();
+          }
+          return $res1;
+        })().join("");
+      })();
+      const $3 = $2 + "</div>";
+      return "<div class=\"sheets-stack\">" + $3;
+    })()].join("");
+  };
+  return { renderHeaderHtml: renderHeaderHtml, renderStockLibraryBarHtml: renderStockLibraryBarHtml, renderSidebar1DHtml: renderSidebar1DHtml, renderSidebar2DHtml: renderSidebar2DHtml, renderOutput1DHtml: renderOutput1DHtml, renderOutput2DHtml: renderOutput2DHtml, renderStockLibraryBarHtml$u: renderStockLibraryBarHtml$u, renderSidebar1DHtml$u: renderSidebar1DHtml$u, renderSidebar2DHtml$u: renderSidebar2DHtml$u };
+})();
+
+const $m$Cutlist_App = (() => {
+  const onEl$e = (root, sel, fn) => {
+    const mEl = $m$Cutlist_UI_Dom.query(root)(sel)();
+    if (mEl === $m$Data_Maybe.Nothing) {
+      return undefined;
+    }
+    fn(mEl._1)();
+    const f$p = (x) => x;
+    return f$p();
+  };
+  const onEl = (root) => (sel) => (fn) => {
+    const $0 = $m$Cutlist_UI_Dom.query(root)(sel);
+    return () => {
+      const mEl = $0();
+      if (mEl === $m$Data_Maybe.Nothing) {
+        return undefined;
+      }
+      fn(mEl._1)();
+      const f$p = (x) => x;
+      return f$p();
+    };
+  };
+  const parseIntSafe$u = (def, raw) => {
+    const $0 = $m$Data_Int.fromString(raw.trim());
+    if ($0 === $m$Data_Maybe.Nothing) {
+      return def;
+    }
+    return $0._1;
+  };
+  const parseIntSafe = ($a0) => ($a1) => parseIntSafe$u($a0, $a1);
+  const parseNumSafe$u = (def, raw) => {
+    const $0 = $m$Data_$$Number.fromStringImpl(raw.trim(), $m$Data_$$Number.isFinite, $m$Data_Maybe.Just, $m$Data_Maybe.Nothing);
+    if ($0 !== $m$Data_Maybe.Nothing && (!$m$Data_$$Number.isNaN($0._1) && $m$Data_$$Number.isFinite($0._1))) {
+      return $0._1;
+    }
+    return def;
+  };
+  const parseNumSafe = ($a0) => ($a1) => parseNumSafe$u($a0, $a1);
+  const stripJsonExt = (name) => {
+    const $0 = $m$Data_$$String_CodeUnits.stripSuffix$u(".cutlist.json", name);
+    const s1 = $0 !== $m$Data_Maybe.Nothing ? $0._1 : name;
+    const $1 = $m$Data_$$String_CodeUnits.stripSuffix$u(".json", s1);
+    if ($1 !== $m$Data_Maybe.Nothing) {
+      return $1._1;
+    }
+    return s1;
+  };
+  const mountApp = (api) => $m$Control_Bind.bind($m$Effect.bindEffect)($m$Cutlist_UI_Dom.hasDocument)((okDoc) => {
+    const presets = api.getPresets();
+    const presets1d = api.getPresets1D();
+    const $clause1 = $m$Control_Bind.bind($m$Effect.bindEffect)($m$Cutlist_UI_State.loadInitialState(presets)(presets1d))((initState) => $m$Control_Bind.bind($m$Effect.bindEffect)(() => ({ value: initState }))((stateRef) => $m$Control_Bind.bind($m$Effect.bindEffect)(() => ({ value: $m$Data_Maybe.Nothing }))((lastResultRef) => $m$Control_Bind.bind($m$Effect.bindEffect)(() => ({ value: $m$Data_Maybe.Nothing }))((lastResult1DRef) => $m$Control_Bind.bind($m$Effect.bindEffect)(() => ({ value: 0.0 }))((lastSolveMsRef) => $m$Control_Bind.bind($m$Effect.bindEffect)(() => ({ value: 0 }))((solveSeqRef) => $m$Control_Bind.bind($m$Effect.bindEffect)(() => ({ value: [] }))((savedProjectsRef) => $m$Control_Bind.bind($m$Effect.bindEffect)(() => ({ value: [] }))((savedStocksRef) => $m$Control_Bind.bind($m$Effect.bindEffect)(() => ({ value: "" }))((dataDirRef) => $m$Control_Bind.bind($m$Effect.bindEffect)(() => ({ value: () => undefined }))((renderHeaderRef) => $m$Control_Bind.bind($m$Effect.bindEffect)(() => ({ value: () => undefined }))((renderSidebarRef) => $m$Control_Bind.bind($m$Effect.bindEffect)(() => ({ value: () => undefined }))((renderStockLibBarRef) => $m$Control_Bind.bind($m$Effect.bindEffect)(() => ({ value: () => undefined }))((renderOutputPaneRef) => $m$Control_Bind.bind($m$Effect.bindEffect)(() => ({ value: () => undefined }))((recomputeRef) => {
+      const runRef$e = (r) => {
+        const x = r.value;
+        return x();
+      };
+      const runRef = (r) => {
+        const $0 = () => r.value;
+        return () => {
+          const x = $0();
+          return x();
+        };
+      };
+      const $0 = () => stateRef.value;
+      const updateSaveButtonBadge = () => {
+        const st = $0();
+        const savedProjects = savedProjectsRef.value;
+        const $1 = st.lang;
+        const t = (() => {
+          if ($1 === 0 /* En */) {
+            return $m$Cutlist_UI_I18n.enTranslations;
+          }
+          if ($1 === 1 /* Fr */) {
+            return $m$Cutlist_UI_I18n.frTranslations;
+          }
+          $runtime.fail();
+        })();
+        const mSave = $m$Cutlist_UI_Dom.getById("btn-save-project")();
+        const $2 = undefined;
+        const $3 = () => $2;
+        if (mSave === $m$Data_Maybe.Nothing) {
+          $3();
+        } else if (mSave !== $m$Data_Maybe.Nothing) {
+          const x = mSave._1;
+          const $4 = $m$Cutlist_UI_Dom.setText(x)(t.saveProject + (st.dirty ? " •" : ""));
+          const $5 = () => {
+            $4();
+            return $m$Cutlist_UI_Dom.classToggle(x)("is-dirty")(st.dirty)();
+          };
+          const $6 = () => (_unused0) => (x$1) => x$1;
+          const f$p$i0 = $6();
+          const a$p$i0 = $5();
+          const $7$i0 = f$p$i0(a$p$i0);
+          const f$p = $7$i0;
+          const a$p = $3();
+          const $7 = f$p(a$p);
+        } else {
+          $runtime.fail();
+        }
+        const mProj = $m$Cutlist_UI_Dom.getById("btn-open-projects")();
+        const $4 = undefined;
+        const $5 = () => $4;
+        if (mProj === $m$Data_Maybe.Nothing) {
+          return $5();
+        }
+        const x = mProj._1;
+        const $6 = $m$Cutlist_UI_Dom.setText(x)(t.projectsBtn + (" (" + ("" + savedProjects.length + ")")));
+        const $7 = () => (_unused0) => (x$1) => x$1;
+        const f$p$i1 = $7();
+        const a$p$i1 = $6();
+        const $8$i0 = f$p$i1(a$p$i1);
+        const f$p = $8$i0;
+        const a$p = $5();
+        const $8 = f$p(a$p);
+        return $8;
+      };
+      const $1 = () => stateRef.value;
+      const markDirty = () => {
+        const st = $1();
+        const $2 = !st.dirty;
+        const $3 = () => {
+          const $3 = stateRef.value;
+          stateRef.value = { activeProjectId: $3.activeProjectId, activeStockId: $3.activeStockId, activeTabs: $3.activeTabs, activeTabs1d: $3.activeTabs1d, dirty: true, lang: $3.lang, mode: $3.mode, parts: $3.parts, parts1d: $3.parts1d, projectName: $3.projectName, render: $3.render, selectedCuts: $3.selectedCuts, settings: $3.settings, settings1d: $3.settings1d, stocks: $3.stocks, stocks1d: $3.stocks1d, unit: $3.unit };
+          return undefined;
+        };
+        const $4 = () => {
+          $3();
+          return updateSaveButtonBadge();
+        };
+        if ($2) {
+          return $4();
+        }
+        const $5 = undefined;
+        return $5;
+      };
+      const $2 = runRef(renderHeaderRef);
+      const renderAll = () => {
+        $2();
+        runRef$e(renderSidebarRef);
+        return runRef$e(recomputeRef);
+      };
+      const $3 = () => stateRef.value;
+      const exportCurrentPdf = () => {
+        const st = $3();
+        const $4 = st.lang;
+        const t = (() => {
+          if ($4 === 0 /* En */) {
+            return $m$Cutlist_UI_I18n.enTranslations;
+          }
+          if ($4 === 1 /* Fr */) {
+            return $m$Cutlist_UI_I18n.frTranslations;
+          }
+          $runtime.fail();
+        })();
+        const $5 = $m$Cutlist_UI_I18n.slugifyName(st.projectName);
+        const $6 = st.mode;
+        const $7 = $6 === "1d";
+        const $8 = $7 ? "-1d" : "";
+        const $9 = $8 + ".pdf";
+        const filename = $5 + $9;
+        const onPdf = (pdfBytes) => {
+          const sizeStr = $m$Cutlist_UI_I18n.formatByteSize$u((() => {
+            const $cps = pdfBytes;
+            let $cpn = 0;
+            for (let $cpi = 0, $cpl = $cps.length; $cpi < $cpl; $cpn = $cpn + 1 | 0) {
+              $cpi = $cpi + ($cps.codePointAt($cpi) > 65535 ? 2 : 1) | 0;
+            }
+            return $cpn;
+          })(), st.lang);
+          return $m$Cutlist_UI_Dom.downloadTextFile(filename)(pdfBytes)("application/pdf")((isDesk) => (path) => $m$Cutlist_UI_Dom.showToast((() => {
+            if (isDesk) {
+              const $10 = t.pdfSavedToast;
+              const $11 = ") : " + path;
+              const $12 = sizeStr + $11;
+              const $13 = " (" + $12;
+              return $10 + $13;
+            }
+            const $10 = t.pdfExportedToast;
+            const $11 = ") : " + filename;
+            const $12 = sizeStr + $11;
+            const $13 = " (" + $12;
+            return $10 + $13;
+          })()))((err) => $m$Cutlist_UI_Dom.showToast(t.pdfExportErrPrefix + (" " + err)));
+        };
+        const onErr = (err) => $m$Cutlist_UI_Dom.showToast(t.pdfExportErrPrefix + (" " + err));
+        const $10 = st.mode;
+        const $11 = $10 === "1d";
+        if ($11) {
+          return api.exportPdf1DAsync($m$Cutlist_UI_State.currentSolve1DInput(st))((() => {
+            const $12 = st.lang;
+            if ($12 === 1 /* Fr */) {
+              return "fr";
+            }
+            if ($12 === 0 /* En */) {
+              return "en";
+            }
+            $runtime.fail();
+          })())(st.projectName)(onPdf)(onErr)();
+        }
+        return api.exportPdf2DAsync($m$Cutlist_UI_State.currentSolveInput(st))((() => {
+          const $12 = st.lang;
+          if ($12 === 1 /* Fr */) {
+            return "fr";
+          }
+          if ($12 === 0 /* En */) {
+            return "en";
+          }
+          $runtime.fail();
+        })())(st.projectName)(onPdf)(onErr)();
+      };
+      const saveCurrentProject = (mAsNewName) => (onDone) => {
+        const $4 = () => stateRef.value;
+        return () => {
+          const st = $4();
+          const $5 = st.lang;
+          const t = (() => {
+            if ($5 === 0 /* En */) {
+              return $m$Cutlist_UI_I18n.enTranslations;
+            }
+            if ($5 === 1 /* Fr */) {
+              return $m$Cutlist_UI_I18n.frTranslations;
+            }
+            $runtime.fail();
+          })();
+          const targetName = (() => {
+            if (mAsNewName !== $m$Data_Maybe.Nothing && (() => {
+              const $6 = mAsNewName._1.trim();
+              return !($6 === "");
+            })()) {
+              const $6 = mAsNewName._1;
+              return $6.trim();
+            }
+            const cur = st.projectName.trim();
+            const $6 = !(cur === "");
+            if ($6) {
+              return cur;
+            }
+            return t.defaultNewName;
+          })();
+          const targetId = mAsNewName !== $m$Data_Maybe.Nothing ? "" : st.activeProjectId;
+          const $6$i0 = stateRef.value;
+          stateRef.value = { activeProjectId: $6$i0.activeProjectId, activeStockId: $6$i0.activeStockId, activeTabs: $6$i0.activeTabs, activeTabs1d: $6$i0.activeTabs1d, dirty: $6$i0.dirty, lang: $6$i0.lang, mode: $6$i0.mode, parts: $6$i0.parts, parts1d: $6$i0.parts1d, projectName: targetName, render: $6$i0.render, selectedCuts: $6$i0.selectedCuts, settings: $6$i0.settings, settings1d: $6$i0.settings1d, stocks: $6$i0.stocks, stocks1d: $6$i0.stocks1d, unit: $6$i0.unit };
+          const st1 = stateRef.value;
+          return api.storage.saveProject({ id: targetId, name: targetName, summary: $m$Cutlist_UI_State.buildProjectSummary(st1), payload: $m$Cutlist_UI_State.serializeProjectPayload(st1) })((saved) => {
+            const $6 = () => {
+              const $6 = stateRef.value;
+              stateRef.value = { activeProjectId: saved.id, activeStockId: $6.activeStockId, activeTabs: $6.activeTabs, activeTabs1d: $6.activeTabs1d, dirty: false, lang: $6.lang, mode: $6.mode, parts: $6.parts, parts1d: $6.parts1d, projectName: $6.projectName, render: $6.render, selectedCuts: $6.selectedCuts, settings: $6.settings, settings1d: $6.settings1d, stocks: $6.stocks, stocks1d: $6.stocks1d, unit: $6.unit };
+              return undefined;
+            };
+            return () => {
+              $6();
+              const $7 = () => stateRef.value;
+              const $8$i0 = $7();
+              $m$Cutlist_UI_Dom.storageSet("frigo.cutlist.v1")($m$Cutlist_UI_State.serializeAppState($8$i0))();
+              return api.storage.listProjects((projs) => {
+                const $8 = () => {
+                  savedProjectsRef.value = projs;
+                  return undefined;
+                };
+                return () => {
+                  $8();
+                  runRef$e(renderHeaderRef);
+                  $m$Cutlist_UI_Dom.showToast(t.projectsSavedToast + (" : " + saved.name))();
+                  return onDone(true)();
+                };
+              })((_unused332) => {
+                const $8 = runRef(renderHeaderRef);
+                return () => {
+                  $8();
+                  $m$Cutlist_UI_Dom.showToast(t.projectsSavedToast + (" : " + saved.name))();
+                  return onDone(true)();
+                };
+              })();
+            };
+          })((err) => {
+            const $6 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + (" " + err));
+            return () => {
+              $6();
+              return onDone(false)();
+            };
+          })();
+        };
+      };
+      const loadSavedStockIntoProject = (stockId) => (loadMode) => (onDone) => {
+        const $4 = stockId === "";
+        if ($4) {
+          return onDone(false);
+        }
+        const $5 = () => stateRef.value;
+        return () => {
+          const st = $5();
+          const $6 = st.lang;
+          const t = (() => {
+            if ($6 === 0 /* En */) {
+              return $m$Cutlist_UI_I18n.enTranslations;
+            }
+            if ($6 === 1 /* Fr */) {
+              return $m$Cutlist_UI_I18n.frTranslations;
+            }
+            $runtime.fail();
+          })();
+          return api.storage.loadStock(stockId)((loaded) => {
+            const $7 = !loaded.found;
+            if ($7) {
+              return onDone(false);
+            }
+            const $8 = $m$Cutlist_UI_State.decodeStockPayload(loaded.payload);
+            return () => {
+              const mDecoded = $8();
+              const curSt = stateRef.value;
+              if (mDecoded === $m$Data_Maybe.Nothing) {
+                return onDone(false)();
+              }
+              if (mDecoded._1.tag === 1 /* DecodedStock1D */) {
+                const $9 = mDecoded._1._1;
+                const $10 = curSt.mode;
+                const $11 = $10 === "2d";
+                if ($11) {
+                  $m$Cutlist_UI_Dom.showToast(t.stockModeMismatchWarn)();
+                  return onDone(false)();
+                }
+                const cloned = $m$Cutlist_UI_State.cloneStocks1DFreshIds($9)();
+                const $12 = loadMode === "append";
+                if ($12) {
+                  const $13$i0 = stateRef.value;
+                  stateRef.value = { activeProjectId: $13$i0.activeProjectId, activeStockId: $13$i0.activeStockId, activeTabs: $13$i0.activeTabs, activeTabs1d: $13$i0.activeTabs1d, dirty: $13$i0.dirty, lang: $13$i0.lang, mode: $13$i0.mode, parts: $13$i0.parts, parts1d: $13$i0.parts1d, projectName: $13$i0.projectName, render: $13$i0.render, selectedCuts: $13$i0.selectedCuts, settings: $13$i0.settings, settings1d: $13$i0.settings1d, stocks: $13$i0.stocks, stocks1d: $13$i0.stocks1d.concat(cloned), unit: $13$i0.unit };
+                  $m$Cutlist_UI_Dom.showToast(t.stockAppendedToast + (" (" + (loaded.entry.name + ")")))();
+                } else {
+                  const $13$i0 = stateRef.value;
+                  stateRef.value = { activeProjectId: $13$i0.activeProjectId, activeStockId: loaded.entry.id, activeTabs: $13$i0.activeTabs, activeTabs1d: $13$i0.activeTabs1d, dirty: $13$i0.dirty, lang: $13$i0.lang, mode: $13$i0.mode, parts: $13$i0.parts, parts1d: $13$i0.parts1d, projectName: $13$i0.projectName, render: $13$i0.render, selectedCuts: $13$i0.selectedCuts, settings: $13$i0.settings, settings1d: $13$i0.settings1d, stocks: $13$i0.stocks, stocks1d: cloned, unit: $13$i0.unit };
+                  $m$Cutlist_UI_Dom.showToast(t.stockLoadedToast + (" (" + (loaded.entry.name + ")")))();
+                }
+                markDirty();
+                runRef$e(renderSidebarRef);
+                runRef$e(recomputeRef);
+                return onDone(true)();
+              }
+              if (mDecoded._1.tag === 0 /* DecodedStock2D */) {
+                const $9 = mDecoded._1._1;
+                const $10 = curSt.mode;
+                const $11 = $10 === "1d";
+                if ($11) {
+                  const cloned = $m$Cutlist_UI_State.cloneStocks1DFreshIds((() => {
+                    const $arr = $9;
+                    const $len = $arr.length;
+                    const $res = new Array($len);
+                    for (let $i = 0; $i < $len; $i = $i + 1) {
+                      const x = $arr[$i];
+                      $res[$i] = { id: x.id, label: x.label, length: x.length, qty: x.qty, cost: x.cost, isOffcut: x.isOffcut };
+                    }
+                    return $res;
+                  })())();
+                  const $12 = loadMode === "append";
+                  if ($12) {
+                    const $13$i0 = stateRef.value;
+                    stateRef.value = { activeProjectId: $13$i0.activeProjectId, activeStockId: $13$i0.activeStockId, activeTabs: $13$i0.activeTabs, activeTabs1d: $13$i0.activeTabs1d, dirty: $13$i0.dirty, lang: $13$i0.lang, mode: $13$i0.mode, parts: $13$i0.parts, parts1d: $13$i0.parts1d, projectName: $13$i0.projectName, render: $13$i0.render, selectedCuts: $13$i0.selectedCuts, settings: $13$i0.settings, settings1d: $13$i0.settings1d, stocks: $13$i0.stocks, stocks1d: $13$i0.stocks1d.concat(cloned), unit: $13$i0.unit };
+                    $m$Cutlist_UI_Dom.showToast(t.stockAppendedToast + (" (" + (loaded.entry.name + ")")))();
+                  } else {
+                    const $13$i0 = stateRef.value;
+                    stateRef.value = { activeProjectId: $13$i0.activeProjectId, activeStockId: loaded.entry.id, activeTabs: $13$i0.activeTabs, activeTabs1d: $13$i0.activeTabs1d, dirty: $13$i0.dirty, lang: $13$i0.lang, mode: $13$i0.mode, parts: $13$i0.parts, parts1d: $13$i0.parts1d, projectName: $13$i0.projectName, render: $13$i0.render, selectedCuts: $13$i0.selectedCuts, settings: $13$i0.settings, settings1d: $13$i0.settings1d, stocks: $13$i0.stocks, stocks1d: cloned, unit: $13$i0.unit };
+                    $m$Cutlist_UI_Dom.showToast(t.stockLoadedToast + (" (" + (loaded.entry.name + ")")))();
+                  }
+                  markDirty();
+                  runRef$e(renderSidebarRef);
+                  runRef$e(recomputeRef);
+                  return onDone(true)();
+                }
+                const cloned = $m$Cutlist_UI_State.cloneStocksFreshIds($9)();
+                const $12 = loadMode === "append";
+                if ($12) {
+                  const $13$i0 = stateRef.value;
+                  stateRef.value = { activeProjectId: $13$i0.activeProjectId, activeStockId: $13$i0.activeStockId, activeTabs: $13$i0.activeTabs, activeTabs1d: $13$i0.activeTabs1d, dirty: $13$i0.dirty, lang: $13$i0.lang, mode: $13$i0.mode, parts: $13$i0.parts, parts1d: $13$i0.parts1d, projectName: $13$i0.projectName, render: $13$i0.render, selectedCuts: $13$i0.selectedCuts, settings: $13$i0.settings, settings1d: $13$i0.settings1d, stocks: $13$i0.stocks.concat(cloned), stocks1d: $13$i0.stocks1d, unit: $13$i0.unit };
+                  $m$Cutlist_UI_Dom.showToast(t.stockAppendedToast + (" (" + (loaded.entry.name + ")")))();
+                } else {
+                  const $13$i0 = stateRef.value;
+                  stateRef.value = { activeProjectId: $13$i0.activeProjectId, activeStockId: loaded.entry.id, activeTabs: $13$i0.activeTabs, activeTabs1d: $13$i0.activeTabs1d, dirty: $13$i0.dirty, lang: $13$i0.lang, mode: $13$i0.mode, parts: $13$i0.parts, parts1d: $13$i0.parts1d, projectName: $13$i0.projectName, render: $13$i0.render, selectedCuts: $13$i0.selectedCuts, settings: $13$i0.settings, settings1d: $13$i0.settings1d, stocks: cloned, stocks1d: $13$i0.stocks1d, unit: $13$i0.unit };
+                  $m$Cutlist_UI_Dom.showToast(t.stockLoadedToast + (" (" + (loaded.entry.name + ")")))();
+                }
+                markDirty();
+                runRef$e(renderSidebarRef);
+                runRef$e(recomputeRef);
+                return onDone(true)();
+              }
+              $runtime.fail();
+            };
+          })((err) => {
+            const $7 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + (" " + err));
+            return () => {
+              $7();
+              return onDone(false)();
+            };
+          })();
+        };
+      };
+      const modalEnv = { api, stateRef, lastResultRef, lastResult1DRef, savedProjectsRef, savedStocksRef, dataDirRef, renderHeader: runRef(renderHeaderRef), renderSidebar: runRef(renderSidebarRef), renderStockLibraryBar: runRef(renderStockLibBarRef), recomputeAndRenderOutput: runRef(recomputeRef), updateSaveButtonBadge, markDirty, saveCurrentProject, openSavedProject: (id) => (asCopy) => (onDone) => {
+        const $4 = () => stateRef.value;
+        return () => {
+          const st = $4();
+          const $5 = st.lang;
+          const t = (() => {
+            if ($5 === 0 /* En */) {
+              return $m$Cutlist_UI_I18n.enTranslations;
+            }
+            if ($5 === 1 /* Fr */) {
+              return $m$Cutlist_UI_I18n.frTranslations;
+            }
+            $runtime.fail();
+          })();
+          return api.storage.loadProject(id)((loaded) => {
+            const $6 = !loaded.found;
+            if ($6) {
+              const $7 = $m$Cutlist_UI_Dom.showToast(t.invalidJsonToast);
+              return () => {
+                $7();
+                return onDone(false)();
+              };
+            }
+            const $7 = () => stateRef.value;
+            return () => {
+              const curSt = $7();
+              const mNext = $m$Cutlist_UI_State.decodeProjectIntoState$e(loaded.payload, loaded.entry.name, loaded.entry.id, asCopy, curSt);
+              if (mNext === $m$Data_Maybe.Nothing) {
+                $m$Cutlist_UI_Dom.showToast(t.invalidJsonToast)();
+                return onDone(false)();
+              }
+              const $8 = mNext._1;
+              stateRef.value = $8;
+              renderAll();
+              $m$Cutlist_UI_Dom.showToast(asCopy ? t.projectsDuplicatedToast : t.projectsOpenedToast + (" : " + $8.projectName))();
+              return onDone(true)();
+            };
+          })((_unused422) => {
+            const $6 = $m$Cutlist_UI_Dom.showToast(t.invalidJsonToast);
+            return () => {
+              $6();
+              return onDone(false)();
+            };
+          })();
+        };
+      }, loadSavedStockIntoProject, exportCurrentProjectJson: () => {
+        const st = stateRef.value;
+        const $5 = st.lang;
+        const t = (() => {
+          if ($5 === 0 /* En */) {
+            return $m$Cutlist_UI_I18n.enTranslations;
+          }
+          if ($5 === 1 /* Fr */) {
+            return $m$Cutlist_UI_I18n.frTranslations;
+          }
+          $runtime.fail();
+        })();
+        return $m$Cutlist_UI_Dom.downloadTextFile((() => {
+          const $6 = $m$Cutlist_UI_I18n.slugifyName(st.projectName);
+          return $6 + ".cutlist.json";
+        })())($m$Cutlist_UI_State.serializeProjectPayload(st))("application/json")((isDesk) => (path) => $m$Cutlist_UI_Dom.showToast((() => {
+          if (isDesk) {
+            const $6 = t.fileSavedToast;
+            const $7 = " : " + path;
+            return $6 + $7;
+          }
+          return t.savedToast;
+        })()))((err) => $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + (" " + err)))();
+      }, triggerImportJsonFile: (() => {
+        const $4 = $m$Cutlist_UI_Dom.getById("input-load-json");
+        return () => {
+          const mInp = $4();
+          const $5 = undefined;
+          const $6 = () => $5;
+          if (mInp === $m$Data_Maybe.Nothing) {
+            return $6();
+          }
+          const x = mInp._1;
+          const $7 = $m$Cutlist_UI_Dom.setValue(x)("");
+          const $8 = () => {
+            $7();
+            return $m$Cutlist_UI_Dom.clickEl(x)();
+          };
+          const $9 = () => (_unused0) => (x$1) => x$1;
+          const f$p$i0 = $9();
+          const a$p$i0 = $8();
+          const $10$i0 = f$p$i0(a$p$i0);
+          const f$p = $10$i0;
+          const a$p = $6();
+          const $10 = f$p(a$p);
+          return $10;
+        };
+      })(), openExternalLink: (url) => {
+        const $4 = () => stateRef.value;
+        return () => {
+          const st = $4();
+          return $m$Cutlist_UI_Dom.openExternalUrl(url)($m$Cutlist_UI_Dom.copyToClipboard(url)($m$Cutlist_UI_Dom.showToast((() => {
+            const $5 = st.lang;
+            if ($5 === 0 /* En */) {
+              return $m$Cutlist_UI_I18n.enTranslations.copiedToast;
+            }
+            if ($5 === 1 /* Fr */) {
+              return $m$Cutlist_UI_I18n.frTranslations.copiedToast;
+            }
+            return $runtime.fail().copiedToast;
+          })())))();
+        };
+      } };
+      const showCutOverlayOnStage$e = (rootEl, sIdx, cIdx) => {
+        const mRes = lastResultRef.value;
+        const mStage = $m$Cutlist_UI_Dom.query(rootEl)("[data-svg-stage=\"" + ("" + sIdx + "\"]"))();
+        if (mRes !== $m$Data_Maybe.Nothing && mStage !== $m$Data_Maybe.Nothing) {
+          const $4 = mRes._1;
+          const $5 = mStage._1;
+          const $6 = $4.sheets;
+          const $7 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (s) => {
+            const $7 = s.sheetIndex;
+            return $7 === sIdx;
+          }, $6);
+          if ($7 !== $m$Data_Maybe.Nothing) {
+            const $8 = $6[$7._1];
+            const mLayer = $m$Cutlist_UI_Dom.query($5)(".cut-highlight-layer")();
+            const $9 = undefined;
+            const $10 = () => $9;
+            if (mLayer === $m$Data_Maybe.Nothing) {
+              return $10();
+            }
+            const x = mLayer._1;
+            const $11 = cIdx > 0;
+            const $12 = (() => {
+              if ($11) {
+                const $12 = $8.cuts;
+                const $13 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (c) => {
+                  const $13 = c.index;
+                  return $13 === cIdx;
+                }, $12);
+                if ($13 !== $m$Data_Maybe.Nothing) {
+                  const $14 = $12[$13._1];
+                  return $m$Cutlist_UI_Dom.setHtml(x)($14.highlightOverlay);
+                }
+                return $m$Cutlist_UI_Dom.setHtml(x)("");
+              }
+              return $m$Cutlist_UI_Dom.setHtml(x)("");
+            })();
+            const $13 = () => (_unused0) => (x$1) => x$1;
+            const f$p$i0 = $13();
+            const a$p$i0 = $12();
+            const $14$i0 = f$p$i0(a$p$i0);
+            const f$p = $14$i0;
+            const a$p = $10();
+            const $14 = f$p(a$p);
+            return $14;
+          }
+          const $8 = undefined;
+          return $8;
+        }
+        const $4 = undefined;
+        return $4;
+      };
+      const showCutOverlayOnStage = (rootEl) => (sIdx) => (cIdx) => {
+        const $4 = () => lastResultRef.value;
+        return () => {
+          const mRes = $4();
+          const mStage = $m$Cutlist_UI_Dom.query(rootEl)("[data-svg-stage=\"" + ("" + sIdx + "\"]"))();
+          if (mRes !== $m$Data_Maybe.Nothing && mStage !== $m$Data_Maybe.Nothing) {
+            const $5 = mRes._1;
+            const $6 = mStage._1;
+            const $7 = $5.sheets;
+            const $8 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (s) => {
+              const $8 = s.sheetIndex;
+              return $8 === sIdx;
+            }, $7);
+            if ($8 !== $m$Data_Maybe.Nothing) {
+              const $9 = $7[$8._1];
+              const mLayer = $m$Cutlist_UI_Dom.query($6)(".cut-highlight-layer")();
+              const $10 = undefined;
+              const $11 = () => $10;
+              if (mLayer === $m$Data_Maybe.Nothing) {
+                return $11();
+              }
+              const x = mLayer._1;
+              const $12 = cIdx > 0;
+              const $13 = (() => {
+                if ($12) {
+                  const $13 = $9.cuts;
+                  const $14 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (c) => {
+                    const $14 = c.index;
+                    return $14 === cIdx;
+                  }, $13);
+                  if ($14 !== $m$Data_Maybe.Nothing) {
+                    const $15 = $13[$14._1];
+                    return $m$Cutlist_UI_Dom.setHtml(x)($15.highlightOverlay);
+                  }
+                  return $m$Cutlist_UI_Dom.setHtml(x)("");
+                }
+                return $m$Cutlist_UI_Dom.setHtml(x)("");
+              })();
+              const $14 = () => (_unused0) => (x$1) => x$1;
+              const f$p$i0 = $14();
+              const a$p$i0 = $13();
+              const $15$i0 = f$p$i0(a$p$i0);
+              const f$p = $15$i0;
+              const a$p = $11();
+              const $15 = f$p(a$p);
+              return $15;
+            }
+            const $9 = undefined;
+            return $9;
+          }
+          const $5 = undefined;
+          return $5;
+        };
+      };
+      const stepSheetCut$e = (sIdx, dir, mExact, scrollToDiagram) => {
+        const mEl = $m$Cutlist_UI_Dom.getById("output-pane")();
+        const mRes = lastResultRef.value;
+        if (mEl !== $m$Data_Maybe.Nothing && mRes !== $m$Data_Maybe.Nothing) {
+          const $4 = mEl._1;
+          const $5 = mRes._1;
+          const $6 = $5.sheets;
+          const $7 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (s) => {
+            const $7 = s.sheetIndex;
+            return $7 === sIdx;
+          }, $6);
+          if ($7 !== $m$Data_Maybe.Nothing) {
+            const $8_f1 = $6[$7._1];
+            if ($8_f1.cutCount > 0) {
+              const $9 = $8_f1;
+              const st = stateRef.value;
+              const go = (go$a0$copy) => {
+                let go$a0 = go$a0$copy;
+                while (true) {
+                  const $case_arg_0 = go$a0;
+                  if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                    return $m$Data_Maybe.Nothing;
+                  }
+                  const $10 = $case_arg_0._3;
+                  if (sIdx < $10) {
+                    go$a0 = $case_arg_0._5;
+                    continue;
+                  }
+                  if (sIdx === $10) {
+                    return { _1: $case_arg_0._4 };
+                  }
+                  go$a0 = $case_arg_0._6;
+                }
+              };
+              const $10 = go(st.selectedCuts);
+              const cur = $10 === $m$Data_Maybe.Nothing ? 0 : $10._1;
+              const next = (() => {
+                if (mExact !== $m$Data_Maybe.Nothing) {
+                  return mExact._1;
+                }
+                if (dir === "next") {
+                  const $11 = $9.cutCount;
+                  const $12 = cur >= $11;
+                  if ($12) {
+                    return 1;
+                  }
+                  return cur + 1 | 0;
+                }
+                if (dir === "prev") {
+                  const $11 = cur <= 1;
+                  if ($11) {
+                    return $9.cutCount;
+                  }
+                  return cur - 1 | 0;
+                }
+                return 0;
+              })();
+              const $11$i0 = stateRef.value;
+              stateRef.value = { activeProjectId: $11$i0.activeProjectId, activeStockId: $11$i0.activeStockId, activeTabs: $11$i0.activeTabs, activeTabs1d: $11$i0.activeTabs1d, dirty: $11$i0.dirty, lang: $11$i0.lang, mode: $11$i0.mode, parts: $11$i0.parts, parts1d: $11$i0.parts1d, projectName: $11$i0.projectName, render: $11$i0.render, selectedCuts: (() => {
+                const go$1 = ($case_arg_0) => {
+                  if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                    return { _1: 1, _2: 1, _3: sIdx, _4: next, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+                  }
+                  const $12 = $case_arg_0._3;
+                  if (sIdx < $12) {
+                    return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go$1($case_arg_0._5), $case_arg_0._6);
+                  }
+                  if (sIdx === $12) {
+                    return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: sIdx, _4: next, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+                  }
+                  return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go$1($case_arg_0._6));
+                };
+                return go$1($11$i0.selectedCuts);
+              })(), settings: $11$i0.settings, settings1d: $11$i0.settings1d, stocks: $11$i0.stocks, stocks1d: $11$i0.stocks1d, unit: $11$i0.unit };
+              runRef$e(renderOutputPaneRef);
+              const $11 = next > 0;
+              const $12 = onEl($4)(".cut-step-row[data-sheet-idx=\"" + ("" + sIdx + ("\"][data-cut-idx=\"" + ("" + next + "\"]"))))($m$Cutlist_UI_Dom.scrollNearest);
+              const $13 = () => {
+                $12();
+                const $13 = onEl($4)("[data-sheet-card=\"" + ("" + sIdx + "\"]"))($m$Cutlist_UI_Dom.scrollCardIntoView);
+                if (scrollToDiagram) {
+                  return $13();
+                }
+                const $14 = undefined;
+                return $14;
+              };
+              if ($11) {
+                return $13();
+              }
+              const $14 = undefined;
+              return $14;
+            }
+          }
+          const $9 = undefined;
+          return $9;
+        }
+        const $4 = undefined;
+        return $4;
+      };
+      const $4 = $m$Cutlist_UI_Dom.getById("stock-lib-bar");
+      const renderStockLibraryBarImpl = () => {
+        const mBar = $4();
+        const $5 = undefined;
+        const $6 = () => $5;
+        if (mBar === $m$Data_Maybe.Nothing) {
+          return $6();
+        }
+        const x = mBar._1;
+        const $7 = () => stateRef.value;
+        const $8 = () => {
+          const st = $7();
+          const savedStocks = savedStocksRef.value;
+          $m$Cutlist_UI_Dom.setHtml(x)($m$Cutlist_UI_View.renderStockLibraryBarHtml$u(st, savedStocks))();
+          const $8 = $m$Cutlist_UI_Dom.query(x)("#stock-lib-select");
+          const getSelId = () => {
+            const mSel = $8();
+            if (mSel !== $m$Data_Maybe.Nothing) {
+              const $9 = mSel._1;
+              return $m$Cutlist_UI_Dom.getValue($9)();
+            }
+            return "";
+          };
+          const $9 = $m$Cutlist_UI_Dom.query(x)("#btn-stock-load");
+          (() => {
+            const mEl = $9();
+            if (mEl === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl._1)(() => {
+              const sid = getSelId();
+              const $10 = !(sid === "");
+              const $11 = loadSavedStockIntoProject(sid)("replace")((_unused837) => {
+                const $11 = undefined;
+                return () => $11;
+              });
+              if ($10) {
+                return $11();
+              }
+              const $12 = undefined;
+              return $12;
+            })();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          })();
+          const $10 = $m$Cutlist_UI_Dom.query(x)("#btn-stock-append");
+          (() => {
+            const mEl = $10();
+            if (mEl === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl._1)(() => {
+              const sid = getSelId();
+              const $11 = !(sid === "");
+              const $12 = loadSavedStockIntoProject(sid)("append")((_unused849) => {
+                const $12 = undefined;
+                return () => $12;
+              });
+              if ($11) {
+                return $12();
+              }
+              const $13 = undefined;
+              return $13;
+            })();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          })();
+          const $11 = $m$Cutlist_UI_Dom.query(x)("#btn-stock-save");
+          (() => {
+            const mEl = $11();
+            if (mEl === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl._1)($m$Cutlist_UI_Modals.openSaveStockModal(modalEnv))();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          })();
+          const $12 = $m$Cutlist_UI_Dom.query(x)("#btn-stock-reset");
+          (() => {
+            const mEl = $12();
+            if (mEl === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl._1)(() => {
+              const curSt = stateRef.value;
+              const $14 = curSt.lang;
+              const t = (() => {
+                if ($14 === 0 /* En */) {
+                  return $m$Cutlist_UI_I18n.enTranslations;
+                }
+                if ($14 === 1 /* Fr */) {
+                  return $m$Cutlist_UI_I18n.frTranslations;
+                }
+                $runtime.fail();
+              })();
+              const $15 = curSt.mode;
+              const $16 = $15 === "1d";
+              if ($16) {
+                const $17 = stateRef.value;
+                stateRef.value = { activeProjectId: $17.activeProjectId, activeStockId: "", activeTabs: $17.activeTabs, activeTabs1d: $17.activeTabs1d, dirty: $17.dirty, lang: $17.lang, mode: $17.mode, parts: $17.parts, parts1d: $17.parts1d, projectName: $17.projectName, render: $17.render, selectedCuts: $17.selectedCuts, settings: $17.settings, settings1d: $17.settings1d, stocks: $17.stocks, stocks1d: [], unit: $17.unit };
+              } else {
+                const $17 = stateRef.value;
+                stateRef.value = { activeProjectId: $17.activeProjectId, activeStockId: "", activeTabs: $17.activeTabs, activeTabs1d: $17.activeTabs1d, dirty: $17.dirty, lang: $17.lang, mode: $17.mode, parts: $17.parts, parts1d: $17.parts1d, projectName: $17.projectName, render: $17.render, selectedCuts: $17.selectedCuts, settings: $17.settings, settings1d: $17.settings1d, stocks: [], stocks1d: $17.stocks1d, unit: $17.unit };
+              }
+              markDirty();
+              runRef$e(renderSidebarRef);
+              runRef$e(recomputeRef);
+              return $m$Cutlist_UI_Dom.showToast(t.stockClearedToast)();
+            })();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          })();
+          const mEl = $m$Cutlist_UI_Dom.query(x)("#btn-stock-manage")();
+          if (mEl === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl._1)($m$Cutlist_UI_Modals.openManageStocksModal(modalEnv))();
+          const f$p = (x$1) => x$1;
+          return f$p();
+        };
+        const $9 = () => (_unused0) => (x$1) => x$1;
+        const f$p$i0 = $9();
+        const a$p$i0 = $8();
+        const $10$i0 = f$p$i0(a$p$i0);
+        const f$p = $10$i0;
+        const a$p = $6();
+        const $10 = f$p(a$p);
+        return $10;
+      };
+      const $5 = $m$Cutlist_UI_Dom.getById("sidebar");
+      const renderSidebarImpl = () => {
+        const mEl = $5();
+        const $6 = (el) => {
+          const $6 = () => stateRef.value;
+          return () => {
+            const st = $6();
+            const $7 = st.mode;
+            const $8 = $7 === "1d";
+            if ($8) {
+              $m$Cutlist_UI_Dom.setHtml(el)($m$Cutlist_UI_View.renderSidebar1DHtml$u(api.formatDimBare, st))();
+              renderStockLibraryBarImpl();
+              const bindDim1D$e = (sel, getter, setter) => {
+                const mEl$1 = $m$Cutlist_UI_Dom.query(el)(sel)();
+                if (mEl$1 === $m$Data_Maybe.Nothing) {
+                  return undefined;
+                }
+                const inp = mEl$1._1;
+                const $9 = $m$Cutlist_UI_Dom.onInput(inp)((val) => {
+                  const $9 = () => stateRef.value;
+                  return () => {
+                    const curSt = $9();
+                    const parsed = api.parseDim(curSt.unit)(val);
+                    const $10 = parsed >= 0;
+                    if ($10) {
+                      $m$Cutlist_UI_Dom.classRemove(inp)("invalid")();
+                      const $11 = stateRef.value;
+                      stateRef.value = { activeProjectId: $11.activeProjectId, activeStockId: $11.activeStockId, activeTabs: $11.activeTabs, activeTabs1d: $11.activeTabs1d, dirty: $11.dirty, lang: $11.lang, mode: $11.mode, parts: $11.parts, parts1d: $11.parts1d, projectName: $11.projectName, render: $11.render, selectedCuts: $11.selectedCuts, settings: $11.settings, settings1d: setter(parsed)($11.settings1d), stocks: $11.stocks, stocks1d: $11.stocks1d, unit: $11.unit };
+                      markDirty();
+                      return runRef$e(recomputeRef);
+                    }
+                    return $m$Cutlist_UI_Dom.classAdd(inp)("invalid")();
+                  };
+                });
+                $9();
+                $m$Cutlist_UI_Dom.onBlur(inp)((() => {
+                  const $10 = $m$Cutlist_UI_Dom.classHas(inp)("invalid");
+                  return () => {
+                    const inv = $10();
+                    const $11 = !inv;
+                    const $12 = () => stateRef.value;
+                    const $13 = () => {
+                      const curSt = $12();
+                      return $m$Cutlist_UI_Dom.setValue(inp)(api.formatDimBare(curSt.unit)(getter(curSt.settings1d)))();
+                    };
+                    if ($11) {
+                      return $13();
+                    }
+                    const $14 = undefined;
+                    return $14;
+                  };
+                })())();
+                const f$p = (x) => x;
+                return f$p();
+              };
+              bindDim1D$e("#set1d-kerf", ($w0) => $w0.kerf, (v) => (s) => ({ kerf: v, minOffcutDim: s.minOffcutDim, trim: s.trim, trimOffcuts: s.trimOffcuts }));
+              bindDim1D$e("#set1d-trim", ($w0) => $w0.trim, (v) => (s) => ({ kerf: s.kerf, minOffcutDim: s.minOffcutDim, trim: v, trimOffcuts: s.trimOffcuts }));
+              bindDim1D$e("#set1d-min-offcut", ($w0) => $w0.minOffcutDim, (v) => (s) => ({ kerf: s.kerf, minOffcutDim: v, trim: s.trim, trimOffcuts: s.trimOffcuts }));
+              onEl$e(el, "#btn-add-bar1d", (b) => $m$Cutlist_UI_Dom.onClick(b)(() => {
+                const curSt = stateRef.value;
+                const $10 = curSt.unit;
+                const isImp = $10 === "imperial";
+                const $11 = curSt.lang;
+                const t = (() => {
+                  if ($11 === 0 /* En */) {
+                    return $m$Cutlist_UI_I18n.enTranslations;
+                  }
+                  if ($11 === 1 /* Fr */) {
+                    return $m$Cutlist_UI_I18n.frTranslations;
+                  }
+                  $runtime.fail();
+                })();
+                const nid = $m$Cutlist_UI_Dom.genUid("bar")();
+                const $12 = stateRef.value;
+                stateRef.value = { activeProjectId: $12.activeProjectId, activeStockId: $12.activeStockId, activeTabs: $12.activeTabs, activeTabs1d: $12.activeTabs1d, dirty: $12.dirty, lang: $12.lang, mode: $12.mode, parts: $12.parts, parts1d: $12.parts1d, projectName: $12.projectName, render: $12.render, selectedCuts: $12.selectedCuts, settings: $12.settings, settings1d: $12.settings1d, stocks: $12.stocks, stocks1d: $m$Data_$$Array.snoc$u($12.stocks1d, { id: nid, label: (() => {
+                  if (isImp) {
+                    return "2x4 Stud 8ft";
+                  }
+                  if (!isImp) {
+                    return t.defaultNewBar1D;
+                  }
+                  $runtime.fail();
+                })(), length: (() => {
+                  if (isImp) {
+                    return 24384;
+                  }
+                  if (!isImp) {
+                    return 24000;
+                  }
+                  $runtime.fail();
+                })(), qty: 0, cost: 6.0, isOffcut: false }), unit: $12.unit };
+                markDirty();
+                runRef$e(renderSidebarRef);
+                return runRef$e(recomputeRef);
+              }));
+              onEl$e(el, "#btn-add-offcut1d", (b) => $m$Cutlist_UI_Dom.onClick(b)(() => {
+                const curSt = stateRef.value;
+                const $10 = curSt.unit;
+                const isImp = $10 === "imperial";
+                const nid = $m$Cutlist_UI_Dom.genUid("offcut1d")();
+                const $11 = stateRef.value;
+                stateRef.value = { activeProjectId: $11.activeProjectId, activeStockId: $11.activeStockId, activeTabs: $11.activeTabs, activeTabs1d: $11.activeTabs1d, dirty: $11.dirty, lang: $11.lang, mode: $11.mode, parts: $11.parts, parts1d: $11.parts1d, projectName: $11.projectName, render: $11.render, selectedCuts: $11.selectedCuts, settings: $11.settings, settings1d: $11.settings1d, stocks: $11.stocks, stocks1d: $m$Data_$$Array.snoc$u($11.stocks1d, { id: nid, label: curSt.lang === 1 /* Fr */ ? "Chute barre" : "Linear Offcut", length: (() => {
+                  if (isImp) {
+                    return 12192;
+                  }
+                  if (!isImp) {
+                    return 12000;
+                  }
+                  $runtime.fail();
+                })(), qty: 1, cost: 0.0, isOffcut: true }), unit: $11.unit };
+                markDirty();
+                runRef$e(renderSidebarRef);
+                return runRef$e(recomputeRef);
+              }));
+              onEl$e(el, "#btn-add-part1d", (b) => $m$Cutlist_UI_Dom.onClick(b)(() => {
+                const curSt = stateRef.value;
+                const $10 = curSt.unit;
+                const isImp = $10 === "imperial";
+                const nid = $m$Cutlist_UI_Dom.genUid("p1d")();
+                const $11 = stateRef.value;
+                stateRef.value = { activeProjectId: $11.activeProjectId, activeStockId: $11.activeStockId, activeTabs: $11.activeTabs, activeTabs1d: $11.activeTabs1d, dirty: $11.dirty, lang: $11.lang, mode: $11.mode, parts: $11.parts, parts1d: $m$Data_$$Array.snoc$u($11.parts1d, { id: nid, label: (curSt.lang === 1 /* Fr */ ? "Pièce " : "Piece ") + ("" + ($11.parts1d.length + 1 | 0)), length: (() => {
+                  if (isImp) {
+                    return 6096;
+                  }
+                  if (!isImp) {
+                    return 8000;
+                  }
+                  $runtime.fail();
+                })(), qty: 2 }), projectName: $11.projectName, render: $11.render, selectedCuts: $11.selectedCuts, settings: $11.settings, settings1d: $11.settings1d, stocks: $11.stocks, stocks1d: $11.stocks1d, unit: $11.unit };
+                markDirty();
+                runRef$e(renderSidebarRef);
+                return runRef$e(recomputeRef);
+              }));
+              onEl$e(el, "#btn-paste-csv", (b) => $m$Cutlist_UI_Dom.onClick(b)($m$Cutlist_UI_Modals.openCsvModal(modalEnv)));
+              const stkRows = $m$Cutlist_UI_Dom.queryAll(el)("tr[data-stock1d-idx]")();
+              (() => {
+                const $arr = stkRows;
+                let $acc = () => undefined;
+                for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+                  $acc = ((x) => {
+                    const $9 = parseIntSafe(-1);
+                    const $10 = $m$Cutlist_UI_Dom.getData(x)("stock1dIdx");
+                    const $11 = () => $9;
+                    const $12 = () => {
+                      const f$p = $11();
+                      const a$p = $10();
+                      const $12 = f$p(a$p);
+                      return $12;
+                    };
+                    const $13 = () => {
+                      const idx = $12();
+                      const inps = $m$Cutlist_UI_Dom.queryAll(x)("[data-sf1d]")();
+                      (() => {
+                        const $arr1 = inps;
+                        let $acc1 = () => undefined;
+                        for (let $i1 = $arr1.length - 1; $i1 >= 0; $i1 = $i1 - 1) {
+                          $acc1 = ((x$1) => {
+                            const $13 = $m$Cutlist_UI_Dom.getData(x$1)("sf1d");
+                            const $14 = () => {
+                              const field = $13();
+                              $m$Cutlist_UI_Dom.onInput(x$1)((val) => {
+                                const $14 = () => stateRef.value;
+                                return () => {
+                                  const curSt = $14();
+                                  const $15 = curSt.stocks1d;
+                                  if (!(idx >= 0 && idx < $15.length)) {
+                                    const $17 = undefined;
+                                    return $17;
+                                  }
+                                  const $16_f1 = $15[idx];
+                                  const $17 = $16_f1;
+                                  const mNext = (() => {
+                                    if (field === "label") {
+                                      const $18 = { _1: { cost: $17.cost, id: $17.id, isOffcut: $17.isOffcut, label: val, length: $17.length, qty: $17.qty } };
+                                      return $18;
+                                    }
+                                    if (field === "length") {
+                                      const parsed = api.parseDim(curSt.unit)(val);
+                                      const $18 = parsed > 0;
+                                      if ($18) {
+                                        const $19 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
+                                        const $20 = { _1: { cost: $17.cost, id: $17.id, isOffcut: $17.isOffcut, label: $17.label, length: parsed, qty: $17.qty } };
+                                        const f$p = (_unused0) => $20;
+                                        const a$p = $19();
+                                        const $21 = f$p(a$p);
+                                        return $21;
+                                      }
+                                      const $19 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
+                                      const f$p = (_unused0) => $m$Data_Maybe.Nothing;
+                                      const a$p = $19();
+                                      const $20 = f$p(a$p);
+                                      return $20;
+                                    }
+                                    if (field === "qty") {
+                                      const $18 = { _1: { cost: $17.cost, id: $17.id, isOffcut: $17.isOffcut, label: $17.label, length: $17.length, qty: (() => {
+                                        const $18 = $m$Data_Int.fromString(val.trim());
+                                        if ($18 === $m$Data_Maybe.Nothing) {
+                                          if (0 < 0) {
+                                            return 0;
+                                          }
+                                          if (0 === 0) {
+                                            return 0;
+                                          }
+                                          return 0;
+                                        }
+                                        const $19 = $18._1;
+                                        if (0 < $19) {
+                                          return $19;
+                                        }
+                                        if (0 === $19) {
+                                          return 0;
+                                        }
+                                        return 0;
+                                      })() } };
+                                      return $18;
+                                    }
+                                    if (field === "cost") {
+                                      const $18 = { _1: { cost: (() => {
+                                        const $18 = $m$Data_$$Number.fromStringImpl(val.trim(), $m$Data_$$Number.isFinite, $m$Data_Maybe.Just, $m$Data_Maybe.Nothing);
+                                        if ($18 !== $m$Data_Maybe.Nothing && (!$m$Data_$$Number.isNaN($18._1) && $m$Data_$$Number.isFinite($18._1))) {
+                                          const $19 = $18._1;
+                                          if (0.0 < $19) {
+                                            return $19;
+                                          }
+                                          if (0.0 === $19) {
+                                            return 0.0;
+                                          }
+                                          return 0.0;
+                                        }
+                                        if (0.0 < 0.0) {
+                                          return 0.0;
+                                        }
+                                        if (0.0 === 0.0) {
+                                          return 0.0;
+                                        }
+                                        return 0.0;
+                                      })(), id: $17.id, isOffcut: $17.isOffcut, label: $17.label, length: $17.length, qty: $17.qty } };
+                                      return $18;
+                                    }
+                                    return $m$Data_Maybe.Nothing;
+                                  })();
+                                  const $18 = undefined;
+                                  const $19 = () => $18;
+                                  if (mNext === $m$Data_Maybe.Nothing) {
+                                    return $19();
+                                  }
+                                  const x$2 = mNext._1;
+                                  const $20 = () => {
+                                    const $20 = stateRef.value;
+                                    stateRef.value = { activeProjectId: $20.activeProjectId, activeStockId: $20.activeStockId, activeTabs: $20.activeTabs, activeTabs1d: $20.activeTabs1d, dirty: $20.dirty, lang: $20.lang, mode: $20.mode, parts: $20.parts, parts1d: $20.parts1d, projectName: $20.projectName, render: $20.render, selectedCuts: $20.selectedCuts, settings: $20.settings, settings1d: $20.settings1d, stocks: $20.stocks, stocks1d: (() => {
+                                      const $21 = $20.stocks1d;
+                                      const $22 = $20.stocks1d;
+                                      const $23 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, x$2, $22);
+                                      if ($23 === $m$Data_Maybe.Nothing) {
+                                        return $21;
+                                      }
+                                      return $23._1;
+                                    })(), unit: $20.unit };
+                                    return undefined;
+                                  };
+                                  const $21 = () => {
+                                    $20();
+                                    markDirty();
+                                    return runRef$e(recomputeRef);
+                                  };
+                                  const $22 = () => (_unused0) => (x$3) => x$3;
+                                  const f$p$i0 = $22();
+                                  const a$p$i0 = $21();
+                                  const $23$i0 = f$p$i0(a$p$i0);
+                                  const f$p = $23$i0;
+                                  const a$p = $19();
+                                  const $23 = f$p(a$p);
+                                  return $23;
+                                };
+                              })();
+                              const $14 = field === "length";
+                              const $15 = $m$Cutlist_UI_Dom.onBlur(x$1)((() => {
+                                const $15 = $m$Cutlist_UI_Dom.classHas(x$1)("invalid");
+                                return () => {
+                                  const inv = $15();
+                                  const $16 = !inv;
+                                  const $17 = () => stateRef.value;
+                                  const $18 = () => {
+                                    const curSt = $17();
+                                    const $18 = curSt.stocks1d;
+                                    const $19 = idx >= 0 && idx < $18.length ? { _1: $18[idx] } : $m$Data_Maybe.Nothing;
+                                    const $20 = undefined;
+                                    const $21 = () => $20;
+                                    if ($19 === $m$Data_Maybe.Nothing) {
+                                      return $21();
+                                    }
+                                    const x$2 = $19._1;
+                                    const $22 = $m$Cutlist_UI_Dom.setValue(x$1)(api.formatDimBare(curSt.unit)(x$2.length));
+                                    const $23 = () => (_unused0) => (x$3) => x$3;
+                                    const f$p$i0 = $23();
+                                    const a$p$i0 = $22();
+                                    const $24$i0 = f$p$i0(a$p$i0);
+                                    const f$p = $24$i0;
+                                    const a$p = $21();
+                                    const $24 = f$p(a$p);
+                                    return $24;
+                                  };
+                                  if ($16) {
+                                    return $18();
+                                  }
+                                  const $19 = undefined;
+                                  return $19;
+                                };
+                              })());
+                              if ($14) {
+                                return $15();
+                              }
+                              const $16 = undefined;
+                              return $16;
+                            };
+                            return (b) => {
+                              const $15 = () => (_unused0) => (x$2) => x$2;
+                              const $16 = () => {
+                                const f$p = $15();
+                                const a$p = $14();
+                                const $16 = f$p(a$p);
+                                return $16;
+                              };
+                              return () => {
+                                const f$p = $16();
+                                const a$p = b();
+                                const $17 = f$p(a$p);
+                                return $17;
+                              };
+                            };
+                          })($arr1[$i1])($acc1);
+                        }
+                        return $acc1;
+                      })()();
+                      const $13 = $m$Cutlist_UI_Dom.query(x)("[data-s1dtoggle]");
+                      (() => {
+                        const mEl$1 = $13();
+                        if (mEl$1 === $m$Data_Maybe.Nothing) {
+                          return undefined;
+                        }
+                        $m$Cutlist_UI_Dom.onClick(mEl$1._1)((() => {
+                          const $14 = () => {
+                            const $14 = stateRef.value;
+                            stateRef.value = { activeProjectId: $14.activeProjectId, activeStockId: $14.activeStockId, activeTabs: $14.activeTabs, activeTabs1d: $14.activeTabs1d, dirty: $14.dirty, lang: $14.lang, mode: $14.mode, parts: $14.parts, parts1d: $14.parts1d, projectName: $14.projectName, render: $14.render, selectedCuts: $14.selectedCuts, settings: $14.settings, settings1d: $14.settings1d, stocks: $14.stocks, stocks1d: (() => {
+                              const $15 = $14.stocks1d;
+                              const $16 = $14.stocks1d;
+                              if (idx >= 0 && idx < $16.length) {
+                                const $17 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, (() => {
+                                  const x$1 = $16[idx];
+                                  return { cost: x$1.cost, id: x$1.id, isOffcut: !x$1.isOffcut, label: x$1.label, length: x$1.length, qty: x$1.qty };
+                                })(), $16);
+                                if ($17 === $m$Data_Maybe.Nothing) {
+                                  return $15;
+                                }
+                                return $17._1;
+                              }
+                              return $15;
+                            })(), unit: $14.unit };
+                            return undefined;
+                          };
+                          return () => {
+                            $14();
+                            markDirty();
+                            runRef$e(renderSidebarRef);
+                            return runRef$e(recomputeRef);
+                          };
+                        })())();
+                        const f$p = (x$1) => x$1;
+                        return f$p();
+                      })();
+                      const mEl$1 = $m$Cutlist_UI_Dom.query(x)("[data-s1ddel]")();
+                      if (mEl$1 === $m$Data_Maybe.Nothing) {
+                        return undefined;
+                      }
+                      $m$Cutlist_UI_Dom.onClick(mEl$1._1)((() => {
+                        const $14 = () => {
+                          const $14 = stateRef.value;
+                          stateRef.value = { activeProjectId: $14.activeProjectId, activeStockId: $14.activeStockId, activeTabs: $14.activeTabs, activeTabs1d: $14.activeTabs1d, dirty: $14.dirty, lang: $14.lang, mode: $14.mode, parts: $14.parts, parts1d: $14.parts1d, projectName: $14.projectName, render: $14.render, selectedCuts: $14.selectedCuts, settings: $14.settings, settings1d: $14.settings1d, stocks: $14.stocks, stocks1d: (() => {
+                            const $15 = $14.stocks1d;
+                            const $16 = $14.stocks1d;
+                            const $17 = $m$Data_$$Array._deleteAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $16);
+                            if ($17 === $m$Data_Maybe.Nothing) {
+                              return $15;
+                            }
+                            return $17._1;
+                          })(), unit: $14.unit };
+                          return undefined;
+                        };
+                        return () => {
+                          $14();
+                          markDirty();
+                          runRef$e(renderSidebarRef);
+                          return runRef$e(recomputeRef);
+                        };
+                      })())();
+                      const f$p = (x$1) => x$1;
+                      return f$p();
+                    };
+                    return (b) => {
+                      const $14 = () => (_unused0) => (x$1) => x$1;
+                      const $15 = () => {
+                        const f$p = $14();
+                        const a$p = $13();
+                        const $15 = f$p(a$p);
+                        return $15;
+                      };
+                      return () => {
+                        const f$p = $15();
+                        const a$p = b();
+                        const $16 = f$p(a$p);
+                        return $16;
+                      };
+                    };
+                  })($arr[$i])($acc);
+                }
+                return $acc;
+              })()();
+              const partRows = $m$Cutlist_UI_Dom.queryAll(el)("tr[data-part1d-idx]")();
+              return (() => {
+                const $arr = partRows;
+                let $acc = () => undefined;
+                for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+                  $acc = ((x) => {
+                    const $9 = parseIntSafe(-1);
+                    const $10 = $m$Cutlist_UI_Dom.getData(x)("part1dIdx");
+                    const $11 = () => $9;
+                    const $12 = () => {
+                      const f$p = $11();
+                      const a$p = $10();
+                      const $12 = f$p(a$p);
+                      return $12;
+                    };
+                    const $13 = () => {
+                      const idx = $12();
+                      const inps = $m$Cutlist_UI_Dom.queryAll(x)("[data-pf1d]")();
+                      (() => {
+                        const $arr1 = inps;
+                        let $acc1 = () => undefined;
+                        for (let $i1 = $arr1.length - 1; $i1 >= 0; $i1 = $i1 - 1) {
+                          $acc1 = ((x$1) => {
+                            const $13 = $m$Cutlist_UI_Dom.getData(x$1)("pf1d");
+                            const $14 = () => {
+                              const field = $13();
+                              $m$Cutlist_UI_Dom.onInput(x$1)((val) => {
+                                const $14 = () => stateRef.value;
+                                return () => {
+                                  const curSt = $14();
+                                  const $15 = curSt.parts1d;
+                                  if (idx >= 0 && idx < $15.length) {
+                                    const $16 = $15[idx];
+                                    const mNext = (() => {
+                                      if (field === "label") {
+                                        const $17 = { _1: { ...$16, label: val } };
+                                        return $17;
+                                      }
+                                      if (field === "length") {
+                                        const parsed = api.parseDim(curSt.unit)(val);
+                                        const $17 = parsed > 0;
+                                        if ($17) {
+                                          const $18 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
+                                          const $19 = { _1: { ...$16, length: parsed } };
+                                          const f$p = (_unused0) => $19;
+                                          const a$p = $18();
+                                          const $20 = f$p(a$p);
+                                          return $20;
+                                        }
+                                        const $18 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
+                                        const f$p = (_unused0) => $m$Data_Maybe.Nothing;
+                                        const a$p = $18();
+                                        const $19 = f$p(a$p);
+                                        return $19;
+                                      }
+                                      if (field === "qty") {
+                                        const $17 = { _1: { ...$16, qty: (() => {
+                                          const $17 = $m$Data_Int.fromString(val.trim());
+                                          if ($17 === $m$Data_Maybe.Nothing) {
+                                            if (1 < 1) {
+                                              return 1;
+                                            }
+                                            if (1 === 1) {
+                                              return 1;
+                                            }
+                                            return 1;
+                                          }
+                                          const $18 = $17._1;
+                                          if (1 < $18) {
+                                            return $18;
+                                          }
+                                          if (1 === $18) {
+                                            return 1;
+                                          }
+                                          return 1;
+                                        })() } };
+                                        return $17;
+                                      }
+                                      return $m$Data_Maybe.Nothing;
+                                    })();
+                                    const $17 = undefined;
+                                    const $18 = () => $17;
+                                    if (mNext === $m$Data_Maybe.Nothing) {
+                                      return $18();
+                                    }
+                                    const x$2 = mNext._1;
+                                    const $19 = () => {
+                                      const $19 = stateRef.value;
+                                      stateRef.value = { activeProjectId: $19.activeProjectId, activeStockId: $19.activeStockId, activeTabs: $19.activeTabs, activeTabs1d: $19.activeTabs1d, dirty: $19.dirty, lang: $19.lang, mode: $19.mode, parts: $19.parts, parts1d: (() => {
+                                        const $20 = $19.parts1d;
+                                        const $21 = $19.parts1d;
+                                        const $22 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, x$2, $21);
+                                        if ($22 === $m$Data_Maybe.Nothing) {
+                                          return $20;
+                                        }
+                                        return $22._1;
+                                      })(), projectName: $19.projectName, render: $19.render, selectedCuts: $19.selectedCuts, settings: $19.settings, settings1d: $19.settings1d, stocks: $19.stocks, stocks1d: $19.stocks1d, unit: $19.unit };
+                                      return undefined;
+                                    };
+                                    const $20 = () => {
+                                      $19();
+                                      markDirty();
+                                      return runRef$e(recomputeRef);
+                                    };
+                                    const $21 = () => (_unused0) => (x$3) => x$3;
+                                    const f$p$i0 = $21();
+                                    const a$p$i0 = $20();
+                                    const $22$i0 = f$p$i0(a$p$i0);
+                                    const f$p = $22$i0;
+                                    const a$p = $18();
+                                    const $22 = f$p(a$p);
+                                    return $22;
+                                  }
+                                  const $16 = undefined;
+                                  return $16;
+                                };
+                              })();
+                              const $14 = field === "length";
+                              const $15 = $m$Cutlist_UI_Dom.onBlur(x$1)((() => {
+                                const $15 = $m$Cutlist_UI_Dom.classHas(x$1)("invalid");
+                                return () => {
+                                  const inv = $15();
+                                  const $16 = !inv;
+                                  const $17 = () => stateRef.value;
+                                  const $18 = () => {
+                                    const curSt = $17();
+                                    const $18 = curSt.parts1d;
+                                    const $19 = idx >= 0 && idx < $18.length ? { _1: $18[idx] } : $m$Data_Maybe.Nothing;
+                                    const $20 = undefined;
+                                    const $21 = () => $20;
+                                    if ($19 === $m$Data_Maybe.Nothing) {
+                                      return $21();
+                                    }
+                                    const x$2 = $19._1;
+                                    const $22 = $m$Cutlist_UI_Dom.setValue(x$1)(api.formatDimBare(curSt.unit)(x$2.length));
+                                    const $23 = () => (_unused0) => (x$3) => x$3;
+                                    const f$p$i0 = $23();
+                                    const a$p$i0 = $22();
+                                    const $24$i0 = f$p$i0(a$p$i0);
+                                    const f$p = $24$i0;
+                                    const a$p = $21();
+                                    const $24 = f$p(a$p);
+                                    return $24;
+                                  };
+                                  if ($16) {
+                                    return $18();
+                                  }
+                                  const $19 = undefined;
+                                  return $19;
+                                };
+                              })());
+                              if ($14) {
+                                return $15();
+                              }
+                              const $16 = undefined;
+                              return $16;
+                            };
+                            return (b) => {
+                              const $15 = () => (_unused0) => (x$2) => x$2;
+                              const $16 = () => {
+                                const f$p = $15();
+                                const a$p = $14();
+                                const $16 = f$p(a$p);
+                                return $16;
+                              };
+                              return () => {
+                                const f$p = $16();
+                                const a$p = b();
+                                const $17 = f$p(a$p);
+                                return $17;
+                              };
+                            };
+                          })($arr1[$i1])($acc1);
+                        }
+                        return $acc1;
+                      })()();
+                      const $13 = $m$Cutlist_UI_Dom.query(x)("[data-p1ddup]");
+                      (() => {
+                        const mEl$1 = $13();
+                        if (mEl$1 === $m$Data_Maybe.Nothing) {
+                          return undefined;
+                        }
+                        $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+                          const curSt = stateRef.value;
+                          const $15 = curSt.parts1d;
+                          const $16 = idx >= 0 && idx < $15.length ? { _1: $15[idx] } : $m$Data_Maybe.Nothing;
+                          const $17 = undefined;
+                          const $18 = () => $17;
+                          if ($16 === $m$Data_Maybe.Nothing) {
+                            return $18();
+                          }
+                          const x$1 = $16._1;
+                          const $19 = $m$Cutlist_UI_Dom.genUid("p1d");
+                          const $20 = () => {
+                            const nid = $19();
+                            const $20 = stateRef.value;
+                            stateRef.value = { activeProjectId: $20.activeProjectId, activeStockId: $20.activeStockId, activeTabs: $20.activeTabs, activeTabs1d: $20.activeTabs1d, dirty: $20.dirty, lang: $20.lang, mode: $20.mode, parts: $20.parts, parts1d: (() => {
+                              const $21 = $20.parts1d;
+                              const $22 = idx + 1 | 0;
+                              const $23 = { id: nid, label: x$1.label, length: x$1.length, qty: x$1.qty };
+                              const $24 = $20.parts1d;
+                              const $25 = $m$Data_$$Array._insertAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, $22, $23, $24);
+                              if ($25 === $m$Data_Maybe.Nothing) {
+                                return $21;
+                              }
+                              return $25._1;
+                            })(), projectName: $20.projectName, render: $20.render, selectedCuts: $20.selectedCuts, settings: $20.settings, settings1d: $20.settings1d, stocks: $20.stocks, stocks1d: $20.stocks1d, unit: $20.unit };
+                            markDirty();
+                            runRef$e(renderSidebarRef);
+                            return runRef$e(recomputeRef);
+                          };
+                          const $21 = () => (_unused0) => (x$2) => x$2;
+                          const f$p$i0 = $21();
+                          const a$p$i0 = $20();
+                          const $22$i0 = f$p$i0(a$p$i0);
+                          const f$p = $22$i0;
+                          const a$p = $18();
+                          const $22 = f$p(a$p);
+                          return $22;
+                        })();
+                        const f$p = (x$1) => x$1;
+                        return f$p();
+                      })();
+                      const mEl$1 = $m$Cutlist_UI_Dom.query(x)("[data-p1ddel]")();
+                      if (mEl$1 === $m$Data_Maybe.Nothing) {
+                        return undefined;
+                      }
+                      $m$Cutlist_UI_Dom.onClick(mEl$1._1)((() => {
+                        const $14 = () => {
+                          const $14 = stateRef.value;
+                          stateRef.value = { activeProjectId: $14.activeProjectId, activeStockId: $14.activeStockId, activeTabs: $14.activeTabs, activeTabs1d: $14.activeTabs1d, dirty: $14.dirty, lang: $14.lang, mode: $14.mode, parts: $14.parts, parts1d: (() => {
+                            const $15 = $14.parts1d;
+                            const $16 = $14.parts1d;
+                            const $17 = $m$Data_$$Array._deleteAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $16);
+                            if ($17 === $m$Data_Maybe.Nothing) {
+                              return $15;
+                            }
+                            return $17._1;
+                          })(), projectName: $14.projectName, render: $14.render, selectedCuts: $14.selectedCuts, settings: $14.settings, settings1d: $14.settings1d, stocks: $14.stocks, stocks1d: $14.stocks1d, unit: $14.unit };
+                          return undefined;
+                        };
+                        return () => {
+                          $14();
+                          markDirty();
+                          runRef$e(renderSidebarRef);
+                          return runRef$e(recomputeRef);
+                        };
+                      })())();
+                      const f$p = (x$1) => x$1;
+                      return f$p();
+                    };
+                    return (b) => {
+                      const $14 = () => (_unused0) => (x$1) => x$1;
+                      const $15 = () => {
+                        const f$p = $14();
+                        const a$p = $13();
+                        const $15 = f$p(a$p);
+                        return $15;
+                      };
+                      return () => {
+                        const f$p = $15();
+                        const a$p = b();
+                        const $16 = f$p(a$p);
+                        return $16;
+                      };
+                    };
+                  })($arr[$i])($acc);
+                }
+                return $acc;
+              })()();
+            }
+            $m$Cutlist_UI_Dom.setHtml(el)($m$Cutlist_UI_View.renderSidebar2DHtml$u(api.formatDimBare, st))();
+            renderStockLibraryBarImpl();
+            const bindDim$e = (sel, getter, setter) => {
+              const mEl$1 = $m$Cutlist_UI_Dom.query(el)(sel)();
+              if (mEl$1 === $m$Data_Maybe.Nothing) {
+                return undefined;
+              }
+              const inp = mEl$1._1;
+              const $9 = $m$Cutlist_UI_Dom.onInput(inp)((val) => {
+                const $9 = () => stateRef.value;
+                return () => {
+                  const curSt = $9();
+                  const parsed = api.parseDim(curSt.unit)(val);
+                  const $10 = parsed >= 0;
+                  if ($10) {
+                    $m$Cutlist_UI_Dom.classRemove(inp)("invalid")();
+                    const $11 = stateRef.value;
+                    stateRef.value = { activeProjectId: $11.activeProjectId, activeStockId: $11.activeStockId, activeTabs: $11.activeTabs, activeTabs1d: $11.activeTabs1d, dirty: $11.dirty, lang: $11.lang, mode: $11.mode, parts: $11.parts, parts1d: $11.parts1d, projectName: $11.projectName, render: $11.render, selectedCuts: $11.selectedCuts, settings: setter(parsed)($11.settings), settings1d: $11.settings1d, stocks: $11.stocks, stocks1d: $11.stocks1d, unit: $11.unit };
+                    markDirty();
+                    return runRef$e(recomputeRef);
+                  }
+                  return $m$Cutlist_UI_Dom.classAdd(inp)("invalid")();
+                };
+              });
+              $9();
+              $m$Cutlist_UI_Dom.onBlur(inp)((() => {
+                const $10 = $m$Cutlist_UI_Dom.classHas(inp)("invalid");
+                return () => {
+                  const inv = $10();
+                  const $11 = !inv;
+                  const $12 = () => stateRef.value;
+                  const $13 = () => {
+                    const curSt = $12();
+                    return $m$Cutlist_UI_Dom.setValue(inp)(api.formatDimBare(curSt.unit)(getter(curSt.settings)))();
+                  };
+                  if ($11) {
+                    return $13();
+                  }
+                  const $14 = undefined;
+                  return $14;
+                };
+              })())();
+              const f$p = (x) => x;
+              return f$p();
+            };
+            bindDim$e("#set-kerf", ($w0) => $w0.kerf, (v) => (s) => ({ kerf: v, minOffcutDim: s.minOffcutDim, prioritizeCutSimplicity: s.prioritizeCutSimplicity, trim: s.trim, trimOffcuts: s.trimOffcuts }));
+            bindDim$e("#set-trim", ($w0) => $w0.trim, (v) => (s) => ({ kerf: s.kerf, minOffcutDim: s.minOffcutDim, prioritizeCutSimplicity: s.prioritizeCutSimplicity, trim: v, trimOffcuts: s.trimOffcuts }));
+            bindDim$e("#set-min-offcut", ($w0) => $w0.minOffcutDim, (v) => (s) => ({ kerf: s.kerf, minOffcutDim: v, prioritizeCutSimplicity: s.prioritizeCutSimplicity, trim: s.trim, trimOffcuts: s.trimOffcuts }));
+            onEl$e(el, "#set-priority", (sel) => $m$Cutlist_UI_Dom.onChange(sel)((val) => {
+              const $9 = () => {
+                const $9 = stateRef.value;
+                stateRef.value = { activeProjectId: $9.activeProjectId, activeStockId: $9.activeStockId, activeTabs: $9.activeTabs, activeTabs1d: $9.activeTabs1d, dirty: $9.dirty, lang: $9.lang, mode: $9.mode, parts: $9.parts, parts1d: $9.parts1d, projectName: $9.projectName, render: $9.render, selectedCuts: $9.selectedCuts, settings: (() => {
+                  const $10 = $9.settings;
+                  return { kerf: $10.kerf, minOffcutDim: $10.minOffcutDim, prioritizeCutSimplicity: val === "cuts", trim: $10.trim, trimOffcuts: $10.trimOffcuts };
+                })(), settings1d: $9.settings1d, stocks: $9.stocks, stocks1d: $9.stocks1d, unit: $9.unit };
+                return undefined;
+              };
+              return () => {
+                $9();
+                markDirty();
+                return runRef$e(recomputeRef);
+              };
+            }));
+            onEl$e(el, "#btn-add-sheet", (b) => $m$Cutlist_UI_Dom.onClick(b)(() => {
+              const curSt = stateRef.value;
+              const $10 = curSt.unit;
+              const isImp = $10 === "imperial";
+              const nid = $m$Cutlist_UI_Dom.genUid("sheet")();
+              const $11 = stateRef.value;
+              stateRef.value = { activeProjectId: $11.activeProjectId, activeStockId: $11.activeStockId, activeTabs: $11.activeTabs, activeTabs1d: $11.activeTabs1d, dirty: $11.dirty, lang: $11.lang, mode: $11.mode, parts: $11.parts, parts1d: $11.parts1d, projectName: $11.projectName, render: $11.render, selectedCuts: $11.selectedCuts, settings: $11.settings, settings1d: $11.settings1d, stocks: $m$Data_$$Array.snoc$u($11.stocks, { id: nid, label: (() => {
+                if (isImp) {
+                  return "Plywood 3/4\" (4x8)";
+                }
+                if (!isImp) {
+                  const $12 = curSt.lang;
+                  const $13 = $12 === 1 /* Fr */;
+                  if ($13) {
+                    return "Contreplaqué 18 mm";
+                  }
+                  return "Plywood 18mm";
+                }
+                $runtime.fail();
+              })(), length: (() => {
+                if (isImp) {
+                  return 24384;
+                }
+                if (!isImp) {
+                  return 24400;
+                }
+                $runtime.fail();
+              })(), width: (() => {
+                if (isImp) {
+                  return 12192;
+                }
+                if (!isImp) {
+                  return 12200;
+                }
+                $runtime.fail();
+              })(), qty: 0, cost: 60.0, hasGrain: true, isOffcut: false }), stocks1d: $11.stocks1d, unit: $11.unit };
+              markDirty();
+              runRef$e(renderSidebarRef);
+              return runRef$e(recomputeRef);
+            }));
+            onEl$e(el, "#btn-add-offcut", (b) => $m$Cutlist_UI_Dom.onClick(b)(() => {
+              const curSt = stateRef.value;
+              const $10 = curSt.unit;
+              const isImp = $10 === "imperial";
+              const nid = $m$Cutlist_UI_Dom.genUid("offcut")();
+              const $11 = stateRef.value;
+              stateRef.value = { activeProjectId: $11.activeProjectId, activeStockId: $11.activeStockId, activeTabs: $11.activeTabs, activeTabs1d: $11.activeTabs1d, dirty: $11.dirty, lang: $11.lang, mode: $11.mode, parts: $11.parts, parts1d: $11.parts1d, projectName: $11.projectName, render: $11.render, selectedCuts: $11.selectedCuts, settings: $11.settings, settings1d: $11.settings1d, stocks: $m$Data_$$Array.snoc$u($11.stocks, { id: nid, label: curSt.lang === 1 /* Fr */ ? "Chute atelier" : "Shop Offcut", length: (() => {
+                if (isImp) {
+                  return 12192;
+                }
+                if (!isImp) {
+                  return 10000;
+                }
+                $runtime.fail();
+              })(), width: (() => {
+                if (isImp) {
+                  return 6096;
+                }
+                if (!isImp) {
+                  return 6000;
+                }
+                $runtime.fail();
+              })(), qty: 1, cost: 0.0, hasGrain: false, isOffcut: true }), stocks1d: $11.stocks1d, unit: $11.unit };
+              markDirty();
+              runRef$e(renderSidebarRef);
+              return runRef$e(recomputeRef);
+            }));
+            onEl$e(el, "#btn-add-part", (b) => $m$Cutlist_UI_Dom.onClick(b)(() => {
+              const curSt = stateRef.value;
+              const $10 = curSt.unit;
+              const isImp = $10 === "imperial";
+              const nid = $m$Cutlist_UI_Dom.genUid("part")();
+              const $11 = stateRef.value;
+              stateRef.value = { activeProjectId: $11.activeProjectId, activeStockId: $11.activeStockId, activeTabs: $11.activeTabs, activeTabs1d: $11.activeTabs1d, dirty: $11.dirty, lang: $11.lang, mode: $11.mode, parts: $m$Data_$$Array.snoc$u($11.parts, { id: nid, label: (curSt.lang === 1 /* Fr */ ? "Pièce " : "Part ") + ("" + ($11.parts.length + 1 | 0)), length: (() => {
+                if (isImp) {
+                  return 6096;
+                }
+                if (!isImp) {
+                  return 6000;
+                }
+                $runtime.fail();
+              })(), width: (() => {
+                if (isImp) {
+                  return 3048;
+                }
+                if (!isImp) {
+                  return 3000;
+                }
+                $runtime.fail();
+              })(), qty: 1, canRotate: true, grain: "free", banding: { top: false, bottom: false, left: false, right: false } }), parts1d: $11.parts1d, projectName: $11.projectName, render: $11.render, selectedCuts: $11.selectedCuts, settings: $11.settings, settings1d: $11.settings1d, stocks: $11.stocks, stocks1d: $11.stocks1d, unit: $11.unit };
+              markDirty();
+              runRef$e(renderSidebarRef);
+              return runRef$e(recomputeRef);
+            }));
+            onEl$e(el, "#btn-paste-csv", (b) => $m$Cutlist_UI_Dom.onClick(b)($m$Cutlist_UI_Modals.openCsvModal(modalEnv)));
+            const stkRows = $m$Cutlist_UI_Dom.queryAll(el)("tr[data-stock-idx]")();
+            (() => {
+              const $arr = stkRows;
+              let $acc = () => undefined;
+              for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+                $acc = ((x) => {
+                  const $9 = parseIntSafe(-1);
+                  const $10 = $m$Cutlist_UI_Dom.getData(x)("stockIdx");
+                  const $11 = $m$Effect.applyEffect.apply(() => $9)($10);
+                  const $12 = () => {
+                    const idx = $11();
+                    const inps = $m$Cutlist_UI_Dom.queryAll(x)("[data-sf]")();
+                    (() => {
+                      const $arr1 = inps;
+                      let $acc1 = () => undefined;
+                      for (let $i1 = $arr1.length - 1; $i1 >= 0; $i1 = $i1 - 1) {
+                        $acc1 = ((x$1) => {
+                          const $12 = $m$Cutlist_UI_Dom.getData(x$1)("sf");
+                          const $13 = () => {
+                            const field = $12();
+                            $m$Cutlist_UI_Dom.onInput(x$1)((val) => {
+                              const $13 = () => stateRef.value;
+                              return () => {
+                                const curSt = $13();
+                                const $14 = curSt.stocks;
+                                if (!(idx >= 0 && idx < $14.length)) {
+                                  const $16 = undefined;
+                                  return $16;
+                                }
+                                const $15_f1 = $14[idx];
+                                const $16 = $15_f1;
+                                const mNext = (() => {
+                                  if (field === "label") {
+                                    const $17 = { _1: { cost: $16.cost, hasGrain: $16.hasGrain, id: $16.id, isOffcut: $16.isOffcut, label: val, length: $16.length, qty: $16.qty, width: $16.width } };
+                                    return $17;
+                                  }
+                                  if (field === "length") {
+                                    const parsed = api.parseDim(curSt.unit)(val);
+                                    const $17 = parsed > 0;
+                                    if ($17) {
+                                      const $18 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
+                                      const $19 = { _1: { cost: $16.cost, hasGrain: $16.hasGrain, id: $16.id, isOffcut: $16.isOffcut, label: $16.label, length: parsed, qty: $16.qty, width: $16.width } };
+                                      return $m$Effect.applyEffect.apply(() => (_unused0) => $19)($18)();
+                                    }
+                                    const $18 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
+                                    return $m$Effect.applyEffect.apply(() => (_unused0) => $m$Data_Maybe.Nothing)($18)();
+                                  }
+                                  if (field === "width") {
+                                    const parsed = api.parseDim(curSt.unit)(val);
+                                    const $17 = parsed > 0;
+                                    if ($17) {
+                                      const $18 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
+                                      const $19 = { _1: { cost: $16.cost, hasGrain: $16.hasGrain, id: $16.id, isOffcut: $16.isOffcut, label: $16.label, length: $16.length, qty: $16.qty, width: parsed } };
+                                      return $m$Effect.applyEffect.apply(() => (_unused0) => $19)($18)();
+                                    }
+                                    const $18 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
+                                    return $m$Effect.applyEffect.apply(() => (_unused0) => $m$Data_Maybe.Nothing)($18)();
+                                  }
+                                  if (field === "qty") {
+                                    const $17 = { _1: { cost: $16.cost, hasGrain: $16.hasGrain, id: $16.id, isOffcut: $16.isOffcut, label: $16.label, length: $16.length, qty: (() => {
+                                      const $17 = $m$Data_Int.fromString(val.trim());
+                                      if ($17 === $m$Data_Maybe.Nothing) {
+                                        if (0 < 0) {
+                                          return 0;
+                                        }
+                                        if (0 === 0) {
+                                          return 0;
+                                        }
+                                        return 0;
+                                      }
+                                      const $18 = $17._1;
+                                      if (0 < $18) {
+                                        return $18;
+                                      }
+                                      if (0 === $18) {
+                                        return 0;
+                                      }
+                                      return 0;
+                                    })(), width: $16.width } };
+                                    return $17;
+                                  }
+                                  if (field === "cost") {
+                                    const $17 = { _1: { cost: (() => {
+                                      const $17 = $m$Data_$$Number.fromStringImpl(val.trim(), $m$Data_$$Number.isFinite, $m$Data_Maybe.Just, $m$Data_Maybe.Nothing);
+                                      if ($17 !== $m$Data_Maybe.Nothing && (!$m$Data_$$Number.isNaN($17._1) && $m$Data_$$Number.isFinite($17._1))) {
+                                        const $18 = $17._1;
+                                        if (0.0 < $18) {
+                                          return $18;
+                                        }
+                                        if (0.0 === $18) {
+                                          return 0.0;
+                                        }
+                                        return 0.0;
+                                      }
+                                      if (0.0 < 0.0) {
+                                        return 0.0;
+                                      }
+                                      if (0.0 === 0.0) {
+                                        return 0.0;
+                                      }
+                                      return 0.0;
+                                    })(), hasGrain: $16.hasGrain, id: $16.id, isOffcut: $16.isOffcut, label: $16.label, length: $16.length, qty: $16.qty, width: $16.width } };
+                                    return $17;
+                                  }
+                                  return $m$Data_Maybe.Nothing;
+                                })();
+                                const $17 = undefined;
+                                const $18 = () => $17;
+                                if (mNext === $m$Data_Maybe.Nothing) {
+                                  return $18();
+                                }
+                                const x$2 = mNext._1;
+                                const $19 = () => {
+                                  const $19 = stateRef.value;
+                                  stateRef.value = { activeProjectId: $19.activeProjectId, activeStockId: $19.activeStockId, activeTabs: $19.activeTabs, activeTabs1d: $19.activeTabs1d, dirty: $19.dirty, lang: $19.lang, mode: $19.mode, parts: $19.parts, parts1d: $19.parts1d, projectName: $19.projectName, render: $19.render, selectedCuts: $19.selectedCuts, settings: $19.settings, settings1d: $19.settings1d, stocks: (() => {
+                                    const $20 = $19.stocks;
+                                    const $21 = $19.stocks;
+                                    const $22 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, x$2, $21);
+                                    if ($22 === $m$Data_Maybe.Nothing) {
+                                      return $20;
+                                    }
+                                    return $22._1;
+                                  })(), stocks1d: $19.stocks1d, unit: $19.unit };
+                                  return undefined;
+                                };
+                                const $20 = () => {
+                                  $19();
+                                  markDirty();
+                                  return runRef$e(recomputeRef);
+                                };
+                                return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$3) => x$3)($20))($18)();
+                              };
+                            })();
+                            const $13 = field === "length";
+                            const $14 = field === "width";
+                            const $15 = $13 || $14;
+                            const $16 = $m$Cutlist_UI_Dom.onBlur(x$1)((() => {
+                              const $16 = $m$Cutlist_UI_Dom.classHas(x$1)("invalid");
+                              return () => {
+                                const inv = $16();
+                                const $17 = !inv;
+                                const $18 = () => stateRef.value;
+                                const $19 = () => {
+                                  const curSt = $18();
+                                  const $19 = curSt.stocks;
+                                  const $20 = idx >= 0 && idx < $19.length ? { _1: $19[idx] } : $m$Data_Maybe.Nothing;
+                                  const $21 = undefined;
+                                  const $22 = () => $21;
+                                  if ($20 === $m$Data_Maybe.Nothing) {
+                                    return $22();
+                                  }
+                                  const x$2 = $20._1;
+                                  const $23 = $m$Cutlist_UI_Dom.setValue(x$1)(api.formatDimBare(curSt.unit)(field === "length" ? x$2.length : x$2.width));
+                                  return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$3) => x$3)($23))($22)();
+                                };
+                                if ($17) {
+                                  return $19();
+                                }
+                                const $20 = undefined;
+                                return $20;
+                              };
+                            })());
+                            if ($15) {
+                              return $16();
+                            }
+                            const $17 = undefined;
+                            return $17;
+                          };
+                          return (b) => $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$2) => x$2)($13))(b);
+                        })($arr1[$i1])($acc1);
+                      }
+                      return $acc1;
+                    })()();
+                    const togs = $m$Cutlist_UI_Dom.queryAll(x)("[data-stoggle]")();
+                    (() => {
+                      const $arr1 = togs;
+                      let $acc1 = () => undefined;
+                      for (let $i1 = $arr1.length - 1; $i1 >= 0; $i1 = $i1 - 1) {
+                        $acc1 = ((x$1) => {
+                          const $12 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
+                            const $12 = $m$Cutlist_UI_Dom.getData(x$1)("stoggle");
+                            return () => {
+                              const field = $12();
+                              const $13 = stateRef.value;
+                              stateRef.value = { activeProjectId: $13.activeProjectId, activeStockId: $13.activeStockId, activeTabs: $13.activeTabs, activeTabs1d: $13.activeTabs1d, dirty: $13.dirty, lang: $13.lang, mode: $13.mode, parts: $13.parts, parts1d: $13.parts1d, projectName: $13.projectName, render: $13.render, selectedCuts: $13.selectedCuts, settings: $13.settings, settings1d: $13.settings1d, stocks: (() => {
+                                const $14 = $13.stocks;
+                                const $15 = $m$Data_$$Array.modifyAt$u(idx, (x$2) => {
+                                  const $15 = field === "hasGrain";
+                                  if ($15) {
+                                    return { cost: x$2.cost, hasGrain: !x$2.hasGrain, id: x$2.id, isOffcut: x$2.isOffcut, label: x$2.label, length: x$2.length, qty: x$2.qty, width: x$2.width };
+                                  }
+                                  return { cost: x$2.cost, hasGrain: x$2.hasGrain, id: x$2.id, isOffcut: !x$2.isOffcut, label: x$2.label, length: x$2.length, qty: x$2.qty, width: x$2.width };
+                                }, $13.stocks);
+                                if ($15 === $m$Data_Maybe.Nothing) {
+                                  return $14;
+                                }
+                                return $15._1;
+                              })(), stocks1d: $13.stocks1d, unit: $13.unit };
+                              markDirty();
+                              runRef$e(renderSidebarRef);
+                              return runRef$e(recomputeRef);
+                            };
+                          })());
+                          return (b) => $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$2) => x$2)($12))(b);
+                        })($arr1[$i1])($acc1);
+                      }
+                      return $acc1;
+                    })()();
+                    return onEl$e(x, "[data-sdel]", (b) => $m$Cutlist_UI_Dom.onClick(b)((() => {
+                      const $12 = () => {
+                        const $12 = stateRef.value;
+                        stateRef.value = { activeProjectId: $12.activeProjectId, activeStockId: $12.activeStockId, activeTabs: $12.activeTabs, activeTabs1d: $12.activeTabs1d, dirty: $12.dirty, lang: $12.lang, mode: $12.mode, parts: $12.parts, parts1d: $12.parts1d, projectName: $12.projectName, render: $12.render, selectedCuts: $12.selectedCuts, settings: $12.settings, settings1d: $12.settings1d, stocks: (() => {
+                          const $13 = $12.stocks;
+                          const $14 = $12.stocks;
+                          const $15 = $m$Data_$$Array._deleteAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $14);
+                          if ($15 === $m$Data_Maybe.Nothing) {
+                            return $13;
+                          }
+                          return $15._1;
+                        })(), stocks1d: $12.stocks1d, unit: $12.unit };
+                        return undefined;
+                      };
+                      return () => {
+                        $12();
+                        markDirty();
+                        runRef$e(renderSidebarRef);
+                        return runRef$e(recomputeRef);
+                      };
+                    })()));
+                  };
+                  return (b) => $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$1) => x$1)($12))(b);
+                })($arr[$i])($acc);
+              }
+              return $acc;
+            })()();
+            const partRows = $m$Cutlist_UI_Dom.queryAll(el)("tr[data-part-idx]")();
+            return (() => {
+              const $arr = partRows;
+              let $acc = () => undefined;
+              for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+                $acc = ((x) => {
+                  const $9 = parseIntSafe(-1);
+                  const $10 = $m$Cutlist_UI_Dom.getData(x)("partIdx");
+                  const $11 = $m$Effect.applyEffect.apply(() => $9)($10);
+                  const $12 = () => {
+                    const idx = $11();
+                    const inps = $m$Cutlist_UI_Dom.queryAll(x)("[data-pf]")();
+                    (() => {
+                      const $arr1 = inps;
+                      let $acc1 = () => undefined;
+                      for (let $i1 = $arr1.length - 1; $i1 >= 0; $i1 = $i1 - 1) {
+                        $acc1 = ((x$1) => {
+                          const $12 = $m$Cutlist_UI_Dom.getData(x$1)("pf");
+                          const $13 = () => {
+                            const field = $12();
+                            $m$Cutlist_UI_Dom.onInput(x$1)((val) => {
+                              const $13 = () => stateRef.value;
+                              return () => {
+                                const curSt = $13();
+                                const $14 = curSt.parts;
+                                if (!(idx >= 0 && idx < $14.length)) {
+                                  const $16 = undefined;
+                                  return $16;
+                                }
+                                const $15_f1 = $14[idx];
+                                const $16 = $15_f1;
+                                const mNext = (() => {
+                                  if (field === "label") {
+                                    const $17 = { _1: { banding: $16.banding, canRotate: $16.canRotate, grain: $16.grain, id: $16.id, label: val, length: $16.length, qty: $16.qty, width: $16.width } };
+                                    return $17;
+                                  }
+                                  if (field === "length") {
+                                    const parsed = api.parseDim(curSt.unit)(val);
+                                    const $17 = parsed > 0;
+                                    if ($17) {
+                                      const $18 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
+                                      const $19 = { _1: { banding: $16.banding, canRotate: $16.canRotate, grain: $16.grain, id: $16.id, label: $16.label, length: parsed, qty: $16.qty, width: $16.width } };
+                                      const f$p = (_unused0) => $19;
+                                      const a$p = $18();
+                                      const $20 = f$p(a$p);
+                                      return $20;
+                                    }
+                                    const $18 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
+                                    const f$p = (_unused0) => $m$Data_Maybe.Nothing;
+                                    const a$p = $18();
+                                    const $19 = f$p(a$p);
+                                    return $19;
+                                  }
+                                  if (field === "width") {
+                                    const parsed = api.parseDim(curSt.unit)(val);
+                                    const $17 = parsed > 0;
+                                    if ($17) {
+                                      const $18 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
+                                      const $19 = { _1: { banding: $16.banding, canRotate: $16.canRotate, grain: $16.grain, id: $16.id, label: $16.label, length: $16.length, qty: $16.qty, width: parsed } };
+                                      const f$p = (_unused0) => $19;
+                                      const a$p = $18();
+                                      const $20 = f$p(a$p);
+                                      return $20;
+                                    }
+                                    const $18 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
+                                    const f$p = (_unused0) => $m$Data_Maybe.Nothing;
+                                    const a$p = $18();
+                                    const $19 = f$p(a$p);
+                                    return $19;
+                                  }
+                                  if (field === "qty") {
+                                    const $17 = { _1: { banding: $16.banding, canRotate: $16.canRotate, grain: $16.grain, id: $16.id, label: $16.label, length: $16.length, qty: (() => {
+                                      const $17 = $m$Data_Int.fromString(val.trim());
+                                      if ($17 === $m$Data_Maybe.Nothing) {
+                                        if (1 < 1) {
+                                          return 1;
+                                        }
+                                        if (1 === 1) {
+                                          return 1;
+                                        }
+                                        return 1;
+                                      }
+                                      const $18 = $17._1;
+                                      if (1 < $18) {
+                                        return $18;
+                                      }
+                                      if (1 === $18) {
+                                        return 1;
+                                      }
+                                      return 1;
+                                    })(), width: $16.width } };
+                                    return $17;
+                                  }
+                                  return $m$Data_Maybe.Nothing;
+                                })();
+                                const $17 = undefined;
+                                const $18 = () => $17;
+                                if (mNext === $m$Data_Maybe.Nothing) {
+                                  return $18();
+                                }
+                                const x$2 = mNext._1;
+                                const $19 = () => {
+                                  const $19 = stateRef.value;
+                                  stateRef.value = { activeProjectId: $19.activeProjectId, activeStockId: $19.activeStockId, activeTabs: $19.activeTabs, activeTabs1d: $19.activeTabs1d, dirty: $19.dirty, lang: $19.lang, mode: $19.mode, parts: (() => {
+                                    const $20 = $19.parts;
+                                    const $21 = $19.parts;
+                                    const $22 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, x$2, $21);
+                                    if ($22 === $m$Data_Maybe.Nothing) {
+                                      return $20;
+                                    }
+                                    return $22._1;
+                                  })(), parts1d: $19.parts1d, projectName: $19.projectName, render: $19.render, selectedCuts: $19.selectedCuts, settings: $19.settings, settings1d: $19.settings1d, stocks: $19.stocks, stocks1d: $19.stocks1d, unit: $19.unit };
+                                  return undefined;
+                                };
+                                const $20 = () => {
+                                  $19();
+                                  markDirty();
+                                  return runRef$e(recomputeRef);
+                                };
+                                const $21 = () => (_unused0) => (x$3) => x$3;
+                                const f$p$i0 = $21();
+                                const a$p$i0 = $20();
+                                const $22$i0 = f$p$i0(a$p$i0);
+                                const f$p = $22$i0;
+                                const a$p = $18();
+                                const $22 = f$p(a$p);
+                                return $22;
+                              };
+                            })();
+                            const $13 = field === "length";
+                            const $14 = field === "width";
+                            const $15 = $13 || $14;
+                            const $16 = $m$Cutlist_UI_Dom.onBlur(x$1)((() => {
+                              const $16 = $m$Cutlist_UI_Dom.classHas(x$1)("invalid");
+                              return () => {
+                                const inv = $16();
+                                const $17 = !inv;
+                                const $18 = () => stateRef.value;
+                                const $19 = () => {
+                                  const curSt = $18();
+                                  const $19 = curSt.parts;
+                                  const $20 = idx >= 0 && idx < $19.length ? { _1: $19[idx] } : $m$Data_Maybe.Nothing;
+                                  const $21 = undefined;
+                                  const $22 = () => $21;
+                                  if ($20 === $m$Data_Maybe.Nothing) {
+                                    return $22();
+                                  }
+                                  const x$2 = $20._1;
+                                  const $23 = $m$Cutlist_UI_Dom.setValue(x$1)(api.formatDimBare(curSt.unit)(field === "length" ? x$2.length : x$2.width));
+                                  const $24 = () => (_unused0) => (x$3) => x$3;
+                                  const f$p$i0 = $24();
+                                  const a$p$i0 = $23();
+                                  const $25$i0 = f$p$i0(a$p$i0);
+                                  const f$p = $25$i0;
+                                  const a$p = $22();
+                                  const $25 = f$p(a$p);
+                                  return $25;
+                                };
+                                if ($17) {
+                                  return $19();
+                                }
+                                const $20 = undefined;
+                                return $20;
+                              };
+                            })());
+                            if ($15) {
+                              return $16();
+                            }
+                            const $17 = undefined;
+                            return $17;
+                          };
+                          return (b) => {
+                            const $14 = () => (_unused0) => (x$2) => x$2;
+                            const $15 = () => {
+                              const f$p = $14();
+                              const a$p = $13();
+                              const $15 = f$p(a$p);
+                              return $15;
+                            };
+                            return () => {
+                              const f$p = $15();
+                              const a$p = b();
+                              const $16 = f$p(a$p);
+                              return $16;
+                            };
+                          };
+                        })($arr1[$i1])($acc1);
+                      }
+                      return $acc1;
+                    })()();
+                    const bandBtns = $m$Cutlist_UI_Dom.queryAll(x)("[data-band]")();
+                    (() => {
+                      const $arr1 = bandBtns;
+                      let $acc1 = () => undefined;
+                      for (let $i1 = $arr1.length - 1; $i1 >= 0; $i1 = $i1 - 1) {
+                        $acc1 = ((x$1) => {
+                          const $12 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
+                            const $12 = $m$Cutlist_UI_Dom.getData(x$1)("band");
+                            return () => {
+                              const edge = $12();
+                              const curSt = stateRef.value;
+                              const $13 = curSt.parts;
+                              const $14 = idx >= 0 && idx < $13.length ? { _1: $13[idx] } : $m$Data_Maybe.Nothing;
+                              const $15 = undefined;
+                              const $16 = () => $15;
+                              if ($14 === $m$Data_Maybe.Nothing) {
+                                return $16();
+                              }
+                              const x$2 = $14._1;
+                              const b = x$2.banding;
+                              const nb = edge === "top" ? { bottom: b.bottom, left: b.left, right: b.right, top: !b.top } : edge === "right" ? { bottom: b.bottom, left: b.left, right: !b.right, top: b.top } : edge === "bottom" ? { bottom: !b.bottom, left: b.left, right: b.right, top: b.top } : { bottom: b.bottom, left: !b.left, right: b.right, top: b.top };
+                              const isOn = edge === "top" ? nb.top : edge === "right" ? nb.right : edge === "bottom" ? nb.bottom : nb.left;
+                              const $17 = () => {
+                                const $17 = stateRef.value;
+                                stateRef.value = { activeProjectId: $17.activeProjectId, activeStockId: $17.activeStockId, activeTabs: $17.activeTabs, activeTabs1d: $17.activeTabs1d, dirty: $17.dirty, lang: $17.lang, mode: $17.mode, parts: (() => {
+                                  const $18 = $17.parts;
+                                  const $19 = { banding: nb, canRotate: x$2.canRotate, grain: x$2.grain, id: x$2.id, label: x$2.label, length: x$2.length, qty: x$2.qty, width: x$2.width };
+                                  const $20 = $17.parts;
+                                  const $21 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $19, $20);
+                                  if ($21 === $m$Data_Maybe.Nothing) {
+                                    return $18;
+                                  }
+                                  return $21._1;
+                                })(), parts1d: $17.parts1d, projectName: $17.projectName, render: $17.render, selectedCuts: $17.selectedCuts, settings: $17.settings, settings1d: $17.settings1d, stocks: $17.stocks, stocks1d: $17.stocks1d, unit: $17.unit };
+                                return undefined;
+                              };
+                              const $18 = () => {
+                                $17();
+                                $m$Cutlist_UI_Dom.classToggle(x$1)("on")(isOn)();
+                                markDirty();
+                                return runRef$e(recomputeRef);
+                              };
+                              const $19 = () => (_unused0) => (x$3) => x$3;
+                              const f$p$i0 = $19();
+                              const a$p$i0 = $18();
+                              const $20$i0 = f$p$i0(a$p$i0);
+                              const f$p = $20$i0;
+                              const a$p = $16();
+                              const $20 = f$p(a$p);
+                              return $20;
+                            };
+                          })());
+                          return (b) => {
+                            const $13 = () => (_unused0) => (x$2) => x$2;
+                            const $14 = () => {
+                              const f$p = $13();
+                              const a$p = $12();
+                              const $14 = f$p(a$p);
+                              return $14;
+                            };
+                            return () => {
+                              const f$p = $14();
+                              const a$p = b();
+                              const $15 = f$p(a$p);
+                              return $15;
+                            };
+                          };
+                        })($arr1[$i1])($acc1);
+                      }
+                      return $acc1;
+                    })()();
+                    const $12 = $m$Cutlist_UI_Dom.query(x)("[data-pgrain]");
+                    (() => {
+                      const mEl$1 = $12();
+                      if (mEl$1 === $m$Data_Maybe.Nothing) {
+                        return undefined;
+                      }
+                      (() => {
+                        const btn = mEl$1._1;
+                        return $m$Cutlist_UI_Dom.onClick(btn)(() => {
+                          const curSt = stateRef.value;
+                          const $14 = curSt.parts;
+                          const $15 = idx >= 0 && idx < $14.length ? { _1: $14[idx] } : $m$Data_Maybe.Nothing;
+                          const $16 = undefined;
+                          const $17 = () => $16;
+                          if ($15 === $m$Data_Maybe.Nothing) {
+                            return $17();
+                          }
+                          const x$1 = $15._1;
+                          const $18 = x$1.grain;
+                          const $19 = x$1.canRotate;
+                          const $20 = (() => {
+                            if ($18 === "width") {
+                              return "width";
+                            }
+                            if ($18 === "length") {
+                              return "length";
+                            }
+                            if ($18 === "free") {
+                              return "free";
+                            }
+                            if (!$19) {
+                              return "length";
+                            }
+                            if ($19) {
+                              return "free";
+                            }
+                            $runtime.fail();
+                          })();
+                          const nxt = $20 === "free" ? "length" : $20 === "length" ? "width" : "free";
+                          const $21 = curSt.lang;
+                          const gv = (() => {
+                            if ($21 === 0 /* En */) {
+                              if (nxt === "length") {
+                                return { cls: "grain-btn grain-len", label: "↔ Grain L", tip: "Grain locked along Length: part Length follows sheet grain (click to switch to Width)" };
+                              }
+                              if (nxt === "width") {
+                                return { cls: "grain-btn grain-wid", label: "↕ Grain W", tip: "Grain locked along Width: part rotated 90 deg so its Width follows sheet grain (click to unlock)" };
+                              }
+                              return { cls: "grain-btn", label: "↻ Free", tip: "Free grain: part may rotate 90 deg for better yield (click to lock grain)" };
+                            }
+                            if ($21 === 1 /* Fr */) {
+                              if (nxt === "length") {
+                                return { cls: "grain-btn grain-len", label: "↔ Fil L", tip: "Fil dans la Longueur : la longueur de la pièce suit le fil du panneau (cliquer pour basculer sur Largeur)" };
+                              }
+                              if (nxt === "width") {
+                                return { cls: "grain-btn grain-wid", label: "↕ Fil l", tip: "Fil dans la Largeur : la pièce est pivotée à 90° pour que sa largeur suive le fil du panneau (cliquer pour libérer)" };
+                              }
+                              return { cls: "grain-btn", label: "↻ Libre", tip: "Fil libre : rotation 90° autorisée pour optimiser la découpe (cliquer pour verrouiller le fil)" };
+                            }
+                            $runtime.fail();
+                          })();
+                          const $22 = () => {
+                            const $22 = stateRef.value;
+                            stateRef.value = { activeProjectId: $22.activeProjectId, activeStockId: $22.activeStockId, activeTabs: $22.activeTabs, activeTabs1d: $22.activeTabs1d, dirty: $22.dirty, lang: $22.lang, mode: $22.mode, parts: (() => {
+                              const $23 = $22.parts;
+                              const $24 = { banding: x$1.banding, canRotate: nxt === "free", grain: nxt, id: x$1.id, label: x$1.label, length: x$1.length, qty: x$1.qty, width: x$1.width };
+                              const $25 = $22.parts;
+                              const $26 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $24, $25);
+                              if ($26 === $m$Data_Maybe.Nothing) {
+                                return $23;
+                              }
+                              return $26._1;
+                            })(), parts1d: $22.parts1d, projectName: $22.projectName, render: $22.render, selectedCuts: $22.selectedCuts, settings: $22.settings, settings1d: $22.settings1d, stocks: $22.stocks, stocks1d: $22.stocks1d, unit: $22.unit };
+                            return undefined;
+                          };
+                          const $23 = () => {
+                            $22();
+                            $m$Cutlist_UI_Dom.setClassName(btn)(gv.cls)();
+                            $m$Cutlist_UI_Dom.setText(btn)(gv.label)();
+                            $m$Cutlist_UI_Dom.setTitle(btn)(gv.tip)();
+                            markDirty();
+                            return runRef$e(recomputeRef);
+                          };
+                          const $24 = () => (_unused0) => (x$2) => x$2;
+                          const f$p$i0 = $24();
+                          const a$p$i0 = $23();
+                          const $25$i0 = f$p$i0(a$p$i0);
+                          const f$p = $25$i0;
+                          const a$p = $17();
+                          const $25 = f$p(a$p);
+                          return $25;
+                        });
+                      })()();
+                      const f$p = (x$1) => x$1;
+                      return f$p();
+                    })();
+                    const $13 = $m$Cutlist_UI_Dom.query(x)("[data-pdup]");
+                    (() => {
+                      const mEl$1 = $13();
+                      if (mEl$1 === $m$Data_Maybe.Nothing) {
+                        return undefined;
+                      }
+                      $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+                        const curSt = stateRef.value;
+                        const $15 = curSt.parts;
+                        const $16 = idx >= 0 && idx < $15.length ? { _1: $15[idx] } : $m$Data_Maybe.Nothing;
+                        const $17 = undefined;
+                        const $18 = () => $17;
+                        if ($16 === $m$Data_Maybe.Nothing) {
+                          return $18();
+                        }
+                        const x$1 = $16._1;
+                        const $19 = $m$Cutlist_UI_Dom.genUid("part");
+                        const $20 = () => {
+                          const nid = $19();
+                          const $20 = stateRef.value;
+                          stateRef.value = { activeProjectId: $20.activeProjectId, activeStockId: $20.activeStockId, activeTabs: $20.activeTabs, activeTabs1d: $20.activeTabs1d, dirty: $20.dirty, lang: $20.lang, mode: $20.mode, parts: (() => {
+                            const $21 = $20.parts;
+                            const $22 = idx + 1 | 0;
+                            const $23 = { banding: x$1.banding, canRotate: x$1.canRotate, grain: x$1.grain, id: nid, label: x$1.label, length: x$1.length, qty: x$1.qty, width: x$1.width };
+                            const $24 = $20.parts;
+                            const $25 = $m$Data_$$Array._insertAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, $22, $23, $24);
+                            if ($25 === $m$Data_Maybe.Nothing) {
+                              return $21;
+                            }
+                            return $25._1;
+                          })(), parts1d: $20.parts1d, projectName: $20.projectName, render: $20.render, selectedCuts: $20.selectedCuts, settings: $20.settings, settings1d: $20.settings1d, stocks: $20.stocks, stocks1d: $20.stocks1d, unit: $20.unit };
+                          markDirty();
+                          runRef$e(renderSidebarRef);
+                          return runRef$e(recomputeRef);
+                        };
+                        const $21 = () => (_unused0) => (x$2) => x$2;
+                        const f$p$i0 = $21();
+                        const a$p$i0 = $20();
+                        const $22$i0 = f$p$i0(a$p$i0);
+                        const f$p = $22$i0;
+                        const a$p = $18();
+                        const $22 = f$p(a$p);
+                        return $22;
+                      })();
+                      const f$p = (x$1) => x$1;
+                      return f$p();
+                    })();
+                    const mEl$1 = $m$Cutlist_UI_Dom.query(x)("[data-pdel]")();
+                    if (mEl$1 === $m$Data_Maybe.Nothing) {
+                      return undefined;
+                    }
+                    $m$Cutlist_UI_Dom.onClick(mEl$1._1)((() => {
+                      const $14 = () => {
+                        const $14 = stateRef.value;
+                        stateRef.value = { activeProjectId: $14.activeProjectId, activeStockId: $14.activeStockId, activeTabs: $14.activeTabs, activeTabs1d: $14.activeTabs1d, dirty: $14.dirty, lang: $14.lang, mode: $14.mode, parts: (() => {
+                          const $15 = $14.parts;
+                          const $16 = $14.parts;
+                          const $17 = $m$Data_$$Array._deleteAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $16);
+                          if ($17 === $m$Data_Maybe.Nothing) {
+                            return $15;
+                          }
+                          return $17._1;
+                        })(), parts1d: $14.parts1d, projectName: $14.projectName, render: $14.render, selectedCuts: $14.selectedCuts, settings: $14.settings, settings1d: $14.settings1d, stocks: $14.stocks, stocks1d: $14.stocks1d, unit: $14.unit };
+                        return undefined;
+                      };
+                      return () => {
+                        $14();
+                        markDirty();
+                        runRef$e(renderSidebarRef);
+                        return runRef$e(recomputeRef);
+                      };
+                    })())();
+                    const f$p = (x$1) => x$1;
+                    return f$p();
+                  };
+                  return (b) => $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$1) => x$1)($12))(b);
+                })($arr[$i])($acc);
+              }
+              return $acc;
+            })()();
+          };
+        };
+        const $7 = undefined;
+        const $8 = () => $7;
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return $8();
+        }
+        const x = mEl._1;
+        const $9 = $6(x);
+        return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$1) => x$1)($9))($8)();
+      };
+      const $6 = $m$Cutlist_UI_Dom.getById("output-pane");
+      const renderOutputPaneImpl = () => {
+        const mEl = $6();
+        const $7 = undefined;
+        const $8 = () => $7;
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return $8();
+        }
+        const x = mEl._1;
+        const $9 = () => stateRef.value;
+        const $10 = () => {
+          const st = $9();
+          const $10 = st.mode;
+          const $11 = $10 === "1d";
+          if ($11) {
+            const mRes = lastResult1DRef.value;
+            const $12 = undefined;
+            const $13 = () => $12;
+            if (mRes === $m$Data_Maybe.Nothing) {
+              return $13();
+            }
+            const x$1 = mRes._1;
+            const $14 = () => lastSolveMsRef.value;
+            const $15 = () => {
+              const solveMs = $14();
+              $m$Cutlist_UI_Dom.setHtml(x)($m$Cutlist_UI_View.renderOutput1DHtml({ api, state: st, result: x$1, solveMs }))();
+              const $15 = $m$Cutlist_UI_Dom.query(x)("#btn-apply-cut-stock");
+              (() => {
+                const mEl$1 = $15();
+                if (mEl$1 === $m$Data_Maybe.Nothing) {
+                  return undefined;
+                }
+                $m$Cutlist_UI_Dom.onClick(mEl$1._1)($m$Cutlist_UI_Modals.openApplyCutModal(modalEnv))();
+                const f$p = (x$2) => x$2;
+                return f$p();
+              })();
+              const tabBtns = $m$Cutlist_UI_Dom.queryAll(x)("[data-tab1d-bar]")();
+              (() => {
+                const $arr = tabBtns;
+                let $acc = () => undefined;
+                for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+                  $acc = ((x$2) => {
+                    const $16 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
+                      const $16 = parseIntSafe(0);
+                      const $17 = $m$Cutlist_UI_Dom.getData(x$2)("tab1dBar");
+                      const $18 = () => $16;
+                      const $19 = () => {
+                        const f$p = $18();
+                        const a$p = $17();
+                        const $19 = f$p(a$p);
+                        return $19;
+                      };
+                      return () => {
+                        const bIdx = $19();
+                        const tabName = $m$Cutlist_UI_Dom.getData(x$2)("tab1d")();
+                        const $20 = stateRef.value;
+                        stateRef.value = { activeProjectId: $20.activeProjectId, activeStockId: $20.activeStockId, activeTabs: $20.activeTabs, activeTabs1d: (() => {
+                          const go = ($case_arg_0) => {
+                            if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                              return { _1: 1, _2: 1, _3: bIdx, _4: tabName, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+                            }
+                            const $21 = $case_arg_0._3;
+                            if (bIdx < $21) {
+                              return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+                            }
+                            if (bIdx === $21) {
+                              return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: bIdx, _4: tabName, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+                            }
+                            return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+                          };
+                          return go($20.activeTabs1d);
+                        })(), dirty: $20.dirty, lang: $20.lang, mode: $20.mode, parts: $20.parts, parts1d: $20.parts1d, projectName: $20.projectName, render: $20.render, selectedCuts: $20.selectedCuts, settings: $20.settings, settings1d: $20.settings1d, stocks: $20.stocks, stocks1d: $20.stocks1d, unit: $20.unit };
+                        return runRef$e(renderOutputPaneRef);
+                      };
+                    })());
+                    return (b) => {
+                      const $17 = () => (_unused0) => (x$3) => x$3;
+                      const $18 = () => {
+                        const f$p = $17();
+                        const a$p = $16();
+                        const $18 = f$p(a$p);
+                        return $18;
+                      };
+                      return () => {
+                        const f$p = $18();
+                        const a$p = b();
+                        const $19 = f$p(a$p);
+                        return $19;
+                      };
+                    };
+                  })($arr[$i])($acc);
+                }
+                return $acc;
+              })()();
+              const saveOffBtns = $m$Cutlist_UI_Dom.queryAll(x)("[data-save-offcut1d]")();
+              return (() => {
+                const $arr = saveOffBtns;
+                let $acc = () => undefined;
+                for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+                  $acc = ((x$2) => {
+                    const $16 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
+                      const $16 = parseIntSafe(0);
+                      const $17 = $m$Cutlist_UI_Dom.getData(x$2)("saveOffcut1d");
+                      const $18 = () => $16;
+                      const $19 = () => {
+                        const f$p = $18();
+                        const a$p = $17();
+                        const $19 = f$p(a$p);
+                        return $19;
+                      };
+                      return () => {
+                        const bIdx = $19();
+                        const $20 = x$1.bars;
+                        const $21 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (b) => {
+                          const $21 = b.barIndex;
+                          return $21 === bIdx;
+                        }, $20);
+                        const $22 = $21 !== $m$Data_Maybe.Nothing ? { _1: $20[$21._1] } : $m$Data_Maybe.Nothing;
+                        const $23 = undefined;
+                        const $24 = () => $23;
+                        if ($22 === $m$Data_Maybe.Nothing) {
+                          return $24();
+                        }
+                        const x$3 = $22._1;
+                        const $25 = x$3.reusable;
+                        const $26 = x$3.leftover;
+                        const $27 = $26 > 0;
+                        const $28 = $25 && $27;
+                        const $29 = () => stateRef.value;
+                        const $30 = () => {
+                          const curSt = $29();
+                          const $30 = curSt.lang;
+                          const t = (() => {
+                            if ($30 === 0 /* En */) {
+                              return $m$Cutlist_UI_I18n.enTranslations;
+                            }
+                            if ($30 === 1 /* Fr */) {
+                              return $m$Cutlist_UI_I18n.frTranslations;
+                            }
+                            $runtime.fail();
+                          })();
+                          const nid = $m$Cutlist_UI_Dom.genUid("offcut1d")();
+                          const item = { id: nid, label: x$3.stockLabel + (" (" + ((curSt.lang === 1 /* Fr */ ? "Chute" : "Offcut") + ")")), length: x$3.leftover, qty: 1, cost: 0.0, isOffcut: true };
+                          const $31$i0 = stateRef.value;
+                          stateRef.value = { activeProjectId: $31$i0.activeProjectId, activeStockId: $31$i0.activeStockId, activeTabs: $31$i0.activeTabs, activeTabs1d: $31$i0.activeTabs1d, dirty: $31$i0.dirty, lang: $31$i0.lang, mode: $31$i0.mode, parts: $31$i0.parts, parts1d: $31$i0.parts1d, projectName: $31$i0.projectName, render: $31$i0.render, selectedCuts: $31$i0.selectedCuts, settings: $31$i0.settings, settings1d: $31$i0.settings1d, stocks: $31$i0.stocks, stocks1d: [item].concat($31$i0.stocks1d), unit: $31$i0.unit };
+                          markDirty();
+                          runRef$e(renderSidebarRef);
+                          runRef$e(recomputeRef);
+                          return $m$Cutlist_UI_Dom.showToast(t.offcutsAddedToast)();
+                        };
+                        const $31 = $28 ? $30 : () => undefined;
+                        const $32 = () => (_unused0) => (x$4) => x$4;
+                        const f$p$i0 = $32();
+                        const a$p$i0 = $31();
+                        const $33$i0 = f$p$i0(a$p$i0);
+                        const f$p = $33$i0;
+                        const a$p = $24();
+                        const $33 = f$p(a$p);
+                        return $33;
+                      };
+                    })());
+                    return (b) => {
+                      const $17 = () => (_unused0) => (x$3) => x$3;
+                      const $18 = () => {
+                        const f$p = $17();
+                        const a$p = $16();
+                        const $18 = f$p(a$p);
+                        return $18;
+                      };
+                      return () => {
+                        const f$p = $18();
+                        const a$p = b();
+                        const $19 = f$p(a$p);
+                        return $19;
+                      };
+                    };
+                  })($arr[$i])($acc);
+                }
+                return $acc;
+              })()();
+            };
+            const $16 = () => (_unused0) => (x$2) => x$2;
+            const f$p$i1 = $16();
+            const a$p$i1 = $15();
+            const $17$i0 = f$p$i1(a$p$i1);
+            const f$p = $17$i0;
+            const a$p = $13();
+            const $17 = f$p(a$p);
+            return $17;
+          }
+          const mRes = lastResultRef.value;
+          const $12 = undefined;
+          const $13 = () => $12;
+          if (mRes === $m$Data_Maybe.Nothing) {
+            return $13();
+          }
+          const x$1 = mRes._1;
+          const $14 = () => lastSolveMsRef.value;
+          const $15 = () => {
+            const solveMs = $14();
+            const st$p = { activeProjectId: st.activeProjectId, activeStockId: st.activeStockId, activeTabs: st.activeTabs, activeTabs1d: st.activeTabs1d, dirty: st.dirty, lang: st.lang, mode: st.mode, parts: st.parts, parts1d: st.parts1d, projectName: st.projectName, render: st.render, selectedCuts: $m$Data_$$Map_Internal.mapMaybeWithKey$u($m$Data_Ord.ordInt, (sIdx) => (rawSel) => {
+              const $15 = x$1.sheets;
+              const $16 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (sh) => {
+                const $16 = sh.sheetIndex;
+                return $16 === sIdx;
+              }, $15);
+              if ($16 !== $m$Data_Maybe.Nothing) {
+                if ((() => {
+                  const $17 = rawSel >= 1;
+                  const $18 = $15[$16._1].cutCount;
+                  const $19 = rawSel <= $18;
+                  return $17 && $19;
+                })()) {
+                  return { _1: rawSel };
+                }
+                return $m$Data_Maybe.Nothing;
+              }
+              return $m$Data_Maybe.Nothing;
+            })(st.selectedCuts), settings: st.settings, settings1d: st.settings1d, stocks: st.stocks, stocks1d: st.stocks1d, unit: st.unit };
+            stateRef.value = st$p;
+            $m$Cutlist_UI_Dom.setHtml(x)($m$Cutlist_UI_View.renderOutput2DHtml({ api, state: st$p, result: x$1, solveMs }))();
+            const $15 = x$1.sheets;
+            (() => {
+              const $arr = $15;
+              let $acc = () => undefined;
+              for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+                $acc = ((x$2) => {
+                  const $16 = $m$Data_$$Map_Internal.lookup$u($m$Data_Ord.ordInt, x$2.sheetIndex)(st$p.selectedCuts);
+                  const sel = $16 === $m$Data_Maybe.Nothing ? 0 : $16._1;
+                  const $17 = sel > 0;
+                  const $18 = showCutOverlayOnStage(x)(x$2.sheetIndex)(sel);
+                  const $19 = $17 ? $18 : () => undefined;
+                  return (b) => $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$3) => x$3)($19))(b);
+                })($arr[$i])($acc);
+              }
+              return $acc;
+            })()();
+            onEl$e(x, "#btn-apply-cut-stock", (b) => $m$Cutlist_UI_Dom.onClick(b)($m$Cutlist_UI_Modals.openApplyCutModal(modalEnv)));
+            const renderChks = $m$Cutlist_UI_Dom.queryAll(x)("[data-render]")();
+            (() => {
+              const $arr = renderChks;
+              let $acc = () => undefined;
+              for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+                $acc = ((x$2) => {
+                  const $16 = $m$Cutlist_UI_Dom.onChangeChecked(x$2)((flag) => {
+                    const $16 = $m$Cutlist_UI_Dom.getData(x$2)("render");
+                    return () => {
+                      const field = $16();
+                      const $17 = stateRef.value;
+                      stateRef.value = { activeProjectId: $17.activeProjectId, activeStockId: $17.activeStockId, activeTabs: $17.activeTabs, activeTabs1d: $17.activeTabs1d, dirty: $17.dirty, lang: $17.lang, mode: $17.mode, parts: $17.parts, parts1d: $17.parts1d, projectName: $17.projectName, render: (() => {
+                        if (field === "showCuts") {
+                          const $18 = $17.render;
+                          return { showBanding: $18.showBanding, showCuts: flag, showGrain: $18.showGrain, showOffcuts: $18.showOffcuts };
+                        }
+                        if (field === "showOffcuts") {
+                          const $18 = $17.render;
+                          return { showBanding: $18.showBanding, showCuts: $18.showCuts, showGrain: $18.showGrain, showOffcuts: flag };
+                        }
+                        if (field === "showBanding") {
+                          const $18 = $17.render;
+                          return { showBanding: flag, showCuts: $18.showCuts, showGrain: $18.showGrain, showOffcuts: $18.showOffcuts };
+                        }
+                        const $18 = $17.render;
+                        return { showBanding: $18.showBanding, showCuts: $18.showCuts, showGrain: flag, showOffcuts: $18.showOffcuts };
+                      })(), selectedCuts: $17.selectedCuts, settings: $17.settings, settings1d: $17.settings1d, stocks: $17.stocks, stocks1d: $17.stocks1d, unit: $17.unit };
+                      return runRef$e(recomputeRef);
+                    };
+                  });
+                  return (b) => {
+                    const $17 = () => (_unused0) => (x$3) => x$3;
+                    const $18 = () => {
+                      const f$p = $17();
+                      const a$p = $16();
+                      const $18 = f$p(a$p);
+                      return $18;
+                    };
+                    return () => {
+                      const f$p = $18();
+                      const a$p = b();
+                      const $19 = f$p(a$p);
+                      return $19;
+                    };
+                  };
+                })($arr[$i])($acc);
+              }
+              return $acc;
+            })()();
+            const tabBtns = $m$Cutlist_UI_Dom.queryAll(x)("[data-tab-sheet]")();
+            (() => {
+              const $arr = tabBtns;
+              let $acc = () => undefined;
+              for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+                $acc = ((x$2) => {
+                  const $16 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
+                    const $16 = parseIntSafe(0);
+                    const $17 = $m$Cutlist_UI_Dom.getData(x$2)("tabSheet");
+                    const $18 = () => $16;
+                    const $19 = () => {
+                      const f$p = $18();
+                      const a$p = $17();
+                      const $19 = f$p(a$p);
+                      return $19;
+                    };
+                    return () => {
+                      const sIdx = $19();
+                      const tabName = $m$Cutlist_UI_Dom.getData(x$2)("tab")();
+                      const $20 = stateRef.value;
+                      stateRef.value = { activeProjectId: $20.activeProjectId, activeStockId: $20.activeStockId, activeTabs: (() => {
+                        const go = ($case_arg_0) => {
+                          if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                            return { _1: 1, _2: 1, _3: sIdx, _4: tabName, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
+                          }
+                          const $21 = $case_arg_0._3;
+                          if (sIdx < $21) {
+                            return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
+                          }
+                          if (sIdx === $21) {
+                            return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: sIdx, _4: tabName, _5: $case_arg_0._5, _6: $case_arg_0._6 };
+                          }
+                          return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
+                        };
+                        return go($20.activeTabs);
+                      })(), activeTabs1d: $20.activeTabs1d, dirty: $20.dirty, lang: $20.lang, mode: $20.mode, parts: $20.parts, parts1d: $20.parts1d, projectName: $20.projectName, render: $20.render, selectedCuts: $20.selectedCuts, settings: $20.settings, settings1d: $20.settings1d, stocks: $20.stocks, stocks1d: $20.stocks1d, unit: $20.unit };
+                      return runRef$e(renderOutputPaneRef);
+                    };
+                  })());
+                  return (b) => {
+                    const $17 = () => (_unused0) => (x$3) => x$3;
+                    const $18 = () => {
+                      const f$p = $17();
+                      const a$p = $16();
+                      const $18 = f$p(a$p);
+                      return $18;
+                    };
+                    return () => {
+                      const f$p = $18();
+                      const a$p = b();
+                      const $19 = f$p(a$p);
+                      return $19;
+                    };
+                  };
+                })($arr[$i])($acc);
+              }
+              return $acc;
+            })()();
+            const dxfBtns = $m$Cutlist_UI_Dom.queryAll(x)("[data-dl-dxf]")();
+            (() => {
+              const $arr = dxfBtns;
+              let $acc = () => undefined;
+              for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+                $acc = ((x$2) => {
+                  const $16 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
+                    const $16 = parseIntSafe(0);
+                    const $17 = $m$Cutlist_UI_Dom.getData(x$2)("dlDxf");
+                    const $18 = () => $16;
+                    const $19 = () => {
+                      const f$p = $18();
+                      const a$p = $17();
+                      const $19 = f$p(a$p);
+                      return $19;
+                    };
+                    return () => {
+                      const sIdx = $19();
+                      const curSt = stateRef.value;
+                      const $20 = curSt.lang;
+                      const t = (() => {
+                        if ($20 === 0 /* En */) {
+                          return $m$Cutlist_UI_I18n.enTranslations;
+                        }
+                        if ($20 === 1 /* Fr */) {
+                          return $m$Cutlist_UI_I18n.frTranslations;
+                        }
+                        $runtime.fail();
+                      })();
+                      const $21 = x$1.sheets;
+                      const $22 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (sh) => {
+                        const $22 = sh.sheetIndex;
+                        return $22 === sIdx;
+                      }, $21);
+                      const $23 = $22 !== $m$Data_Maybe.Nothing ? { _1: $21[$22._1] } : $m$Data_Maybe.Nothing;
+                      const $24 = undefined;
+                      const $25 = () => $24;
+                      if ($23 === $m$Data_Maybe.Nothing) {
+                        return $25();
+                      }
+                      const x$3 = $23._1;
+                      const $26 = $m$Cutlist_UI_Dom.downloadTextFile("cutlist-sheet-" + ("" + sIdx + ".dxf"))(x$3.dxf)("application/dxf")((isDesk) => (path) => {
+                        const $26 = $m$Cutlist_UI_Dom.showToast(t.fileSavedToast + (" : " + path));
+                        if (isDesk) {
+                          return $26;
+                        }
+                        const $27 = undefined;
+                        return () => $27;
+                      })((err) => $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + (" " + err)));
+                      const $27 = () => (_unused0) => (x$4) => x$4;
+                      const f$p$i0 = $27();
+                      const a$p$i0 = $26();
+                      const $28$i0 = f$p$i0(a$p$i0);
+                      const f$p = $28$i0;
+                      const a$p = $25();
+                      const $28 = f$p(a$p);
+                      return $28;
+                    };
+                  })());
+                  return (b) => {
+                    const $17 = () => (_unused0) => (x$3) => x$3;
+                    const $18 = () => {
+                      const f$p = $17();
+                      const a$p = $16();
+                      const $18 = f$p(a$p);
+                      return $18;
+                    };
+                    return () => {
+                      const f$p = $18();
+                      const a$p = b();
+                      const $19 = f$p(a$p);
+                      return $19;
+                    };
+                  };
+                })($arr[$i])($acc);
+              }
+              return $acc;
+            })()();
+            const saveOffBtns = $m$Cutlist_UI_Dom.queryAll(x)("[data-save-offcuts]")();
+            (() => {
+              const $arr = saveOffBtns;
+              let $acc = () => undefined;
+              for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+                $acc = ((x$2) => {
+                  const $16 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
+                    const $16 = parseIntSafe(0);
+                    const $17 = $m$Cutlist_UI_Dom.getData(x$2)("saveOffcuts");
+                    const $18 = () => $16;
+                    const $19 = () => {
+                      const f$p = $18();
+                      const a$p = $17();
+                      const $19 = f$p(a$p);
+                      return $19;
+                    };
+                    return () => {
+                      const sIdx = $19();
+                      const curSt = stateRef.value;
+                      const $20 = curSt.lang;
+                      const t = (() => {
+                        if ($20 === 0 /* En */) {
+                          return $m$Cutlist_UI_I18n.enTranslations;
+                        }
+                        if ($20 === 1 /* Fr */) {
+                          return $m$Cutlist_UI_I18n.frTranslations;
+                        }
+                        $runtime.fail();
+                      })();
+                      const $21 = x$1.sheets;
+                      const $22 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (sh) => {
+                        const $22 = sh.sheetIndex;
+                        return $22 === sIdx;
+                      }, $21);
+                      const $23 = $22 !== $m$Data_Maybe.Nothing ? { _1: $21[$22._1] } : $m$Data_Maybe.Nothing;
+                      const $24 = undefined;
+                      const $25 = () => $24;
+                      if ($23 === $m$Data_Maybe.Nothing) {
+                        return $25();
+                      }
+                      const x$3 = $23._1;
+                      const $arr1$i0 = x$3.reusableOffcuts;
+                      const $len = $arr1$i0.length;
+                      const $res = new Array($len);
+                      for (let $i1 = 0; $i1 < $len; $i1 = $i1 + 1) {
+                        const i$2 = $i1;
+                        const o = $arr1$i0[$i1];
+                        $res[$i1] = { i: i$2, o };
+                      }
+                      const $26 = $res;
+                      const $arr1 = $26;
+                      let $acc1 = () => undefined;
+                      for (let $i1 = $arr1.length - 1; $i1 >= 0; $i1 = $i1 - 1) {
+                        $acc1 = ((x$4) => {
+                          const $27 = x$4.i;
+                          const $28 = x$4.o;
+                          const $29 = $m$Cutlist_UI_Dom.genUid("offcut");
+                          const $30 = () => {
+                            const nid = $29();
+                            const item = { id: nid, label: x$3.stockLabel + (" (" + ((curSt.lang === 1 /* Fr */ ? "Chute " : "Offcut ") + ("" + ($27 + 1 | 0) + ")"))), length: $28.w, width: $28.h, qty: 1, cost: 0.0, hasGrain: x$3.hasGrain, isOffcut: true };
+                            const $30 = stateRef.value;
+                            stateRef.value = { activeProjectId: $30.activeProjectId, activeStockId: $30.activeStockId, activeTabs: $30.activeTabs, activeTabs1d: $30.activeTabs1d, dirty: $30.dirty, lang: $30.lang, mode: $30.mode, parts: $30.parts, parts1d: $30.parts1d, projectName: $30.projectName, render: $30.render, selectedCuts: $30.selectedCuts, settings: $30.settings, settings1d: $30.settings1d, stocks: [item].concat($30.stocks), stocks1d: $30.stocks1d, unit: $30.unit };
+                            return undefined;
+                          };
+                          return (b) => {
+                            const $31 = () => (_unused0) => (x$5) => x$5;
+                            const $32 = () => {
+                              const f$p = $31();
+                              const a$p = $30();
+                              const $32 = f$p(a$p);
+                              return $32;
+                            };
+                            return () => {
+                              const f$p = $32();
+                              const a$p = b();
+                              const $33 = f$p(a$p);
+                              return $33;
+                            };
+                          };
+                        })($arr1[$i1])($acc1);
+                      }
+                      const $27 = $acc1;
+                      const $28 = () => {
+                        $27();
+                        markDirty();
+                        runRef$e(renderSidebarRef);
+                        runRef$e(recomputeRef);
+                        return $m$Cutlist_UI_Dom.showToast(t.offcutsAddedToast)();
+                      };
+                      const $29 = () => (_unused0) => (x$4) => x$4;
+                      const f$p$i0 = $29();
+                      const a$p$i0 = $28();
+                      const $30$i0 = f$p$i0(a$p$i0);
+                      const f$p = $30$i0;
+                      const a$p = $25();
+                      const $30 = f$p(a$p);
+                      return $30;
+                    };
+                  })());
+                  return (b) => {
+                    const $17 = () => (_unused0) => (x$3) => x$3;
+                    const $18 = () => {
+                      const f$p = $17();
+                      const a$p = $16();
+                      const $18 = f$p(a$p);
+                      return $18;
+                    };
+                    return () => {
+                      const f$p = $18();
+                      const a$p = b();
+                      const $19 = f$p(a$p);
+                      return $19;
+                    };
+                  };
+                })($arr[$i])($acc);
+              }
+              return $acc;
+            })()();
+            const stepBtns = $m$Cutlist_UI_Dom.queryAll(x)("[data-step-dir]")();
+            (() => {
+              const $arr = stepBtns;
+              let $acc = () => undefined;
+              for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+                $acc = ((x$2) => {
+                  const $16 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
+                    const $16 = parseIntSafe(0);
+                    const $17 = $m$Cutlist_UI_Dom.getData(x$2)("stepSheet");
+                    const $18 = () => $16;
+                    const $19 = () => {
+                      const f$p = $18();
+                      const a$p = $17();
+                      const $19 = f$p(a$p);
+                      return $19;
+                    };
+                    return () => {
+                      const sIdx = $19();
+                      const dir = $m$Cutlist_UI_Dom.getData(x$2)("stepDir")();
+                      return stepSheetCut$e(sIdx, dir, $m$Data_Maybe.Nothing, false);
+                    };
+                  })());
+                  return (b) => {
+                    const $17 = () => (_unused0) => (x$3) => x$3;
+                    const $18 = () => {
+                      const f$p = $17();
+                      const a$p = $16();
+                      const $18 = f$p(a$p);
+                      return $18;
+                    };
+                    return () => {
+                      const f$p = $18();
+                      const a$p = b();
+                      const $19 = f$p(a$p);
+                      return $19;
+                    };
+                  };
+                })($arr[$i])($acc);
+              }
+              return $acc;
+            })()();
+            const cutRows = $m$Cutlist_UI_Dom.queryAll(x)(".cut-step-row")();
+            return (() => {
+              const $arr = cutRows;
+              let $acc = () => undefined;
+              for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+                $acc = ((x$2) => {
+                  const $16 = parseIntSafe(0);
+                  const $17 = $m$Cutlist_UI_Dom.getData(x$2)("sheetIdx");
+                  const $18 = () => $16;
+                  const $19 = () => {
+                    const f$p = $18();
+                    const a$p = $17();
+                    const $19 = f$p(a$p);
+                    return $19;
+                  };
+                  const $20 = () => {
+                    const sIdx = $19();
+                    const $20 = parseIntSafe(0);
+                    const $21 = $m$Cutlist_UI_Dom.getData(x$2)("cutIdx");
+                    const $22 = () => $20;
+                    const f$p = $22();
+                    const a$p = $21();
+                    const $23$i0 = f$p(a$p);
+                    const cIdx = $23$i0;
+                    $m$Cutlist_UI_Dom.onClick(x$2)(() => {
+                      const curSt = stateRef.value;
+                      return stepSheetCut$e(sIdx, "", { _1: (() => {
+                        const go = (go$a0$copy) => {
+                          let go$a0 = go$a0$copy;
+                          while (true) {
+                            const $case_arg_0 = go$a0;
+                            if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                              return $m$Data_Maybe.Nothing;
+                            }
+                            const $24 = $case_arg_0._3;
+                            if (sIdx < $24) {
+                              go$a0 = $case_arg_0._5;
+                              continue;
+                            }
+                            if (sIdx === $24) {
+                              return { _1: $case_arg_0._4 };
+                            }
+                            go$a0 = $case_arg_0._6;
+                          }
+                        };
+                        const $24 = go(curSt.selectedCuts);
+                        const $25 = $24 === $m$Data_Maybe.Nothing ? 0 : $24._1;
+                        const $26 = $25 === cIdx;
+                        if ($26) {
+                          return 0;
+                        }
+                        return cIdx;
+                      })() }, true);
+                    })();
+                    $m$Cutlist_UI_Dom.onMouseEnter(x$2)(showCutOverlayOnStage(x)(sIdx)(cIdx))();
+                    return $m$Cutlist_UI_Dom.onMouseLeave(x$2)(() => {
+                      const curSt = stateRef.value;
+                      return showCutOverlayOnStage$e(x, sIdx, (() => {
+                        const go = (go$a0$copy) => {
+                          let go$a0 = go$a0$copy;
+                          while (true) {
+                            const $case_arg_0 = go$a0;
+                            if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
+                              return $m$Data_Maybe.Nothing;
+                            }
+                            const $24 = $case_arg_0._3;
+                            if (sIdx < $24) {
+                              go$a0 = $case_arg_0._5;
+                              continue;
+                            }
+                            if (sIdx === $24) {
+                              return { _1: $case_arg_0._4 };
+                            }
+                            go$a0 = $case_arg_0._6;
+                          }
+                        };
+                        const $24 = go(curSt.selectedCuts);
+                        if ($24 === $m$Data_Maybe.Nothing) {
+                          return 0;
+                        }
+                        return $24._1;
+                      })());
+                    })();
+                  };
+                  return (b) => {
+                    const $21 = () => (_unused0) => (x$3) => x$3;
+                    const $22 = () => {
+                      const f$p = $21();
+                      const a$p = $20();
+                      const $22 = f$p(a$p);
+                      return $22;
+                    };
+                    return () => {
+                      const f$p = $22();
+                      const a$p = b();
+                      const $23 = f$p(a$p);
+                      return $23;
+                    };
+                  };
+                })($arr[$i])($acc);
+              }
+              return $acc;
+            })()();
+          };
+          return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$2) => x$2)($15))($13)();
+        };
+        return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$1) => x$1)($10))($8)();
+      };
+      const $7 = () => stateRef.value;
+      const recomputeImpl = () => {
+        const st = $7();
+        $m$Cutlist_UI_Dom.storageSet("frigo.cutlist.v1")($m$Cutlist_UI_State.serializeAppState(st))();
+        const $8$i0 = solveSeqRef.value;
+        const s$p = $8$i0 + 1 | 0;
+        solveSeqRef.value = s$p;
+        const mySeq = s$p;
+        const t0 = $m$Cutlist_UI_Dom.nowMs();
+        const $8 = st.lang;
+        const t = (() => {
+          if ($8 === 0 /* En */) {
+            return $m$Cutlist_UI_I18n.enTranslations;
+          }
+          if ($8 === 1 /* Fr */) {
+            return $m$Cutlist_UI_I18n.frTranslations;
+          }
+          $runtime.fail();
+        })();
+        const $9 = st.mode;
+        const $10 = $9 === "1d";
+        if ($10) {
+          return api.computePlan1DAsync($m$Cutlist_UI_State.currentSolve1DInput(st))((res) => {
+            const $11 = () => solveSeqRef.value;
+            return () => {
+              const curSeq = $11();
+              const $12 = mySeq === curSeq;
+              const $13 = () => {
+                const t1 = $m$Cutlist_UI_Dom.nowMs();
+                lastResult1DRef.value = { _1: res };
+                const $13 = t1 - t0;
+                if (0.1 < $13) {
+                  lastSolveMsRef.value = $13;
+                  return runRef$e(renderOutputPaneRef);
+                }
+                if (0.1 === $13) {
+                  lastSolveMsRef.value = 0.1;
+                  return runRef$e(renderOutputPaneRef);
+                }
+                lastSolveMsRef.value = 0.1;
+                return runRef$e(renderOutputPaneRef);
+              };
+              if ($12) {
+                return $13();
+              }
+              const $14 = undefined;
+              return $14;
+            };
+          })((err) => {
+            const $11 = () => solveSeqRef.value;
+            return () => {
+              const curSeq = $11();
+              const $12 = mySeq === curSeq;
+              const $13 = $m$Cutlist_UI_Dom.showToast(t.solverErrPrefix + (" " + err));
+              if ($12) {
+                return $13();
+              }
+              const $14 = undefined;
+              return $14;
+            };
+          })();
+        }
+        return api.computePlanAsync($m$Cutlist_UI_State.currentSolveInput(st))((res) => {
+          const $11 = () => solveSeqRef.value;
+          return () => {
+            const curSeq = $11();
+            const $12 = mySeq === curSeq;
+            const $13 = () => {
+              const t1 = $m$Cutlist_UI_Dom.nowMs();
+              lastResultRef.value = { _1: res };
+              const $13 = t1 - t0;
+              if (0.1 < $13) {
+                lastSolveMsRef.value = $13;
+                return runRef$e(renderOutputPaneRef);
+              }
+              if (0.1 === $13) {
+                lastSolveMsRef.value = 0.1;
+                return runRef$e(renderOutputPaneRef);
+              }
+              lastSolveMsRef.value = 0.1;
+              return runRef$e(renderOutputPaneRef);
+            };
+            if ($12) {
+              return $13();
+            }
+            const $14 = undefined;
+            return $14;
+          };
+        })((err) => {
+          const $11 = () => solveSeqRef.value;
+          return () => {
+            const curSeq = $11();
+            const $12 = mySeq === curSeq;
+            const $13 = $m$Cutlist_UI_Dom.showToast(t.solverErrPrefix + (" " + err));
+            if ($12) {
+              return $13();
+            }
+            const $14 = undefined;
+            return $14;
+          };
+        })();
+      };
+      const $8 = () => stateRef.value;
+      const refreshLibraries = () => {
+        const st = $8();
+        const $9 = st.lang;
+        const t = (() => {
+          if ($9 === 0 /* En */) {
+            return $m$Cutlist_UI_I18n.enTranslations;
+          }
+          if ($9 === 1 /* Fr */) {
+            return $m$Cutlist_UI_I18n.frTranslations;
+          }
+          $runtime.fail();
+        })();
+        api.storage.listProjects((projs) => {
+          const $10 = () => {
+            savedProjectsRef.value = projs;
+            return undefined;
+          };
+          return () => {
+            $10();
+            const curSt = stateRef.value;
+            const $11 = curSt.activeProjectId;
+            const $12 = !($11 === "");
+            const $13 = !(() => {
+              const $arr = projs;
+              const $len = $arr.length;
+              for (let $i = 0; $i < $len; $i = $i + 1) {
+                const p = $arr[$i];
+                if (p.id === curSt.activeProjectId) {
+                  return true;
+                }
+              }
+              return false;
+            })();
+            const $14 = $12 && $13;
+            const $15 = () => {
+              const $15 = stateRef.value;
+              stateRef.value = { activeProjectId: "", activeStockId: $15.activeStockId, activeTabs: $15.activeTabs, activeTabs1d: $15.activeTabs1d, dirty: $15.dirty, lang: $15.lang, mode: $15.mode, parts: $15.parts, parts1d: $15.parts1d, projectName: $15.projectName, render: $15.render, selectedCuts: $15.selectedCuts, settings: $15.settings, settings1d: $15.settings1d, stocks: $15.stocks, stocks1d: $15.stocks1d, unit: $15.unit };
+              return undefined;
+            };
+            if ($14) {
+              $15();
+            }
+            return updateSaveButtonBadge();
+          };
+        })((err) => $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + (" " + err)))();
+        api.storage.listStocks((stks) => {
+          const $10 = () => {
+            savedStocksRef.value = stks;
+            return undefined;
+          };
+          return () => {
+            $10();
+            const curSt = stateRef.value;
+            const $11 = curSt.activeStockId;
+            const $12 = !($11 === "");
+            const $13 = !(() => {
+              const $arr = stks;
+              const $len = $arr.length;
+              for (let $i = 0; $i < $len; $i = $i + 1) {
+                const s = $arr[$i];
+                if (s.id === curSt.activeStockId) {
+                  return true;
+                }
+              }
+              return false;
+            })();
+            const $14 = $12 && $13;
+            const $15 = () => {
+              const $15 = stateRef.value;
+              stateRef.value = { activeProjectId: $15.activeProjectId, activeStockId: "", activeTabs: $15.activeTabs, activeTabs1d: $15.activeTabs1d, dirty: $15.dirty, lang: $15.lang, mode: $15.mode, parts: $15.parts, parts1d: $15.parts1d, projectName: $15.projectName, render: $15.render, selectedCuts: $15.selectedCuts, settings: $15.settings, settings1d: $15.settings1d, stocks: $15.stocks, stocks1d: $15.stocks1d, unit: $15.unit };
+              return undefined;
+            };
+            if ($14) {
+              $15();
+            }
+            return runRef$e(renderStockLibBarRef);
+          };
+        })((err) => $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + (" " + err)))();
+        return api.storage.getDataDir((dir) => () => {
+          dataDirRef.value = dir;
+          return undefined;
+        })((_unused3261) => {
+          const $10 = undefined;
+          return () => $10;
+        })();
+      };
+      const $9 = $m$Cutlist_UI_Dom.getById("app-header");
+      const $10 = () => {
+        const mEl = $9();
+        const $10 = undefined;
+        const $11 = () => $10;
+        if (mEl === $m$Data_Maybe.Nothing) {
+          return $11();
+        }
+        const x = mEl._1;
+        const $12 = () => stateRef.value;
+        const $13 = () => {
+          const st = $12();
+          const savedProjects = savedProjectsRef.value;
+          const supporter = $m$Cutlist_UI_State.isSupporter();
+          const hasUpd = $m$Cutlist_UI_Dom.hasUpdater();
+          $m$Cutlist_UI_Dom.setHtml(x)($m$Cutlist_UI_View.renderHeaderHtml({ isDesktop: api.isDesktop, hasUpdater: hasUpd, supporter, presets, presets1d, savedProjectsCount: savedProjects.length, state: st }))();
+          const modeBtns = $m$Cutlist_UI_Dom.queryAll(x)("[data-mode]")();
+          (() => {
+            const $arr = modeBtns;
+            let $acc = () => undefined;
+            for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+              $acc = ((x$1) => {
+                const $13 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
+                  const $13 = $m$Cutlist_UI_Dom.getData(x$1)("mode");
+                  return () => {
+                    const rawMode = $13();
+                    const nextMode = rawMode === "1d" ? "1d" : "2d";
+                    const curSt = stateRef.value;
+                    const $14 = curSt.mode;
+                    const $15 = !(nextMode === $14);
+                    const $16 = () => {
+                      const $16 = stateRef.value;
+                      stateRef.value = { activeProjectId: $16.activeProjectId, activeStockId: "", activeTabs: $16.activeTabs, activeTabs1d: $16.activeTabs1d, dirty: $16.dirty, lang: $16.lang, mode: nextMode, parts: $16.parts, parts1d: $16.parts1d, projectName: $16.projectName, render: $16.render, selectedCuts: $16.selectedCuts, settings: $16.settings, settings1d: $16.settings1d, stocks: $16.stocks, stocks1d: $16.stocks1d, unit: $16.unit };
+                      return undefined;
+                    };
+                    const $17 = () => {
+                      $16();
+                      return renderAll();
+                    };
+                    if ($15) {
+                      return $17();
+                    }
+                    const $18 = undefined;
+                    return $18;
+                  };
+                })());
+                return (b) => {
+                  const $14 = () => (_unused0) => (x$2) => x$2;
+                  const $15 = () => {
+                    const f$p = $14();
+                    const a$p = $13();
+                    const $15 = f$p(a$p);
+                    return $15;
+                  };
+                  return () => {
+                    const f$p = $15();
+                    const a$p = b();
+                    const $16 = f$p(a$p);
+                    return $16;
+                  };
+                };
+              })($arr[$i])($acc);
+            }
+            return $acc;
+          })()();
+          const $13 = $m$Cutlist_UI_Dom.query(x)("#project-name-input");
+          (() => {
+            const mEl$1 = $13();
+            if (mEl$1 === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onInput(mEl$1._1)((val) => {
+              const $14 = () => {
+                const $14 = stateRef.value;
+                stateRef.value = { activeProjectId: $14.activeProjectId, activeStockId: $14.activeStockId, activeTabs: $14.activeTabs, activeTabs1d: $14.activeTabs1d, dirty: $14.dirty, lang: $14.lang, mode: $14.mode, parts: $14.parts, parts1d: $14.parts1d, projectName: val, render: $14.render, selectedCuts: $14.selectedCuts, settings: $14.settings, settings1d: $14.settings1d, stocks: $14.stocks, stocks1d: $14.stocks1d, unit: $14.unit };
+                return undefined;
+              };
+              return () => {
+                $14();
+                const curSt = stateRef.value;
+                const $15 = curSt.lang;
+                const t = (() => {
+                  if ($15 === 0 /* En */) {
+                    return $m$Cutlist_UI_I18n.enTranslations;
+                  }
+                  if ($15 === 1 /* Fr */) {
+                    return $m$Cutlist_UI_I18n.frTranslations;
+                  }
+                  $runtime.fail();
+                })();
+                const mPrintH = $m$Cutlist_UI_Dom.queryDoc(".print-header h1")();
+                const $16 = undefined;
+                const $17 = () => $16;
+                if (mPrintH === $m$Data_Maybe.Nothing) {
+                  $17();
+                } else if (mPrintH !== $m$Data_Maybe.Nothing) {
+                  const x$1 = mPrintH._1;
+                  const $18 = $m$Cutlist_UI_Dom.setText(x$1)(t.printTitle + (" · " + val));
+                  const $19 = () => (_unused0) => (x$2) => x$2;
+                  const f$p$i0 = $19();
+                  const a$p$i0 = $18();
+                  const $20$i0 = f$p$i0(a$p$i0);
+                  const f$p = $20$i0;
+                  const a$p = $17();
+                  const $20 = f$p(a$p);
+                } else {
+                  $runtime.fail();
+                }
+                markDirty();
+                return $m$Cutlist_UI_Dom.storageSet("frigo.cutlist.v1")($m$Cutlist_UI_State.serializeAppState(curSt))();
+              };
+            })();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          })();
+          const $14 = $m$Cutlist_UI_Dom.query(x)("#btn-new-project");
+          (() => {
+            const mEl$1 = $14();
+            if (mEl$1 === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
+              const curSt = stateRef.value;
+              const $16 = curSt.lang;
+              const t = (() => {
+                if ($16 === 0 /* En */) {
+                  return $m$Cutlist_UI_I18n.enTranslations;
+                }
+                if ($16 === 1 /* Fr */) {
+                  return $m$Cutlist_UI_I18n.frTranslations;
+                }
+                $runtime.fail();
+              })();
+              const fresh = $m$Cutlist_UI_State.blankProjectState$e(curSt.lang, curSt.unit, curSt.mode);
+              stateRef.value = fresh;
+              renderAll();
+              return $m$Cutlist_UI_Dom.showToast(t.newProjectToast)();
+            })();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          })();
+          const presetBtns = $m$Cutlist_UI_Dom.queryAll(x)("[data-preset]")();
+          (() => {
+            const $arr = presetBtns;
+            let $acc = () => undefined;
+            for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+              $acc = ((x$1) => {
+                const $15 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
+                  const $15 = $m$Cutlist_UI_Dom.getData(x$1)("preset");
+                  return () => {
+                    const pid = $15();
+                    const curSt = stateRef.value;
+                    const $16 = curSt.mode;
+                    const $17 = $16 === "1d";
+                    if ($17) {
+                      const $18 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (p) => {
+                        const $18 = p.id;
+                        return $18 === pid;
+                      }, presets1d);
+                      const $19 = $18 !== $m$Data_Maybe.Nothing ? { _1: presets1d[$18._1] } : $m$Data_Maybe.Nothing;
+                      const $20 = undefined;
+                      const $21 = () => $20;
+                      if ($19 === $m$Data_Maybe.Nothing) {
+                        return $21();
+                      }
+                      const x$2 = $19._1;
+                      const $22 = $m$Cutlist_UI_State.preset1DToState$u(x$2, curSt.lang, curSt);
+                      const $23 = () => {
+                        stateRef.value = $22;
+                        return undefined;
+                      };
+                      const $24 = () => {
+                        $23();
+                        return renderAll();
+                      };
+                      const $25 = () => (_unused0) => (x$3) => x$3;
+                      const f$p$i0 = $25();
+                      const a$p$i0 = $24();
+                      const $26$i0 = f$p$i0(a$p$i0);
+                      const f$p = $26$i0;
+                      const a$p = $21();
+                      const $26 = f$p(a$p);
+                      return $26;
+                    }
+                    const $18 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (p) => {
+                      const $18 = p.id;
+                      return $18 === pid;
+                    }, presets);
+                    const $19 = $18 !== $m$Data_Maybe.Nothing ? { _1: presets[$18._1] } : $m$Data_Maybe.Nothing;
+                    const $20 = undefined;
+                    const $21 = () => $20;
+                    if ($19 === $m$Data_Maybe.Nothing) {
+                      return $21();
+                    }
+                    const x$2 = $19._1;
+                    const $22 = curSt.lang;
+                    const $23 = { mode: "2d", lang: $22, unit: x$2.unit === "imperial" ? "imperial" : x$2.unit === "cm" ? "cm" : "metric", projectName: $22 === 1 /* Fr */ ? x$2.nameFr : x$2.nameEn, activeProjectId: "", activeStockId: "", dirty: false, settings: x$2.settings, stocks: (() => {
+                      const $arr1 = x$2.stocks;
+                      const $len = $arr1.length;
+                      const $res = new Array($len);
+                      for (let $i1 = 0; $i1 < $len; $i1 = $i1 + 1) {
+                        $res[$i1] = $m$Cutlist_UI_State.normalizeStock2D($arr1[$i1]);
+                      }
+                      return $res;
+                    })(), parts: (() => {
+                      const $arr1 = x$2.parts;
+                      const $len = $arr1.length;
+                      const $res = new Array($len);
+                      for (let $i1 = 0; $i1 < $len; $i1 = $i1 + 1) {
+                        $res[$i1] = $m$Cutlist_UI_State.normalizePart2D($arr1[$i1]);
+                      }
+                      return $res;
+                    })(), settings1d: curSt.settings1d, stocks1d: (() => {
+                      const $arr1 = curSt.stocks1d;
+                      const $len = $arr1.length;
+                      const $res = new Array($len);
+                      for (let $i1 = 0; $i1 < $len; $i1 = $i1 + 1) {
+                        $res[$i1] = $m$Cutlist_UI_State.normalizeStock1D($arr1[$i1]);
+                      }
+                      return $res;
+                    })(), parts1d: (() => {
+                      const $arr1 = curSt.parts1d;
+                      const $len = $arr1.length;
+                      const $res = new Array($len);
+                      for (let $i1 = 0; $i1 < $len; $i1 = $i1 + 1) {
+                        $res[$i1] = $m$Cutlist_UI_State.normalizePart1D($arr1[$i1]);
+                      }
+                      return $res;
+                    })(), render: $m$Cutlist_UI_State.defaultRenderToggles, activeTabs: $m$Data_$$Map_Internal.Leaf, activeTabs1d: $m$Data_$$Map_Internal.Leaf, selectedCuts: $m$Data_$$Map_Internal.Leaf };
+                    const $24 = () => {
+                      stateRef.value = $23;
+                      return undefined;
+                    };
+                    const $25 = () => {
+                      $24();
+                      return renderAll();
+                    };
+                    const $26 = () => (_unused0) => (x$3) => x$3;
+                    const f$p$i1 = $26();
+                    const a$p$i1 = $25();
+                    const $27$i0 = f$p$i1(a$p$i1);
+                    const f$p = $27$i0;
+                    const a$p = $21();
+                    const $27 = f$p(a$p);
+                    return $27;
+                  };
+                })());
+                return (b) => {
+                  const $16 = () => (_unused0) => (x$2) => x$2;
+                  const $17 = () => {
+                    const f$p = $16();
+                    const a$p = $15();
+                    const $17 = f$p(a$p);
+                    return $17;
+                  };
+                  return () => {
+                    const f$p = $17();
+                    const a$p = b();
+                    const $18 = f$p(a$p);
+                    return $18;
+                  };
+                };
+              })($arr[$i])($acc);
+            }
+            return $acc;
+          })()();
+          const unitBtns = $m$Cutlist_UI_Dom.queryAll(x)("[data-unit]")();
+          (() => {
+            const $arr = unitBtns;
+            let $acc = () => undefined;
+            for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+              $acc = ((x$1) => {
+                const $15 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
+                  const $15 = $m$Cutlist_UI_Dom.getData(x$1)("unit");
+                  return () => {
+                    const rawUnit = $15();
+                    const $16 = stateRef.value;
+                    stateRef.value = { activeProjectId: $16.activeProjectId, activeStockId: $16.activeStockId, activeTabs: $16.activeTabs, activeTabs1d: $16.activeTabs1d, dirty: $16.dirty, lang: $16.lang, mode: $16.mode, parts: $16.parts, parts1d: $16.parts1d, projectName: $16.projectName, render: $16.render, selectedCuts: $16.selectedCuts, settings: $16.settings, settings1d: $16.settings1d, stocks: $16.stocks, stocks1d: $16.stocks1d, unit: rawUnit === "imperial" ? "imperial" : rawUnit === "cm" ? "cm" : "metric" };
+                    markDirty();
+                    return renderAll();
+                  };
+                })());
+                return (b) => {
+                  const $16 = () => (_unused0) => (x$2) => x$2;
+                  const $17 = () => {
+                    const f$p = $16();
+                    const a$p = $15();
+                    const $17 = f$p(a$p);
+                    return $17;
+                  };
+                  return () => {
+                    const f$p = $17();
+                    const a$p = b();
+                    const $18 = f$p(a$p);
+                    return $18;
+                  };
+                };
+              })($arr[$i])($acc);
+            }
+            return $acc;
+          })()();
+          const langBtns = $m$Cutlist_UI_Dom.queryAll(x)("[data-lang]")();
+          (() => {
+            const $arr = langBtns;
+            let $acc = () => undefined;
+            for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
+              $acc = ((x$1) => {
+                const $15 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
+                  const $15 = $m$Cutlist_UI_Dom.getData(x$1)("lang");
+                  return () => {
+                    const rawLang = $15();
+                    const $16 = stateRef.value;
+                    stateRef.value = { activeProjectId: $16.activeProjectId, activeStockId: $16.activeStockId, activeTabs: $16.activeTabs, activeTabs1d: $16.activeTabs1d, dirty: $16.dirty, lang: rawLang === "fr" ? $m$Cutlist_UI_I18n.Fr : $m$Cutlist_UI_I18n.En, mode: $16.mode, parts: $16.parts, parts1d: $16.parts1d, projectName: $16.projectName, render: $16.render, selectedCuts: $16.selectedCuts, settings: $16.settings, settings1d: $16.settings1d, stocks: $16.stocks, stocks1d: $16.stocks1d, unit: $16.unit };
+                    return renderAll();
+                  };
+                })());
+                return (b) => {
+                  const $16 = () => (_unused0) => (x$2) => x$2;
+                  const $17 = () => {
+                    const f$p = $16();
+                    const a$p = $15();
+                    const $17 = f$p(a$p);
+                    return $17;
+                  };
+                  return () => {
+                    const f$p = $17();
+                    const a$p = b();
+                    const $18 = f$p(a$p);
+                    return $18;
+                  };
+                };
+              })($arr[$i])($acc);
+            }
+            return $acc;
+          })()();
+          const $15 = $m$Cutlist_UI_Dom.query(x)("#btn-save-project");
+          (() => {
+            const mEl$1 = $15();
+            if (mEl$1 === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl$1._1)(saveCurrentProject($m$Data_Maybe.Nothing)((_unused1136) => {
+              const $16 = undefined;
+              return () => $16;
+            }))();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          })();
+          const $16 = $m$Cutlist_UI_Dom.query(x)("#btn-open-projects");
+          (() => {
+            const mEl$1 = $16();
+            if (mEl$1 === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl$1._1)($m$Cutlist_UI_Modals.openProjectsModal(modalEnv))();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          })();
+          const $17 = $m$Cutlist_UI_Dom.query(x)("#input-load-json");
+          (() => {
+            const mEl$1 = $17();
+            if (mEl$1 === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onFileText(mEl$1._1)((fileName) => (rawText) => {
+              const $18 = () => stateRef.value;
+              return () => {
+                const curSt = $18();
+                const $19 = curSt.lang;
+                const t = (() => {
+                  if ($19 === 0 /* En */) {
+                    return $m$Cutlist_UI_I18n.enTranslations;
+                  }
+                  if ($19 === 1 /* Fr */) {
+                    return $m$Cutlist_UI_I18n.frTranslations;
+                  }
+                  $runtime.fail();
+                })();
+                const mNext = $m$Cutlist_UI_State.decodeProjectIntoState$e(rawText, (() => {
+                  const $20 = $m$Data_$$String_CodeUnits.stripSuffix$u(".cutlist.json", fileName);
+                  const s1 = $20 !== $m$Data_Maybe.Nothing ? $20._1 : fileName;
+                  const $21 = $m$Data_$$String_CodeUnits.stripSuffix$u(".json", s1);
+                  if ($21 !== $m$Data_Maybe.Nothing) {
+                    return $21._1;
+                  }
+                  return s1;
+                })(), "", true, curSt);
+                if (mNext === $m$Data_Maybe.Nothing) {
+                  return $m$Cutlist_UI_Dom.showToast(t.invalidJsonToast)();
+                }
+                const $20 = mNext._1;
+                const $21 = { ...$20, dirty: true };
+                stateRef.value = $21;
+                return renderAll();
+              };
+            })();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          })();
+          const $18 = $m$Cutlist_UI_Dom.query(x)("#btn-export-pdf");
+          (() => {
+            const mEl$1 = $18();
+            if (mEl$1 === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl$1._1)(exportCurrentPdf)();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          })();
+          const $19 = $m$Cutlist_UI_Dom.query(x)("#btn-print");
+          (() => {
+            const mEl$1 = $19();
+            if (mEl$1 === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl$1._1)($m$Cutlist_UI_Dom.printPage)();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          })();
+          const $20 = $m$Cutlist_UI_Dom.query(x)("#btn-feedback");
+          (() => {
+            const mEl$1 = $20();
+            if (mEl$1 === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl$1._1)($m$Cutlist_UI_Modals.openFeedbackModal(modalEnv))();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          })();
+          const $21 = $m$Cutlist_UI_Dom.query(x)("#btn-updates");
+          (() => {
+            const mEl$1 = $21();
+            if (mEl$1 === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl$1._1)($m$Cutlist_UI_Modals.openUpdatesModal(modalEnv))();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          })();
+          const $22 = $m$Cutlist_UI_Dom.query(x)("#btn-pro");
+          (() => {
+            const mEl$1 = $22();
+            if (mEl$1 === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl$1._1)($m$Cutlist_UI_Modals.openProModal(modalEnv))();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          })();
+          const mEl$1 = $m$Cutlist_UI_Dom.query(x)("#btn-support")();
+          if (mEl$1 === $m$Data_Maybe.Nothing) {
+            return undefined;
+          }
+          $m$Cutlist_UI_Dom.onClick(mEl$1._1)($m$Cutlist_UI_Modals.openSupportModal(modalEnv))();
+          const f$p = (x$1) => x$1;
+          return f$p();
+        };
+        return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$1) => x$1)($13))($11)();
+      };
+      const $11 = () => {
+        renderHeaderRef.value = $10;
+        return undefined;
+      };
+      return () => {
+        $11();
+        renderSidebarRef.value = renderSidebarImpl;
+        renderStockLibBarRef.value = renderStockLibraryBarImpl;
+        renderOutputPaneRef.value = renderOutputPaneImpl;
+        recomputeRef.value = recomputeImpl;
+        $m$Cutlist_UI_Dom.onWindowKeydown((isMod) => (key) => (tag) => {
+          const $12 = key.toLowerCase();
+          const $13 = $12 === "s";
+          const $14 = isMod && $13;
+          if ($14) {
+            const $15 = saveCurrentProject($m$Data_Maybe.Nothing)((_unused3298) => {
+              const $15 = undefined;
+              return () => $15;
+            });
+            return () => {
+              $15();
+              return true;
+            };
+          }
+          const $15 = () => stateRef.value;
+          return () => {
+            const st = $15();
+            const $16 = st.mode;
+            const $17 = !($16 === "2d");
+            const $18 = tag === "input";
+            const $19 = tag === "textarea";
+            const $20 = tag === "select";
+            const $21 = $19 || $20;
+            const $22 = $18 || $21;
+            const $23 = $17 || $22;
+            if ($23) {
+              return false;
+            }
+            const mModal = $m$Cutlist_UI_Dom.getById("csv-modal")();
+            const modalOpen = (() => {
+              if (mModal !== $m$Data_Maybe.Nothing) {
+                const $24 = mModal._1;
+                const $25 = $m$Cutlist_UI_Dom.getHidden($24);
+                const f$p = $m$Data_HeytingAlgebra.boolNot;
+                const a$p = $25();
+                const $26 = f$p(a$p);
+                return $26;
+              }
+              return false;
+            })();
+            const $24 = !(key === "ArrowRight");
+            const $25 = !(key === "ArrowLeft");
+            const $26 = $24 && $25;
+            const $27 = modalOpen || $26;
+            if ($27) {
+              return false;
+            }
+            const mRes = lastResultRef.value;
+            if (mRes !== $m$Data_Maybe.Nothing) {
+              const r = mRes._1;
+              const $28 = r.sheets;
+              if (0 < $28.length) {
+                if ((() => {
+                  const $29 = $28[0].cutCount;
+                  return $29 > 0;
+                })()) {
+                  const $29 = $28[0];
+                  stepSheetCut$e($29.sheetIndex, key === "ArrowRight" ? "next" : "prev", $m$Data_Maybe.Nothing, false);
+                  return true;
+                }
+                return false;
+              }
+              return false;
+            }
+            return false;
+          };
+        })();
+        renderAll();
+        return refreshLibraries();
+      };
+    }))))))))))))));
+    if (okDoc) {
+      return $clause1;
+    }
+    const $0 = undefined;
+    return () => $0;
+  });
+  return { onEl: onEl, parseIntSafe: parseIntSafe, parseNumSafe: parseNumSafe, stripJsonExt: stripJsonExt, mountApp: mountApp, onEl$e: onEl$e, parseIntSafe$u: parseIntSafe$u, parseNumSafe$u: parseNumSafe$u, makeBrowserStorage: $m$Cutlist_UI_State.makeBrowserStorage };
 })();
 
 const $m$Main = (() => {
   const main = () => {
-    const storage = $m$Cutlist_App.makeBrowserStorage();
+    const storage = $m$Cutlist_UI_State.makeBrowserStorage();
     return $m$Cutlist_App.mountApp({ isDesktop: false, engineLabel: "PureScript / purjs", getPresets: (_unused4) => {
       const $arr = $m$Cutlist_Presets.allPresets;
       const $len = $arr.length;
