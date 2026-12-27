@@ -9,11 +9,12 @@ const SUPPORTER_KEY = "frigo.cutlist.supporter.v1";
 const KOFI_URL = "https://ko-fi.com/frigodev";
 const DESKTOP_RELEASES_URL = "https://github.com/frigo-dev/cutlist-releases/releases/latest";
 const SUPPORTER_CODES = new Set([
+  "FRIGO-MERCI",
+  "FRIGO-THANKS",
   "ATELIER-MERCI",
   "MERCI-ATELIER",
   "CUTLIST-MERCI",
   "WORKSHOP-THANKS",
-  "FRIGO-MERCI",
 ]);
 
 const I18N = {
@@ -48,7 +49,7 @@ const I18N = {
     supportOfflineNote: "Working offline in the shop? Copy or note ko-fi.com/frigodev to visit from your phone or another device.",
     supportAlreadyTitle: "Already supported CutList?",
     supportAlreadyHint: "Enter the thank-you code from your Ko-fi confirmation message to hide this button:",
-    supportCodePlaceholder: "e.g. ATELIER-MERCI",
+    supportCodePlaceholder: "e.g. FRIGO-THANKS",
     supportUnlockBtn: "Hide button",
     supportCodeInvalid: "Code not recognized. You receive it in the Ko-fi thank-you message right after tipping.",
     supportThankYouToast: "Thank you so much for your support! The support button is now hidden.",
@@ -295,7 +296,7 @@ const I18N = {
     supportOfflineNote: "Hors connexion à l'atelier ? Notez ou copiez ko-fi.com/frigodev pour y accéder depuis votre téléphone.",
     supportAlreadyTitle: "Vous avez déjà soutenu CutList ?",
     supportAlreadyHint: "Entrez le code de remerciement reçu dans le message Ko-fi pour masquer ce bouton :",
-    supportCodePlaceholder: "ex. ATELIER-MERCI",
+    supportCodePlaceholder: "ex. FRIGO-MERCI",
     supportUnlockBtn: "Masquer le bouton",
     supportCodeInvalid: "Code non reconnu : il s'affiche dans le message de remerciement Ko-fi juste après votre soutien.",
     supportThankYouToast: "Merci beaucoup pour votre soutien ! Le bouton est maintenant masqué.",

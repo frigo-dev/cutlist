@@ -513,7 +513,7 @@ unlockBtn.click();
 await flush();
 assert.ok(modal.querySelector("#support-code-err").textContent.length > 0, "Invalid code shows inline error");
 assert.ok(header.querySelector("#btn-support"), "Support button remains visible after invalid code");
-codeInp.value = "atelier-merci";
+codeInp.value = "frigo-thanks";
 unlockBtn.click();
 await flush();
 assert.equal(header.querySelector("#btn-support"), null, "Support button disappears once supporter code is accepted");
