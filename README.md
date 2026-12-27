@@ -28,7 +28,7 @@
 
 ---
 
-CutList turns a list of boards, panels, offcuts, and parts into real workshop cutting plans directly on your machine (woodworking, sheet goods, battens, moldings, glass, and metal). One PureScript codebase compiles to both a standalone static Web bundle and a lightweight (~2-3 MB) native offline Desktop app for **Windows**, **Linux**, and **macOS**.
+CutList turns a list of boards, panels, offcuts, and parts into real workshop cutting plans directly on your machine (woodworking, sheet goods, battens, moldings, glass, and metal). One PureScript codebase compiles to both a standalone static Web bundle and a lightweight native offline Desktop app for **Windows**, **Linux**, and **macOS** (~15-27 MB installers for `.deb`/`.rpm`/`.exe`/`.msi`/`.dmg`).
 
 ## Features
 
