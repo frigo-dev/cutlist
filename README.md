@@ -23,6 +23,7 @@
 <p align="center">
   <a href="https://cutlist.frigo-dev.workers.dev/"><strong>Try Web App</strong></a> ·
   <a href="https://github.com/frigo-dev/cutlist-releases/releases/latest"><strong>Download Desktop</strong></a> ·
+  <a href="https://ko-fi.com/frigodev"><strong>Support on Ko-fi</strong></a> ·
   <a href="LICENSE"><strong>GNU AGPL-3.0</strong></a>
 </p>
 
@@ -51,14 +52,14 @@ CutList turns a list of boards, panels, offcuts, and parts into real workshop cu
 
 ## Build & Test
 
-Requires Node.js (`npm install -g spago purescript`), Rust (for Desktop builds/tests), and the portable [`octopurs`](https://github.com/0x000000000000000000001/octopurs/releases/latest) toolchain archive (bundles `octopurs`, `purjs`, `purust`, and stdlibs for Linux `amd64`/`arm64` and macOS `arm64`):
+Requires Node.js, Rust (for Desktop builds/tests), and the portable [`octopurs`](https://github.com/0x000000000000000000001/octopurs/releases/latest) toolchain archive (bundles `octopurs`, `purjs`, `purust`, and stdlibs for Linux `amd64`/`arm64`, macOS `arm64`, and Windows `amd64`, with zero `purs` or `spago` install required):
 
 ```bash
 # Add the portable Octopurs toolchain to PATH (example: Linux x86_64)
-curl -fsSL https://github.com/0x000000000000000000001/octopurs/releases/download/v0.7.0/octopurs-0.7.0-linux-amd64-portable.tar.gz | tar -xz
-export PATH="$PWD/octopurs-0.7.0-linux-amd64-portable/bin:$PATH"
+curl -fsSL https://github.com/0x000000000000000000001/octopurs/releases/download/v0.8.0/octopurs-0.8.0-linux-amd64-portable.tar.gz | tar -xz
+export PATH="$PWD/octopurs-0.8.0-linux-amd64-portable/bin:$PATH"
 
-spago fetch           # Install PureScript dependencies
+octopurs fetch        # Download PureScript dependencies from spago.lock (no purs/spago required)
 ./scripts/test.sh     # PureScript suites + UI smoke + Rust Disk/Octo.Wire tests (auto-generates Desktop backend if missing)
 ./scripts/build.sh    # Build standalone static Web bundle in dist/
 ```
@@ -79,6 +80,10 @@ cargo build --release --manifest-path src-tauri/Cargo.toml
 Projects (`.cutlist.json`) and stocks (`.stock.json`) are stored in your OS app data directory (`CUTLIST_DATA_DIR` override supported).
 
 </details>
+
+## Support
+
+CutList is free, ad-free, and 100% local. If it saves you time and material in the shop, you can leave a one-time tip (no account required) on [Ko-fi](https://ko-fi.com/frigodev) to help fund ongoing updates and official Windows/macOS code-signing certificates.
 
 ## License & Distribution
 

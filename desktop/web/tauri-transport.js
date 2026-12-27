@@ -61,4 +61,10 @@
       return getInvoke()("save_export_file", { filename, content });
     },
   };
+
+  globalThis.__CUTLIST_EXTERNAL__ = {
+    openUrl(url) {
+      return getInvoke()("open_external_url", { url });
+    },
+  };
 })();

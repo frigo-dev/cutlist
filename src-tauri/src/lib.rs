@@ -126,6 +126,42 @@ fn save_export_file(
     Ok(target.to_string_lossy().into_owned())
 }
 
+fn is_allowed_external_url(url: &str) -> bool {
+    url == "https://ko-fi.com/frigodev"
+        || url.starts_with("https://ko-fi.com/frigodev?")
+        || url.starts_with("https://github.com/frigo-dev/")
+}
+
+/// Opens a strictly allowlisted project URL (Ko-fi / GitHub Releases) in the user's
+/// default OS browser ONLY when explicitly clicked by the user.
+#[tauri::command]
+fn open_external_url(url: String) -> Result<(), String> {
+    if !is_allowed_external_url(&url) {
+        return Err("External URL not allowed".to_string());
+    }
+    #[cfg(target_os = "macos")]
+    let mut cmd = {
+        let mut c = std::process::Command::new("open");
+        c.arg(&url);
+        c
+    };
+    #[cfg(target_os = "linux")]
+    let mut cmd = {
+        let mut c = std::process::Command::new("xdg-open");
+        c.arg(&url);
+        c
+    };
+    #[cfg(target_os = "windows")]
+    let mut cmd = {
+        let mut c = std::process::Command::new("cmd");
+        c.args(["/C", "start", "", &url]);
+        c
+    };
+    cmd.spawn()
+        .map(|_| ())
+        .map_err(|e| format!("Failed to open browser: {}", e))
+}
+
 /// Explicitly checks GitHub Releases for a signed update ONLY when clicked by the user.
 /// Never runs at startup so offline workshop PCs stay 100% network-free.
 #[tauri::command]
@@ -235,6 +271,7 @@ pub fn run() {
             octo_verify_schema,
             app_version,
             save_export_file,
+            open_external_url,
             check_update,
             install_update
         ])
@@ -442,6 +479,15 @@ mod tests {
     fn rejects_short_frame() {
         let err = dispatch_raw_frame(&[1, 2, 3]).unwrap_err();
         assert!(err.contains("too short"));
+    }
+
+    #[test]
+    fn external_url_allowlist_blocks_arbitrary_urls() {
+        assert!(is_allowed_external_url("https://ko-fi.com/frigodev"));
+        assert!(is_allowed_external_url("https://github.com/frigo-dev/cutlist-releases/releases/latest"));
+        assert!(!is_allowed_external_url("https://evil.example.com/"));
+        assert!(!is_allowed_external_url("file:///etc/passwd"));
+        assert!(!is_allowed_external_url("https://ko-fi.com/other"));
     }
 
     #[test]

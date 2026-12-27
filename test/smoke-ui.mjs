@@ -498,4 +498,25 @@ confirmApplyBtn.click();
 await flush();
 assert.ok(toast.textContent.includes("Stock mis à jour"), `Expected apply-cut toast, got: ${toast.textContent}`);
 
-console.log("[PASS] UI smoke test (dist/app.mjs): grain 3-state, cut lock + stepper, stocks Load/+/Clear, project duplicate, 1D/2D stock guard, 2D+1D Vector PDF export, and apply-cut modal OK!");
+// =============================================================================
+// Smoke Scenario 8: Ko-fi support button + offline thank-you code dismissal
+// =============================================================================
+const supportBtn = header.querySelector("#btn-support");
+assert.ok(supportBtn, "Support button rendered by default");
+supportBtn.click();
+await flush();
+const codeInp = modal.querySelector("#support-code-input");
+const unlockBtn = modal.querySelector("#btn-unlock-support");
+assert.ok(codeInp && unlockBtn, "Support modal thank-you code input rendered");
+codeInp.value = "WRONG-CODE";
+unlockBtn.click();
+await flush();
+assert.ok(modal.querySelector("#support-code-err").textContent.length > 0, "Invalid code shows inline error");
+assert.ok(header.querySelector("#btn-support"), "Support button remains visible after invalid code");
+codeInp.value = "atelier-merci";
+unlockBtn.click();
+await flush();
+assert.equal(header.querySelector("#btn-support"), null, "Support button disappears once supporter code is accepted");
+assert.equal(localStorage.getItem("frigo.cutlist.supporter.v1"), "1", "Supporter flag persisted in localStorage");
+
+console.log("[PASS] UI smoke test (dist/app.mjs): grain 3-state, cut lock + stepper, stocks Load/+/Clear, project duplicate, 1D/2D stock guard, 2D+1D Vector PDF export, apply-cut modal, and Ko-fi support dismissal OK!");
