@@ -17,7 +17,7 @@ on:
         default: false
 
 env:
-  OCTOPURS_VERSION: "0.7.0"
+  OCTOPURS_VERSION: "0.8.0"
 
 jobs:
   codegen:
@@ -31,9 +31,6 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install Spago & PureScript
-        run: npm install -g spago purescript
-
       - name: Install portable Octopurs toolchain (octopurs + purjs + purust)
         run: |
           mkdir -p "$HOME/.local/octopurs"
@@ -41,8 +38,8 @@ jobs:
             | tar -xz -C "$HOME/.local/octopurs"
           echo "$HOME/.local/octopurs/octopurs-${OCTOPURS_VERSION}-linux-amd64-portable/bin" >> "$GITHUB_PATH"
 
-      - name: Fetch PureScript dependencies
-        run: spago fetch
+      - name: Fetch PureScript dependencies (zero purs/spago)
+        run: octopurs fetch
 
       - name: Run PureScript anti-regression tests & UI smoke test
         run: |
@@ -123,24 +120,51 @@ jobs:
           tagName: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || 'v__VERSION__' }}
           releaseName: "CutList v__VERSION__"
           releaseBody: |
-            ## CutList Desktop (100 % hors ligne / 100% offline)
+            ## CutList Desktop (100% offline / 100 % hors ligne)
 
-            Optimiseur de découpe **2D panneaux** (guillotine : panneaux, bois massif, chutes) et **1D linéaire** (barres, tasseaux, baguettes, plinthes) avec moteur natif Rust, export **PDF vectoriel direct très léger** (~10 à 40 Ko), bibliothèque de stocks de bois nommés et gestionnaire de projets locaux sur disque.
+            [English](#english) · [Français](#français)
 
-            ### Nouveautés v1.4.0
-            - **Mode 1D Barres / Tasseaux** : optimiseur linéaire multi-stratégies (avec priorité aux chutes, trait de scie, affranchissement des bouts, rendu SVG, import CSV 1D, stocks et projets 1D enregistrés).
-            - **Export PDF vectoriel direct (2D et 1D)** : bouton « Exporter PDF » générant directement un vrai fichier PDF vectoriel léger (~8 à 40 Ko, enregistrable en 1 clic dans votre dossier Téléchargements) en plus de l'impression classique.
-            - **Sens du fil explicite (3 états)** : bouton lisible par pièce (`↻ Libre`, `↔ Fil L`, `↕ Fil l`), rétrocompatible avec vos anciens projets `.cutlist.json`.
-            - **Ergonomie tableau des pièces** : dégagement bas ajouté pour que la barre de défilement ne gêne plus le clic sur le chant inférieur de la dernière pièce.
+            ---
 
-            ### Téléchargement / Downloads
-            - **Windows** : `.msi` ou `-setup.exe`
-            - **Linux** : `.AppImage` (lancement direct sans installation) ou `.deb` (Ubuntu / Debian / Mint)
-            - **macOS** : `.dmg` (Apple Silicon)
+            ### English
 
-            > Note bêta : ces binaires ne sont pas encore signés par un certificat payant.
-            > - **Windows** (SmartScreen) : cliquez sur *Informations complémentaires -> Exécuter quand même*.
-            > - **macOS** (Apple Silicon / Gatekeeper) : glissez `CutList.app` dans `/Applications`, puis lancez une seule fois dans le Terminal : `xattr -cr /Applications/CutList.app` (Apple bloque désormais le clic droit « Ouvrir » sur les apps non notarisées).
+            **2D guillotine panel** (sheet goods, solid lumber boards, offcuts) and **1D linear bar** (battens, moldings, framing lumber, rails) cut list optimizer powered by a native Rust engine compiled from PureScript, with direct lightweight **Vector PDF 1.4** export (~8 to 40 KB), named wood stock libraries, and plain local JSON project files on disk.
+
+            #### What's new in v__VERSION__
+            - **1D Linear Bar / Batten mode:** multi-strategy linear optimizer with offcut prioritization, saw kerf, end-trim, SVG bar diagrams, 1D CSV import, and saved 1D stocks/projects.
+            - **Direct Vector PDF export (2D & 1D):** one-click "Export PDF" button generating a lightweight vector PDF (~8 to 40 KB, saved directly to your Downloads folder), alongside classic printing.
+            - **Explicit 3-state grain direction:** clear per-part toggle (`↻ Free`, `↔ Grain L`, `↕ Grain W`), backwards-compatible with existing `.cutlist.json` projects.
+            - **Parts table ergonomics:** extra bottom clearance so the horizontal scrollbar no longer blocks clicking the bottom edge-banding on the last part.
+
+            #### Downloads
+            - **Windows:** `.msi` or `-setup.exe`
+            - **Linux:** `.AppImage` (run directly with no install), `.deb` (Ubuntu / Debian / Mint), or `.rpm` (Fedora / openSUSE)
+            - **macOS:** `.dmg` (Apple Silicon)
+
+            > **Beta note (unsigned installers):** these binaries are not yet signed with a paid Apple/Microsoft certificate.
+            > - **Windows (SmartScreen):** click *More info -> Run anyway*.
+            > - **macOS (Apple Silicon / Gatekeeper):** drag `CutList.app` into `/Applications`, then run once in Terminal: `xattr -cr /Applications/CutList.app` (or allow it via *System Settings -> Privacy & Security -> Open Anyway*).
+
+            ---
+
+            ### Français
+
+            Optimiseur de découpe **2D panneaux** (guillotine : panneaux, bois massif, chutes) et **1D linéaire** (barres, tasseaux, baguettes, plinthes) avec moteur natif Rust compilé depuis PureScript, export **PDF vectoriel direct très léger** (~8 à 40 Ko), bibliothèque de stocks de bois nommés et gestionnaire de projets locaux sur disque.
+
+            #### Nouveautés v__VERSION__
+            - **Mode 1D Barres / Tasseaux :** optimiseur linéaire multi-stratégies (avec priorité aux chutes, trait de scie, affranchissement des bouts, rendu SVG, import CSV 1D, stocks et projets 1D enregistrés).
+            - **Export PDF vectoriel direct (2D et 1D) :** bouton « Exporter PDF » générant directement un vrai fichier PDF vectoriel léger (~8 à 40 Ko, enregistrable en 1 clic dans votre dossier Téléchargements) en plus de l'impression classique.
+            - **Sens du fil explicite (3 états) :** bouton lisible par pièce (`↻ Libre`, `↔ Fil L`, `↕ Fil l`), rétrocompatible avec vos anciens projets `.cutlist.json`.
+            - **Ergonomie tableau des pièces :** dégagement bas ajouté pour que la barre de défilement ne gêne plus le clic sur le chant inférieur de la dernière pièce.
+
+            #### Téléchargement
+            - **Windows :** `.msi` ou `-setup.exe`
+            - **Linux :** `.AppImage` (lancement direct sans installation), `.deb` (Ubuntu / Debian / Mint) ou `.rpm` (Fedora / openSUSE)
+            - **macOS :** `.dmg` (Apple Silicon)
+
+            > **Note bêta (binaires non signés) :** ces installeurs ne sont pas encore signés par un certificat payant Apple/Microsoft.
+            > - **Windows (SmartScreen) :** cliquez sur *Informations complémentaires -> Exécuter quand même*.
+            > - **macOS (Apple Silicon / Gatekeeper) :** glissez `CutList.app` dans `/Applications`, puis lancez une seule fois dans le Terminal : `xattr -cr /Applications/CutList.app` (ou autorisez l'application dans *Réglages Système -> Confidentialité et sécurité -> Ouvrir quand même*).
           releaseDraft: true
           prerelease: false
 

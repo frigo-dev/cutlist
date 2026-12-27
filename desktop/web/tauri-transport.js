@@ -13,9 +13,25 @@
     return invoke;
   }
 
+  let schemaCheckPromise = null;
+
+  function ensureSchemaVerified(invoke, meta) {
+    const clientHash =
+      (meta && typeof meta.schemaHash === "string" && meta.schemaHash) ||
+      (typeof globalThis.__OCTO_SCHEMA_HASH === "string"
+        ? globalThis.__OCTO_SCHEMA_HASH
+        : "");
+    if (!clientHash) return Promise.resolve();
+    if (!schemaCheckPromise) {
+      schemaCheckPromise = invoke("octo_verify_schema", { clientHash });
+    }
+    return schemaCheckPromise;
+  }
+
   globalThis.__OCTO_TRANSPORT__ = {
-    async call(opId, payloadBytes) {
+    async call(opId, payloadBytes, meta) {
       const invoke = getInvoke();
+      await ensureSchemaVerified(invoke, meta);
       const body =
         payloadBytes instanceof Uint8Array
           ? payloadBytes

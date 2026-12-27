@@ -7,7 +7,7 @@ on:
   pull_request:
 
 env:
-  OCTOPURS_VERSION: "0.7.0"
+  OCTOPURS_VERSION: "0.8.0"
 
 jobs:
   verify:
@@ -16,13 +16,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js & Spago
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-
-      - name: Install Spago & PureScript
-        run: npm install -g spago purescript
 
       - name: Install portable Octopurs toolchain (octopurs + purjs + purust)
         run: |
@@ -31,8 +28,8 @@ jobs:
             | tar -xz -C "$HOME/.local/octopurs"
           echo "$HOME/.local/octopurs/octopurs-${OCTOPURS_VERSION}-linux-amd64-portable/bin" >> "$GITHUB_PATH"
 
-      - name: Fetch PureScript dependencies
-        run: spago fetch
+      - name: Fetch PureScript dependencies (zero purs/spago)
+        run: octopurs fetch
 
       - name: Generate Desktop Rust backend and offline frontend
         run: ./scripts/build-desktop.sh --release

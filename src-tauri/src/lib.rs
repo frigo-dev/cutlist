@@ -23,7 +23,14 @@ pub fn dispatch_raw_frame(raw: &[u8]) -> Result<Vec<u8>, String> {
     }
     let op_id = i32::from_le_bytes([raw[0], raw[1], raw[2], raw[3]]);
     let payload = raw[4..].to_vec();
-    cutlist_backend::octo_dispatch_with_stack(16 * 1024 * 1024, op_id, payload)
+    cutlist_backend::octo_dispatch(op_id, payload)
+}
+
+/// Verifies once per session that the loaded Browser bundle's `OCTO_SCHEMA_HASH`
+/// matches the compiled Rust backend library (fails fast on frontend/backend drift).
+#[tauri::command]
+fn octo_verify_schema(client_hash: String) -> Result<(), String> {
+    cutlist_backend::octo_verify_schema(&client_hash)
 }
 
 /// Single raw-binary IPC command bridging `globalThis.__OCTO_TRANSPORT__` directly into
@@ -225,6 +232,7 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             octo_dispatch,
+            octo_verify_schema,
             app_version,
             save_export_file,
             check_update,
@@ -532,14 +540,20 @@ mod tests {
     fn dispatches_get_data_dir_and_rejects_unknown_op() {
         let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         cutlist_backend::octo_init();
+        assert_eq!(cutlist_backend::OCTO_DEFAULT_STACK_BYTES, 16 * 1024 * 1024);
         assert_eq!(cutlist_backend::OCTO_SCHEMA_HASH.len(), 64);
+        assert_eq!(cutlist_backend::OCTO_ENDPOINTS.len(), 13);
+        assert!(cutlist_backend::octo_verify_schema(cutlist_backend::OCTO_SCHEMA_HASH).is_ok());
+        assert!(cutlist_backend::octo_verify_schema("stale-bundle-hash")
+            .unwrap_err()
+            .contains("schema hash mismatch"));
 
         let tmp = std::env::temp_dir().join("cutlist-tauri-unit-test");
         let _ = std::fs::remove_dir_all(&tmp);
         std::env::set_var("CUTLIST_DATA_DIR", &tmp);
 
-        // Op #13 is getDataDirOnServer (0-arg endpoint, returns Octo.Wire UTF-8 string)
-        let bytes = dispatch_raw_frame(&13i32.to_le_bytes()).expect("op #13 getDataDir must succeed");
+        let bytes = dispatch_raw_frame(&cutlist_backend::ops::GET_DATA_DIR_ON_SERVER.to_le_bytes())
+            .expect("getDataDirOnServer must succeed");
         let mut r = WireReader::new(&bytes);
         let dir_str = r.str();
         assert_eq!(dir_str, tmp.to_string_lossy());
@@ -560,13 +574,13 @@ mod tests {
         let _ = std::fs::remove_dir_all(&tmp);
         std::env::set_var("CUTLIST_DATA_DIR", &tmp);
 
-        // Op #7: saveProject({ id, name, payload, summary })
-        let mut w_save = WireWriter::new_op(7);
+        // saveProjectOnServer({ id, name, payload, summary })
+        let mut w_save = WireWriter::new_op(cutlist_backend::ops::SAVE_PROJECT_ON_SERVER);
         w_save.str("");
         w_save.str("Projet Atelier");
         w_save.str("{\"version\":1,\"mode\":\"2d\"}");
         w_save.str("4 pièces");
-        let res_save = dispatch_raw_frame(&w_save.buf).expect("op #7 saveProject");
+        let res_save = dispatch_raw_frame(&w_save.buf).expect("saveProjectOnServer");
         let mut r = WireReader::new(&res_save);
         let saved_id = r.str();
         let saved_name = r.str();
@@ -575,45 +589,48 @@ mod tests {
         assert_eq!(saved_name, "Projet Atelier");
         assert!(!saved_id.is_empty());
 
-        // Op #5: listProjects()
-        let res_list = dispatch_raw_frame(&5i32.to_le_bytes()).expect("op #5 listProjects");
+        // listProjectsOnServer()
+        let res_list =
+            dispatch_raw_frame(&cutlist_backend::ops::LIST_PROJECTS_ON_SERVER.to_le_bytes())
+                .expect("listProjectsOnServer");
         let mut rl = WireReader::new(&res_list);
         assert_eq!(rl.i32(), 1);
         assert_eq!(rl.str(), saved_id);
 
-        // Op #6: loadProject(id)
-        let mut w_load = WireWriter::new_op(6);
+        // loadProjectOnServer(id)
+        let mut w_load = WireWriter::new_op(cutlist_backend::ops::LOAD_PROJECT_ON_SERVER);
         w_load.str(&saved_id);
-        let res_load = dispatch_raw_frame(&w_load.buf).expect("op #6 loadProject");
+        let res_load = dispatch_raw_frame(&w_load.buf).expect("loadProjectOnServer");
         let load_text = String::from_utf8_lossy(&res_load);
         assert!(load_text.contains("\"version\":1"));
 
-        // Op #8: deleteProject(id)
-        let mut w_del = WireWriter::new_op(8);
+        // deleteProjectOnServer(id)
+        let mut w_del = WireWriter::new_op(cutlist_backend::ops::DELETE_PROJECT_ON_SERVER);
         w_del.str(&saved_id);
-        let res_del = dispatch_raw_frame(&w_del.buf).expect("op #8 deleteProject");
+        let res_del = dispatch_raw_frame(&w_del.buf).expect("deleteProjectOnServer");
         assert_eq!(WireReader::new(&res_del).bool(), true);
 
-        // Op #11 -> #9 -> #10 -> #12: stock roundtrip
-        let mut w_ss = WireWriter::new_op(11);
+        // Stock CRUD roundtrip (save -> list -> load -> delete)
+        let mut w_ss = WireWriter::new_op(cutlist_backend::ops::SAVE_STOCK_ON_SERVER);
         w_ss.str("");
         w_ss.str("Stock Massif");
         w_ss.str("{\"version\":1,\"mode\":\"1d\",\"stocks\":[]}");
         w_ss.str("1D · 0 lignes");
-        let res_ss = dispatch_raw_frame(&w_ss.buf).expect("op #11 saveStock");
+        let res_ss = dispatch_raw_frame(&w_ss.buf).expect("saveStockOnServer");
         let stk_id = WireReader::new(&res_ss).str();
 
-        let res_sl = dispatch_raw_frame(&9i32.to_le_bytes()).expect("op #9 listStocks");
+        let res_sl = dispatch_raw_frame(&cutlist_backend::ops::LIST_STOCKS_ON_SERVER.to_le_bytes())
+            .expect("listStocksOnServer");
         assert_eq!(WireReader::new(&res_sl).i32(), 1);
 
-        let mut w_sload = WireWriter::new_op(10);
+        let mut w_sload = WireWriter::new_op(cutlist_backend::ops::LOAD_STOCK_ON_SERVER);
         w_sload.str(&stk_id);
-        let res_sload = dispatch_raw_frame(&w_sload.buf).expect("op #10 loadStock");
+        let res_sload = dispatch_raw_frame(&w_sload.buf).expect("loadStockOnServer");
         assert!(String::from_utf8_lossy(&res_sload).contains("\"mode\":\"1d\""));
 
-        let mut w_sdel = WireWriter::new_op(12);
+        let mut w_sdel = WireWriter::new_op(cutlist_backend::ops::DELETE_STOCK_ON_SERVER);
         w_sdel.str(&stk_id);
-        let res_sdel = dispatch_raw_frame(&w_sdel.buf).expect("op #12 deleteStock");
+        let res_sdel = dispatch_raw_frame(&w_sdel.buf).expect("deleteStockOnServer");
         assert_eq!(WireReader::new(&res_sdel).bool(), true);
 
         let _ = std::fs::remove_dir_all(&tmp);
@@ -623,10 +640,10 @@ mod tests {
     fn dispatches_2d_solve_and_vector_pdf_with_xref_parity() {
         cutlist_backend::octo_init();
 
-        // Op #1: 2D Bookshelf solve (exact parity check with Web purjs)
-        let mut w1 = WireWriter::new_op(1);
+        // 2D Bookshelf solve (exact parity check with Web purjs)
+        let mut w1 = WireWriter::new_op(cutlist_backend::ops::SOLVE_ON_SERVER);
         write_sample_2d_input(&mut w1);
-        let res1 = dispatch_raw_frame(&w1.buf).expect("op #1 solveOnServer");
+        let res1 = dispatch_raw_frame(&w1.buf).expect("solveOnServer");
         let res1_text = String::from_utf8_lossy(&res1);
         assert!(res1_text.contains("<svg"), "2D Rust result must include SVG");
         assert!(res1_text.contains("SECTION") && res1_text.contains("PARTS"), "2D Rust result must include DXF");
@@ -655,12 +672,12 @@ mod tests {
         assert_eq!(total_cuts, 19);
         assert!(eff_pct > 85.0 && eff_pct < 92.0);
 
-        // Op #3: 2D Vector PDF export with French WinAnsi accents
-        let mut w3 = WireWriter::new_op(3);
+        // 2D Vector PDF export with French WinAnsi accents
+        let mut w3 = WireWriter::new_op(cutlist_backend::ops::EXPORT_PDF_2D_ON_SERVER);
         write_sample_2d_input(&mut w3);
         w3.str("fr");
         w3.str("Bibliothèque chêne (18mm) à 25€");
-        let res3 = dispatch_raw_frame(&w3.buf).expect("op #3 exportPdf2DOnServer");
+        let res3 = dispatch_raw_frame(&w3.buf).expect("exportPdf2DOnServer");
         let pdf = WireReader::new(&res3).str();
         assert_valid_pdf_xref(&pdf);
         assert!(pdf.len() < 40_000, "2D PDF should stay lightweight, got {} bytes", pdf.len());
@@ -672,20 +689,20 @@ mod tests {
     fn dispatches_1d_solve_and_vector_pdf_with_xref_parity() {
         cutlist_backend::octo_init();
 
-        // Op #2: 1D Linear solve (uses offcut first + 1 fresh bar)
-        let mut w2 = WireWriter::new_op(2);
+        // 1D Linear solve (uses offcut first + 1 fresh bar)
+        let mut w2 = WireWriter::new_op(cutlist_backend::ops::SOLVE_1D_ON_SERVER);
         write_sample_1d_input(&mut w2);
-        let res2 = dispatch_raw_frame(&w2.buf).expect("op #2 solve1DOnServer");
+        let res2 = dispatch_raw_frame(&w2.buf).expect("solve1DOnServer");
         let res2_text = String::from_utf8_lossy(&res2);
         assert!(res2_text.contains("<svg"), "1D Rust result must include bar SVG");
         assert!(res2_text.contains("Chute 1150"), "1D Rust solver must prioritize shop offcut");
 
-        // Op #4: 1D Vector PDF export
-        let mut w4 = WireWriter::new_op(4);
+        // 1D Vector PDF export
+        let mut w4 = WireWriter::new_op(cutlist_backend::ops::EXPORT_PDF_1D_ON_SERVER);
         write_sample_1d_input(&mut w4);
         w4.str("fr");
         w4.str("Ossature tasseaux 45×45");
-        let res4 = dispatch_raw_frame(&w4.buf).expect("op #4 exportPdf1DOnServer");
+        let res4 = dispatch_raw_frame(&w4.buf).expect("exportPdf1DOnServer");
         let pdf = WireReader::new(&res4).str();
         assert_valid_pdf_xref(&pdf);
         assert!(pdf.len() < 30_000, "1D PDF should stay lightweight, got {} bytes", pdf.len());
