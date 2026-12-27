@@ -31,8 +31,8 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install Spago
-        run: npm install -g spago
+      - name: Install Spago & PureScript
+        run: npm install -g spago purescript
 
       - name: Install portable Octopurs toolchain (octopurs + purjs + purust)
         run: |

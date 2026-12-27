@@ -51,7 +51,7 @@ CutList turns a list of boards, panels, offcuts, and parts into real workshop cu
 
 ## Build & Test
 
-Requires Node.js (`npm install -g spago`), Rust (for Desktop builds/tests), and the portable [`octopurs`](https://github.com/0x000000000000000000001/octopurs/releases/latest) toolchain archive (bundles `octopurs`, `purjs`, `purust`, and stdlibs for Linux `amd64`/`arm64` and macOS `arm64`):
+Requires Node.js (`npm install -g spago purescript`), Rust (for Desktop builds/tests), and the portable [`octopurs`](https://github.com/0x000000000000000000001/octopurs/releases/latest) toolchain archive (bundles `octopurs`, `purjs`, `purust`, and stdlibs for Linux `amd64`/`arm64` and macOS `arm64`):
 
 ```bash
 # Add the portable Octopurs toolchain to PATH (example: Linux x86_64)
