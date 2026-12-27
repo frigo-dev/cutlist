@@ -1,0 +1,58 @@
+name: CI (PureScript + UI Smoke + Rust Desktop)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+env:
+  OCTOPURS_VERSION: "0.7.0"
+
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js & Spago
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Spago
+        run: npm install -g spago
+
+      - name: Install portable Octopurs toolchain (octopurs + purjs + purust)
+        run: |
+          mkdir -p "$HOME/.local/octopurs"
+          curl -fsSL "https://github.com/0x000000000000000000001/octopurs/releases/download/v${OCTOPURS_VERSION}/octopurs-${OCTOPURS_VERSION}-linux-amd64-portable.tar.gz" \
+            | tar -xz -C "$HOME/.local/octopurs"
+          echo "$HOME/.local/octopurs/octopurs-${OCTOPURS_VERSION}-linux-amd64-portable/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch PureScript dependencies
+        run: spago fetch
+
+      - name: Generate Desktop Rust backend and offline frontend
+        run: ./scripts/build-desktop.sh --release
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Install Linux Tauri 2 system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf
+
+      - name: Run full anti-regression test suite (PureScript + UI smoke + Rust)
+        run: ./scripts/test.sh

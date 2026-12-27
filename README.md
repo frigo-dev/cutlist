@@ -51,21 +51,25 @@ CutList turns a list of boards, panels, offcuts, and parts into real workshop cu
 
 ## Build & Test
 
-Requires [`spago`](https://github.com/purescript/spago), [`purjs`](https://github.com/0x000000000000000000001/purjs), Node.js, and Rust (for Desktop builds/tests). Set `PURJS` / `OCTOPURS` if they are not on your `PATH`.
+Requires Node.js (`npm install -g spago`), Rust (for Desktop builds/tests), and the portable [`octopurs`](https://github.com/0x000000000000000000001/octopurs/releases/latest) toolchain archive (bundles `octopurs`, `purjs`, `purust`, and stdlibs for Linux `amd64`/`arm64` and macOS `arm64`):
 
 ```bash
+# Add the portable Octopurs toolchain to PATH (example: Linux x86_64)
+curl -fsSL https://github.com/0x000000000000000000001/octopurs/releases/download/v0.7.0/octopurs-0.7.0-linux-amd64-portable.tar.gz | tar -xz
+export PATH="$PWD/octopurs-0.7.0-linux-amd64-portable/bin:$PATH"
+
 spago fetch           # Install PureScript dependencies
-./scripts/test.sh     # PureScript suites + UI smoke + Rust Disk/Octo.Wire tests
+./scripts/test.sh     # PureScript suites + UI smoke + Rust Disk/Octo.Wire tests (auto-generates Desktop backend if missing)
 ./scripts/build.sh    # Build standalone static Web bundle in dist/
 ```
 
 <details>
 <summary>Build the native Desktop app (Tauri 2 + embedded Rust solver)</summary>
 
-CutList Desktop splits the same PureScript codebase via [`octopurs --lib`](https://github.com/0x000000000000000000001/octopurs) into a browser UI (`purjs`) and an embedded native Rust solver + local storage crate (`purust --lib`) inside `src-tauri/`, with zero JSON/Serde IPC and zero network calls.
+CutList Desktop splits the same PureScript codebase via [`octopurs --lib`](https://github.com/0x000000000000000000001/octopurs) into a browser UI (`purjs`) and an embedded native Rust solver + local storage crate (`purust --lib`) inside `src-tauri/`, with zero JSON/Serde IPC and zero network calls. The generated directories (`src-tauri/cutlist_backend/` and `src-tauri/frontend/`) are kept out of Git and generated automatically on demand and in CI.
 
 ```bash
-# 1. Regenerate the embedded Rust backend crate + offline frontend
+# 1. Generate the embedded Rust backend crate + offline frontend
 ./scripts/build-desktop.sh --release
 
 # 2. Build the native Desktop binary (or `cargo tauri build` for installers)

@@ -29,6 +29,10 @@ node test/smoke-ui.mjs
 
 echo ""
 echo "=== [3/3] Rust FFI (Disk.rs) + Octo.Wire integration tests (cargo test) ==="
+if [ ! -f "$ROOT_DIR/src-tauri/cutlist_backend/Cargo.toml" ] || [ ! -f "$ROOT_DIR/src-tauri/frontend/index.html" ]; then
+  echo "[test.sh] Generated Desktop backend/frontend not found, running ./scripts/build-desktop.sh --release..."
+  ./scripts/build-desktop.sh --release
+fi
 cargo test --manifest-path src-tauri/Cargo.toml
 
 echo ""

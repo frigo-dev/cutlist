@@ -1,7 +1,0 @@
-[package]
-name = "cutlist_backend"
-version = "0.1.0"
-edition = "2021"
-
-[dependencies]
-cutlist_backend_inner = { path = "inner" }

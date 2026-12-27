@@ -7,17 +7,65 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag name (e.g. v1.3.0)"
+        description: "Release tag name (e.g. v1.4.0)"
         required: false
-        default: "v1.3.0"
+        default: "v1.4.0"
       macos_only:
         description: "Build only macOS DMG (fast hotfix)"
         type: boolean
         required: false
         default: false
 
+env:
+  OCTOPURS_VERSION: "0.7.0"
+
 jobs:
+  codegen:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Spago
+        run: npm install -g spago
+
+      - name: Install portable Octopurs toolchain (octopurs + purjs + purust)
+        run: |
+          mkdir -p "$HOME/.local/octopurs"
+          curl -fsSL "https://github.com/0x000000000000000000001/octopurs/releases/download/v${OCTOPURS_VERSION}/octopurs-${OCTOPURS_VERSION}-linux-amd64-portable.tar.gz" \
+            | tar -xz -C "$HOME/.local/octopurs"
+          echo "$HOME/.local/octopurs/octopurs-${OCTOPURS_VERSION}-linux-amd64-portable/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch PureScript dependencies
+        run: spago fetch
+
+      - name: Run PureScript anti-regression tests & UI smoke test
+        run: |
+          purjs --strict --spago --spago-test --main Test.Main
+          node --input-type=module -e "import { main } from './output/Test.Main/index.js'; main();"
+          ./scripts/build.sh
+          node test/smoke-ui.mjs
+
+      - name: Generate platform-independent Desktop Rust backend & offline frontend
+        run: ./scripts/build-desktop.sh --release
+
+      - name: Upload generated Desktop backend & frontend artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cutlist-generated
+          path: |
+            src-tauri/cutlist_backend
+            src-tauri/frontend
+          include-hidden-files: true
+          retention-days: 1
+
   publish-tauri:
+    needs: codegen
     permissions:
       contents: write
     strategy:
@@ -29,6 +77,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Download generated Desktop backend & frontend
+        uses: actions/download-artifact@v4
+        with:
+          name: cutlist-generated
+          path: src-tauri
 
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
