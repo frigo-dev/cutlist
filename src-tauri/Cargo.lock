@@ -5056,7 +5056,7 @@ dependencies = [
 
 [[package]]
 name = "cutlist-desktop"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "cutlist_backend",
  "serde",

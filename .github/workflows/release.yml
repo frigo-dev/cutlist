@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag name (e.g. v1.4.0)"
+        description: "Release tag name (e.g. v1.4.1)"
         required: false
-        default: "v1.4.0"
+        default: "v1.4.1"
       macos_only:
         description: "Build only macOS DMG (fast hotfix)"
         type: boolean
@@ -131,10 +131,9 @@ jobs:
             **2D guillotine panel** (sheet goods, solid lumber boards, offcuts) and **1D linear bar** (battens, moldings, framing lumber, rails) cut list optimizer powered by a native Rust engine compiled from PureScript, with direct lightweight **Vector PDF 1.4** export (~8 to 40 KB), named wood stock libraries, and plain local JSON project files on disk.
 
             #### What's new in v__VERSION__
-            - **1D Linear Bar / Batten mode:** multi-strategy linear optimizer with offcut prioritization, saw kerf, end-trim, SVG bar diagrams, 1D CSV import, and saved 1D stocks/projects.
-            - **Direct Vector PDF export (2D & 1D):** one-click "Export PDF" button generating a lightweight vector PDF (~8 to 40 KB, saved directly to your Downloads folder), alongside classic printing.
-            - **Explicit 3-state grain direction:** clear per-part toggle (`↻ Free`, `↔ Grain L`, `↕ Grain W`), backwards-compatible with existing `.cutlist.json` projects.
-            - **Parts table ergonomics:** extra bottom clearance so the horizontal scrollbar no longer blocks clicking the bottom edge-banding on the last part.
+            - **Optional Ko-fi support button (100% offline):** discreet header button opening [ko-fi.com/frigodev](https://ko-fi.com/frigodev) in your default browser (only when clicked, zero background network calls), with an offline thank-you code to hide it permanently.
+            - **Built with `octopurs v0.8.0`:** typed endpoint dispatch (`pub mod ops`) and automatic frontend/backend schema-hash verification at startup.
+            - **Includes all v1.4.0 features:** 1D linear bar/batten optimizer, direct lightweight **Vector PDF 1.4** export (~8 to 40 KB), explicit 3-state grain (`↻ Free` / `↔ Grain L` / `↕ Grain W`), and improved parts table clearance.
 
             #### Downloads
             - **Windows:** `.msi` or `-setup.exe`
@@ -145,6 +144,8 @@ jobs:
             > - **Windows (SmartScreen):** click *More info -> Run anyway*.
             > - **macOS (Apple Silicon / Gatekeeper):** drag `CutList.app` into `/Applications`, then run once in Terminal: `xattr -cr /Applications/CutList.app` (or allow it via *System Settings -> Privacy & Security -> Open Anyway*).
 
+            *Useful in the shop? You can support ongoing updates and code-signing certificates on [Ko-fi](https://ko-fi.com/frigodev) (one-time tip, no account required).*
+
             ---
 
             ### Français
@@ -152,10 +153,9 @@ jobs:
             Optimiseur de découpe **2D panneaux** (guillotine : panneaux, bois massif, chutes) et **1D linéaire** (barres, tasseaux, baguettes, plinthes) avec moteur natif Rust compilé depuis PureScript, export **PDF vectoriel direct très léger** (~8 à 40 Ko), bibliothèque de stocks de bois nommés et gestionnaire de projets locaux sur disque.
 
             #### Nouveautés v__VERSION__
-            - **Mode 1D Barres / Tasseaux :** optimiseur linéaire multi-stratégies (avec priorité aux chutes, trait de scie, affranchissement des bouts, rendu SVG, import CSV 1D, stocks et projets 1D enregistrés).
-            - **Export PDF vectoriel direct (2D et 1D) :** bouton « Exporter PDF » générant directement un vrai fichier PDF vectoriel léger (~8 à 40 Ko, enregistrable en 1 clic dans votre dossier Téléchargements) en plus de l'impression classique.
-            - **Sens du fil explicite (3 états) :** bouton lisible par pièce (`↻ Libre`, `↔ Fil L`, `↕ Fil l`), rétrocompatible avec vos anciens projets `.cutlist.json`.
-            - **Ergonomie tableau des pièces :** dégagement bas ajouté pour que la barre de défilement ne gêne plus le clic sur le chant inférieur de la dernière pièce.
+            - **Bouton de soutien Ko-fi optionnel (100 % hors ligne) :** bouton discret dans l'en-tête ouvrant [ko-fi.com/frigodev](https://ko-fi.com/frigodev) dans votre navigateur uniquement au clic (zéro requête réseau en arrière-plan), avec code de remerciement hors ligne pour le masquer définitivement.
+            - **Compilé avec `octopurs v0.8.0` :** dispatch typé des endpoints (`pub mod ops`) et vérification automatique du hash de schéma entre l'interface et le moteur Rust.
+            - **Inclut toutes les nouveautés v1.4.0 :** mode 1D barres/tasseaux, export **PDF vectoriel direct** (~8 à 40 Ko), sens du fil explicite à 3 états (`↻ Libre` / `↔ Fil L` / `↕ Fil l`) et ergonomie améliorée du tableau des pièces.
 
             #### Téléchargement
             - **Windows :** `.msi` ou `-setup.exe`
@@ -165,6 +165,8 @@ jobs:
             > **Note bêta (binaires non signés) :** ces installeurs ne sont pas encore signés par un certificat payant Apple/Microsoft.
             > - **Windows (SmartScreen) :** cliquez sur *Informations complémentaires -> Exécuter quand même*.
             > - **macOS (Apple Silicon / Gatekeeper) :** glissez `CutList.app` dans `/Applications`, puis lancez une seule fois dans le Terminal : `xattr -cr /Applications/CutList.app` (ou autorisez l'application dans *Réglages Système -> Confidentialité et sécurité -> Ouvrir quand même*).
+
+            *Utile à l'atelier ? Vous pouvez soutenir les mises à jour et le financement des certificats de signature sur [Ko-fi](https://ko-fi.com/frigodev) (pourboire libre, sans créer de compte).*
           releaseDraft: true
           prerelease: false
 

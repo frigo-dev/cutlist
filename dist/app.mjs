@@ -16192,6 +16192,17 @@ const $m$Cutlist_App = (() => {
     const STORAGE_KEY = "frigo.cutlist.v1";
     const PROJECTS_KEY = "frigo.cutlist.projects.v1";
     const STOCKS_KEY = "frigo.cutlist.stocks.v1";
+    const SUPPORTER_KEY = "frigo.cutlist.supporter.v1";
+    const KOFI_URL = "https://ko-fi.com/frigodev";
+    const DESKTOP_RELEASES_URL = "https://github.com/frigo-dev/cutlist-releases/releases/latest";
+    const SUPPORTER_CODES = new Set([
+      "FRIGO-MERCI",
+      "FRIGO-THANKS",
+      "ATELIER-MERCI",
+      "MERCI-ATELIER",
+      "CUTLIST-MERCI",
+      "WORKSHOP-THANKS",
+    ]);
 
     const I18N = {
       en: {
@@ -16214,7 +16225,22 @@ const $m$Cutlist_App = (() => {
         pdfExportErrPrefix: "PDF export error:",
         feedbackBtn: "Feedback",
         updatesBtn: "Updates",
-        proBtn: "Pro (soon)",
+        proBtn: "Desktop app",
+        supportBtn: "Support",
+        supportBtnTip: "CutList is free with no ads or subscription. Support the project on Ko-fi.",
+        supportModalTitle: "Support CutList",
+        supportModalIntro:
+          "CutList is 100% free, local, and built independently with no account, no ads, and no subscription. If it saves you time and material in the shop, a one-time tip on Ko-fi (no account needed) helps fund updates and Windows/macOS code-signing certificates.",
+        supportOpenKofi: "Open Ko-fi (ko-fi.com/frigodev)",
+        supportCopyLink: "Copy link",
+        supportOfflineNote: "Working offline in the shop? Copy or note ko-fi.com/frigodev to visit from your phone or another device.",
+        supportAlreadyTitle: "Already supported CutList?",
+        supportAlreadyHint: "Enter the thank-you code from your Ko-fi confirmation message to hide this button:",
+        supportCodePlaceholder: "e.g. FRIGO-THANKS",
+        supportUnlockBtn: "Hide button",
+        supportCodeInvalid: "Code not recognized. You receive it in the Ko-fi thank-you message right after tipping.",
+        supportThankYouToast: "Thank you so much for your support! The support button is now hidden.",
+        proDownloadBtn: "Download Desktop app",
         updatesModalTitle: "Software updates",
         updatesModalIntro: "CutList never checks the internet automatically at startup so your workshop stays 100% offline. Click below whenever you want to check for a new version.",
         updatesInstalledLabel: "Installed version:",
@@ -16446,7 +16472,22 @@ const $m$Cutlist_App = (() => {
         pdfExportErrPrefix: "Erreur d'export PDF :",
         feedbackBtn: "Avis",
         updatesBtn: "Mises à jour",
-        proBtn: "Pro (bientôt)",
+        proBtn: "Version bureau",
+        supportBtn: "Soutenir",
+        supportBtnTip: "CutList est gratuit, sans pub et sans abonnement. Soutenir le projet sur Ko-fi.",
+        supportModalTitle: "Soutenir CutList",
+        supportModalIntro:
+          "CutList est 100 % gratuit, local et développé de façon indépendante (sans compte, sans pub, sans abonnement). S'il vous fait gagner du temps et du bois à l'atelier, un petit coup de pouce ponctuel sur Ko-fi (sans créer de compte) aide à financer les mises à jour et les certificats de signature Windows/macOS.",
+        supportOpenKofi: "Soutenir sur Ko-fi (ko-fi.com/frigodev)",
+        supportCopyLink: "Copier le lien",
+        supportOfflineNote: "Hors connexion à l'atelier ? Notez ou copiez ko-fi.com/frigodev pour y accéder depuis votre téléphone.",
+        supportAlreadyTitle: "Vous avez déjà soutenu CutList ?",
+        supportAlreadyHint: "Entrez le code de remerciement reçu dans le message Ko-fi pour masquer ce bouton :",
+        supportCodePlaceholder: "ex. FRIGO-MERCI",
+        supportUnlockBtn: "Masquer le bouton",
+        supportCodeInvalid: "Code non reconnu : il s'affiche dans le message de remerciement Ko-fi juste après votre soutien.",
+        supportThankYouToast: "Merci beaucoup pour votre soutien ! Le bouton est maintenant masqué.",
+        proDownloadBtn: "Télécharger la version bureau",
         updatesModalTitle: "Mises à jour",
         updatesModalIntro: "CutList ne fait aucune requête réseau au démarrage afin de rester 100 % hors ligne à l'atelier. Cliquez ci-dessous uniquement lorsque vous souhaitez vérifier s'il existe une nouvelle version.",
         updatesInstalledLabel: "Version installée :",
@@ -17708,6 +17749,7 @@ const $m$Cutlist_App = (() => {
                   ? ""
                   : `<button class="btn-pro" id="btn-pro">${esc(t("proBtn"))}</button>`
               }
+              ${isSupporter() ? "" : `<button class="btn-support" id="btn-support" title="${esc(t("supportBtnTip"))}">♥ ${esc(t("supportBtn"))}</button>`}
               <input type="file" id="input-load-json" accept=".json,application/json" hidden />
             </div>
           </div>
@@ -17824,6 +17866,35 @@ const $m$Cutlist_App = (() => {
         el.querySelector("#btn-feedback")?.addEventListener("click", openFeedbackModal);
         el.querySelector("#btn-updates")?.addEventListener("click", openUpdatesModal);
         el.querySelector("#btn-pro")?.addEventListener("click", openProModal);
+        el.querySelector("#btn-support")?.addEventListener("click", openSupportModal);
+      }
+
+      function isSupporter() {
+        try {
+          return localStorage.getItem(SUPPORTER_KEY) === "1";
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function markSupporter() {
+        try {
+          localStorage.setItem(SUPPORTER_KEY, "1");
+        } catch (_) {
+          // ignore storage errors
+        }
+      }
+
+      function openExternalLink(url) {
+        if (globalThis.__CUTLIST_EXTERNAL__ && typeof globalThis.__CUTLIST_EXTERNAL__.openUrl === "function") {
+          globalThis.__CUTLIST_EXTERNAL__.openUrl(url).catch(() => {
+            navigator.clipboard?.writeText(url).then(() => showToast(t("copiedToast"))).catch(() => {});
+          });
+          return;
+        }
+        if (typeof window.open === "function") {
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
       }
 
       function renderStockLibraryBar() {
@@ -19793,10 +19864,67 @@ const $m$Cutlist_App = (() => {
             </ul>
             <p class="muted small">${esc(t("proModalCta"))}</p>
             <div class="modal-actions">
-              <button class="btn-primary" id="modal-close">${esc(t("closeBtn"))}</button>
+              <button class="btn-secondary" id="modal-close">${esc(t("closeBtn"))}</button>
+              <button class="btn-primary" id="btn-download-desktop">${esc(t("proDownloadBtn"))}</button>
             </div>
           `,
           (modal, close) => {
+            modal.querySelector("#modal-close")?.addEventListener("click", close);
+            modal.querySelector("#btn-download-desktop")?.addEventListener("click", () => {
+              openExternalLink(DESKTOP_RELEASES_URL);
+            });
+          }
+        );
+      }
+
+      function openSupportModal() {
+        showModal(
+          `
+            <h3>♥ ${esc(t("supportModalTitle"))}</h3>
+            <p class="small">${esc(t("supportModalIntro"))}</p>
+            <div class="support-cta-row">
+              <button class="btn-kofi" id="btn-open-kofi">♥ ${esc(t("supportOpenKofi"))}</button>
+              <button class="btn-secondary" id="btn-copy-kofi">${esc(t("supportCopyLink"))}</button>
+            </div>
+            <p class="muted small">${esc(t("supportOfflineNote"))}</p>
+            <hr class="support-divider" />
+            <p class="small bold" style="margin:0 0 4px;">${esc(t("supportAlreadyTitle"))}</p>
+            <p class="muted small" style="margin:0;">${esc(t("supportAlreadyHint"))}</p>
+            <div class="support-code-row">
+              <input type="text" id="support-code-input" placeholder="${esc(t("supportCodePlaceholder"))}" autocomplete="off" />
+              <button class="btn-secondary" id="btn-unlock-support">${esc(t("supportUnlockBtn"))}</button>
+            </div>
+            <p class="modal-err" id="support-code-err"></p>
+            <div class="modal-actions" style="margin-top:12px;">
+              <button class="btn-ghost" id="modal-close">${esc(t("closeBtn"))}</button>
+            </div>
+          `,
+          (modal, close) => {
+            modal.querySelector("#btn-open-kofi")?.addEventListener("click", () => {
+              openExternalLink(KOFI_URL);
+            });
+            modal.querySelector("#btn-copy-kofi")?.addEventListener("click", () => {
+              navigator.clipboard?.writeText(KOFI_URL).then(() => showToast(t("copiedToast"))).catch(() => {});
+            });
+            const tryUnlock = () => {
+              const raw = (modal.querySelector("#support-code-input")?.value || "").trim().toUpperCase().replace(/\s+/g, "-");
+              const errEl = modal.querySelector("#support-code-err");
+              if (!SUPPORTER_CODES.has(raw)) {
+                if (errEl) errEl.textContent = t("supportCodeInvalid");
+                return;
+              }
+              markSupporter();
+              close();
+              renderHeader();
+              showToast(t("supportThankYouToast"));
+            };
+            modal.querySelector("#btn-unlock-support")?.addEventListener("click", tryUnlock);
+            modal.querySelector("#support-code-input")?.addEventListener("keydown", (ev) => {
+              if (ev.key === "Enter") {
+                ev.preventDefault();
+                tryUnlock();
+              }
+            });
             modal.querySelector("#modal-close")?.addEventListener("click", close);
           }
         );

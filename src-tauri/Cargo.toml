@@ -1,6 +1,6 @@
 [package]
 name = "cutlist-desktop"
-version = "1.4.0"
+version = "1.4.1"
 description = "CutList: 100% offline 2D guillotine panel & 1D linear cut optimizer"
 authors = ["frigo-dev"]
 license = "AGPL-3.0-only"

@@ -211,6 +211,72 @@ body {
   background: #d4eedf;
 }
 
+.btn-support {
+  border: 1px solid #f4a4b8;
+  background: #fff1f5;
+  color: #be185d;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-support:hover {
+  background: #ffe4ec;
+  border-color: #ec4899;
+}
+
+.support-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.btn-kofi {
+  border: 1px solid #9d174d;
+  background: #be185d;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-kofi:hover {
+  background: #9d174d;
+}
+
+.support-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 14px 0 10px;
+}
+
+.support-code-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.support-code-row input {
+  flex: 1;
+  min-width: 140px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 6px 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
 .pro-list {
   margin: 10px 0 12px 18px;
   padding: 0;
