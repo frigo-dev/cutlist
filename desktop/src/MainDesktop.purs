@@ -34,7 +34,7 @@ import Cutlist.Format (formatDim, formatDimBare, parseDim)
 import Cutlist.Presets (allPresets)
 import Cutlist.Solver1D (allPresets1D, parseParts1DCsv)
 import Data.Either (Either(..))
-import Data.Maybe (fromMaybe)
+import Data.Maybe (Maybe(..), fromMaybe)
 import Effect (Effect)
 import Octo (Browser, On, Server, call, liftEffect, runMain, runOnCallback)
 
@@ -112,4 +112,5 @@ main = runMain @Browser do
         , deleteStock: \id onOk onErr -> dispatchAsync (deleteStockOnServer id) onOk onErr
         , getDataDir: \onOk onErr -> dispatchAsync getDataDirOnServer onOk onErr
         }
+    , pro: Nothing
     }

@@ -1,6 +1,10 @@
 -- | Typed UI state, normalization, JSON persistence/export codecs, and browser localStorage backend.
 module Cutlist.UI.State
   ( AppStorageApi
+  , LicenseInfo
+  , MaterialSnapshot
+  , ProContext
+  , ProHooks
   , AppApi
   , RenderToggles
   , Block1D
@@ -64,7 +68,7 @@ import Cutlist.Engine
   , StorageSaveInput
   )
 import Cutlist.Types (EdgeBanding)
-import Cutlist.UI.Dom (JsonVal)
+import Cutlist.UI.Dom (El, JsonVal)
 import Cutlist.UI.Dom as Dom
 import Cutlist.UI.I18n (Lang(..), parseLang, showLang, tr)
 import Data.Array as Array
@@ -101,6 +105,61 @@ type AppStorageApi =
   , getDataDir :: (String -> Effect Unit) -> (String -> Effect Unit) -> Effect Unit
   }
 
+type LicenseInfo =
+  { licensed :: Boolean
+  , email :: String
+  , plan :: String
+  }
+
+type MaterialSnapshot =
+  { mode :: String
+  , settings :: JsSettings
+  , stocks :: Array JsStock
+  , parts :: Array JsPart
+  , settings1d :: JsSettings1D
+  , stocks1d :: Array JsStock1D
+  , parts1d :: Array JsPart1D
+  }
+
+type ProContext =
+  { lang :: Lang
+  , unit :: String
+  , mode :: String
+  , projectName :: String
+  , settings :: JsSettings
+  , stocks :: Array JsStock
+  , parts :: Array JsPart
+  , settings1d :: JsSettings1D
+  , stocks1d :: Array JsStock1D
+  , parts1d :: Array JsPart1D
+  , activeResult2d :: Maybe JsPlanResult
+  , activeResult1d :: Maybe JsPlan1DResult
+  , formatDim :: String -> Int -> String
+  , formatDimBare :: String -> Int -> String
+  , parseDim :: String -> String -> Int
+  , openExternalLink :: String -> Effect Unit
+  , showToast :: String -> Effect Unit
+  , downloadTextFile :: String -> String -> String -> (Boolean -> String -> Effect Unit) -> (String -> Effect Unit) -> Effect Unit
+  , refreshHeader :: Effect Unit
+  , refreshSidebar :: Effect Unit
+  , applyMaterialSnapshot :: MaterialSnapshot -> Effect Unit
+  , markDirty :: Effect Unit
+  }
+
+type ProHooks =
+  { getLicenseInfo :: Effect LicenseInfo
+  , openLicenseModal :: ProContext -> Effect Unit
+  , renderMaterialsBarHtml :: ProContext -> Effect String
+  , bindMaterialsBar :: El -> ProContext -> Effect Unit
+  , onStateChanged :: ProContext -> Effect Unit
+  , onProjectReset :: ProContext -> Effect Unit
+  , onProjectLoaded :: String -> ProContext -> Effect Unit
+  , enrichProjectJson :: ProContext -> String -> Effect String
+  , onExportLabels :: ProContext -> Effect Unit
+  , onExportQuote :: ProContext -> Effect Unit
+  , onExportMultiPdf :: ProContext -> Effect Unit
+  }
+
 type AppApi =
   { isDesktop :: Boolean
   , engineLabel :: String
@@ -118,6 +177,7 @@ type AppApi =
   , applyCutToStock2D :: Boolean -> String -> Array JsStock -> Array JsSheetResult -> Array JsStock
   , applyCutToStock1D :: Boolean -> String -> Array JsStock1D -> Array JsBarResult1D -> Array JsStock1D
   , storage :: AppStorageApi
+  , pro :: Maybe ProHooks
   }
 
 type RenderToggles =

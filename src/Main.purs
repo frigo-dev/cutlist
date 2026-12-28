@@ -22,7 +22,7 @@ import Cutlist.Export (parsePartsCsv)
 import Cutlist.Format (formatDim, formatDimBare, parseDim)
 import Cutlist.Presets (allPresets)
 import Cutlist.Solver1D (allPresets1D, parseParts1DCsv)
-import Data.Maybe (fromMaybe)
+import Data.Maybe (Maybe(..), fromMaybe)
 import Effect (Effect)
 
 main :: Effect Unit
@@ -45,4 +45,5 @@ main = do
     , applyCutToStock2D
     , applyCutToStock1D
     , storage
+    , pro: Nothing
     }

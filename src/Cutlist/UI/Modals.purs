@@ -2,12 +2,14 @@
 -- | (Save stock, Manage stocks, Apply cut to stock, Projects, CSV import, Desktop/Pro, Ko-fi Support, Updates, Feedback).
 module Cutlist.UI.Modals
   ( ModalEnv
+  , showModal
   , openSaveStockModal
   , openManageStocksModal
   , openApplyCutModal
   , openProjectsModal
   , openCsvModal
   , openProModal
+  , openProFeatureModal
   , openSupportModal
   , openUpdatesModal
   , openFeedbackModal
@@ -800,16 +802,78 @@ openCsvModal env = do
 -- =============================================================================
 
 openProModal :: ModalEnv -> Effect Unit
-openProModal env = do
+openProModal env = openProFeatureModal env "overview"
+
+openProFeatureModal :: ModalEnv -> String -> Effect Unit
+openProFeatureModal env feature = do
   st <- Ref.read env.stateRef
   let
     t = tr st.lang
+    isFr = st.lang == Fr
+    title = case feature of
+      "multi" -> t.proFeatureMultiTitle
+      "labels" -> t.proFeatureLabelsTitle
+      "quote" -> t.proFeatureQuoteTitle
+      _ -> t.proModalTitle
+    intro = case feature of
+      "multi" -> t.proFeatureMultiDesc
+      "labels" -> t.proFeatureLabelsDesc
+      "quote" -> t.proFeatureQuoteDesc
+      _ -> t.proModalIntro
+    previewHtml = case feature of
+      "labels" ->
+        joinHtml
+          [ "<div class=\"pro-preview-card\">"
+          , "<div class=\"pro-label-mock\">"
+          , "<div>"
+          , "<div class=\"small muted mono\">" <> (if isFr then "Panneau #1 · 2/4 · Mélaminé 18 mm" else "Sheet #1 · 2/4 · Melamine 18mm") <> "</div>"
+          , "<div class=\"bold\" style=\"margin:2px 0;\">" <> (if isFr then "Côté gauche caisson" else "Cabinet Left Side") <> "</div>"
+          , "<div class=\"mono bold\" style=\"font-size:13px;\">720 × 560 mm</div>"
+          , "<div class=\"small muted\" style=\"margin-top:3px;\">" <> (if isFr then "Fil : → Longueur · Chants : Haut + Avant" else "Grain: → Length · Banding: Top + Front") <> "</div>"
+          , "</div>"
+          , "<svg width=\"66\" height=\"52\" viewBox=\"0 0 66 52\" aria-hidden=\"true\">"
+          , "<rect x=\"6\" y=\"6\" width=\"54\" height=\"40\" fill=\"#f5efe4\" stroke=\"#8a8175\" stroke-width=\"1.2\" />"
+          , "<line x1=\"6\" y1=\"6\" x2=\"60\" y2=\"6\" stroke=\"#c83e37\" stroke-width=\"3.5\" />"
+          , "<line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"46\" stroke=\"#c83e37\" stroke-width=\"3.5\" />"
+          , "<line x1=\"18\" y1=\"26\" x2=\"48\" y2=\"26\" stroke=\"#6c584c\" stroke-width=\"1.2\" />"
+          , "<polygon points=\"48,26 42,23 42,29\" fill=\"#6c584c\" />"
+          , "</svg>"
+          , "</div></div>"
+          ]
+      "multi" ->
+        joinHtml
+          [ "<div class=\"pro-preview-card\">"
+          , "<table class=\"pro-quote-table\"><thead><tr><th>"
+          , if isFr then "Matériau" else "Material"
+          , "</th><th>Mode</th><th class=\"num\">"
+          , if isFr then "Achat" else "Order"
+          , "</th><th class=\"num\">"
+          , if isFr then "Coût" else "Cost"
+          , "</th></tr></thead><tbody>"
+          , "<tr><td>" <> (if isFr then "Mélaminé blanc 18 mm" else "White Melamine 18mm") <> "</td><td>2D</td><td class=\"num\">2</td><td class=\"num\">118.00</td></tr>"
+          , "<tr><td>" <> (if isFr then "Fond MDF 8 mm" else "MDF Back 8mm") <> "</td><td>2D</td><td class=\"num\">1</td><td class=\"num\">24.00</td></tr>"
+          , "<tr><td>" <> (if isFr then "Tasseaux pin 45×45" else "Pine Battens 45x45") <> "</td><td>1D</td><td class=\"num\">3</td><td class=\"num\">18.00</td></tr>"
+          , "</tbody></table></div>"
+          ]
+      "quote" ->
+        joinHtml
+          [ "<div class=\"pro-preview-card\">"
+          , "<table class=\"pro-quote-table\"><tbody>"
+          , "<tr><td>" <> (if isFr then "Panneaux & barres consommés" else "Consumed sheets & bars") <> "</td><td class=\"num\">160.00</td></tr>"
+          , "<tr><td>" <> (if isFr then "Chants à plaquer (14,2 m × 1,50)" else "Edge banding (14.2m × 1.50)") <> "</td><td class=\"num\">21.30</td></tr>"
+          , "<tr><td>" <> (if isFr then "Quincaillerie (6 charnières, vis)" else "Hardware (6 hinges, screws)") <> "</td><td class=\"num\">34.00</td></tr>"
+          , "<tr><td class=\"bold\">" <> (if isFr then "Total projet estimé" else "Estimated project total") <> "</td><td class=\"num bold\">215.30</td></tr>"
+          , "</tbody></table></div>"
+          ]
+      _ ->
+        "<ul class=\"pro-list\">" <> joinHtml (map (\item -> "<li>" <> esc item <> "</li>") t.proItems) <> "</ul>"
     html = joinHtml
-      [ "<h3>" <> esc t.proModalTitle <> "</h3>"
-      , "<p class=\"small\">" <> esc t.proModalIntro <> "</p>"
-      , "<ul class=\"pro-list\">" <> joinHtml (map (\item -> "<li>" <> esc item <> "</li>") t.proItems) <> "</ul>"
-      , "<p class=\"muted small\">" <> esc t.proModalCta <> "</p>"
-      , "<div class=\"modal-actions\">"
+      [ "<h3>" <> esc title <> "</h3>"
+      , "<p class=\"small\">" <> esc intro <> "</p>"
+      , previewHtml
+      , "<p class=\"pro-value-pill\">" <> esc t.proValueNote <> "</p>"
+      , "<p class=\"muted small\" style=\"margin-top:8px;\">" <> esc t.proModalCta <> "</p>"
+      , "<div class=\"modal-actions\" style=\"margin-top:12px;\">"
       , "<button class=\"btn-secondary\" id=\"modal-close\">" <> esc t.closeBtn <> "</button>"
       , "<button class=\"btn-primary\" id=\"btn-download-desktop\">" <> esc t.proDownloadBtn <> "</button>"
       , "</div>"

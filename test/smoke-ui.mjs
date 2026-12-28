@@ -519,4 +519,26 @@ await flush();
 assert.equal(header.querySelector("#btn-support"), null, "Support button disappears once supporter code is accepted");
 assert.equal(localStorage.getItem("frigo.cutlist.supporter.v1"), "1", "Supporter flag persisted in localStorage");
 
-console.log("[PASS] UI smoke test (dist/app.mjs): grain 3-state, cut lock + stepper, stocks Load/+/Clear, project duplicate, 1D/2D stock guard, 2D+1D Vector PDF export, apply-cut modal, and Ko-fi support dismissal OK!");
+// =============================================================================
+// Smoke Scenario 9: Open-core Pro preview badges on Web (multi-material, A4 labels, quote)
+// =============================================================================
+for (const [sel, expectedWord] of [
+  ["#btn-pro-add-material", "multi-matériaux"],
+  ["#btn-pro-labels", "étiquettes"],
+  ["#btn-pro-quote", "Chiffrage"],
+]) {
+  const btn = sidebar.querySelector(sel) || output.querySelector(sel);
+  assert.ok(btn, `Pro teaser button ${sel} rendered on Web`);
+  btn.click();
+  await flush();
+  assert.equal(modal.hidden, false, `Pro preview modal opens for ${sel}`);
+  assert.ok(
+    modal.innerHTML.includes(expectedWord),
+    `Expected "${expectedWord}" in Pro preview modal for ${sel}`
+  );
+  modal.querySelector("#modal-close").click();
+  await flush();
+  assert.equal(modal.hidden, true, `Pro preview modal closes cleanly for ${sel}`);
+}
+
+console.log("[PASS] UI smoke test (dist/app.mjs): grain 3-state, cut lock + stepper, stocks Load/+/Clear, project duplicate, 1D/2D stock guard, 2D+1D Vector PDF export, apply-cut modal, Ko-fi support, and Pro preview modals OK!");

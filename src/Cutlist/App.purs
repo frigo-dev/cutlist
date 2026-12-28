@@ -20,11 +20,22 @@ import Cutlist.UI.I18n
   , tr
   )
 import Cutlist.UI.Modals as Modals
-import Cutlist.UI.State (AppApi, AppStorageApi, makeBrowserStorage) as StateExports
+import Cutlist.UI.State
+  ( AppApi
+  , AppStorageApi
+  , LicenseInfo
+  , MaterialSnapshot
+  , ProContext
+  , ProHooks
+  , makeBrowserStorage
+  ) as StateExports
 import Cutlist.UI.State
   ( AppApi
   , AppState
   , DecodedStock(..)
+  , LicenseInfo
+  , MaterialSnapshot
+  , ProContext
   , blankProjectState
   , buildProjectSummary
   , cloneStocks1DFreshIds
@@ -148,13 +159,66 @@ mountApp api = do
         runRef renderSidebarRef
         runRef recomputeRef
 
+      applyMaterialSnapshot :: MaterialSnapshot -> Effect Unit
+      applyMaterialSnapshot snap = do
+        Ref.modify_
+          (\s -> s
+            { mode = normalizeMode snap.mode
+            , settings = snap.settings
+            , stocks = snap.stocks
+            , parts = snap.parts
+            , settings1d = snap.settings1d
+            , stocks1d = snap.stocks1d
+            , parts1d = snap.parts1d
+            , activeStockId = ""
+            , selectedCuts = Map.empty
+            })
+          stateRef
+        renderAll
+
+      buildProContext :: Effect ProContext
+      buildProContext = do
+        st <- Ref.read stateRef
+        r2d <- Ref.read lastResultRef
+        r1d <- Ref.read lastResult1DRef
+        pure
+          { lang: st.lang
+          , unit: st.unit
+          , mode: st.mode
+          , projectName: st.projectName
+          , settings: st.settings
+          , stocks: st.stocks
+          , parts: st.parts
+          , settings1d: st.settings1d
+          , stocks1d: st.stocks1d
+          , parts1d: st.parts1d
+          , activeResult2d: r2d
+          , activeResult1d: r1d
+          , formatDim: api.formatDim
+          , formatDimBare: api.formatDimBare
+          , parseDim: api.parseDim
+          , openExternalLink
+          , showToast: Dom.showToast
+          , downloadTextFile: Dom.downloadTextFile
+          , refreshHeader: runRef renderHeaderRef
+          , refreshSidebar: runRef renderSidebarRef
+          , applyMaterialSnapshot
+          , markDirty
+          }
+
       exportCurrentProjectJson :: Effect Unit
       exportCurrentProjectJson = do
         st <- Ref.read stateRef
         let
           t = tr st.lang
           filename = slugifyName st.projectName <> ".cutlist.json"
-        Dom.downloadTextFile filename (serializeProjectPayload st) "application/json"
+          basePayload = serializeProjectPayload st
+        payload <- case api.pro of
+          Nothing -> pure basePayload
+          Just pro -> do
+            ctx <- buildProContext
+            pro.enrichProjectJson ctx basePayload
+        Dom.downloadTextFile filename payload "application/json"
           (\isDesk path -> Dom.showToast (if isDesk then t.fileSavedToast <> " : " <> path else t.savedToast))
           (\err -> Dom.showToast (t.storageErrPrefix <> " " <> err))
 
@@ -195,11 +259,17 @@ mountApp api = do
             Nothing -> st.activeProjectId
         Ref.modify_ (\s -> s { projectName = targetName }) stateRef
         st1 <- Ref.read stateRef
+        let basePayload = serializeProjectPayload st1
+        payload <- case api.pro of
+          Nothing -> pure basePayload
+          Just pro -> do
+            ctx <- buildProContext
+            pro.enrichProjectJson ctx basePayload
         api.storage.saveProject
           { id: targetId
           , name: targetName
           , summary: buildProjectSummary st1
-          , payload: serializeProjectPayload st1
+          , payload
           }
           (\saved -> do
             Ref.modify_ (\s -> s { activeProjectId = saved.id, dirty = false }) stateRef
@@ -240,6 +310,9 @@ mountApp api = do
                   onDone false
                 Just nextSt -> do
                   Ref.write nextSt stateRef
+                  for_ api.pro \pro -> do
+                    ctx <- buildProContext
+                    pro.onProjectLoaded loaded.payload ctx
                   renderAll
                   Dom.showToast (if asCopy then t.projectsDuplicatedToast else t.projectsOpenedToast <> " : " <> nextSt.projectName)
                   onDone true
@@ -410,6 +483,22 @@ mountApp api = do
             Dom.showToast t.stockClearedToast
           onEl bar "#btn-stock-manage" \b -> Dom.onClick b (Modals.openManageStocksModal modalEnv)
 
+      renderMaterialsBarImpl :: Effect Unit
+      renderMaterialsBarImpl = do
+        mHost <- Dom.getById "pro-materials-host"
+        for_ mHost \host -> do
+          st <- Ref.read stateRef
+          case api.pro of
+            Nothing -> do
+              Dom.setHtml host (View.renderProTeaserBarHtml st)
+              onEl host "#btn-pro-add-material" \b ->
+                Dom.onClick b (Modals.openProFeatureModal modalEnv "multi")
+            Just pro -> do
+              ctx <- buildProContext
+              html <- pro.renderMaterialsBarHtml ctx
+              Dom.setHtml host html
+              pro.bindMaterialsBar host ctx
+
       renderHeaderImpl :: Effect Unit
       renderHeaderImpl = do
         mEl <- Dom.getById "app-header"
@@ -418,10 +507,14 @@ mountApp api = do
           savedProjects <- Ref.read savedProjectsRef
           supporter <- isSupporter
           hasUpd <- Dom.hasUpdater
+          proLicense <- case api.pro of
+            Nothing -> pure (Nothing :: Maybe LicenseInfo)
+            Just pro -> Just <$> pro.getLicenseInfo
           Dom.setHtml el $ View.renderHeaderHtml
             { isDesktop: api.isDesktop
             , hasUpdater: hasUpd
             , supporter
+            , proLicense
             , presets
             , presets1d
             , savedProjectsCount: Array.length savedProjects
@@ -448,6 +541,9 @@ mountApp api = do
             let t = tr curSt.lang
             fresh <- blankProjectState curSt.lang curSt.unit curSt.mode
             Ref.write fresh stateRef
+            for_ api.pro \pro -> do
+              ctx <- buildProContext
+              pro.onProjectReset ctx
             renderAll
             Dom.showToast t.newProjectToast
           presetBtns <- Dom.queryAll el "[data-preset]"
@@ -457,11 +553,17 @@ mountApp api = do
             if curSt.mode == "1d" then
               for_ (Array.find (\p -> p.id == pid) presets1d) \found -> do
                 Ref.write (preset1DToState found curSt.lang curSt) stateRef
+                for_ api.pro \pro -> do
+                  ctx <- buildProContext
+                  pro.onProjectReset ctx
                 renderAll
             else
               for_ (Array.find (\p -> p.id == pid) presets) \found -> do
                 let d1 = { settings1d: curSt.settings1d, stocks1d: curSt.stocks1d, parts1d: curSt.parts1d }
                 Ref.write (presetToState found curSt.lang d1) stateRef
+                for_ api.pro \pro -> do
+                  ctx <- buildProContext
+                  pro.onProjectReset ctx
                 renderAll
           unitBtns <- Dom.queryAll el "[data-unit]"
           for_ unitBtns \btn -> Dom.onClick btn do
@@ -484,17 +586,25 @@ mountApp api = do
               Nothing -> Dom.showToast t.invalidJsonToast
               Just nextSt -> do
                 Ref.write (nextSt { dirty = true }) stateRef
+                for_ api.pro \pro -> do
+                  ctx <- buildProContext
+                  pro.onProjectLoaded rawText ctx
                 renderAll
           onEl el "#btn-export-pdf" \b -> Dom.onClick b exportCurrentPdf
           onEl el "#btn-print" \b -> Dom.onClick b Dom.printPage
           onEl el "#btn-feedback" \b -> Dom.onClick b (Modals.openFeedbackModal modalEnv)
           onEl el "#btn-updates" \b -> Dom.onClick b (Modals.openUpdatesModal modalEnv)
           onEl el "#btn-pro" \b -> Dom.onClick b (Modals.openProModal modalEnv)
+          onEl el "#btn-pro-license" \b -> Dom.onClick b do
+            for_ api.pro \pro -> do
+              ctx <- buildProContext
+              pro.openLicenseModal ctx
           onEl el "#btn-support" \b -> Dom.onClick b (Modals.openSupportModal modalEnv)
 
       renderSidebar1DImpl :: El -> AppState -> Effect Unit
       renderSidebar1DImpl el st = do
         Dom.setHtml el (View.renderSidebar1DHtml api.formatDimBare st)
+        renderMaterialsBarImpl
         renderStockLibraryBarImpl
         let
           bindDim1D sel getter setter = onEl el sel \inp -> do
@@ -632,6 +742,7 @@ mountApp api = do
           if st.mode == "1d" then renderSidebar1DImpl el st
           else do
             Dom.setHtml el (View.renderSidebar2DHtml api.formatDimBare st)
+            renderMaterialsBarImpl
             renderStockLibraryBarImpl
             let
               bindDim sel getter setter = onEl el sel \inp -> do
@@ -823,6 +934,12 @@ mountApp api = do
           solveMs <- Ref.read lastSolveMsRef
           Dom.setHtml el (View.renderOutput1DHtml { api, state: st, result: res, solveMs })
           onEl el "#btn-apply-cut-stock" \b -> Dom.onClick b (Modals.openApplyCutModal modalEnv)
+          onEl el "#btn-pro-labels" \b -> Dom.onClick b case api.pro of
+            Nothing -> Modals.openProFeatureModal modalEnv "labels"
+            Just pro -> buildProContext >>= pro.onExportLabels
+          onEl el "#btn-pro-quote" \b -> Dom.onClick b case api.pro of
+            Nothing -> Modals.openProFeatureModal modalEnv "quote"
+            Just pro -> buildProContext >>= pro.onExportQuote
           tabBtns <- Dom.queryAll el "[data-tab1d-bar]"
           for_ tabBtns \btn -> Dom.onClick btn do
             bIdx <- parseIntSafe 0 <$> Dom.getData btn "tab1dBar"
@@ -877,6 +994,12 @@ mountApp api = do
                 let sel = fromMaybe 0 (Map.lookup sh.sheetIndex st'.selectedCuts)
                 when (sel > 0) (showCutOverlayOnStage el sh.sheetIndex sel)
               onEl el "#btn-apply-cut-stock" \b -> Dom.onClick b (Modals.openApplyCutModal modalEnv)
+              onEl el "#btn-pro-labels" \b -> Dom.onClick b case api.pro of
+                Nothing -> Modals.openProFeatureModal modalEnv "labels"
+                Just pro -> buildProContext >>= pro.onExportLabels
+              onEl el "#btn-pro-quote" \b -> Dom.onClick b case api.pro of
+                Nothing -> Modals.openProFeatureModal modalEnv "quote"
+                Just pro -> buildProContext >>= pro.onExportQuote
               renderChks <- Dom.queryAll el "[data-render]"
               for_ renderChks \chk -> Dom.onChangeChecked chk \flag -> do
                 field <- Dom.getData chk "render"
@@ -954,6 +1077,9 @@ mountApp api = do
       recomputeImpl = do
         st <- Ref.read stateRef
         persistState st
+        for_ api.pro \pro -> do
+          ctx <- buildProContext
+          pro.onStateChanged ctx
         mySeq <- Ref.modify (_ + 1) solveSeqRef
         t0 <- Dom.nowMs
         let t = tr st.lang

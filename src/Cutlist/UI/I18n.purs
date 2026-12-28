@@ -275,6 +275,21 @@ type Translations =
   , proModalIntro :: String
   , proItems :: Array String
   , proModalCta :: String
+  , proLabelsBtn :: String
+  , proQuoteBtn :: String
+  , proMultiMatBtn :: String
+  , proMultiMatHint :: String
+  , proTrialBadge :: String
+  , proLicensedBadge :: String
+  , proLicensedTipPrefix :: String
+  , proTrialTip :: String
+  , proValueNote :: String
+  , proFeatureMultiTitle :: String
+  , proFeatureMultiDesc :: String
+  , proFeatureLabelsTitle :: String
+  , proFeatureLabelsDesc :: String
+  , proFeatureQuoteTitle :: String
+  , proFeatureQuoteDesc :: String
   , feedbackModalTitle :: String
   , feedbackModalBody :: String
   , copySummaryBtn :: String
@@ -317,7 +332,7 @@ enTranslations =
   , pdfExportErrPrefix: "PDF export error:"
   , feedbackBtn: "Feedback"
   , updatesBtn: "Updates"
-  , proBtn: "Desktop app"
+  , proBtn: "CutList Pro"
   , supportBtn: "Support"
   , supportBtnTip: "CutList is free with no ads or subscription. Support the project on Ko-fi."
   , supportModalTitle: "Support CutList"
@@ -331,7 +346,7 @@ enTranslations =
   , supportUnlockBtn: "Hide button"
   , supportCodeInvalid: "Code not recognized. You receive it in the Ko-fi thank-you message right after tipping."
   , supportThankYouToast: "Thank you so much for your support! The support button is now hidden."
-  , proDownloadBtn: "Download Desktop app"
+  , proDownloadBtn: "Download CutList Pro (free trial)"
   , updatesModalTitle: "Software updates"
   , updatesModalIntro: "CutList never checks the internet automatically at startup so your workshop stays 100% offline. Click below whenever you want to check for a new version."
   , updatesInstalledLabel: "Installed version:"
@@ -516,15 +531,30 @@ enTranslations =
   , stocksCount: "items"
   , offcutBadge: "OFFCUT"
   , grainBadge: "GRAIN"
-  , proModalTitle: "CutList Pro (One-Time License, No Subscription)"
-  , proModalIntro: "The core 2D and 1D optimizer stays free, fast, and 100% local in your browser. A standalone offline Desktop app (Windows / Linux / macOS) is available with:"
+  , proModalTitle: "CutList Pro (Offline Desktop · One-Time License)"
+  , proModalIntro: "Core 2D and 1D optimization stays free and unlimited in your browser. CutList Pro Desktop (Windows, Linux, macOS) works 100% offline in the shop and adds:"
   , proItems:
-      [ "100% offline workshop desktop app (Windows, Linux, macOS) with native Rust solver"
-      , "Local disk project files and reusable named wood stocks (sheets, solid lumber, battens, offcuts)"
-      , "Lightweight direct vector PDF export, step-by-step cut sequence, and DXF export"
-      , "No account, no subscription, your files stay readable .json on your computer"
+      [ "Multi-material projects: combine several panel thicknesses and 1D lumber in one project with a consolidated shopping list"
+      , "Printable A4 part labels (vector PDF): part name, exact dimensions, 4-edge banding markers, and grain direction arrow"
+      , "Workshop costing & quote sheet: sheet/bar totals, edge banding cost per meter, hardware list, and optional margin"
+      , "100% offline native Rust desktop app with local project & reusable wood stock libraries (no account, no subscription)"
       ]
-  , proModalCta: "Missing something specific for your shop? Share feedback directly from the button next door."
+  , proModalCta: "Pays for itself on the first sheet saved. Try CutList Pro Desktop for free before buying a lifetime one-time license."
+  , proLabelsBtn: "A4 Labels"
+  , proQuoteBtn: "Quote / Cost"
+  , proMultiMatBtn: "+ Material / Thickness"
+  , proMultiMatHint: "Combine multiple sheet thicknesses & 1D bars in one project"
+  , proTrialBadge: "Pro · Trial"
+  , proLicensedBadge: "Pro"
+  , proLicensedTipPrefix: "Licensed to"
+  , proTrialTip: "CutList Pro (Trial mode) - Click to activate a lifetime offline license"
+  , proValueNote: "One-time purchase · No subscription · 100% offline · Pays for itself on 1 sheet saved"
+  , proFeatureMultiTitle: "Multi-material projects (CutList Pro)"
+  , proFeatureMultiDesc: "Build a whole cabinet in one file: 18mm melamine carcasses, 8mm MDF backs, 22mm oak fronts, and 1D battens with one consolidated shopping list and multi-material PDF dossier."
+  , proFeatureLabelsTitle: "Printable A4 Workshop Labels (CutList Pro)"
+  , proFeatureLabelsDesc: "Generate crisp vector PDF sticker sheets (14 or 24 labels per A4 page) showing part name, sheet number, dimensions, highlighted edge-banding sides, and grain arrow."
+  , proFeatureQuoteTitle: "Workshop Costing & Quote Sheet (CutList Pro)"
+  , proFeatureQuoteDesc: "Compute real project cost automatically: consumed sheets and bars, edge-banding rate per meter, hinges/slides/hardware lines, and optional margin exported to PDF."
   , feedbackModalTitle: "Workshop feedback"
   , feedbackModalBody: "CutList is built independently for real shops. What frustrated you, or what single feature is missing for your next project?"
   , copySummaryBtn: "Copy project summary"
@@ -563,7 +593,7 @@ frTranslations =
   , pdfExportErrPrefix: "Erreur d'export PDF :"
   , feedbackBtn: "Avis"
   , updatesBtn: "Mises à jour"
-  , proBtn: "Version bureau"
+  , proBtn: "CutList Pro"
   , supportBtn: "Soutenir"
   , supportBtnTip: "CutList est gratuit, sans pub et sans abonnement. Soutenir le projet sur Ko-fi."
   , supportModalTitle: "Soutenir CutList"
@@ -577,7 +607,7 @@ frTranslations =
   , supportUnlockBtn: "Masquer le bouton"
   , supportCodeInvalid: "Code non reconnu : il s'affiche dans le message de remerciement Ko-fi juste après votre soutien."
   , supportThankYouToast: "Merci beaucoup pour votre soutien ! Le bouton est maintenant masqué."
-  , proDownloadBtn: "Télécharger la version bureau"
+  , proDownloadBtn: "Télécharger CutList Pro (essai gratuit)"
   , updatesModalTitle: "Mises à jour"
   , updatesModalIntro: "CutList ne fait aucune requête réseau au démarrage afin de rester 100 % hors ligne à l'atelier. Cliquez ci-dessous uniquement lorsque vous souhaitez vérifier s'il existe une nouvelle version."
   , updatesInstalledLabel: "Version installée :"
@@ -762,15 +792,30 @@ frTranslations =
   , stocksCount: "lignes"
   , offcutBadge: "CHUTE"
   , grainBadge: "FIL"
-  , proModalTitle: "CutList Bureau hors ligne (sans abonnement)"
-  , proModalIntro: "Le cœur de CutList (2D et 1D) reste gratuit, rapide et 100 % local dans votre navigateur. Une version bureau hors ligne autonome (Windows, Linux, macOS) inclut :"
+  , proModalTitle: "CutList Pro (Bureau hors ligne · Achat unique)"
+  , proModalIntro: "Le cœur 2D et 1D reste gratuit et illimité dans votre navigateur. CutList Pro (Windows, Linux, macOS) tourne 100 % hors ligne à l'atelier et ajoute :"
   , proItems:
-      [ "Application bureau 100 % hors ligne (Windows, Linux, macOS) avec moteur natif Rust"
-      , "Enregistrement local sur disque de vos projets et de vos stocks bois nommés (panneaux, massif, tasseaux, chutes)"
-      , "Export PDF vectoriel direct très léger, ordre de coupe pas-à-pas et export DXF"
-      , "Sans compte et sans abonnement, vos fichiers restent en .json lisible sur votre ordinateur"
+      [ "Projets multi-matériaux : combinez plusieurs épaisseurs de panneaux et barres 1D dans un même meuble avec liste d'achat consolidée"
+      , "Planches d'étiquettes pièces A4 (PDF vectoriel) : nom, panneau, cotes, chants à plaquer sur les 4 bords et flèche du fil"
+      , "Fiche chiffrage / prix de revient : panneaux, métrage de chants au mètre, quincaillerie (charnières, coulisses, vis) et marge"
+      , "Application bureau native Rust 100 % hors ligne avec bibliothèque locale de projets et de stocks bois (sans compte, sans abonnement)"
       ]
-  , proModalCta: "Il vous manque une fonction précise à l'atelier ? Partagez votre retour via le bouton Avis."
+  , proModalCta: "Remboursé dès le 1er panneau économisé. Essayez CutList Pro gratuitement sur votre PC avant de débloquer la licence à vie."
+  , proLabelsBtn: "Étiquettes A4"
+  , proQuoteBtn: "Chiffrage"
+  , proMultiMatBtn: "+ Matériau / Épaisseur"
+  , proMultiMatHint: "Combiner plusieurs épaisseurs de panneaux et barres 1D dans un même projet"
+  , proTrialBadge: "Pro · Essai"
+  , proLicensedBadge: "Pro"
+  , proLicensedTipPrefix: "Licencié à"
+  , proTrialTip: "CutList Pro (Mode essai) - Cliquez pour activer une licence hors ligne à vie"
+  , proValueNote: "Achat unique · Sans abonnement · 100 % hors ligne · Remboursé dès 1 panneau économisé"
+  , proFeatureMultiTitle: "Projets multi-matériaux (CutList Pro)"
+  , proFeatureMultiDesc: "Préparez un meuble complet dans un seul dossier : caissons 18 mm, fonds 8 mm, façades chêne 22 mm et tasseaux 1D, avec liste d'achat consolidée et dossier PDF complet."
+  , proFeatureLabelsTitle: "Planche d'étiquettes atelier A4 (CutList Pro)"
+  , proFeatureLabelsDesc: "Générez une planche d'étiquettes PDF vectorielle prête à imprimer (14 ou 24 par page A4) : nom de pièce, n° de panneau, cotes, chants à plaquer surlignés et sens du fil."
+  , proFeatureQuoteTitle: "Chiffrage & prix de revient atelier (CutList Pro)"
+  , proFeatureQuoteDesc: "Calculez le coût réel du projet : panneaux et barres consommés, prix des chants au mètre linéaire, lignes de quincaillerie/fournitures et marge optionnelle en PDF."
   , feedbackModalTitle: "Votre avis compte"
   , feedbackModalBody: "CutList est développé de façon indépendante pour de vrais ateliers. Qu'est-ce qui vous a gêné ou quelle fonction manque pour votre prochain meuble ?"
   , copySummaryBtn: "Copier le résumé du projet"

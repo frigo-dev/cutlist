@@ -10643,6 +10643,60 @@ const $m$Cutlist_Pdf = (() => {
     }
     return p + ("" + whole) + "." + ("" + frac);
   };
+  const n3 = (v) => {
+    if (1.0 < v) {
+      const $0 = 0.0 < 1.0 ? $m$Data_Ordering.LT : 0.0 === 1.0 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+      const th = $m$Data_Int.unsafeClamp($m$Data_$$Number.round((() => {
+        if ($0 === 0 /* LT */) {
+          return 1.0 * 1000.0;
+        }
+        if ($0 === 2 /* EQ */) {
+          return 0.0;
+        }
+        if ($0 === 1 /* GT */) {
+          return 0.0;
+        }
+        $runtime.fail();
+      })()));
+      const frac = th % 1000;
+      return "" + (Math.floor(th / 1000) | 0) + "." + (frac < 10 ? "00" + frac : frac < 100 ? "0" + frac : "" + frac);
+    }
+    if (1.0 === v) {
+      const $0 = 0.0 < 1.0 ? $m$Data_Ordering.LT : 0.0 === 1.0 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+      const th = $m$Data_Int.unsafeClamp($m$Data_$$Number.round((() => {
+        if ($0 === 0 /* LT */) {
+          return 1.0 * 1000.0;
+        }
+        if ($0 === 2 /* EQ */) {
+          return 0.0;
+        }
+        if ($0 === 1 /* GT */) {
+          return 0.0;
+        }
+        $runtime.fail();
+      })()));
+      const frac = th % 1000;
+      return "" + (Math.floor(th / 1000) | 0) + "." + (frac < 10 ? "00" + frac : frac < 100 ? "0" + frac : "" + frac);
+    }
+    const $0 = 0.0 < v ? $m$Data_Ordering.LT : 0.0 === v ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
+    const th = $m$Data_Int.unsafeClamp($m$Data_$$Number.round((() => {
+      if ($0 === 0 /* LT */) {
+        return v * 1000.0;
+      }
+      if ($0 === 2 /* EQ */) {
+        return 0.0;
+      }
+      if ($0 === 1 /* GT */) {
+        return 0.0;
+      }
+      $runtime.fail();
+    })()));
+    const frac = th % 1000;
+    return "" + (Math.floor(th / 1000) | 0) + "." + (frac < 10 ? "00" + frac : frac < 100 ? "0" + frac : "" + frac);
+  };
+  const rgbStroke = (c) => n3(c.r) + " " + n3(c.g) + " " + n3(c.b) + " RG ";
+  const drawLine$u = (x1, y1, x2, y2, col, lw, dash) => (dash === "" ? "q [] 0 d " : "q [" + dash + "] 0 d ") + n(lw) + " w " + rgbStroke(col) + n(x1) + " " + n(y1) + " m " + n(x2) + " " + n(y2) + " l S Q\n";
+  const drawLine = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => ($a6) => drawLine$u($a0, $a1, $a2, $a3, $a4, $a5, $a6);
   const toOctalEscape = (code) => {
     const rem1 = code % 64;
     return "\\" + (code >> 6) + ("" + (rem1 >> 3)) + ("" + rem1 % 8);
@@ -10721,83 +10775,9 @@ const $m$Cutlist_Pdf = (() => {
     }
     return $res;
   })().join("");
-  const n3 = (v) => {
-    if (1.0 < v) {
-      const $0 = 0.0 < 1.0 ? $m$Data_Ordering.LT : 0.0 === 1.0 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
-      const th = $m$Data_Int.unsafeClamp($m$Data_$$Number.round((() => {
-        if ($0 === 0 /* LT */) {
-          return 1.0 * 1000.0;
-        }
-        if ($0 === 2 /* EQ */) {
-          return 0.0;
-        }
-        if ($0 === 1 /* GT */) {
-          return 0.0;
-        }
-        $runtime.fail();
-      })()));
-      const frac = th % 1000;
-      return "" + (Math.floor(th / 1000) | 0) + "." + (frac < 10 ? "00" + frac : frac < 100 ? "0" + frac : "" + frac);
-    }
-    if (1.0 === v) {
-      const $0 = 0.0 < 1.0 ? $m$Data_Ordering.LT : 0.0 === 1.0 ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
-      const th = $m$Data_Int.unsafeClamp($m$Data_$$Number.round((() => {
-        if ($0 === 0 /* LT */) {
-          return 1.0 * 1000.0;
-        }
-        if ($0 === 2 /* EQ */) {
-          return 0.0;
-        }
-        if ($0 === 1 /* GT */) {
-          return 0.0;
-        }
-        $runtime.fail();
-      })()));
-      const frac = th % 1000;
-      return "" + (Math.floor(th / 1000) | 0) + "." + (frac < 10 ? "00" + frac : frac < 100 ? "0" + frac : "" + frac);
-    }
-    const $0 = 0.0 < v ? $m$Data_Ordering.LT : 0.0 === v ? $m$Data_Ordering.EQ : $m$Data_Ordering.GT;
-    const th = $m$Data_Int.unsafeClamp($m$Data_$$Number.round((() => {
-      if ($0 === 0 /* LT */) {
-        return v * 1000.0;
-      }
-      if ($0 === 2 /* EQ */) {
-        return 0.0;
-      }
-      if ($0 === 1 /* GT */) {
-        return 0.0;
-      }
-      $runtime.fail();
-    })()));
-    const frac = th % 1000;
-    return "" + (Math.floor(th / 1000) | 0) + "." + (frac < 10 ? "00" + frac : frac < 100 ? "0" + frac : "" + frac);
-  };
   const rgbFill = (c) => n3(c.r) + " " + n3(c.g) + " " + n3(c.b) + " rg ";
   const drawText$u = (font, size, col, x, y, txt) => "BT " + rgbFill(col) + "/" + font + " " + n(size) + " Tf " + n(x) + " " + n(y) + " Td (" + pdfStr(txt) + ") Tj ET\n";
   const drawText = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => drawText$u($a0, $a1, $a2, $a3, $a4, $a5);
-  const fillRect$u = (x, y, w, h, col) => rgbFill(col) + n(x) + " " + n(y) + " " + n(w) + " " + n(h) + " re f\n";
-  const fillRect = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => fillRect$u($a0, $a1, $a2, $a3, $a4);
-  const truncateText$u = (maxLen, s) => {
-    if (s.length <= maxLen) {
-      return s;
-    }
-    if (maxLen <= 3) {
-      return s.substr(0, maxLen);
-    }
-    return s.substr(0, maxLen - 3 | 0) + "...";
-  };
-  const truncateText = ($a0) => ($a1) => truncateText$u($a0, $a1);
-  const drawHeaderBar$u = (title, subtitle) => rgbFill({ r: 31 / 255.0, g: 28 / 255.0, b: 24 / 255.0 }) + n(28.0) + " " + n(536.0) + " " + n(786.0) + " " + n(34.0) + " re f\n" + drawText$u("F2", 10.5, { r: 255 / 255.0, g: 255 / 255.0, b: 255 / 255.0 }, 38.0, 555.0, title.length <= 110 ? title : 110 <= 3 ? title.substr(0, 110) : title.substr(0, 110 - 3 | 0) + "...") + drawText$u("F1", 8.0, { r: 225 / 255.0, g: 220 / 255.0, b: 212 / 255.0 }, 38.0, 542.5, subtitle.length <= 140 ? subtitle : 140 <= 3 ? subtitle.substr(0, 140) : subtitle.substr(0, 140 - 3 | 0) + "...");
-  const drawHeaderBar = ($a0) => ($a1) => drawHeaderBar$u($a0, $a1);
-  const renderEmptyPage$u = (isFr, projectName) => drawHeaderBar$u(isFr ? "CutList - Fiche atelier : " + projectName : "CutList - Workshop Sheet: " + projectName, "") + drawText$u("F1", 12.0, { r: 80 / 255.0, g: 76 / 255.0, b: 70 / 255.0 }, 32.0, 500.0, isFr ? "Aucun panneau dans ce plan de coupe." : "No sheets in this cut plan.");
-  const renderEmptyPage = ($a0) => ($a1) => renderEmptyPage$u($a0, $a1);
-  const drawCenteredText$u = (font, size, col, cx, y, txt) => drawText$u(font, size, col, cx - txt.length * size * (font === "F3" ? 0.6 : 0.52) / 2.0, y, txt);
-  const drawCenteredText = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => drawCenteredText$u($a0, $a1, $a2, $a3, $a4, $a5);
-  const rgbStroke = (c) => n3(c.r) + " " + n3(c.g) + " " + n3(c.b) + " RG ";
-  const strokeDashedRect$u = (x, y, w, h, col, lw, dash) => "q [" + dash + "] 0 d " + n(lw) + " w " + rgbStroke(col) + n(x) + " " + n(y) + " " + n(w) + " " + n(h) + " re S Q\n";
-  const strokeDashedRect = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => ($a6) => strokeDashedRect$u($a0, $a1, $a2, $a3, $a4, $a5, $a6);
-  const drawLine$u = (x1, y1, x2, y2, col, lw, dash) => (dash === "" ? "q [] 0 d " : "q [" + dash + "] 0 d ") + n(lw) + " w " + rgbStroke(col) + n(x1) + " " + n(y1) + " m " + n(x2) + " " + n(y2) + " l S Q\n";
-  const drawLine = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => ($a6) => drawLine$u($a0, $a1, $a2, $a3, $a4, $a5, $a6);
   const drawCutRow$u = (unit, isFr, xBase, y, c) => {
     const ink = c.isTrim ? { r: 115 / 255.0, g: 104 / 255.0, b: 88 / 255.0 } : { r: 31 / 255.0, g: 28 / 255.0, b: 24 / 255.0 };
     return drawText$u("F3", 7.5, ink, xBase + 4.0, y, c.isTrim ? (isFr ? "D" : "T") + ("" + c.seqNum) : "#" + c.seqNum) + drawText$u("F1", 7.5, ink, xBase + 34.0, y, (() => {
@@ -10847,59 +10827,8 @@ const $m$Cutlist_Pdf = (() => {
     })()) + drawText$u("F2", 7.5, ink, xBase + 112.0, y, $m$Cutlist_Format.formatDim$u(unit, c.measureFromEdge)) + drawText$u("F3", 7.5, { r: 75 / 255.0, g: 70 / 255.0, b: 64 / 255.0 }, xBase + 180.0, y, $m$Cutlist_Format.formatDim$u(unit, c.span)) + drawText$u("F3", 7.0, { r: 110 / 255.0, g: 104 / 255.0, b: 96 / 255.0 }, xBase + 250.0, y, $m$Cutlist_Format.formatDimBare$u(unit, c.region.w) + " x " + $m$Cutlist_Format.formatDim$u(unit, c.region.h)) + drawLine$u(xBase, y - 3.0, xBase + 386.0, y - 3.0, { r: 232 / 255.0, g: 227 / 255.0, b: 218 / 255.0 }, 0.4, "");
   };
   const drawCutRow = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => drawCutRow$u($a0, $a1, $a2, $a3, $a4);
-  const fillStrokeRect$u = (x, y, w, h, fillCol, strokeCol, lw) => "q [] 0 d " + n(lw) + " w " + rgbFill(fillCol) + rgbStroke(strokeCol) + n(x) + " " + n(y) + " " + n(w) + " " + n(h) + " re B Q\n";
-  const fillStrokeRect = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => ($a6) => fillStrokeRect$u($a0, $a1, $a2, $a3, $a4, $a5, $a6);
-  const swatchFor = (partId) => {
-    const $arr = partId.split("");
-    const $len = $arr.length;
-    let $acc = 7;
-    for (let $i = 0; $i < $len; $i = $i + 1) {
-      const acc$1 = $acc;
-      const ch = $arr[$i];
-      $acc = (Math.imul(acc$1, 31) + ch.charCodeAt(0) | 0) % 997;
-    }
-    const hash = $acc;
-    const $0 = { fill: { r: 220 / 255.0, g: 232 / 255.0, b: 245 / 255.0 }, stroke: { r: 58 / 255.0, g: 110 / 255.0, b: 165 / 255.0 }, text: { r: 21 / 255.0, g: 50 / 255.0, b: 82 / 255.0 } };
-    const $1 = (hash < 0 ? -hash | 0 : hash) % palette.length;
-    if ($1 >= 0 && $1 < palette.length) {
-      return palette[$1];
-    }
-    return $0;
-  };
-  const repeatChar$u = (count, ch) => {
-    if (count <= 0) {
-      return "";
-    }
-    return ch + repeatChar$u(count - 1 | 0, ch);
-  };
-  const repeatChar = ($a0) => ($a1) => repeatChar$u($a0, $a1);
-  const pad10 = (v) => {
-    const s = "" + v;
-    const $0 = 10 - s.length | 0;
-    if (0 < $0) {
-      if ($0 <= 0) {
-        return "" + s;
-      }
-      return "0" + repeatChar$u($0 - 1 | 0, "0") + s;
-    }
-    if (0 === $0) {
-      if (0 <= 0) {
-        return "" + s;
-      }
-      return "0" + repeatChar$u(0 - 1 | 0, "0") + s;
-    }
-    if (0 <= 0) {
-      return "" + s;
-    }
-    return "0" + repeatChar$u(0 - 1 | 0, "0") + s;
-  };
-  const chunkArray$u = (size, xs) => {
-    if (xs.length === 0 || size <= 0) {
-      return [];
-    }
-    return [size < 1 ? [] : xs.slice(0, size)].concat(chunkArray$u(size, size < 1 ? xs : xs.slice(size, xs.length)));
-  };
-  const chunkArray = ($a0) => ($a1) => chunkArray$u($a0, $a1);
+  const fillRect$u = (x, y, w, h, col) => rgbFill(col) + n(x) + " " + n(y) + " " + n(w) + " " + n(h) + " re f\n";
+  const fillRect = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => fillRect$u($a0, $a1, $a2, $a3, $a4);
   const drawCuts2ColTable$u = (unit, isFr, cuts, startY) => {
     const half = (cuts.length + 1 | 0) >> 1;
     const rightCuts = half < 1 ? cuts : cuts.slice(half, cuts.length);
@@ -10930,6 +10859,100 @@ const $m$Cutlist_Pdf = (() => {
     })().join("");
   };
   const drawCuts2ColTable = ($a0) => ($a1) => ($a2) => ($a3) => drawCuts2ColTable$u($a0, $a1, $a2, $a3);
+  const truncateText$u = (maxLen, s) => {
+    if (s.length <= maxLen) {
+      return s;
+    }
+    if (maxLen <= 3) {
+      return s.substr(0, maxLen);
+    }
+    return s.substr(0, maxLen - 3 | 0) + "...";
+  };
+  const truncateText = ($a0) => ($a1) => truncateText$u($a0, $a1);
+  const drawHeaderBarSized$u = (pageW, pageH, title, subtitle) => {
+    const barW = pageW - 56.0;
+    const barY = pageH - 59.0;
+    return rgbFill({ r: 31 / 255.0, g: 28 / 255.0, b: 24 / 255.0 }) + n(28.0) + " " + n(barY) + " " + n(barW) + " " + n(34.0) + " re f\n" + drawText$u("F2", 10.5, { r: 255 / 255.0, g: 255 / 255.0, b: 255 / 255.0 }, 38.0, barY + 19.0, (() => {
+      const $0 = $m$Data_Int.unsafeClamp($m$Data_$$Number.floor(barW / 6.8));
+      if (50 < $0) {
+        if (title.length <= $0) {
+          return title;
+        }
+        if ($0 <= 3) {
+          return title.substr(0, $0);
+        }
+        return title.substr(0, $0 - 3 | 0) + "...";
+      }
+      if (50 === $0) {
+        if (title.length <= 50) {
+          return title;
+        }
+        if (50 <= 3) {
+          return title.substr(0, 50);
+        }
+        return title.substr(0, 50 - 3 | 0) + "...";
+      }
+      if (title.length <= 50) {
+        return title;
+      }
+      if (50 <= 3) {
+        return title.substr(0, 50);
+      }
+      return title.substr(0, 50 - 3 | 0) + "...";
+    })()) + drawText$u("F1", 8.0, { r: 225 / 255.0, g: 220 / 255.0, b: 212 / 255.0 }, 38.0, barY + 6.5, (() => {
+      const $0 = $m$Data_Int.unsafeClamp($m$Data_$$Number.floor(barW / 5.4));
+      if (70 < $0) {
+        if (subtitle.length <= $0) {
+          return subtitle;
+        }
+        if ($0 <= 3) {
+          return subtitle.substr(0, $0);
+        }
+        return subtitle.substr(0, $0 - 3 | 0) + "...";
+      }
+      if (70 === $0) {
+        if (subtitle.length <= 70) {
+          return subtitle;
+        }
+        if (70 <= 3) {
+          return subtitle.substr(0, 70);
+        }
+        return subtitle.substr(0, 70 - 3 | 0) + "...";
+      }
+      if (subtitle.length <= 70) {
+        return subtitle;
+      }
+      if (70 <= 3) {
+        return subtitle.substr(0, 70);
+      }
+      return subtitle.substr(0, 70 - 3 | 0) + "...";
+    })());
+  };
+  const drawHeaderBarSized = ($a0) => ($a1) => ($a2) => ($a3) => drawHeaderBarSized$u($a0, $a1, $a2, $a3);
+  const drawHeaderBar = /*#__PURE__*/ drawHeaderBarSized(842.0)(595.0);
+  const drawCenteredText$u = (font, size, col, cx, y, txt) => drawText$u(font, size, col, cx - txt.length * size * (font === "F3" ? 0.6 : 0.52) / 2.0, y, txt);
+  const drawCenteredText = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => drawCenteredText$u($a0, $a1, $a2, $a3, $a4, $a5);
+  const strokeDashedRect$u = (x, y, w, h, col, lw, dash) => "q [" + dash + "] 0 d " + n(lw) + " w " + rgbStroke(col) + n(x) + " " + n(y) + " " + n(w) + " " + n(h) + " re S Q\n";
+  const strokeDashedRect = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => ($a6) => strokeDashedRect$u($a0, $a1, $a2, $a3, $a4, $a5, $a6);
+  const fillStrokeRect$u = (x, y, w, h, fillCol, strokeCol, lw) => "q [] 0 d " + n(lw) + " w " + rgbFill(fillCol) + rgbStroke(strokeCol) + n(x) + " " + n(y) + " " + n(w) + " " + n(h) + " re B Q\n";
+  const fillStrokeRect = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => ($a6) => fillStrokeRect$u($a0, $a1, $a2, $a3, $a4, $a5, $a6);
+  const swatchFor = (partId) => {
+    const $arr = partId.split("");
+    const $len = $arr.length;
+    let $acc = 7;
+    for (let $i = 0; $i < $len; $i = $i + 1) {
+      const acc$1 = $acc;
+      const ch = $arr[$i];
+      $acc = (Math.imul(acc$1, 31) + ch.charCodeAt(0) | 0) % 997;
+    }
+    const hash = $acc;
+    const $0 = { fill: { r: 220 / 255.0, g: 232 / 255.0, b: 245 / 255.0 }, stroke: { r: 58 / 255.0, g: 110 / 255.0, b: 165 / 255.0 }, text: { r: 21 / 255.0, g: 50 / 255.0, b: 82 / 255.0 } };
+    const $1 = (hash < 0 ? -hash | 0 : hash) % palette.length;
+    if ($1 >= 0 && $1 < palette.length) {
+      return palette[$1];
+    }
+    return $0;
+  };
   const drawPdfPart$u = (unit, sheetHasGrain, px, py, sw, sh, p) => {
     const x = px(p.x);
     const y = py(p.y + p.h | 0);
@@ -11534,67 +11557,14 @@ const $m$Cutlist_Pdf = (() => {
     if (cuts.length === 0) {
       return [];
     }
-    return [drawHeaderBar$u(title, isFr ? "Suite de l'ordre de coupe" : "Cut sequence (continued)") + drawCuts2ColTable$u(unit, isFr, cuts.slice(0, 56), 515.0)].concat(renderOverflowCutPages$u(unit, isFr, title, cuts.slice(56, cuts.length)));
+    return [drawHeaderBarSized$u(842.0, 595.0, title, isFr ? "Suite de l'ordre de coupe" : "Cut sequence (continued)") + drawCuts2ColTable$u(unit, isFr, cuts.slice(0, 56), 515.0)].concat(renderOverflowCutPages$u(unit, isFr, title, cuts.slice(56, cuts.length)));
   };
   const renderOverflowCutPages = ($a0) => ($a1) => ($a2) => ($a3) => renderOverflowCutPages$u($a0, $a1, $a2, $a3);
   const renderSheetPages$u = (unit, isFr, projectName, plan, sheet) => {
     const title = (isFr ? "CutList : " + projectName + "  |  " : "CutList: " + projectName + "  |  ") + (isFr ? "Panneau #" : "Sheet #") + ("" + sheet.sheetIndex) + " : " + sheet.stockLabel + " (" + $m$Cutlist_Format.formatDimBare$u(unit, sheet.length) + " x " + $m$Cutlist_Format.formatDim$u(unit, sheet.width) + ")";
-    return [drawHeaderBar$u(title, (isFr ? "Rendement : " : "Yield: ") + $m$Cutlist_Format.formatFixed1(sheet.efficiencyPct) + "%  |  " + ("" + sheet.parts.length) + (isFr ? " pièces  |  " : " parts  |  ") + ("" + sheet.cuts.length) + (isFr ? " coupes  |  Chants projet : " : " cuts  |  Project banding: ") + $m$Cutlist_Format.formatLinear$u(unit, plan.metrics.totalEdgeBandingMm) + (isFr ? "  |  Coût projet : " : "  |  Project cost: ") + $m$Cutlist_Format.formatFixed2(plan.metrics.totalCost)) + drawSheetDiagram$u(unit, isFr, sheet) + drawCuts2ColTable$u(unit, isFr, sheet.cuts.slice(0, 24), 212.0)].concat(renderOverflowCutPages$u(unit, isFr, title, sheet.cuts.slice(24, sheet.cuts.length)));
+    return [drawHeaderBarSized$u(842.0, 595.0, title, (isFr ? "Rendement : " : "Yield: ") + $m$Cutlist_Format.formatFixed1(sheet.efficiencyPct) + "%  |  " + ("" + sheet.parts.length) + (isFr ? " pièces  |  " : " parts  |  ") + ("" + sheet.cuts.length) + (isFr ? " coupes  |  Chants projet : " : " cuts  |  Project banding: ") + $m$Cutlist_Format.formatLinear$u(unit, plan.metrics.totalEdgeBandingMm) + (isFr ? "  |  Coût projet : " : "  |  Project cost: ") + $m$Cutlist_Format.formatFixed2(plan.metrics.totalCost)) + drawSheetDiagram$u(unit, isFr, sheet) + drawCuts2ColTable$u(unit, isFr, sheet.cuts.slice(0, 24), 212.0)].concat(renderOverflowCutPages$u(unit, isFr, title, sheet.cuts.slice(24, sheet.cuts.length)));
   };
   const renderSheetPages = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => renderSheetPages$u($a0, $a1, $a2, $a3, $a4);
-  const assemblePdf = (pageStreams) => {
-    const nPages = pageStreams.length;
-    const allObjs = ["1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n", "2 0 obj\n<< /Type /Pages /Kids [ " + (() => {
-      const $rs = 0;
-      const $re = nPages - 1 | 0;
-      const $rstep = $rs > $re ? -1 : 1;
-      const $len = ($rstep * ($re - $rs) | 0) + 1 | 0;
-      let $rv = $rs;
-      const $res = new Array($len);
-      for (let $i = 0; $i < $len; $i = $i + 1) {
-        const k = $rv;
-        const id = 7 + Math.imul(2, k) | 0;
-        $res[$i] = "" + id + " 0 R";
-        $rv = $rv + $rstep | 0;
-      }
-      return $res;
-    })().join(" ") + " ] /Count " + ("" + nPages) + " >>\nendobj\n", "3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n", "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n", "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>\nendobj\n"].concat($m$Data_$$Array.concat((() => {
-      const $arr = pageStreams;
-      const $len = $arr.length;
-      const $res = new Array($len);
-      for (let $i = 0; $i < $len; $i = $i + 1) {
-        const k = $i;
-        const content = $arr[$i];
-        $res[$i] = (() => {
-          const cId = 6 + Math.imul(2, k) | 0;
-          return ["" + cId + " 0 obj\n<< /Length " + ("" + content.length) + " >>\nstream\n" + content + "endstream\nendobj\n", "" + (7 + Math.imul(2, k) | 0) + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents " + ("" + cId) + " 0 R >>\nendobj\n"];
-        })();
-      }
-      return $res;
-    })()));
-    const $arr$i0 = allObjs;
-    const $len$i0 = $arr$i0.length;
-    let $acc = { body: "%PDF-1.4\n%CutList Vector\n", offsets: [], cursor: 25 };
-    for (let $i = 0; $i < $len$i0; $i = $i + 1) {
-      const acc$1 = $acc;
-      const obj = $arr$i0[$i];
-      $acc = { body: acc$1.body + obj, offsets: $m$Data_$$Array.snoc$u(acc$1.offsets, acc$1.cursor), cursor: acc$1.cursor + obj.length | 0 };
-    }
-    const built = $acc;
-    const totalObjs = allObjs.length + 1 | 0;
-    return built.body + "xref\n0 " + ("" + totalObjs) + "\n0000000000 65535 f \n" + (() => {
-      const $arr = built.offsets;
-      const $len = $arr.length;
-      const $res = new Array($len);
-      for (let $i = 0; $i < $len; $i = $i + 1) {
-        const off = $arr[$i];
-        $res[$i] = pad10(off) + " 00000 n \n";
-      }
-      return $res;
-    })().join("") + "trailer\n<< /Size " + ("" + totalObjs) + " /Root 1 0 R >>\nstartxref\n" + ("" + built.cursor) + "\n%%EOF\n";
-  };
-  const drawFooter$u = (isFr, pageNum, totalPages) => drawLine$u(28.0, 24.0, 814.0, 24.0, { r: 215 / 255.0, g: 210 / 255.0, b: 200 / 255.0 }, 0.5, "") + drawText$u("F1", 7.5, { r: 120 / 255.0, g: 114 / 255.0, b: 106 / 255.0 }, 28.0, 13.0, isFr ? "Généré par CutList (100 % local, vectoriel)" : "Generated by CutList (100% local vector PDF)") + drawText$u("F3", 7.5, { r: 120 / 255.0, g: 114 / 255.0, b: 106 / 255.0 }, 760.0, 13.0, (isFr ? "Page " : "Page ") + ("" + pageNum) + " / " + ("" + totalPages));
-  const drawFooter = ($a0) => ($a1) => ($a2) => drawFooter$u($a0, $a1, $a2);
   const drawOneBarPdf$u = (unit, isFr, topY, bar) => {
     const barY = topY - 34.0;
     const $0 = bar.length;
@@ -11738,7 +11708,148 @@ const $m$Cutlist_Pdf = (() => {
     })());
   };
   const drawOneBarPdf = ($a0) => ($a1) => ($a2) => ($a3) => drawOneBarPdf$u($a0, $a1, $a2, $a3);
-  const renderBarsPage$u = (unit, isFr, projectName, plan, totalPages, pageIdx, bars) => drawHeaderBar$u((isFr ? "CutList 1D : " + projectName + "  |  " : "CutList 1D: " + projectName + "  |  ") + ("" + plan.metrics.barsUsed) + (isFr ? " barres" : " bars"), (isFr ? "Rendement : " : "Yield: ") + $m$Cutlist_Format.formatFixed1(plan.metrics.overallEfficiencyPct) + "%  |  " + ("" + plan.metrics.totalPartsPlaced) + "/" + ("" + plan.metrics.totalPartsRequested) + (isFr ? " pièces  |  Longueur utile : " : " parts  |  Used length: ") + $m$Cutlist_Format.formatLinear$u(unit, plan.metrics.totalUsedLengthMm) + (isFr ? "  |  Chutes réutilisables : " : "  |  Reusable offcuts: ") + $m$Cutlist_Format.formatLinear$u(unit, plan.metrics.totalReusableOffcutMm) + (isFr ? "  |  Coût : " : "  |  Cost: ") + $m$Cutlist_Format.formatFixed2(plan.metrics.totalCost)) + (() => {
+  const drawFooterSized$u = (pageW, isFr, pageNum, totalPages) => drawLine$u(28.0, 24.0, pageW - 28.0, 24.0, { r: 215 / 255.0, g: 210 / 255.0, b: 200 / 255.0 }, 0.5, "") + drawText$u("F1", 7.5, { r: 120 / 255.0, g: 114 / 255.0, b: 106 / 255.0 }, 28.0, 13.0, isFr ? "Généré par CutList (100 % local, vectoriel)" : "Generated by CutList (100% local vector PDF)") + drawText$u("F3", 7.5, { r: 120 / 255.0, g: 114 / 255.0, b: 106 / 255.0 }, pageW - 82.0, 13.0, "Page " + pageNum + " / " + ("" + totalPages));
+  const drawFooterSized = ($a0) => ($a1) => ($a2) => ($a3) => drawFooterSized$u($a0, $a1, $a2, $a3);
+  const repeatChar$u = (count, ch) => {
+    if (count <= 0) {
+      return "";
+    }
+    return ch + repeatChar$u(count - 1 | 0, ch);
+  };
+  const repeatChar = ($a0) => ($a1) => repeatChar$u($a0, $a1);
+  const pad10 = (v) => {
+    const s = "" + v;
+    const $0 = 10 - s.length | 0;
+    if (0 < $0) {
+      if ($0 <= 0) {
+        return "" + s;
+      }
+      return "0" + repeatChar$u($0 - 1 | 0, "0") + s;
+    }
+    if (0 === $0) {
+      if (0 <= 0) {
+        return "" + s;
+      }
+      return "0" + repeatChar$u(0 - 1 | 0, "0") + s;
+    }
+    if (0 <= 0) {
+      return "" + s;
+    }
+    return "0" + repeatChar$u(0 - 1 | 0, "0") + s;
+  };
+  const assemblePdfSized$u = (pageW, pageH, pageStreams) => {
+    const nPages = pageStreams.length;
+    const mediaBox = "[0 0 " + n(pageW) + " " + n(pageH) + "]";
+    const allObjs = ["1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n", "2 0 obj\n<< /Type /Pages /Kids [ " + (() => {
+      const $rs = 0;
+      const $re = nPages - 1 | 0;
+      const $rstep = $rs > $re ? -1 : 1;
+      const $len = ($rstep * ($re - $rs) | 0) + 1 | 0;
+      let $rv = $rs;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const k = $rv;
+        const id = 7 + Math.imul(2, k) | 0;
+        $res[$i] = "" + id + " 0 R";
+        $rv = $rv + $rstep | 0;
+      }
+      return $res;
+    })().join(" ") + " ] /Count " + ("" + nPages) + " >>\nendobj\n", "3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n", "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n", "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>\nendobj\n"].concat($m$Data_$$Array.concat((() => {
+      const $arr = pageStreams;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const k = $i;
+        const content = $arr[$i];
+        $res[$i] = (() => {
+          const cId = 6 + Math.imul(2, k) | 0;
+          return ["" + cId + " 0 obj\n<< /Length " + ("" + content.length) + " >>\nstream\n" + content + "endstream\nendobj\n", "" + (7 + Math.imul(2, k) | 0) + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox " + mediaBox + " /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents " + ("" + cId) + " 0 R >>\nendobj\n"];
+        })();
+      }
+      return $res;
+    })()));
+    const $arr$i0 = allObjs;
+    const $len$i0 = $arr$i0.length;
+    let $acc = { body: "%PDF-1.4\n%CutList Vector\n", offsets: [], cursor: 25 };
+    for (let $i = 0; $i < $len$i0; $i = $i + 1) {
+      const acc$1 = $acc;
+      const obj = $arr$i0[$i];
+      $acc = { body: acc$1.body + obj, offsets: $m$Data_$$Array.snoc$u(acc$1.offsets, acc$1.cursor), cursor: acc$1.cursor + obj.length | 0 };
+    }
+    const built = $acc;
+    const totalObjs = allObjs.length + 1 | 0;
+    return built.body + "xref\n0 " + ("" + totalObjs) + "\n0000000000 65535 f \n" + (() => {
+      const $arr = built.offsets;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const off = $arr[$i];
+        $res[$i] = pad10(off) + " 00000 n \n";
+      }
+      return $res;
+    })().join("") + "trailer\n<< /Size " + ("" + totalObjs) + " /Root 1 0 R >>\nstartxref\n" + ("" + built.cursor) + "\n%%EOF\n";
+  };
+  const assemblePdfSized = ($a0) => ($a1) => ($a2) => assemblePdfSized$u($a0, $a1, $a2);
+  const assemblePdf = /*#__PURE__*/ assemblePdfSized(842.0)(595.0);
+  const drawTrialBanner$u = (pageW, pageH, msg) => {
+    const barY = pageH - 22.0;
+    return rgbFill({ r: 254 / 255.0, g: 243 / 255.0, b: 199 / 255.0 }) + n(28.0) + " " + n(barY) + " " + n(pageW - 56.0) + " " + n(15.0) + " re f\n" + drawText$u("F2", 7.5, { r: 146 / 255.0, g: 64 / 255.0, b: 14 / 255.0 }, pageW / 2.0 - msg.length * 7.5 * ("F2" === "F3" ? 0.6 : 0.52) / 2.0, barY + 4.5, msg);
+  };
+  const drawTrialBanner = ($a0) => ($a1) => ($a2) => drawTrialBanner$u($a0, $a1, $a2);
+  const chunkArray$u = (size, xs) => {
+    if (xs.length === 0 || size <= 0) {
+      return [];
+    }
+    return [size < 1 ? [] : xs.slice(0, size)].concat(chunkArray$u(size, size < 1 ? xs : xs.slice(size, xs.length)));
+  };
+  const chunkArray = ($a0) => ($a1) => chunkArray$u($a0, $a1);
+  const drawFooter = /*#__PURE__*/ drawFooterSized(842.0);
+  const renderEmptyPage$u = (isFr, projectName) => drawHeaderBarSized$u(842.0, 595.0, isFr ? "CutList - Fiche atelier : " + projectName : "CutList - Workshop Sheet: " + projectName, "") + drawText$u("F1", 12.0, { r: 80 / 255.0, g: 76 / 255.0, b: 70 / 255.0 }, 32.0, 500.0, isFr ? "Aucun panneau dans ce plan de coupe." : "No sheets in this cut plan.");
+  const renderEmptyPage = ($a0) => ($a1) => renderEmptyPage$u($a0, $a1);
+  const exportPlan2DPdf$u = (unit, lang, projectName, plan) => {
+    const isFr = lang === "fr";
+    const bodies = plan.sheets.length === 0 ? [drawHeaderBarSized$u(842.0, 595.0, isFr ? "CutList - Fiche atelier : " + projectName : "CutList - Workshop Sheet: " + projectName, "") + drawText$u("F1", 12.0, { r: 80 / 255.0, g: 76 / 255.0, b: 70 / 255.0 }, 32.0, 500.0, isFr ? "Aucun panneau dans ce plan de coupe." : "No sheets in this cut plan.")] : $m$Control_Bind.arrayBind(plan.sheets)(renderSheetPages(unit)(isFr)(projectName)(plan));
+    const $0 = bodies.length;
+    if (1 < $0) {
+      return assemblePdfSized$u(842.0, 595.0, (() => {
+        const $arr = bodies;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const i$1 = $i;
+          const body = $arr[$i];
+          $res[$i] = body + drawFooterSized$u(842.0, isFr, i$1 + 1 | 0, $0);
+        }
+        return $res;
+      })());
+    }
+    if (1 === $0) {
+      return assemblePdfSized$u(842.0, 595.0, (() => {
+        const $arr = bodies;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const i$1 = $i;
+          const body = $arr[$i];
+          $res[$i] = body + drawFooterSized$u(842.0, isFr, i$1 + 1 | 0, 1);
+        }
+        return $res;
+      })());
+    }
+    return assemblePdfSized$u(842.0, 595.0, (() => {
+      const $arr = bodies;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const i$1 = $i;
+        const body = $arr[$i];
+        $res[$i] = body + drawFooterSized$u(842.0, isFr, i$1 + 1 | 0, 1);
+      }
+      return $res;
+    })());
+  };
+  const exportPlan2DPdf = ($a0) => ($a1) => ($a2) => ($a3) => exportPlan2DPdf$u($a0, $a1, $a2, $a3);
+  const renderBarsPage$u = (unit, isFr, projectName, plan, totalPages, pageIdx, bars) => drawHeaderBarSized$u(842.0, 595.0, (isFr ? "CutList 1D : " + projectName + "  |  " : "CutList 1D: " + projectName + "  |  ") + ("" + plan.metrics.barsUsed) + (isFr ? " barres" : " bars"), (isFr ? "Rendement : " : "Yield: ") + $m$Cutlist_Format.formatFixed1(plan.metrics.overallEfficiencyPct) + "%  |  " + ("" + plan.metrics.totalPartsPlaced) + "/" + ("" + plan.metrics.totalPartsRequested) + (isFr ? " pièces  |  Longueur utile : " : " parts  |  Used length: ") + $m$Cutlist_Format.formatLinear$u(unit, plan.metrics.totalUsedLengthMm) + (isFr ? "  |  Chutes réutilisables : " : "  |  Reusable offcuts: ") + $m$Cutlist_Format.formatLinear$u(unit, plan.metrics.totalReusableOffcutMm) + (isFr ? "  |  Coût : " : "  |  Cost: ") + $m$Cutlist_Format.formatFixed2(plan.metrics.totalCost)) + (() => {
     const $arr = bars;
     const $len = $arr.length;
     const $res = new Array($len);
@@ -11748,16 +11859,16 @@ const $m$Cutlist_Pdf = (() => {
       $res[$i] = drawOneBarPdf$u(unit, isFr, 480.0 - i$1 * 88.0, b);
     }
     return $res;
-  })().join("") + drawFooter$u(isFr, pageIdx + 1 | 0, totalPages);
+  })().join("") + drawFooterSized$u(842.0, isFr, pageIdx + 1 | 0, totalPages);
   const renderBarsPage = ($a0) => ($a1) => ($a2) => ($a3) => ($a4) => ($a5) => ($a6) => renderBarsPage$u($a0, $a1, $a2, $a3, $a4, $a5, $a6);
   const exportPlan1DPdf$u = (unit, lang, projectName, plan) => {
     const isFr = lang === "fr";
     const chunks = chunkArray$u(5, plan.bars);
     const $0 = chunks.length;
     if (1 < $0) {
-      return assemblePdf((() => {
+      return assemblePdfSized$u(842.0, 595.0, (() => {
         if (chunks.length === 0) {
-          return [drawHeaderBar$u(isFr ? "CutList - Fiche atelier : " + projectName : "CutList - Workshop Sheet: " + projectName, "") + drawText$u("F1", 12.0, { r: 80 / 255.0, g: 76 / 255.0, b: 70 / 255.0 }, 32.0, 500.0, isFr ? "Aucun panneau dans ce plan de coupe." : "No sheets in this cut plan.")];
+          return [drawHeaderBarSized$u(842.0, 595.0, isFr ? "CutList - Fiche atelier : " + projectName : "CutList - Workshop Sheet: " + projectName, "") + drawText$u("F1", 12.0, { r: 80 / 255.0, g: 76 / 255.0, b: 70 / 255.0 }, 32.0, 500.0, isFr ? "Aucun panneau dans ce plan de coupe." : "No sheets in this cut plan.")];
         }
         const $mwif = renderBarsPage(unit)(isFr)(projectName)(plan)($0);
         const $arr = chunks;
@@ -11770,9 +11881,9 @@ const $m$Cutlist_Pdf = (() => {
       })());
     }
     if (1 === $0) {
-      return assemblePdf((() => {
+      return assemblePdfSized$u(842.0, 595.0, (() => {
         if (chunks.length === 0) {
-          return [drawHeaderBar$u(isFr ? "CutList - Fiche atelier : " + projectName : "CutList - Workshop Sheet: " + projectName, "") + drawText$u("F1", 12.0, { r: 80 / 255.0, g: 76 / 255.0, b: 70 / 255.0 }, 32.0, 500.0, isFr ? "Aucun panneau dans ce plan de coupe." : "No sheets in this cut plan.")];
+          return [drawHeaderBarSized$u(842.0, 595.0, isFr ? "CutList - Fiche atelier : " + projectName : "CutList - Workshop Sheet: " + projectName, "") + drawText$u("F1", 12.0, { r: 80 / 255.0, g: 76 / 255.0, b: 70 / 255.0 }, 32.0, 500.0, isFr ? "Aucun panneau dans ce plan de coupe." : "No sheets in this cut plan.")];
         }
         const $mwif = renderBarsPage(unit)(isFr)(projectName)(plan)(1);
         const $arr = chunks;
@@ -11784,9 +11895,9 @@ const $m$Cutlist_Pdf = (() => {
         return $res;
       })());
     }
-    return assemblePdf((() => {
+    return assemblePdfSized$u(842.0, 595.0, (() => {
       if (chunks.length === 0) {
-        return [drawHeaderBar$u(isFr ? "CutList - Fiche atelier : " + projectName : "CutList - Workshop Sheet: " + projectName, "") + drawText$u("F1", 12.0, { r: 80 / 255.0, g: 76 / 255.0, b: 70 / 255.0 }, 32.0, 500.0, isFr ? "Aucun panneau dans ce plan de coupe." : "No sheets in this cut plan.")];
+        return [drawHeaderBarSized$u(842.0, 595.0, isFr ? "CutList - Fiche atelier : " + projectName : "CutList - Workshop Sheet: " + projectName, "") + drawText$u("F1", 12.0, { r: 80 / 255.0, g: 76 / 255.0, b: 70 / 255.0 }, 32.0, 500.0, isFr ? "Aucun panneau dans ce plan de coupe." : "No sheets in this cut plan.")];
       }
       const $mwif = renderBarsPage(unit)(isFr)(projectName)(plan)(1);
       const $arr = chunks;
@@ -11799,50 +11910,7 @@ const $m$Cutlist_Pdf = (() => {
     })());
   };
   const exportPlan1DPdf = ($a0) => ($a1) => ($a2) => ($a3) => exportPlan1DPdf$u($a0, $a1, $a2, $a3);
-  const exportPlan2DPdf$u = (unit, lang, projectName, plan) => {
-    const isFr = lang === "fr";
-    const bodies = plan.sheets.length === 0 ? [drawHeaderBar$u(isFr ? "CutList - Fiche atelier : " + projectName : "CutList - Workshop Sheet: " + projectName, "") + drawText$u("F1", 12.0, { r: 80 / 255.0, g: 76 / 255.0, b: 70 / 255.0 }, 32.0, 500.0, isFr ? "Aucun panneau dans ce plan de coupe." : "No sheets in this cut plan.")] : $m$Control_Bind.arrayBind(plan.sheets)(renderSheetPages(unit)(isFr)(projectName)(plan));
-    const $0 = bodies.length;
-    if (1 < $0) {
-      return assemblePdf((() => {
-        const $arr = bodies;
-        const $len = $arr.length;
-        const $res = new Array($len);
-        for (let $i = 0; $i < $len; $i = $i + 1) {
-          const i$1 = $i;
-          const body = $arr[$i];
-          $res[$i] = body + drawFooter$u(isFr, i$1 + 1 | 0, $0);
-        }
-        return $res;
-      })());
-    }
-    if (1 === $0) {
-      return assemblePdf((() => {
-        const $arr = bodies;
-        const $len = $arr.length;
-        const $res = new Array($len);
-        for (let $i = 0; $i < $len; $i = $i + 1) {
-          const i$1 = $i;
-          const body = $arr[$i];
-          $res[$i] = body + drawFooter$u(isFr, i$1 + 1 | 0, 1);
-        }
-        return $res;
-      })());
-    }
-    return assemblePdf((() => {
-      const $arr = bodies;
-      const $len = $arr.length;
-      const $res = new Array($len);
-      for (let $i = 0; $i < $len; $i = $i + 1) {
-        const i$1 = $i;
-        const body = $arr[$i];
-        $res[$i] = body + drawFooter$u(isFr, i$1 + 1 | 0, 1);
-      }
-      return $res;
-    })());
-  };
-  const exportPlan2DPdf = ($a0) => ($a1) => ($a2) => ($a3) => exportPlan2DPdf$u($a0, $a1, $a2, $a3);
-  return { rgb: rgb, palette: palette, n: n, toOctalEscape: toOctalEscape, pdfStr: pdfStr, n3: n3, rgbFill: rgbFill, drawText: drawText, fillRect: fillRect, truncateText: truncateText, drawHeaderBar: drawHeaderBar, renderEmptyPage: renderEmptyPage, drawCenteredText: drawCenteredText, rgbStroke: rgbStroke, strokeDashedRect: strokeDashedRect, drawLine: drawLine, drawCutRow: drawCutRow, fillStrokeRect: fillStrokeRect, swatchFor: swatchFor, repeatChar: repeatChar, pad10: pad10, chunkArray: chunkArray, drawCuts2ColTable: drawCuts2ColTable, drawPdfPart: drawPdfPart, drawSheetDiagram: drawSheetDiagram, renderOverflowCutPages: renderOverflowCutPages, renderSheetPages: renderSheetPages, assemblePdf: assemblePdf, drawFooter: drawFooter, drawOneBarPdf: drawOneBarPdf, renderBarsPage: renderBarsPage, exportPlan1DPdf: exportPlan1DPdf, exportPlan2DPdf: exportPlan2DPdf, rgb$u: rgb$u, drawText$u: drawText$u, fillRect$u: fillRect$u, truncateText$u: truncateText$u, drawHeaderBar$u: drawHeaderBar$u, renderEmptyPage$u: renderEmptyPage$u, drawCenteredText$u: drawCenteredText$u, strokeDashedRect$u: strokeDashedRect$u, drawLine$u: drawLine$u, drawCutRow$u: drawCutRow$u, fillStrokeRect$u: fillStrokeRect$u, repeatChar$u: repeatChar$u, chunkArray$u: chunkArray$u, drawCuts2ColTable$u: drawCuts2ColTable$u, drawPdfPart$u: drawPdfPart$u, drawSheetDiagram$u: drawSheetDiagram$u, renderOverflowCutPages$u: renderOverflowCutPages$u, renderSheetPages$u: renderSheetPages$u, drawFooter$u: drawFooter$u, drawOneBarPdf$u: drawOneBarPdf$u, renderBarsPage$u: renderBarsPage$u, exportPlan1DPdf$u: exportPlan1DPdf$u, exportPlan2DPdf$u: exportPlan2DPdf$u };
+  return { rgb: rgb, palette: palette, n: n, n3: n3, rgbStroke: rgbStroke, drawLine: drawLine, toOctalEscape: toOctalEscape, pdfStr: pdfStr, rgbFill: rgbFill, drawText: drawText, drawCutRow: drawCutRow, fillRect: fillRect, drawCuts2ColTable: drawCuts2ColTable, truncateText: truncateText, drawHeaderBarSized: drawHeaderBarSized, drawHeaderBar: drawHeaderBar, drawCenteredText: drawCenteredText, strokeDashedRect: strokeDashedRect, fillStrokeRect: fillStrokeRect, swatchFor: swatchFor, drawPdfPart: drawPdfPart, drawSheetDiagram: drawSheetDiagram, renderOverflowCutPages: renderOverflowCutPages, renderSheetPages: renderSheetPages, drawOneBarPdf: drawOneBarPdf, drawFooterSized: drawFooterSized, repeatChar: repeatChar, pad10: pad10, assemblePdfSized: assemblePdfSized, assemblePdf: assemblePdf, drawTrialBanner: drawTrialBanner, chunkArray: chunkArray, drawFooter: drawFooter, renderEmptyPage: renderEmptyPage, exportPlan2DPdf: exportPlan2DPdf, renderBarsPage: renderBarsPage, exportPlan1DPdf: exportPlan1DPdf, rgb$u: rgb$u, drawLine$u: drawLine$u, drawText$u: drawText$u, drawCutRow$u: drawCutRow$u, fillRect$u: fillRect$u, drawCuts2ColTable$u: drawCuts2ColTable$u, truncateText$u: truncateText$u, drawHeaderBarSized$u: drawHeaderBarSized$u, drawCenteredText$u: drawCenteredText$u, strokeDashedRect$u: strokeDashedRect$u, fillStrokeRect$u: fillStrokeRect$u, drawPdfPart$u: drawPdfPart$u, drawSheetDiagram$u: drawSheetDiagram$u, renderOverflowCutPages$u: renderOverflowCutPages$u, renderSheetPages$u: renderSheetPages$u, drawOneBarPdf$u: drawOneBarPdf$u, drawFooterSized$u: drawFooterSized$u, repeatChar$u: repeatChar$u, assemblePdfSized$u: assemblePdfSized$u, drawTrialBanner$u: drawTrialBanner$u, chunkArray$u: chunkArray$u, renderEmptyPage$u: renderEmptyPage$u, exportPlan2DPdf$u: exportPlan2DPdf$u, renderBarsPage$u: renderBarsPage$u, exportPlan1DPdf$u: exportPlan1DPdf$u };
 })();
 
 const $m$Cutlist_Presets = (() => {
@@ -16558,8 +16626,8 @@ const $m$Cutlist_UI_I18n = (() => {
     }
     $runtime.fail();
   };
-  const enTranslations = { subtitle: "100% local 2D panel & 1D linear optimizer", noAccount: "No account · No subscription", desktopBadge: "100% offline · Native Rust engine", mode2d: "2D Panels", mode1d: "1D Linear", presets: "Presets", newProject: "New", projectPlaceholder: "Project name", saveProject: "Save", projectsBtn: "Projects", saveJson: "Export .json", loadJson: "Import .json", exportPdf: "Export PDF", printBtn: "Print", pdfExportedToast: "Vector PDF exported", pdfSavedToast: "Vector PDF saved", pdfExportErrPrefix: "PDF export error:", feedbackBtn: "Feedback", updatesBtn: "Updates", proBtn: "Desktop app", supportBtn: "Support", supportBtnTip: "CutList is free with no ads or subscription. Support the project on Ko-fi.", supportModalTitle: "Support CutList", supportModalIntro: "CutList is 100% free, local, and built independently with no account, no ads, and no subscription. If it saves you time and material in the shop, a one-time tip on Ko-fi (no account needed) helps fund updates and Windows/macOS code-signing certificates.", supportOpenKofi: "Open Ko-fi (ko-fi.com/frigodev)", supportCopyLink: "Copy link", supportOfflineNote: "Working offline in the shop? Copy or note ko-fi.com/frigodev to visit from your phone or another device.", supportAlreadyTitle: "Already supported CutList?", supportAlreadyHint: "Enter the thank-you code from your Ko-fi confirmation message to hide this button:", supportCodePlaceholder: "e.g. FRIGO-THANKS", supportUnlockBtn: "Hide button", supportCodeInvalid: "Code not recognized. You receive it in the Ko-fi thank-you message right after tipping.", supportThankYouToast: "Thank you so much for your support! The support button is now hidden.", proDownloadBtn: "Download Desktop app", updatesModalTitle: "Software updates", updatesModalIntro: "CutList never checks the internet automatically at startup so your workshop stays 100% offline. Click below whenever you want to check for a new version.", updatesInstalledLabel: "Installed version:", updatesCheckBtn: "Check for updates", updatesChecking: "Checking GitHub Releases...", updatesUpToDate: "You are already running the latest version", updatesOffline: "Offline or update server unreachable. You can keep working normally offline.", updatesAvailablePrefix: "New version available:", updatesInstallBtn: "Download & install (restarts app)", updatesInstalling: "Downloading and verifying cryptographic signature...", updatesManualHint: "Manual downloads (all OS):", updatesCopyLink: "Copy link", updatesInstallErrPrefix: "Automatic install could not complete:", shopSettings: "Workshop settings", shopSettings1D: "Linear workshop settings (1D)", kerf: "Blade kerf", trim: "Edge trim", trim1d: "End trim (each end)", minOffcut: "Keep offcuts ≥", minOffcutTip: "Minimum length and width for a leftover piece to be highlighted green as reusable. Does not add any cutting margin.", minOffcut1dTip: "Minimum length for a leftover piece of bar to be kept as reusable. Does not add any cutting margin.", priority: "Goal", minWaste: "Min waste", simplerCuts: "Fewer cuts", stockTitle: "Wood stock (sheets, lumber, offcuts)", stockTitle1D: "Linear stock (bars, battens, offcuts)", addSheet: "+ Sheet / board", addBar1D: "+ Bar / batten", addOffcut: "+ Offcut", stockLibEmpty: "No saved stock yet", stockLibPlaceholder: "Saved stocks", stockLoad: "Load", stockLoadTip: "Replace current project stock with selected saved stock", stockAppendTip: "Add selected saved stock items to current project stock", stockSaveBtn: "Save stock", stockResetBtn: "Clear (0)", stockResetTip: "Reset current project stock to zero (saved stocks stay safe)", stockManageBtn: "Manage", stockModeMismatchWarn: "This saved stock is a 1D linear stock (no width). Switch to 1D Linear mode to load it.", applyCutBtn: "Apply cut to stock", applyCutTitle: "Update stock after cutting", applyCutIntro: "Review how this cut plan affects your current stock before applying:", applyCutNoFinite: "All used stock items are set to unlimited quantity (∞), so no stock rows will be deducted.", applyCutDeductTitle: "Consumed stock (finite quantities)", applyCutRemain: "left", applyCutExhausted: "exhausted", applyCutAddOffcuts: "Add reusable offcuts to stock", applyCutSaveLibLabel: "Also save updated stock to library:", applyCutSaveLibNone: "Current project only (do not overwrite library)", applyCutConfirm: "Apply update", applyCutDoneToast: "Stock updated after cutting", stockSaveModalTitle: "Save wood stock to library", stockSaveNameLabel: "Stock name", stockSavePlaceholder: "e.g. Shop plywood, Planed pine boards, 18mm offcuts", stockSavePlaceholder1D: "e.g. 45x45 battens 2400mm, Oak moldings", stockSaveUpdate: "Update selected stock", stockSaveAsNew: "Save as new stock", stockSavedToast: "Stock saved to library", stockLoadedToast: "Saved stock loaded into project", stockAppendedToast: "Saved stock items added to project", stockClearedToast: "Project stock reset to zero (saved stocks kept)", stockDeletedToast: "Saved stock deleted", stockRenamedToast: "Saved stock renamed", stockEmptyWarn: "Add at least one stock item before saving a stock.", stockNameReqWarn: "Please enter a name for this stock.", stocksModalTitle: "Saved wood stocks", stocksModalEmpty: "No saved stocks yet. Build your shop inventory (plywood sheets, solid lumber boards, battens, offcuts) and click Save stock to reuse it across projects.", projectsModalTitle: "Saved projects", projectsModalEmpty: "No saved projects yet. Click Save (Ctrl/Cmd+S) to keep the current project on disk and reopen or duplicate it anytime.", projectsSaveAs: "Save as copy...", projectsSaveAsPlaceholder: "New project name", projectsSearchPlaceholder: "Filter projects...", projectsOpen: "Open", projectsDuplicate: "Use as base", projectsRename: "Rename", projectsDelete: "Delete", projectsConfirmDelete: "Confirm?", projectsActiveTag: "Active", projectsSavedToast: "Project saved", projectsOpenedToast: "Project opened", projectsDuplicatedToast: "Opened as a new copy (original untouched)", projectsDeletedToast: "Project deleted", projectsRenamedToast: "Project renamed", projectsDirLabel: "Local folder:", projectsBrowserHint: "Stored locally in this browser. Export .json for portable backups.", partsTitle: "Parts to cut", partsTitle1D: "Linear pieces to cut", addPart: "+ Part", pasteCsv: "Paste CSV", colName: "Label", colLen: "Length", colWid: "Width", colQty: "Qty", colPrice: "Cost", colGrain: "Grain", colFlags: "Options", colBanding: "Banding", grainFreeLabel: "↻ Free", grainLengthLabel: "↔ Grain L", grainWidthLabel: "↕ Grain W", grainFreeTip: "Free grain: part may rotate 90 deg for better yield (click to lock grain)", grainLengthTip: "Grain locked along Length: part Length follows sheet grain (click to switch to Width)", grainWidthTip: "Grain locked along Width: part rotated 90 deg so its Width follows sheet grain (click to unlock)", grainTip: "Sheet or board has wood grain along Length", offcutTip: "Existing workshop offcut (prioritized first)", dupTip: "Duplicate row", delTip: "Delete row", qtyTip: "0 or blank = unlimited stock", mathTip: "Math expressions supported: e.g. 800 - 36 or (1200 - 3*18) / 2", unlimited: "∞", kpiSheets: "Sheets used", kpiBars: "Bars used", kpiEff: "Yield", kpiCost: "Material cost", kpiBanding: "Edge banding", kpiCuts: "Through-cuts", kpiCuts1D: "Crosscuts", kpiOffcuts: "Reusable offcuts", freshLabel: "fresh", offcutLabel: "offcut", viewOverlays: "Display", showCuts: "Cut lines", showOffcuts: "Offcuts", showBanding: "Edge banding", showGrain: "Grain", unplacedTitle: "Some parts could not be placed", emptyState: "Add at least one stock sheet or board and one part to generate a cut plan.", emptyState1D: "Add at least one stock bar and one linear piece to generate a 1D cut plan.", sheetLabel: "Sheet", barLabel: "Bar", downloadDxf: "DXF", addOffcutsBtn: "+ Save offcuts to stock", addOffcut1DBtn: "+ Save offcut to stock", cutSeqTab: "Cut sequence", partsTab: "Parts on sheet", partsTab1D: "Pieces on bar", offcutsTab: "Offcuts", cutColIdx: "#", cutColDir: "Cut", cutColFence: "Fence setting", cutColStop1D: "Stop / Length", cutColPos1D: "Position on bar", cutColSpan: "Length", cutColPanel: "Sub-panel", cutHoriz: "Rip (H)", cutVert: "Crosscut (V)", cutTrim: "Trim", cutTrimTop: "Trim top", cutTrimBottom: "Trim bottom", cutTrimLeft: "Trim left", cutTrimRight: "Trim right", cutTrimStart1D: "End trim (left)", cutTrimEnd1D: "End trim (right)", hoverHint: "Click any cut to lock it on the diagram, or use ← / → right below the sheet.", stepperIdle: "Step through cuts:", stepperCut: "Cut", stepperFence: "Fence", stepperPrev: "Previous cut", stepperNext: "Next cut", stepperClear: "Clear", reusableTag: "Reusable", scrapTag: "Scrap", rotatedTag: "Rotated", csvModalTitle: "Paste parts from CSV or spreadsheet", csvModalHint: "One part per line: Label, Length, Width, Qty[, Grain: free/L/W] (comma, semicolon, or tab separated).", csvPlaceholder: "Side Panel, 1600, 300, 2, L\nShelf, 764, 285, 5\nTop, 764, 300, 2, W", csvModalHint1D: "One piece per line: Label, Length, Qty (or Length, Qty; comma, semicolon, or tab separated).", csvPlaceholder1D: "Upright, 1180, 4\nRail, 760, 6\nBrace, 520, 4", csvCancel: "Cancel", csvImport: "Import parts", csvEmptyWarn: "No valid rows found. Check dimensions and format.", savedToast: "Exported .cutlist.json", fileSavedToast: "File saved", newProjectToast: "New blank project created", offcutsAddedToast: "Reusable offcuts added to stock", invalidJsonToast: "Invalid project file", copiedToast: "Copied to clipboard", printTitle: "Workshop Cut List", printSummary: "Project summary", partsCount: "parts", cutsCount: "cuts", stocksCount: "items", offcutBadge: "OFFCUT", grainBadge: "GRAIN", proModalTitle: "CutList Pro (One-Time License, No Subscription)", proModalIntro: "The core 2D and 1D optimizer stays free, fast, and 100% local in your browser. A standalone offline Desktop app (Windows / Linux / macOS) is available with:", proItems: ["100% offline workshop desktop app (Windows, Linux, macOS) with native Rust solver", "Local disk project files and reusable named wood stocks (sheets, solid lumber, battens, offcuts)", "Lightweight direct vector PDF export, step-by-step cut sequence, and DXF export", "No account, no subscription, your files stay readable .json on your computer"], proModalCta: "Missing something specific for your shop? Share feedback directly from the button next door.", feedbackModalTitle: "Workshop feedback", feedbackModalBody: "CutList is built independently for real shops. What frustrated you, or what single feature is missing for your next project?", copySummaryBtn: "Copy project summary", closeBtn: "Close", okBtn: "OK", cancelBtn: "Cancel", defaultNewName: "Untitled Project", defaultNewName1D: "Untitled 1D Project", defaultNewSheet: "Plywood 18mm", defaultNewBar1D: "Batten 45x45 (2.4m)", defaultNewPart: "Part 1", defaultNewPart1D: "Piece 1", copySuffix: "(copy)", storageErrPrefix: "Storage error:", solverErrPrefix: "Solver error:" };
-  const frTranslations = { subtitle: "Optimiseur de découpe 2D panneaux & 1D barres, 100 % local", noAccount: "Sans compte · Sans abonnement", desktopBadge: "100 % hors ligne · Moteur natif Rust", mode2d: "2D Panneaux", mode1d: "1D Barres", presets: "Exemples", newProject: "Nouveau", projectPlaceholder: "Nom du projet", saveProject: "Enregistrer", projectsBtn: "Projets", saveJson: "Exporter .json", loadJson: "Importer .json", exportPdf: "Exporter PDF", printBtn: "Imprimer", pdfExportedToast: "PDF vectoriel exporté", pdfSavedToast: "PDF vectoriel enregistré", pdfExportErrPrefix: "Erreur d'export PDF :", feedbackBtn: "Avis", updatesBtn: "Mises à jour", proBtn: "Version bureau", supportBtn: "Soutenir", supportBtnTip: "CutList est gratuit, sans pub et sans abonnement. Soutenir le projet sur Ko-fi.", supportModalTitle: "Soutenir CutList", supportModalIntro: "CutList est 100 % gratuit, local et développé de façon indépendante (sans compte, sans pub, sans abonnement). S'il vous fait gagner du temps et du bois à l'atelier, un petit coup de pouce ponctuel sur Ko-fi (sans créer de compte) aide à financer les mises à jour et les certificats de signature Windows/macOS.", supportOpenKofi: "Soutenir sur Ko-fi (ko-fi.com/frigodev)", supportCopyLink: "Copier le lien", supportOfflineNote: "Hors connexion à l'atelier ? Notez ou copiez ko-fi.com/frigodev pour y accéder depuis votre téléphone.", supportAlreadyTitle: "Vous avez déjà soutenu CutList ?", supportAlreadyHint: "Entrez le code de remerciement reçu dans le message Ko-fi pour masquer ce bouton :", supportCodePlaceholder: "ex. FRIGO-MERCI", supportUnlockBtn: "Masquer le bouton", supportCodeInvalid: "Code non reconnu : il s'affiche dans le message de remerciement Ko-fi juste après votre soutien.", supportThankYouToast: "Merci beaucoup pour votre soutien ! Le bouton est maintenant masqué.", proDownloadBtn: "Télécharger la version bureau", updatesModalTitle: "Mises à jour", updatesModalIntro: "CutList ne fait aucune requête réseau au démarrage afin de rester 100 % hors ligne à l'atelier. Cliquez ci-dessous uniquement lorsque vous souhaitez vérifier s'il existe une nouvelle version.", updatesInstalledLabel: "Version installée :", updatesCheckBtn: "Vérifier les mises à jour", updatesChecking: "Vérification en cours...", updatesUpToDate: "Vous utilisez déjà la dernière version", updatesOffline: "Hors connexion ou serveur de mises à jour inaccessible. Vous pouvez continuer à travailler normalement hors ligne.", updatesAvailablePrefix: "Nouvelle version disponible :", updatesInstallBtn: "Télécharger et installer (redémarrage auto)", updatesInstalling: "Téléchargement et vérification de la signature en cours...", updatesManualHint: "Téléchargement manuel (Windows / Linux / macOS) :", updatesCopyLink: "Copier le lien", updatesInstallErrPrefix: "L'installation automatique n'a pas pu aboutir :", shopSettings: "Réglages atelier", shopSettings1D: "Réglages débit linéaire (1D)", kerf: "Trait de scie", trim: "Délignage", trim1d: "Affranch. bouts (×2)", minOffcut: "Chute réutilisable ≥", minOffcutTip: "Dimension minimale (longueur et largeur) pour qu'un reste soit marqué en vert comme chute à conserver. N'ajoute aucune marge de coupe.", minOffcut1dTip: "Longueur minimale pour qu'un reste de barre soit marqué en vert comme chute à conserver. N'ajoute aucune marge de coupe.", priority: "Priorité", minWaste: "Moins de chutes", simplerCuts: "Moins de coupes", stockTitle: "Stock bois (panneaux, massif, chutes)", stockTitle1D: "Stock linéaire (barres, tasseaux, chutes)", addSheet: "+ Panneau / planche", addBar1D: "+ Barre / tasseau", addOffcut: "+ Chute", stockLibEmpty: "Aucun stock enregistré", stockLibPlaceholder: "Stocks enregistrés", stockLoad: "Charger", stockLoadTip: "Remplacer le stock du projet par ce stock enregistré", stockAppendTip: "Ajouter les éléments de ce stock au projet en cours", stockSaveBtn: "Sauver stock", stockResetBtn: "Vider (0)", stockResetTip: "Remettre le stock du projet à zéro (les stocks enregistrés sont conservés)", stockManageBtn: "Gérer", stockModeMismatchWarn: "Ce stock enregistré est un stock linéaire 1D (sans largeur). Passez en mode 1D Barres pour le charger.", applyCutBtn: "Appliquer au stock", applyCutTitle: "Mettre à jour le stock après découpe", applyCutIntro: "Vérifiez les modifications sur votre stock avant d'appliquer :", applyCutNoFinite: "Tous les éléments utilisés sont en quantité illimitée (∞), aucune ligne ne sera déduite.", applyCutDeductTitle: "Matière consommée (quantités finies)", applyCutRemain: "restant", applyCutExhausted: "épuisé", applyCutAddOffcuts: "Réinjecter les chutes réutilisables dans le stock", applyCutSaveLibLabel: "Mettre aussi à jour un stock enregistré :", applyCutSaveLibNone: "Projet courant uniquement (ne pas modifier la bibliothèque)", applyCutConfirm: "Appliquer", applyCutDoneToast: "Stock mis à jour après découpe", stockSaveModalTitle: "Enregistrer un stock de bois", stockSaveNameLabel: "Nom du stock", stockSavePlaceholder: "Ex. Panneaux atelier, Pin massif raboté, Chutes CP 18 mm", stockSavePlaceholder1D: "Ex. Tasseaux 45×45 2,40 m, Plinthes chêne", stockSaveUpdate: "Mettre à jour le stock sélectionné", stockSaveAsNew: "Enregistrer comme nouveau stock", stockSavedToast: "Stock enregistré dans la bibliothèque", stockLoadedToast: "Stock enregistré chargé dans le projet", stockAppendedToast: "Stock ajouté au projet en cours", stockClearedToast: "Stock du projet remis à zéro (vos stocks enregistrés sont conservés)", stockDeletedToast: "Stock supprimé", stockRenamedToast: "Stock renommé", stockEmptyWarn: "Ajoutez au moins un élément en stock avant d'enregistrer.", stockNameReqWarn: "Veuillez saisir un nom pour ce stock.", stocksModalTitle: "Bibliothèque de stocks bois", stocksModalEmpty: "Aucun stock enregistré pour le moment. Saisissez vos panneaux, planches massif, tasseaux ou chutes puis cliquez sur « Sauver stock » pour les rappeler sur vos prochains projets.", projectsModalTitle: "Projets enregistrés", projectsModalEmpty: "Aucun projet enregistré pour le moment. Cliquez sur « Enregistrer » (Ctrl/Cmd+S) pour conserver vos projets et les rouvrir ou les dupliquer comme base.", projectsSaveAs: "Enregistrer sous...", projectsSaveAsPlaceholder: "Nom de la copie du projet", projectsSearchPlaceholder: "Filtrer les projets...", projectsOpen: "Ouvrir", projectsDuplicate: "Dupliquer comme base", projectsRename: "Renommer", projectsDelete: "Supprimer", projectsConfirmDelete: "Confirmer ?", projectsActiveTag: "Ouvert", projectsSavedToast: "Projet enregistré", projectsOpenedToast: "Projet ouvert", projectsDuplicatedToast: "Copie ouverte comme nouveau projet (original intact)", projectsDeletedToast: "Projet supprimé", projectsRenamedToast: "Projet renommé", projectsDirLabel: "Dossier local :", projectsBrowserHint: "Stockés localement dans votre navigateur. Exportez en .json pour sauvegarder un fichier.", partsTitle: "Pièces à découper", partsTitle1D: "Pièces linéaires à débiter", addPart: "+ Pièce", pasteCsv: "Coller CSV", colName: "Nom", colLen: "Longueur", colWid: "Largeur", colQty: "Qté", colPrice: "Prix", colGrain: "Fil", colFlags: "Options", colBanding: "Chants", grainFreeLabel: "↻ Libre", grainLengthLabel: "↔ Fil L", grainWidthLabel: "↕ Fil l", grainFreeTip: "Fil libre : rotation 90° autorisée pour optimiser la découpe (cliquer pour verrouiller le fil)", grainLengthTip: "Fil dans la Longueur : la longueur de la pièce suit le fil du panneau (cliquer pour basculer sur Largeur)", grainWidthTip: "Fil dans la Largeur : la pièce est pivotée à 90° pour que sa largeur suive le fil du panneau (cliquer pour libérer)", grainTip: "Panneau ou planche avec sens du fil (le long de la longueur)", offcutTip: "Chute existante en stock (utilisée en priorité)", dupTip: "Dupliquer", delTip: "Supprimer", qtyTip: "0 ou vide = stock illimité", mathTip: "Calculs directs acceptés : ex. 800 - 36 ou (1200 - 3*18) / 2", unlimited: "∞", kpiSheets: "Panneaux", kpiBars: "Barres", kpiEff: "Rendement", kpiCost: "Coût matière", kpiBanding: "Chants à plaquer", kpiCuts: "Coupes traversantes", kpiCuts1D: "Coupes", kpiOffcuts: "Chutes exploitables", freshLabel: "neuf", offcutLabel: "chute", viewOverlays: "Affichage", showCuts: "Traits de coupe", showOffcuts: "Chutes", showBanding: "Chants", showGrain: "Sens du fil", unplacedTitle: "Certaines pièces n'ont pas pu être placées", emptyState: "Ajoutez au moins un panneau ou une planche en stock et une pièce pour générer un plan.", emptyState1D: "Ajoutez au moins une barre ou un tasseau en stock et une pièce pour générer un plan 1D.", sheetLabel: "Panneau", barLabel: "Barre", downloadDxf: "DXF", addOffcutsBtn: "+ Ajouter les chutes au stock", addOffcut1DBtn: "+ Ajouter la chute au stock", cutSeqTab: "Ordre de coupe", partsTab: "Pièces", partsTab1D: "Pièces sur barre", offcutsTab: "Chutes", cutColIdx: "#", cutColDir: "Coupe", cutColFence: "Réglage guide", cutColStop1D: "Butée / Longueur", cutColPos1D: "Position sur barre", cutColSpan: "Longueur", cutColPanel: "Sous-panneau", cutHoriz: "Long. (H)", cutVert: "Trans. (V)", cutTrim: "Délign.", cutTrimTop: "Délign. haut", cutTrimBottom: "Délign. bas", cutTrimLeft: "Délign. gauche", cutTrimRight: "Délign. droit", cutTrimStart1D: "Affranch. gauche", cutTrimEnd1D: "Affranch. droit", hoverHint: "Cliquez sur une coupe pour la verrouiller sur le plan, ou utilisez ← / → juste sous le panneau.", stepperIdle: "Parcourir les coupes :", stepperCut: "Coupe", stepperFence: "Guide", stepperPrev: "Coupe précédente", stepperNext: "Coupe suivante", stepperClear: "Effacer", reusableTag: "Réutilisable", scrapTag: "Perte", rotatedTag: "Pivotée", csvModalTitle: "Coller des pièces (CSV ou tableur)", csvModalHint: "Une pièce par ligne : Nom, Longueur, Largeur, Quantité[, Fil : libre/L/l] (virgule, point-virgule ou tabulation).", csvPlaceholder: "Côté, 1600, 300, 2, L\nÉtagère, 764, 285, 5\nDessus, 764, 300, 2, l", csvModalHint1D: "Une pièce par ligne : Nom, Longueur, Quantité (ou Longueur, Quantité ; virgule, point-virgule ou tabulation).", csvPlaceholder1D: "Montant, 1180, 4\nTraverse, 760, 6\nRenfort, 520, 4", csvCancel: "Annuler", csvImport: "Importer les pièces", csvEmptyWarn: "Aucune ligne valide détectée. Vérifiez les dimensions et le format.", savedToast: "Fichier .cutlist.json exporté", fileSavedToast: "Fichier enregistré", newProjectToast: "Nouveau projet vierge créé", offcutsAddedToast: "Chutes réutilisables ajoutées au stock", invalidJsonToast: "Fichier projet invalide", copiedToast: "Résumé copié dans le presse-papiers", printTitle: "Fiche de découpe atelier", printSummary: "Récapitulatif du projet", partsCount: "pièces", cutsCount: "coupes", stocksCount: "lignes", offcutBadge: "CHUTE", grainBadge: "FIL", proModalTitle: "CutList Bureau hors ligne (sans abonnement)", proModalIntro: "Le cœur de CutList (2D et 1D) reste gratuit, rapide et 100 % local dans votre navigateur. Une version bureau hors ligne autonome (Windows, Linux, macOS) inclut :", proItems: ["Application bureau 100 % hors ligne (Windows, Linux, macOS) avec moteur natif Rust", "Enregistrement local sur disque de vos projets et de vos stocks bois nommés (panneaux, massif, tasseaux, chutes)", "Export PDF vectoriel direct très léger, ordre de coupe pas-à-pas et export DXF", "Sans compte et sans abonnement, vos fichiers restent en .json lisible sur votre ordinateur"], proModalCta: "Il vous manque une fonction précise à l'atelier ? Partagez votre retour via le bouton Avis.", feedbackModalTitle: "Votre avis compte", feedbackModalBody: "CutList est développé de façon indépendante pour de vrais ateliers. Qu'est-ce qui vous a gêné ou quelle fonction manque pour votre prochain meuble ?", copySummaryBtn: "Copier le résumé du projet", closeBtn: "Fermer", okBtn: "Valider", cancelBtn: "Annuler", defaultNewName: "Nouveau projet", defaultNewName1D: "Nouveau débit 1D", defaultNewSheet: "Contreplaqué 18 mm", defaultNewBar1D: "Tasseau 45×45 (2,40 m)", defaultNewPart: "Pièce 1", defaultNewPart1D: "Montant 1", copySuffix: "(copie)", storageErrPrefix: "Erreur de stockage :", solverErrPrefix: "Erreur du solveur :" };
+  const enTranslations = { subtitle: "100% local 2D panel & 1D linear optimizer", noAccount: "No account · No subscription", desktopBadge: "100% offline · Native Rust engine", mode2d: "2D Panels", mode1d: "1D Linear", presets: "Presets", newProject: "New", projectPlaceholder: "Project name", saveProject: "Save", projectsBtn: "Projects", saveJson: "Export .json", loadJson: "Import .json", exportPdf: "Export PDF", printBtn: "Print", pdfExportedToast: "Vector PDF exported", pdfSavedToast: "Vector PDF saved", pdfExportErrPrefix: "PDF export error:", feedbackBtn: "Feedback", updatesBtn: "Updates", proBtn: "CutList Pro", supportBtn: "Support", supportBtnTip: "CutList is free with no ads or subscription. Support the project on Ko-fi.", supportModalTitle: "Support CutList", supportModalIntro: "CutList is 100% free, local, and built independently with no account, no ads, and no subscription. If it saves you time and material in the shop, a one-time tip on Ko-fi (no account needed) helps fund updates and Windows/macOS code-signing certificates.", supportOpenKofi: "Open Ko-fi (ko-fi.com/frigodev)", supportCopyLink: "Copy link", supportOfflineNote: "Working offline in the shop? Copy or note ko-fi.com/frigodev to visit from your phone or another device.", supportAlreadyTitle: "Already supported CutList?", supportAlreadyHint: "Enter the thank-you code from your Ko-fi confirmation message to hide this button:", supportCodePlaceholder: "e.g. FRIGO-THANKS", supportUnlockBtn: "Hide button", supportCodeInvalid: "Code not recognized. You receive it in the Ko-fi thank-you message right after tipping.", supportThankYouToast: "Thank you so much for your support! The support button is now hidden.", proDownloadBtn: "Download CutList Pro (free trial)", updatesModalTitle: "Software updates", updatesModalIntro: "CutList never checks the internet automatically at startup so your workshop stays 100% offline. Click below whenever you want to check for a new version.", updatesInstalledLabel: "Installed version:", updatesCheckBtn: "Check for updates", updatesChecking: "Checking GitHub Releases...", updatesUpToDate: "You are already running the latest version", updatesOffline: "Offline or update server unreachable. You can keep working normally offline.", updatesAvailablePrefix: "New version available:", updatesInstallBtn: "Download & install (restarts app)", updatesInstalling: "Downloading and verifying cryptographic signature...", updatesManualHint: "Manual downloads (all OS):", updatesCopyLink: "Copy link", updatesInstallErrPrefix: "Automatic install could not complete:", shopSettings: "Workshop settings", shopSettings1D: "Linear workshop settings (1D)", kerf: "Blade kerf", trim: "Edge trim", trim1d: "End trim (each end)", minOffcut: "Keep offcuts ≥", minOffcutTip: "Minimum length and width for a leftover piece to be highlighted green as reusable. Does not add any cutting margin.", minOffcut1dTip: "Minimum length for a leftover piece of bar to be kept as reusable. Does not add any cutting margin.", priority: "Goal", minWaste: "Min waste", simplerCuts: "Fewer cuts", stockTitle: "Wood stock (sheets, lumber, offcuts)", stockTitle1D: "Linear stock (bars, battens, offcuts)", addSheet: "+ Sheet / board", addBar1D: "+ Bar / batten", addOffcut: "+ Offcut", stockLibEmpty: "No saved stock yet", stockLibPlaceholder: "Saved stocks", stockLoad: "Load", stockLoadTip: "Replace current project stock with selected saved stock", stockAppendTip: "Add selected saved stock items to current project stock", stockSaveBtn: "Save stock", stockResetBtn: "Clear (0)", stockResetTip: "Reset current project stock to zero (saved stocks stay safe)", stockManageBtn: "Manage", stockModeMismatchWarn: "This saved stock is a 1D linear stock (no width). Switch to 1D Linear mode to load it.", applyCutBtn: "Apply cut to stock", applyCutTitle: "Update stock after cutting", applyCutIntro: "Review how this cut plan affects your current stock before applying:", applyCutNoFinite: "All used stock items are set to unlimited quantity (∞), so no stock rows will be deducted.", applyCutDeductTitle: "Consumed stock (finite quantities)", applyCutRemain: "left", applyCutExhausted: "exhausted", applyCutAddOffcuts: "Add reusable offcuts to stock", applyCutSaveLibLabel: "Also save updated stock to library:", applyCutSaveLibNone: "Current project only (do not overwrite library)", applyCutConfirm: "Apply update", applyCutDoneToast: "Stock updated after cutting", stockSaveModalTitle: "Save wood stock to library", stockSaveNameLabel: "Stock name", stockSavePlaceholder: "e.g. Shop plywood, Planed pine boards, 18mm offcuts", stockSavePlaceholder1D: "e.g. 45x45 battens 2400mm, Oak moldings", stockSaveUpdate: "Update selected stock", stockSaveAsNew: "Save as new stock", stockSavedToast: "Stock saved to library", stockLoadedToast: "Saved stock loaded into project", stockAppendedToast: "Saved stock items added to project", stockClearedToast: "Project stock reset to zero (saved stocks kept)", stockDeletedToast: "Saved stock deleted", stockRenamedToast: "Saved stock renamed", stockEmptyWarn: "Add at least one stock item before saving a stock.", stockNameReqWarn: "Please enter a name for this stock.", stocksModalTitle: "Saved wood stocks", stocksModalEmpty: "No saved stocks yet. Build your shop inventory (plywood sheets, solid lumber boards, battens, offcuts) and click Save stock to reuse it across projects.", projectsModalTitle: "Saved projects", projectsModalEmpty: "No saved projects yet. Click Save (Ctrl/Cmd+S) to keep the current project on disk and reopen or duplicate it anytime.", projectsSaveAs: "Save as copy...", projectsSaveAsPlaceholder: "New project name", projectsSearchPlaceholder: "Filter projects...", projectsOpen: "Open", projectsDuplicate: "Use as base", projectsRename: "Rename", projectsDelete: "Delete", projectsConfirmDelete: "Confirm?", projectsActiveTag: "Active", projectsSavedToast: "Project saved", projectsOpenedToast: "Project opened", projectsDuplicatedToast: "Opened as a new copy (original untouched)", projectsDeletedToast: "Project deleted", projectsRenamedToast: "Project renamed", projectsDirLabel: "Local folder:", projectsBrowserHint: "Stored locally in this browser. Export .json for portable backups.", partsTitle: "Parts to cut", partsTitle1D: "Linear pieces to cut", addPart: "+ Part", pasteCsv: "Paste CSV", colName: "Label", colLen: "Length", colWid: "Width", colQty: "Qty", colPrice: "Cost", colGrain: "Grain", colFlags: "Options", colBanding: "Banding", grainFreeLabel: "↻ Free", grainLengthLabel: "↔ Grain L", grainWidthLabel: "↕ Grain W", grainFreeTip: "Free grain: part may rotate 90 deg for better yield (click to lock grain)", grainLengthTip: "Grain locked along Length: part Length follows sheet grain (click to switch to Width)", grainWidthTip: "Grain locked along Width: part rotated 90 deg so its Width follows sheet grain (click to unlock)", grainTip: "Sheet or board has wood grain along Length", offcutTip: "Existing workshop offcut (prioritized first)", dupTip: "Duplicate row", delTip: "Delete row", qtyTip: "0 or blank = unlimited stock", mathTip: "Math expressions supported: e.g. 800 - 36 or (1200 - 3*18) / 2", unlimited: "∞", kpiSheets: "Sheets used", kpiBars: "Bars used", kpiEff: "Yield", kpiCost: "Material cost", kpiBanding: "Edge banding", kpiCuts: "Through-cuts", kpiCuts1D: "Crosscuts", kpiOffcuts: "Reusable offcuts", freshLabel: "fresh", offcutLabel: "offcut", viewOverlays: "Display", showCuts: "Cut lines", showOffcuts: "Offcuts", showBanding: "Edge banding", showGrain: "Grain", unplacedTitle: "Some parts could not be placed", emptyState: "Add at least one stock sheet or board and one part to generate a cut plan.", emptyState1D: "Add at least one stock bar and one linear piece to generate a 1D cut plan.", sheetLabel: "Sheet", barLabel: "Bar", downloadDxf: "DXF", addOffcutsBtn: "+ Save offcuts to stock", addOffcut1DBtn: "+ Save offcut to stock", cutSeqTab: "Cut sequence", partsTab: "Parts on sheet", partsTab1D: "Pieces on bar", offcutsTab: "Offcuts", cutColIdx: "#", cutColDir: "Cut", cutColFence: "Fence setting", cutColStop1D: "Stop / Length", cutColPos1D: "Position on bar", cutColSpan: "Length", cutColPanel: "Sub-panel", cutHoriz: "Rip (H)", cutVert: "Crosscut (V)", cutTrim: "Trim", cutTrimTop: "Trim top", cutTrimBottom: "Trim bottom", cutTrimLeft: "Trim left", cutTrimRight: "Trim right", cutTrimStart1D: "End trim (left)", cutTrimEnd1D: "End trim (right)", hoverHint: "Click any cut to lock it on the diagram, or use ← / → right below the sheet.", stepperIdle: "Step through cuts:", stepperCut: "Cut", stepperFence: "Fence", stepperPrev: "Previous cut", stepperNext: "Next cut", stepperClear: "Clear", reusableTag: "Reusable", scrapTag: "Scrap", rotatedTag: "Rotated", csvModalTitle: "Paste parts from CSV or spreadsheet", csvModalHint: "One part per line: Label, Length, Width, Qty[, Grain: free/L/W] (comma, semicolon, or tab separated).", csvPlaceholder: "Side Panel, 1600, 300, 2, L\nShelf, 764, 285, 5\nTop, 764, 300, 2, W", csvModalHint1D: "One piece per line: Label, Length, Qty (or Length, Qty; comma, semicolon, or tab separated).", csvPlaceholder1D: "Upright, 1180, 4\nRail, 760, 6\nBrace, 520, 4", csvCancel: "Cancel", csvImport: "Import parts", csvEmptyWarn: "No valid rows found. Check dimensions and format.", savedToast: "Exported .cutlist.json", fileSavedToast: "File saved", newProjectToast: "New blank project created", offcutsAddedToast: "Reusable offcuts added to stock", invalidJsonToast: "Invalid project file", copiedToast: "Copied to clipboard", printTitle: "Workshop Cut List", printSummary: "Project summary", partsCount: "parts", cutsCount: "cuts", stocksCount: "items", offcutBadge: "OFFCUT", grainBadge: "GRAIN", proModalTitle: "CutList Pro (Offline Desktop · One-Time License)", proModalIntro: "Core 2D and 1D optimization stays free and unlimited in your browser. CutList Pro Desktop (Windows, Linux, macOS) works 100% offline in the shop and adds:", proItems: ["Multi-material projects: combine several panel thicknesses and 1D lumber in one project with a consolidated shopping list", "Printable A4 part labels (vector PDF): part name, exact dimensions, 4-edge banding markers, and grain direction arrow", "Workshop costing & quote sheet: sheet/bar totals, edge banding cost per meter, hardware list, and optional margin", "100% offline native Rust desktop app with local project & reusable wood stock libraries (no account, no subscription)"], proModalCta: "Pays for itself on the first sheet saved. Try CutList Pro Desktop for free before buying a lifetime one-time license.", proLabelsBtn: "A4 Labels", proQuoteBtn: "Quote / Cost", proMultiMatBtn: "+ Material / Thickness", proMultiMatHint: "Combine multiple sheet thicknesses & 1D bars in one project", proTrialBadge: "Pro · Trial", proLicensedBadge: "Pro", proLicensedTipPrefix: "Licensed to", proTrialTip: "CutList Pro (Trial mode) - Click to activate a lifetime offline license", proValueNote: "One-time purchase · No subscription · 100% offline · Pays for itself on 1 sheet saved", proFeatureMultiTitle: "Multi-material projects (CutList Pro)", proFeatureMultiDesc: "Build a whole cabinet in one file: 18mm melamine carcasses, 8mm MDF backs, 22mm oak fronts, and 1D battens with one consolidated shopping list and multi-material PDF dossier.", proFeatureLabelsTitle: "Printable A4 Workshop Labels (CutList Pro)", proFeatureLabelsDesc: "Generate crisp vector PDF sticker sheets (14 or 24 labels per A4 page) showing part name, sheet number, dimensions, highlighted edge-banding sides, and grain arrow.", proFeatureQuoteTitle: "Workshop Costing & Quote Sheet (CutList Pro)", proFeatureQuoteDesc: "Compute real project cost automatically: consumed sheets and bars, edge-banding rate per meter, hinges/slides/hardware lines, and optional margin exported to PDF.", feedbackModalTitle: "Workshop feedback", feedbackModalBody: "CutList is built independently for real shops. What frustrated you, or what single feature is missing for your next project?", copySummaryBtn: "Copy project summary", closeBtn: "Close", okBtn: "OK", cancelBtn: "Cancel", defaultNewName: "Untitled Project", defaultNewName1D: "Untitled 1D Project", defaultNewSheet: "Plywood 18mm", defaultNewBar1D: "Batten 45x45 (2.4m)", defaultNewPart: "Part 1", defaultNewPart1D: "Piece 1", copySuffix: "(copy)", storageErrPrefix: "Storage error:", solverErrPrefix: "Solver error:" };
+  const frTranslations = { subtitle: "Optimiseur de découpe 2D panneaux & 1D barres, 100 % local", noAccount: "Sans compte · Sans abonnement", desktopBadge: "100 % hors ligne · Moteur natif Rust", mode2d: "2D Panneaux", mode1d: "1D Barres", presets: "Exemples", newProject: "Nouveau", projectPlaceholder: "Nom du projet", saveProject: "Enregistrer", projectsBtn: "Projets", saveJson: "Exporter .json", loadJson: "Importer .json", exportPdf: "Exporter PDF", printBtn: "Imprimer", pdfExportedToast: "PDF vectoriel exporté", pdfSavedToast: "PDF vectoriel enregistré", pdfExportErrPrefix: "Erreur d'export PDF :", feedbackBtn: "Avis", updatesBtn: "Mises à jour", proBtn: "CutList Pro", supportBtn: "Soutenir", supportBtnTip: "CutList est gratuit, sans pub et sans abonnement. Soutenir le projet sur Ko-fi.", supportModalTitle: "Soutenir CutList", supportModalIntro: "CutList est 100 % gratuit, local et développé de façon indépendante (sans compte, sans pub, sans abonnement). S'il vous fait gagner du temps et du bois à l'atelier, un petit coup de pouce ponctuel sur Ko-fi (sans créer de compte) aide à financer les mises à jour et les certificats de signature Windows/macOS.", supportOpenKofi: "Soutenir sur Ko-fi (ko-fi.com/frigodev)", supportCopyLink: "Copier le lien", supportOfflineNote: "Hors connexion à l'atelier ? Notez ou copiez ko-fi.com/frigodev pour y accéder depuis votre téléphone.", supportAlreadyTitle: "Vous avez déjà soutenu CutList ?", supportAlreadyHint: "Entrez le code de remerciement reçu dans le message Ko-fi pour masquer ce bouton :", supportCodePlaceholder: "ex. FRIGO-MERCI", supportUnlockBtn: "Masquer le bouton", supportCodeInvalid: "Code non reconnu : il s'affiche dans le message de remerciement Ko-fi juste après votre soutien.", supportThankYouToast: "Merci beaucoup pour votre soutien ! Le bouton est maintenant masqué.", proDownloadBtn: "Télécharger CutList Pro (essai gratuit)", updatesModalTitle: "Mises à jour", updatesModalIntro: "CutList ne fait aucune requête réseau au démarrage afin de rester 100 % hors ligne à l'atelier. Cliquez ci-dessous uniquement lorsque vous souhaitez vérifier s'il existe une nouvelle version.", updatesInstalledLabel: "Version installée :", updatesCheckBtn: "Vérifier les mises à jour", updatesChecking: "Vérification en cours...", updatesUpToDate: "Vous utilisez déjà la dernière version", updatesOffline: "Hors connexion ou serveur de mises à jour inaccessible. Vous pouvez continuer à travailler normalement hors ligne.", updatesAvailablePrefix: "Nouvelle version disponible :", updatesInstallBtn: "Télécharger et installer (redémarrage auto)", updatesInstalling: "Téléchargement et vérification de la signature en cours...", updatesManualHint: "Téléchargement manuel (Windows / Linux / macOS) :", updatesCopyLink: "Copier le lien", updatesInstallErrPrefix: "L'installation automatique n'a pas pu aboutir :", shopSettings: "Réglages atelier", shopSettings1D: "Réglages débit linéaire (1D)", kerf: "Trait de scie", trim: "Délignage", trim1d: "Affranch. bouts (×2)", minOffcut: "Chute réutilisable ≥", minOffcutTip: "Dimension minimale (longueur et largeur) pour qu'un reste soit marqué en vert comme chute à conserver. N'ajoute aucune marge de coupe.", minOffcut1dTip: "Longueur minimale pour qu'un reste de barre soit marqué en vert comme chute à conserver. N'ajoute aucune marge de coupe.", priority: "Priorité", minWaste: "Moins de chutes", simplerCuts: "Moins de coupes", stockTitle: "Stock bois (panneaux, massif, chutes)", stockTitle1D: "Stock linéaire (barres, tasseaux, chutes)", addSheet: "+ Panneau / planche", addBar1D: "+ Barre / tasseau", addOffcut: "+ Chute", stockLibEmpty: "Aucun stock enregistré", stockLibPlaceholder: "Stocks enregistrés", stockLoad: "Charger", stockLoadTip: "Remplacer le stock du projet par ce stock enregistré", stockAppendTip: "Ajouter les éléments de ce stock au projet en cours", stockSaveBtn: "Sauver stock", stockResetBtn: "Vider (0)", stockResetTip: "Remettre le stock du projet à zéro (les stocks enregistrés sont conservés)", stockManageBtn: "Gérer", stockModeMismatchWarn: "Ce stock enregistré est un stock linéaire 1D (sans largeur). Passez en mode 1D Barres pour le charger.", applyCutBtn: "Appliquer au stock", applyCutTitle: "Mettre à jour le stock après découpe", applyCutIntro: "Vérifiez les modifications sur votre stock avant d'appliquer :", applyCutNoFinite: "Tous les éléments utilisés sont en quantité illimitée (∞), aucune ligne ne sera déduite.", applyCutDeductTitle: "Matière consommée (quantités finies)", applyCutRemain: "restant", applyCutExhausted: "épuisé", applyCutAddOffcuts: "Réinjecter les chutes réutilisables dans le stock", applyCutSaveLibLabel: "Mettre aussi à jour un stock enregistré :", applyCutSaveLibNone: "Projet courant uniquement (ne pas modifier la bibliothèque)", applyCutConfirm: "Appliquer", applyCutDoneToast: "Stock mis à jour après découpe", stockSaveModalTitle: "Enregistrer un stock de bois", stockSaveNameLabel: "Nom du stock", stockSavePlaceholder: "Ex. Panneaux atelier, Pin massif raboté, Chutes CP 18 mm", stockSavePlaceholder1D: "Ex. Tasseaux 45×45 2,40 m, Plinthes chêne", stockSaveUpdate: "Mettre à jour le stock sélectionné", stockSaveAsNew: "Enregistrer comme nouveau stock", stockSavedToast: "Stock enregistré dans la bibliothèque", stockLoadedToast: "Stock enregistré chargé dans le projet", stockAppendedToast: "Stock ajouté au projet en cours", stockClearedToast: "Stock du projet remis à zéro (vos stocks enregistrés sont conservés)", stockDeletedToast: "Stock supprimé", stockRenamedToast: "Stock renommé", stockEmptyWarn: "Ajoutez au moins un élément en stock avant d'enregistrer.", stockNameReqWarn: "Veuillez saisir un nom pour ce stock.", stocksModalTitle: "Bibliothèque de stocks bois", stocksModalEmpty: "Aucun stock enregistré pour le moment. Saisissez vos panneaux, planches massif, tasseaux ou chutes puis cliquez sur « Sauver stock » pour les rappeler sur vos prochains projets.", projectsModalTitle: "Projets enregistrés", projectsModalEmpty: "Aucun projet enregistré pour le moment. Cliquez sur « Enregistrer » (Ctrl/Cmd+S) pour conserver vos projets et les rouvrir ou les dupliquer comme base.", projectsSaveAs: "Enregistrer sous...", projectsSaveAsPlaceholder: "Nom de la copie du projet", projectsSearchPlaceholder: "Filtrer les projets...", projectsOpen: "Ouvrir", projectsDuplicate: "Dupliquer comme base", projectsRename: "Renommer", projectsDelete: "Supprimer", projectsConfirmDelete: "Confirmer ?", projectsActiveTag: "Ouvert", projectsSavedToast: "Projet enregistré", projectsOpenedToast: "Projet ouvert", projectsDuplicatedToast: "Copie ouverte comme nouveau projet (original intact)", projectsDeletedToast: "Projet supprimé", projectsRenamedToast: "Projet renommé", projectsDirLabel: "Dossier local :", projectsBrowserHint: "Stockés localement dans votre navigateur. Exportez en .json pour sauvegarder un fichier.", partsTitle: "Pièces à découper", partsTitle1D: "Pièces linéaires à débiter", addPart: "+ Pièce", pasteCsv: "Coller CSV", colName: "Nom", colLen: "Longueur", colWid: "Largeur", colQty: "Qté", colPrice: "Prix", colGrain: "Fil", colFlags: "Options", colBanding: "Chants", grainFreeLabel: "↻ Libre", grainLengthLabel: "↔ Fil L", grainWidthLabel: "↕ Fil l", grainFreeTip: "Fil libre : rotation 90° autorisée pour optimiser la découpe (cliquer pour verrouiller le fil)", grainLengthTip: "Fil dans la Longueur : la longueur de la pièce suit le fil du panneau (cliquer pour basculer sur Largeur)", grainWidthTip: "Fil dans la Largeur : la pièce est pivotée à 90° pour que sa largeur suive le fil du panneau (cliquer pour libérer)", grainTip: "Panneau ou planche avec sens du fil (le long de la longueur)", offcutTip: "Chute existante en stock (utilisée en priorité)", dupTip: "Dupliquer", delTip: "Supprimer", qtyTip: "0 ou vide = stock illimité", mathTip: "Calculs directs acceptés : ex. 800 - 36 ou (1200 - 3*18) / 2", unlimited: "∞", kpiSheets: "Panneaux", kpiBars: "Barres", kpiEff: "Rendement", kpiCost: "Coût matière", kpiBanding: "Chants à plaquer", kpiCuts: "Coupes traversantes", kpiCuts1D: "Coupes", kpiOffcuts: "Chutes exploitables", freshLabel: "neuf", offcutLabel: "chute", viewOverlays: "Affichage", showCuts: "Traits de coupe", showOffcuts: "Chutes", showBanding: "Chants", showGrain: "Sens du fil", unplacedTitle: "Certaines pièces n'ont pas pu être placées", emptyState: "Ajoutez au moins un panneau ou une planche en stock et une pièce pour générer un plan.", emptyState1D: "Ajoutez au moins une barre ou un tasseau en stock et une pièce pour générer un plan 1D.", sheetLabel: "Panneau", barLabel: "Barre", downloadDxf: "DXF", addOffcutsBtn: "+ Ajouter les chutes au stock", addOffcut1DBtn: "+ Ajouter la chute au stock", cutSeqTab: "Ordre de coupe", partsTab: "Pièces", partsTab1D: "Pièces sur barre", offcutsTab: "Chutes", cutColIdx: "#", cutColDir: "Coupe", cutColFence: "Réglage guide", cutColStop1D: "Butée / Longueur", cutColPos1D: "Position sur barre", cutColSpan: "Longueur", cutColPanel: "Sous-panneau", cutHoriz: "Long. (H)", cutVert: "Trans. (V)", cutTrim: "Délign.", cutTrimTop: "Délign. haut", cutTrimBottom: "Délign. bas", cutTrimLeft: "Délign. gauche", cutTrimRight: "Délign. droit", cutTrimStart1D: "Affranch. gauche", cutTrimEnd1D: "Affranch. droit", hoverHint: "Cliquez sur une coupe pour la verrouiller sur le plan, ou utilisez ← / → juste sous le panneau.", stepperIdle: "Parcourir les coupes :", stepperCut: "Coupe", stepperFence: "Guide", stepperPrev: "Coupe précédente", stepperNext: "Coupe suivante", stepperClear: "Effacer", reusableTag: "Réutilisable", scrapTag: "Perte", rotatedTag: "Pivotée", csvModalTitle: "Coller des pièces (CSV ou tableur)", csvModalHint: "Une pièce par ligne : Nom, Longueur, Largeur, Quantité[, Fil : libre/L/l] (virgule, point-virgule ou tabulation).", csvPlaceholder: "Côté, 1600, 300, 2, L\nÉtagère, 764, 285, 5\nDessus, 764, 300, 2, l", csvModalHint1D: "Une pièce par ligne : Nom, Longueur, Quantité (ou Longueur, Quantité ; virgule, point-virgule ou tabulation).", csvPlaceholder1D: "Montant, 1180, 4\nTraverse, 760, 6\nRenfort, 520, 4", csvCancel: "Annuler", csvImport: "Importer les pièces", csvEmptyWarn: "Aucune ligne valide détectée. Vérifiez les dimensions et le format.", savedToast: "Fichier .cutlist.json exporté", fileSavedToast: "Fichier enregistré", newProjectToast: "Nouveau projet vierge créé", offcutsAddedToast: "Chutes réutilisables ajoutées au stock", invalidJsonToast: "Fichier projet invalide", copiedToast: "Résumé copié dans le presse-papiers", printTitle: "Fiche de découpe atelier", printSummary: "Récapitulatif du projet", partsCount: "pièces", cutsCount: "coupes", stocksCount: "lignes", offcutBadge: "CHUTE", grainBadge: "FIL", proModalTitle: "CutList Pro (Bureau hors ligne · Achat unique)", proModalIntro: "Le cœur 2D et 1D reste gratuit et illimité dans votre navigateur. CutList Pro (Windows, Linux, macOS) tourne 100 % hors ligne à l'atelier et ajoute :", proItems: ["Projets multi-matériaux : combinez plusieurs épaisseurs de panneaux et barres 1D dans un même meuble avec liste d'achat consolidée", "Planches d'étiquettes pièces A4 (PDF vectoriel) : nom, panneau, cotes, chants à plaquer sur les 4 bords et flèche du fil", "Fiche chiffrage / prix de revient : panneaux, métrage de chants au mètre, quincaillerie (charnières, coulisses, vis) et marge", "Application bureau native Rust 100 % hors ligne avec bibliothèque locale de projets et de stocks bois (sans compte, sans abonnement)"], proModalCta: "Remboursé dès le 1er panneau économisé. Essayez CutList Pro gratuitement sur votre PC avant de débloquer la licence à vie.", proLabelsBtn: "Étiquettes A4", proQuoteBtn: "Chiffrage", proMultiMatBtn: "+ Matériau / Épaisseur", proMultiMatHint: "Combiner plusieurs épaisseurs de panneaux et barres 1D dans un même projet", proTrialBadge: "Pro · Essai", proLicensedBadge: "Pro", proLicensedTipPrefix: "Licencié à", proTrialTip: "CutList Pro (Mode essai) - Cliquez pour activer une licence hors ligne à vie", proValueNote: "Achat unique · Sans abonnement · 100 % hors ligne · Remboursé dès 1 panneau économisé", proFeatureMultiTitle: "Projets multi-matériaux (CutList Pro)", proFeatureMultiDesc: "Préparez un meuble complet dans un seul dossier : caissons 18 mm, fonds 8 mm, façades chêne 22 mm et tasseaux 1D, avec liste d'achat consolidée et dossier PDF complet.", proFeatureLabelsTitle: "Planche d'étiquettes atelier A4 (CutList Pro)", proFeatureLabelsDesc: "Générez une planche d'étiquettes PDF vectorielle prête à imprimer (14 ou 24 par page A4) : nom de pièce, n° de panneau, cotes, chants à plaquer surlignés et sens du fil.", proFeatureQuoteTitle: "Chiffrage & prix de revient atelier (CutList Pro)", proFeatureQuoteDesc: "Calculez le coût réel du projet : panneaux et barres consommés, prix des chants au mètre linéaire, lignes de quincaillerie/fournitures et marge optionnelle en PDF.", feedbackModalTitle: "Votre avis compte", feedbackModalBody: "CutList est développé de façon indépendante pour de vrais ateliers. Qu'est-ce qui vous a gêné ou quelle fonction manque pour votre prochain meuble ?", copySummaryBtn: "Copier le résumé du projet", closeBtn: "Fermer", okBtn: "Valider", cancelBtn: "Annuler", defaultNewName: "Nouveau projet", defaultNewName1D: "Nouveau débit 1D", defaultNewSheet: "Contreplaqué 18 mm", defaultNewBar1D: "Tasseau 45×45 (2,40 m)", defaultNewPart: "Pièce 1", defaultNewPart1D: "Montant 1", copySuffix: "(copie)", storageErrPrefix: "Erreur de stockage :", solverErrPrefix: "Erreur du solveur :" };
   const tr = ($clause0) => {
     if ($clause0 === 0 /* En */) {
       return enTranslations;
@@ -27518,36 +27586,133 @@ const $m$Cutlist_UI_Modals = (() => {
       return f$p();
     };
   };
-  const openProModal$e = (env) => {
+  const openProFeatureModal$e = (env, feature) => {
     const $0 = env.stateRef;
     const st = $0.value;
-    const $1 = (() => {
+    const t = (() => {
       if (st.lang === 0 /* En */) {
-        return ["<h3>" + $m$Cutlist_UI_I18n.esc("CutList Pro (One-Time License, No Subscription)") + "</h3>", "<p class=\"small\">" + $m$Cutlist_UI_I18n.esc("The core 2D and 1D optimizer stays free, fast, and 100% local in your browser. A standalone offline Desktop app (Windows / Linux / macOS) is available with:") + "</p>", "<ul class=\"pro-list\">" + (() => {
-          const $arr = ["100% offline workshop desktop app (Windows, Linux, macOS) with native Rust solver", "Local disk project files and reusable named wood stocks (sheets, solid lumber, battens, offcuts)", "Lightweight direct vector PDF export, step-by-step cut sequence, and DXF export", "No account, no subscription, your files stay readable .json on your computer"];
-          const $len = $arr.length;
-          const $res = new Array($len);
-          for (let $i = 0; $i < $len; $i = $i + 1) {
-            const item = $arr[$i];
-            $res[$i] = "<li>" + $m$Cutlist_UI_I18n.esc(item) + "</li>";
-          }
-          return $res;
-        })().join("") + "</ul>", "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc("Missing something specific for your shop? Share feedback directly from the button next door.") + "</p>", "<div class=\"modal-actions\">", "<button class=\"btn-secondary\" id=\"modal-close\">" + $m$Cutlist_UI_I18n.esc("Close") + "</button>", "<button class=\"btn-primary\" id=\"btn-download-desktop\">" + $m$Cutlist_UI_I18n.esc("Download Desktop app") + "</button>", "</div>"].join("");
+        return $m$Cutlist_UI_I18n.enTranslations;
       }
       if (st.lang === 1 /* Fr */) {
-        return ["<h3>" + $m$Cutlist_UI_I18n.esc("CutList Bureau hors ligne (sans abonnement)") + "</h3>", "<p class=\"small\">" + $m$Cutlist_UI_I18n.esc("Le cœur de CutList (2D et 1D) reste gratuit, rapide et 100 % local dans votre navigateur. Une version bureau hors ligne autonome (Windows, Linux, macOS) inclut :") + "</p>", "<ul class=\"pro-list\">" + (() => {
-          const $arr = ["Application bureau 100 % hors ligne (Windows, Linux, macOS) avec moteur natif Rust", "Enregistrement local sur disque de vos projets et de vos stocks bois nommés (panneaux, massif, tasseaux, chutes)", "Export PDF vectoriel direct très léger, ordre de coupe pas-à-pas et export DXF", "Sans compte et sans abonnement, vos fichiers restent en .json lisible sur votre ordinateur"];
-          const $len = $arr.length;
-          const $res = new Array($len);
-          for (let $i = 0; $i < $len; $i = $i + 1) {
-            const item = $arr[$i];
-            $res[$i] = "<li>" + $m$Cutlist_UI_I18n.esc(item) + "</li>";
-          }
-          return $res;
-        })().join("") + "</ul>", "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc("Il vous manque une fonction précise à l'atelier ? Partagez votre retour via le bouton Avis.") + "</p>", "<div class=\"modal-actions\">", "<button class=\"btn-secondary\" id=\"modal-close\">" + $m$Cutlist_UI_I18n.esc("Fermer") + "</button>", "<button class=\"btn-primary\" id=\"btn-download-desktop\">" + $m$Cutlist_UI_I18n.esc("Télécharger la version bureau") + "</button>", "</div>"].join("");
+        return $m$Cutlist_UI_I18n.frTranslations;
       }
       $runtime.fail();
     })();
+    const isFr = st.lang === 1 /* Fr */;
+    const $1 = ["<h3>" + $m$Cutlist_UI_I18n.esc(feature === "multi" ? t.proFeatureMultiTitle : feature === "labels" ? t.proFeatureLabelsTitle : feature === "quote" ? t.proFeatureQuoteTitle : t.proModalTitle) + "</h3>", "<p class=\"small\">" + $m$Cutlist_UI_I18n.esc(feature === "multi" ? t.proFeatureMultiDesc : feature === "labels" ? t.proFeatureLabelsDesc : feature === "quote" ? t.proFeatureQuoteDesc : t.proModalIntro) + "</p>", feature === "labels" ? ["<div class=\"pro-preview-card\">", "<div class=\"pro-label-mock\">", "<div>", (() => {
+      if (isFr) {
+        return "<div class=\"small muted mono\">Panneau #1 · 2/4 · Mélaminé 18 mm</div>";
+      }
+      if (!isFr) {
+        return "<div class=\"small muted mono\">Sheet #1 · 2/4 · Melamine 18mm</div>";
+      }
+      $runtime.fail();
+    })(), (() => {
+      if (isFr) {
+        return "<div class=\"bold\" style=\"margin:2px 0;\">Côté gauche caisson</div>";
+      }
+      if (!isFr) {
+        return "<div class=\"bold\" style=\"margin:2px 0;\">Cabinet Left Side</div>";
+      }
+      $runtime.fail();
+    })(), "<div class=\"mono bold\" style=\"font-size:13px;\">720 × 560 mm</div>", (() => {
+      if (isFr) {
+        return "<div class=\"small muted\" style=\"margin-top:3px;\">Fil : → Longueur · Chants : Haut + Avant</div>";
+      }
+      if (!isFr) {
+        return "<div class=\"small muted\" style=\"margin-top:3px;\">Grain: → Length · Banding: Top + Front</div>";
+      }
+      $runtime.fail();
+    })(), "</div>", "<svg width=\"66\" height=\"52\" viewBox=\"0 0 66 52\" aria-hidden=\"true\">", "<rect x=\"6\" y=\"6\" width=\"54\" height=\"40\" fill=\"#f5efe4\" stroke=\"#8a8175\" stroke-width=\"1.2\" />", "<line x1=\"6\" y1=\"6\" x2=\"60\" y2=\"6\" stroke=\"#c83e37\" stroke-width=\"3.5\" />", "<line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"46\" stroke=\"#c83e37\" stroke-width=\"3.5\" />", "<line x1=\"18\" y1=\"26\" x2=\"48\" y2=\"26\" stroke=\"#6c584c\" stroke-width=\"1.2\" />", "<polygon points=\"48,26 42,23 42,29\" fill=\"#6c584c\" />", "</svg>", "</div></div>"].join("") : feature === "multi" ? ["<div class=\"pro-preview-card\">", "<table class=\"pro-quote-table\"><thead><tr><th>", (() => {
+      if (isFr) {
+        return "Matériau";
+      }
+      if (!isFr) {
+        return "Material";
+      }
+      $runtime.fail();
+    })(), "</th><th>Mode</th><th class=\"num\">", (() => {
+      if (isFr) {
+        return "Achat";
+      }
+      if (!isFr) {
+        return "Order";
+      }
+      $runtime.fail();
+    })(), "</th><th class=\"num\">", (() => {
+      if (isFr) {
+        return "Coût";
+      }
+      if (!isFr) {
+        return "Cost";
+      }
+      $runtime.fail();
+    })(), "</th></tr></thead><tbody>", (() => {
+      if (isFr) {
+        return "<tr><td>Mélaminé blanc 18 mm</td><td>2D</td><td class=\"num\">2</td><td class=\"num\">118.00</td></tr>";
+      }
+      if (!isFr) {
+        return "<tr><td>White Melamine 18mm</td><td>2D</td><td class=\"num\">2</td><td class=\"num\">118.00</td></tr>";
+      }
+      $runtime.fail();
+    })(), (() => {
+      if (isFr) {
+        return "<tr><td>Fond MDF 8 mm</td><td>2D</td><td class=\"num\">1</td><td class=\"num\">24.00</td></tr>";
+      }
+      if (!isFr) {
+        return "<tr><td>MDF Back 8mm</td><td>2D</td><td class=\"num\">1</td><td class=\"num\">24.00</td></tr>";
+      }
+      $runtime.fail();
+    })(), (() => {
+      if (isFr) {
+        return "<tr><td>Tasseaux pin 45×45</td><td>1D</td><td class=\"num\">3</td><td class=\"num\">18.00</td></tr>";
+      }
+      if (!isFr) {
+        return "<tr><td>Pine Battens 45x45</td><td>1D</td><td class=\"num\">3</td><td class=\"num\">18.00</td></tr>";
+      }
+      $runtime.fail();
+    })(), "</tbody></table></div>"].join("") : feature === "quote" ? ["<div class=\"pro-preview-card\">", "<table class=\"pro-quote-table\"><tbody>", (() => {
+      if (isFr) {
+        return "<tr><td>Panneaux & barres consommés</td><td class=\"num\">160.00</td></tr>";
+      }
+      if (!isFr) {
+        return "<tr><td>Consumed sheets & bars</td><td class=\"num\">160.00</td></tr>";
+      }
+      $runtime.fail();
+    })(), (() => {
+      if (isFr) {
+        return "<tr><td>Chants à plaquer (14,2 m × 1,50)</td><td class=\"num\">21.30</td></tr>";
+      }
+      if (!isFr) {
+        return "<tr><td>Edge banding (14.2m × 1.50)</td><td class=\"num\">21.30</td></tr>";
+      }
+      $runtime.fail();
+    })(), (() => {
+      if (isFr) {
+        return "<tr><td>Quincaillerie (6 charnières, vis)</td><td class=\"num\">34.00</td></tr>";
+      }
+      if (!isFr) {
+        return "<tr><td>Hardware (6 hinges, screws)</td><td class=\"num\">34.00</td></tr>";
+      }
+      $runtime.fail();
+    })(), (() => {
+      if (isFr) {
+        return "<tr><td class=\"bold\">Total projet estimé</td><td class=\"num bold\">215.30</td></tr>";
+      }
+      if (!isFr) {
+        return "<tr><td class=\"bold\">Estimated project total</td><td class=\"num bold\">215.30</td></tr>";
+      }
+      $runtime.fail();
+    })(), "</tbody></table></div>"].join("") : "<ul class=\"pro-list\">" + (() => {
+      const $arr = t.proItems;
+      const $len = $arr.length;
+      const $res = new Array($len);
+      for (let $i = 0; $i < $len; $i = $i + 1) {
+        const item = $arr[$i];
+        $res[$i] = "<li>" + $m$Cutlist_UI_I18n.esc(item) + "</li>";
+      }
+      return $res;
+    })().join("") + "</ul>", "<p class=\"pro-value-pill\">" + $m$Cutlist_UI_I18n.esc(t.proValueNote) + "</p>", "<p class=\"muted small\" style=\"margin-top:8px;\">" + $m$Cutlist_UI_I18n.esc(t.proModalCta) + "</p>", "<div class=\"modal-actions\" style=\"margin-top:12px;\">", "<button class=\"btn-secondary\" id=\"modal-close\">" + $m$Cutlist_UI_I18n.esc(t.closeBtn) + "</button>", "<button class=\"btn-primary\" id=\"btn-download-desktop\">" + $m$Cutlist_UI_I18n.esc(t.proDownloadBtn) + "</button>", "</div>"].join("");
     const mModal = $m$Cutlist_UI_Dom.getById("csv-modal")();
     if (mModal === $m$Data_Maybe.Nothing) {
       return undefined;
@@ -27590,37 +27755,134 @@ const $m$Cutlist_UI_Modals = (() => {
     const f$p = (x) => x;
     return f$p();
   };
-  const openProModal = (env) => {
+  const openProFeatureModal = (env) => (feature) => {
     const $0 = env.stateRef;
     return () => {
       const st = $0.value;
-      const $1 = (() => {
+      const t = (() => {
         if (st.lang === 0 /* En */) {
-          return ["<h3>" + $m$Cutlist_UI_I18n.esc("CutList Pro (One-Time License, No Subscription)") + "</h3>", "<p class=\"small\">" + $m$Cutlist_UI_I18n.esc("The core 2D and 1D optimizer stays free, fast, and 100% local in your browser. A standalone offline Desktop app (Windows / Linux / macOS) is available with:") + "</p>", "<ul class=\"pro-list\">" + (() => {
-            const $arr = ["100% offline workshop desktop app (Windows, Linux, macOS) with native Rust solver", "Local disk project files and reusable named wood stocks (sheets, solid lumber, battens, offcuts)", "Lightweight direct vector PDF export, step-by-step cut sequence, and DXF export", "No account, no subscription, your files stay readable .json on your computer"];
-            const $len = $arr.length;
-            const $res = new Array($len);
-            for (let $i = 0; $i < $len; $i = $i + 1) {
-              const item = $arr[$i];
-              $res[$i] = "<li>" + $m$Cutlist_UI_I18n.esc(item) + "</li>";
-            }
-            return $res;
-          })().join("") + "</ul>", "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc("Missing something specific for your shop? Share feedback directly from the button next door.") + "</p>", "<div class=\"modal-actions\">", "<button class=\"btn-secondary\" id=\"modal-close\">" + $m$Cutlist_UI_I18n.esc("Close") + "</button>", "<button class=\"btn-primary\" id=\"btn-download-desktop\">" + $m$Cutlist_UI_I18n.esc("Download Desktop app") + "</button>", "</div>"].join("");
+          return $m$Cutlist_UI_I18n.enTranslations;
         }
         if (st.lang === 1 /* Fr */) {
-          return ["<h3>" + $m$Cutlist_UI_I18n.esc("CutList Bureau hors ligne (sans abonnement)") + "</h3>", "<p class=\"small\">" + $m$Cutlist_UI_I18n.esc("Le cœur de CutList (2D et 1D) reste gratuit, rapide et 100 % local dans votre navigateur. Une version bureau hors ligne autonome (Windows, Linux, macOS) inclut :") + "</p>", "<ul class=\"pro-list\">" + (() => {
-            const $arr = ["Application bureau 100 % hors ligne (Windows, Linux, macOS) avec moteur natif Rust", "Enregistrement local sur disque de vos projets et de vos stocks bois nommés (panneaux, massif, tasseaux, chutes)", "Export PDF vectoriel direct très léger, ordre de coupe pas-à-pas et export DXF", "Sans compte et sans abonnement, vos fichiers restent en .json lisible sur votre ordinateur"];
-            const $len = $arr.length;
-            const $res = new Array($len);
-            for (let $i = 0; $i < $len; $i = $i + 1) {
-              const item = $arr[$i];
-              $res[$i] = "<li>" + $m$Cutlist_UI_I18n.esc(item) + "</li>";
-            }
-            return $res;
-          })().join("") + "</ul>", "<p class=\"muted small\">" + $m$Cutlist_UI_I18n.esc("Il vous manque une fonction précise à l'atelier ? Partagez votre retour via le bouton Avis.") + "</p>", "<div class=\"modal-actions\">", "<button class=\"btn-secondary\" id=\"modal-close\">" + $m$Cutlist_UI_I18n.esc("Fermer") + "</button>", "<button class=\"btn-primary\" id=\"btn-download-desktop\">" + $m$Cutlist_UI_I18n.esc("Télécharger la version bureau") + "</button>", "</div>"].join("");
+          return $m$Cutlist_UI_I18n.frTranslations;
         }
         $runtime.fail();
       })();
+      const isFr = st.lang === 1 /* Fr */;
+      const $1 = ["<h3>" + $m$Cutlist_UI_I18n.esc(feature === "multi" ? t.proFeatureMultiTitle : feature === "labels" ? t.proFeatureLabelsTitle : feature === "quote" ? t.proFeatureQuoteTitle : t.proModalTitle) + "</h3>", "<p class=\"small\">" + $m$Cutlist_UI_I18n.esc(feature === "multi" ? t.proFeatureMultiDesc : feature === "labels" ? t.proFeatureLabelsDesc : feature === "quote" ? t.proFeatureQuoteDesc : t.proModalIntro) + "</p>", feature === "labels" ? ["<div class=\"pro-preview-card\">", "<div class=\"pro-label-mock\">", "<div>", (() => {
+        if (isFr) {
+          return "<div class=\"small muted mono\">Panneau #1 · 2/4 · Mélaminé 18 mm</div>";
+        }
+        if (!isFr) {
+          return "<div class=\"small muted mono\">Sheet #1 · 2/4 · Melamine 18mm</div>";
+        }
+        $runtime.fail();
+      })(), (() => {
+        if (isFr) {
+          return "<div class=\"bold\" style=\"margin:2px 0;\">Côté gauche caisson</div>";
+        }
+        if (!isFr) {
+          return "<div class=\"bold\" style=\"margin:2px 0;\">Cabinet Left Side</div>";
+        }
+        $runtime.fail();
+      })(), "<div class=\"mono bold\" style=\"font-size:13px;\">720 × 560 mm</div>", (() => {
+        if (isFr) {
+          return "<div class=\"small muted\" style=\"margin-top:3px;\">Fil : → Longueur · Chants : Haut + Avant</div>";
+        }
+        if (!isFr) {
+          return "<div class=\"small muted\" style=\"margin-top:3px;\">Grain: → Length · Banding: Top + Front</div>";
+        }
+        $runtime.fail();
+      })(), "</div>", "<svg width=\"66\" height=\"52\" viewBox=\"0 0 66 52\" aria-hidden=\"true\">", "<rect x=\"6\" y=\"6\" width=\"54\" height=\"40\" fill=\"#f5efe4\" stroke=\"#8a8175\" stroke-width=\"1.2\" />", "<line x1=\"6\" y1=\"6\" x2=\"60\" y2=\"6\" stroke=\"#c83e37\" stroke-width=\"3.5\" />", "<line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"46\" stroke=\"#c83e37\" stroke-width=\"3.5\" />", "<line x1=\"18\" y1=\"26\" x2=\"48\" y2=\"26\" stroke=\"#6c584c\" stroke-width=\"1.2\" />", "<polygon points=\"48,26 42,23 42,29\" fill=\"#6c584c\" />", "</svg>", "</div></div>"].join("") : feature === "multi" ? ["<div class=\"pro-preview-card\">", "<table class=\"pro-quote-table\"><thead><tr><th>", (() => {
+        if (isFr) {
+          return "Matériau";
+        }
+        if (!isFr) {
+          return "Material";
+        }
+        $runtime.fail();
+      })(), "</th><th>Mode</th><th class=\"num\">", (() => {
+        if (isFr) {
+          return "Achat";
+        }
+        if (!isFr) {
+          return "Order";
+        }
+        $runtime.fail();
+      })(), "</th><th class=\"num\">", (() => {
+        if (isFr) {
+          return "Coût";
+        }
+        if (!isFr) {
+          return "Cost";
+        }
+        $runtime.fail();
+      })(), "</th></tr></thead><tbody>", (() => {
+        if (isFr) {
+          return "<tr><td>Mélaminé blanc 18 mm</td><td>2D</td><td class=\"num\">2</td><td class=\"num\">118.00</td></tr>";
+        }
+        if (!isFr) {
+          return "<tr><td>White Melamine 18mm</td><td>2D</td><td class=\"num\">2</td><td class=\"num\">118.00</td></tr>";
+        }
+        $runtime.fail();
+      })(), (() => {
+        if (isFr) {
+          return "<tr><td>Fond MDF 8 mm</td><td>2D</td><td class=\"num\">1</td><td class=\"num\">24.00</td></tr>";
+        }
+        if (!isFr) {
+          return "<tr><td>MDF Back 8mm</td><td>2D</td><td class=\"num\">1</td><td class=\"num\">24.00</td></tr>";
+        }
+        $runtime.fail();
+      })(), (() => {
+        if (isFr) {
+          return "<tr><td>Tasseaux pin 45×45</td><td>1D</td><td class=\"num\">3</td><td class=\"num\">18.00</td></tr>";
+        }
+        if (!isFr) {
+          return "<tr><td>Pine Battens 45x45</td><td>1D</td><td class=\"num\">3</td><td class=\"num\">18.00</td></tr>";
+        }
+        $runtime.fail();
+      })(), "</tbody></table></div>"].join("") : feature === "quote" ? ["<div class=\"pro-preview-card\">", "<table class=\"pro-quote-table\"><tbody>", (() => {
+        if (isFr) {
+          return "<tr><td>Panneaux & barres consommés</td><td class=\"num\">160.00</td></tr>";
+        }
+        if (!isFr) {
+          return "<tr><td>Consumed sheets & bars</td><td class=\"num\">160.00</td></tr>";
+        }
+        $runtime.fail();
+      })(), (() => {
+        if (isFr) {
+          return "<tr><td>Chants à plaquer (14,2 m × 1,50)</td><td class=\"num\">21.30</td></tr>";
+        }
+        if (!isFr) {
+          return "<tr><td>Edge banding (14.2m × 1.50)</td><td class=\"num\">21.30</td></tr>";
+        }
+        $runtime.fail();
+      })(), (() => {
+        if (isFr) {
+          return "<tr><td>Quincaillerie (6 charnières, vis)</td><td class=\"num\">34.00</td></tr>";
+        }
+        if (!isFr) {
+          return "<tr><td>Hardware (6 hinges, screws)</td><td class=\"num\">34.00</td></tr>";
+        }
+        $runtime.fail();
+      })(), (() => {
+        if (isFr) {
+          return "<tr><td class=\"bold\">Total projet estimé</td><td class=\"num bold\">215.30</td></tr>";
+        }
+        if (!isFr) {
+          return "<tr><td class=\"bold\">Estimated project total</td><td class=\"num bold\">215.30</td></tr>";
+        }
+        $runtime.fail();
+      })(), "</tbody></table></div>"].join("") : "<ul class=\"pro-list\">" + (() => {
+        const $arr = t.proItems;
+        const $len = $arr.length;
+        const $res = new Array($len);
+        for (let $i = 0; $i < $len; $i = $i + 1) {
+          const item = $arr[$i];
+          $res[$i] = "<li>" + $m$Cutlist_UI_I18n.esc(item) + "</li>";
+        }
+        return $res;
+      })().join("") + "</ul>", "<p class=\"pro-value-pill\">" + $m$Cutlist_UI_I18n.esc(t.proValueNote) + "</p>", "<p class=\"muted small\" style=\"margin-top:8px;\">" + $m$Cutlist_UI_I18n.esc(t.proModalCta) + "</p>", "<div class=\"modal-actions\" style=\"margin-top:12px;\">", "<button class=\"btn-secondary\" id=\"modal-close\">" + $m$Cutlist_UI_I18n.esc(t.closeBtn) + "</button>", "<button class=\"btn-primary\" id=\"btn-download-desktop\">" + $m$Cutlist_UI_I18n.esc(t.proDownloadBtn) + "</button>", "</div>"].join("");
       const mModal = $m$Cutlist_UI_Dom.getById("csv-modal")();
       if (mModal === $m$Data_Maybe.Nothing) {
         return undefined;
@@ -27664,6 +27926,8 @@ const $m$Cutlist_UI_Modals = (() => {
       return f$p();
     };
   };
+  const openProModal$e = (env) => openProFeatureModal$e(env, "overview");
+  const openProModal = (env) => openProFeatureModal(env)("overview");
   const openSupportModal$e = (env) => {
     const $0 = env.stateRef;
     const st = $0.value;
@@ -28292,7 +28556,7 @@ const $m$Cutlist_UI_Modals = (() => {
       return f$p();
     };
   };
-  return { UpdIdle: UpdIdle, UpdChecking: UpdChecking, UpdUpToDate: UpdUpToDate, UpdOffline: UpdOffline, UpdAvailable: UpdAvailable, UpdInstalling: UpdInstalling, UpdError: UpdError, eqUpdatePhase: eqUpdatePhase, onEl: onEl, showModal: showModal, openSaveStockModal: openSaveStockModal, openManageStocksModal: openManageStocksModal, openApplyCutModal: openApplyCutModal, openProjectsModal: openProjectsModal, openCsvModal: openCsvModal, openProModal: openProModal, openSupportModal: openSupportModal, openUpdatesModal: openUpdatesModal, openFeedbackModal: openFeedbackModal, onEl$e: onEl$e, showModal$e: showModal$e, openSaveStockModal$e: openSaveStockModal$e, openManageStocksModal$e: openManageStocksModal$e, openApplyCutModal$e: openApplyCutModal$e, openProjectsModal$e: openProjectsModal$e, openCsvModal$e: openCsvModal$e, openProModal$e: openProModal$e, openSupportModal$e: openSupportModal$e, openUpdatesModal$e: openUpdatesModal$e, openFeedbackModal$e: openFeedbackModal$e };
+  return { UpdIdle: UpdIdle, UpdChecking: UpdChecking, UpdUpToDate: UpdUpToDate, UpdOffline: UpdOffline, UpdAvailable: UpdAvailable, UpdInstalling: UpdInstalling, UpdError: UpdError, eqUpdatePhase: eqUpdatePhase, onEl: onEl, showModal: showModal, openSaveStockModal: openSaveStockModal, openManageStocksModal: openManageStocksModal, openApplyCutModal: openApplyCutModal, openProjectsModal: openProjectsModal, openCsvModal: openCsvModal, openProFeatureModal: openProFeatureModal, openProModal: openProModal, openSupportModal: openSupportModal, openUpdatesModal: openUpdatesModal, openFeedbackModal: openFeedbackModal, onEl$e: onEl$e, showModal$e: showModal$e, openSaveStockModal$e: openSaveStockModal$e, openManageStocksModal$e: openManageStocksModal$e, openApplyCutModal$e: openApplyCutModal$e, openProjectsModal$e: openProjectsModal$e, openCsvModal$e: openCsvModal$e, openProFeatureModal$e: openProFeatureModal$e, openProModal$e: openProModal$e, openSupportModal$e: openSupportModal$e, openUpdatesModal$e: openUpdatesModal$e, openFeedbackModal$e: openFeedbackModal$e };
 })();
 
 const $m$Cutlist_UI_View = (() => {
@@ -28325,7 +28589,27 @@ const $m$Cutlist_UI_View = (() => {
         $res[$i] = "<button class=\"chip-btn\" data-preset=\"" + $m$Cutlist_UI_I18n.esc(pr.id) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(st.lang === 1 /* Fr */ ? pr.descFr : pr.descEn) + "\">" + $m$Cutlist_UI_I18n.esc(st.lang === 1 /* Fr */ ? pr.nameFr : pr.nameEn) + "</button>";
       }
       return $res;
-    })().join(""), "</div>", "<div class=\"segmented\" role=\"group\" aria-label=\"Unit system\">", st.unit === "metric" ? "<button class=\"active\" data-unit=\"metric\">mm</button>" : "<button class=\"\" data-unit=\"metric\">mm</button>", st.unit === "cm" ? "<button class=\"active\" data-unit=\"cm\">cm</button>" : "<button class=\"\" data-unit=\"cm\">cm</button>", st.unit === "imperial" ? "<button class=\"active\" data-unit=\"imperial\">in</button>" : "<button class=\"\" data-unit=\"imperial\">in</button>", "</div>", "<div class=\"segmented\" role=\"group\" aria-label=\"Language\">", st.lang === 0 /* En */ ? "<button class=\"active\" data-lang=\"en\">EN</button>" : "<button class=\"\" data-lang=\"en\">EN</button>", st.lang === 1 /* Fr */ ? "<button class=\"active\" data-lang=\"fr\">FR</button>" : "<button class=\"\" data-lang=\"fr\">FR</button>", "</div>", "<div class=\"header-actions\">", (st.dirty ? "<button class=\"btn-secondary is-dirty\" id=\"btn-save-project\" title=\"Ctrl/Cmd+S\">" : "<button class=\"btn-secondary \" id=\"btn-save-project\" title=\"Ctrl/Cmd+S\">") + $m$Cutlist_UI_I18n.esc(t.saveProject) + (st.dirty ? " •" : "") + "</button>", "<button class=\"btn-secondary\" id=\"btn-open-projects\">" + $m$Cutlist_UI_I18n.esc(t.projectsBtn) + " (" + ("" + p.savedProjectsCount) + ")</button>", "<button class=\"btn-primary\" id=\"btn-export-pdf\">" + $m$Cutlist_UI_I18n.esc(t.exportPdf) + "</button>", "<button class=\"btn-secondary\" id=\"btn-print\">" + $m$Cutlist_UI_I18n.esc(t.printBtn) + "</button>", "<button class=\"btn-ghost\" id=\"btn-feedback\">" + $m$Cutlist_UI_I18n.esc(t.feedbackBtn) + "</button>", p.isDesktop && p.hasUpdater ? "<button class=\"btn-ghost\" id=\"btn-updates\">" + $m$Cutlist_UI_I18n.esc(t.updatesBtn) + "</button>" : p.isDesktop ? "" : "<button class=\"btn-pro\" id=\"btn-pro\">" + $m$Cutlist_UI_I18n.esc(t.proBtn) + "</button>", p.supporter ? "" : "<button class=\"btn-support\" id=\"btn-support\" title=\"" + $m$Cutlist_UI_I18n.esc(t.supportBtnTip) + "\">♥ " + $m$Cutlist_UI_I18n.esc(t.supportBtn) + "</button>", "<input type=\"file\" id=\"input-load-json\" accept=\".json,application/json\" hidden />", "</div>", "</div>"].join("");
+    })().join(""), "</div>", "<div class=\"segmented\" role=\"group\" aria-label=\"Unit system\">", st.unit === "metric" ? "<button class=\"active\" data-unit=\"metric\">mm</button>" : "<button class=\"\" data-unit=\"metric\">mm</button>", st.unit === "cm" ? "<button class=\"active\" data-unit=\"cm\">cm</button>" : "<button class=\"\" data-unit=\"cm\">cm</button>", st.unit === "imperial" ? "<button class=\"active\" data-unit=\"imperial\">in</button>" : "<button class=\"\" data-unit=\"imperial\">in</button>", "</div>", "<div class=\"segmented\" role=\"group\" aria-label=\"Language\">", st.lang === 0 /* En */ ? "<button class=\"active\" data-lang=\"en\">EN</button>" : "<button class=\"\" data-lang=\"en\">EN</button>", st.lang === 1 /* Fr */ ? "<button class=\"active\" data-lang=\"fr\">FR</button>" : "<button class=\"\" data-lang=\"fr\">FR</button>", "</div>", "<div class=\"header-actions\">", (st.dirty ? "<button class=\"btn-secondary is-dirty\" id=\"btn-save-project\" title=\"Ctrl/Cmd+S\">" : "<button class=\"btn-secondary \" id=\"btn-save-project\" title=\"Ctrl/Cmd+S\">") + $m$Cutlist_UI_I18n.esc(t.saveProject) + (st.dirty ? " •" : "") + "</button>", "<button class=\"btn-secondary\" id=\"btn-open-projects\">" + $m$Cutlist_UI_I18n.esc(t.projectsBtn) + " (" + ("" + p.savedProjectsCount) + ")</button>", "<button class=\"btn-primary\" id=\"btn-export-pdf\">" + $m$Cutlist_UI_I18n.esc(t.exportPdf) + "</button>", "<button class=\"btn-secondary\" id=\"btn-print\">" + $m$Cutlist_UI_I18n.esc(t.printBtn) + "</button>", "<button class=\"btn-ghost\" id=\"btn-feedback\">" + $m$Cutlist_UI_I18n.esc(t.feedbackBtn) + "</button>", p.isDesktop && p.hasUpdater ? "<button class=\"btn-ghost\" id=\"btn-updates\">" + $m$Cutlist_UI_I18n.esc(t.updatesBtn) + "</button>" : p.isDesktop ? "" : "<button class=\"btn-pro\" id=\"btn-pro\">" + $m$Cutlist_UI_I18n.esc(t.proBtn) + "</button>", (() => {
+      if (p.proLicense === $m$Data_Maybe.Nothing) {
+        return "";
+      }
+      if (p.proLicense._1.licensed) {
+        return "<button class=\"btn-pro-lic is-licensed\" id=\"btn-pro-license\" title=\"" + $m$Cutlist_UI_I18n.esc(t.proLicensedTipPrefix + " " + p.proLicense._1.email) + "\">✓ " + $m$Cutlist_UI_I18n.esc(t.proLicensedBadge) + "</button>";
+      }
+      if (!p.proLicense._1.licensed) {
+        return "<button class=\"btn-pro-lic is-trial\" id=\"btn-pro-license\" title=\"" + $m$Cutlist_UI_I18n.esc(t.proTrialTip) + "\">" + $m$Cutlist_UI_I18n.esc(t.proTrialBadge) + "</button>";
+      }
+      $runtime.fail();
+    })(), (p.proLicense === $m$Data_Maybe.Nothing ? p.supporter : true) ? "" : "<button class=\"btn-support\" id=\"btn-support\" title=\"" + $m$Cutlist_UI_I18n.esc(t.supportBtnTip) + "\">♥ " + $m$Cutlist_UI_I18n.esc(t.supportBtn) + "</button>", "<input type=\"file\" id=\"input-load-json\" accept=\".json,application/json\" hidden />", "</div>", "</div>"].join("");
+  };
+  const renderProTeaserBarHtml = (st) => {
+    if (st.lang === 0 /* En */) {
+      return ["<div class=\"pro-teaser-bar\">", "<button class=\"btn-pro-teaser\" id=\"btn-pro-add-material\" title=\"" + $m$Cutlist_UI_I18n.esc("Combine multiple sheet thicknesses & 1D bars in one project") + "\">", "<span>" + $m$Cutlist_UI_I18n.esc("+ Material / Thickness") + "</span>", "<span class=\"pro-tag\">Pro</span>", "</button>", "</div>"].join("");
+    }
+    if (st.lang === 1 /* Fr */) {
+      return ["<div class=\"pro-teaser-bar\">", "<button class=\"btn-pro-teaser\" id=\"btn-pro-add-material\" title=\"" + $m$Cutlist_UI_I18n.esc("Combiner plusieurs épaisseurs de panneaux et barres 1D dans un même projet") + "\">", "<span>" + $m$Cutlist_UI_I18n.esc("+ Matériau / Épaisseur") + "</span>", "<span class=\"pro-tag\">Pro</span>", "</button>", "</div>"].join("");
+    }
+    $runtime.fail();
   };
   const renderStockLibraryBarHtml$u = (st, savedStocks) => {
     const t = (() => {
@@ -28362,7 +28646,7 @@ const $m$Cutlist_UI_View = (() => {
       $runtime.fail();
     })();
     const unitSuffix = st.unit === "imperial" ? "\"" : st.unit === "cm" ? "cm" : "mm";
-    return ["<section class=\"panel-card\">", "<div class=\"card-head\"><h2>" + $m$Cutlist_UI_I18n.esc(t.shopSettings1D) + "</h2></div>", "<div class=\"settings-grid\">", "<label><span>" + $m$Cutlist_UI_I18n.esc(t.kerf) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set1d-kerf\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings1d.kerf)) + "\" /></label>", "<label><span>" + $m$Cutlist_UI_I18n.esc(t.trim1d) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set1d-trim\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings1d.trim)) + "\" /></label>", "<label title=\"" + $m$Cutlist_UI_I18n.esc(t.minOffcut1dTip) + "\"><span>" + $m$Cutlist_UI_I18n.esc(t.minOffcut) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set1d-min-offcut\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings1d.minOffcutDim)) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.minOffcut1dTip) + "\" /></label>", "</div></section>", "<section class=\"panel-card\">", "<div class=\"card-head\"><h2>" + $m$Cutlist_UI_I18n.esc(t.stockTitle1D) + "</h2>", "<div class=\"head-btns\">", "<button class=\"btn-mini\" id=\"btn-add-bar1d\">" + $m$Cutlist_UI_I18n.esc(t.addBar1D) + "</button>", "<button class=\"btn-mini btn-mini-green\" id=\"btn-add-offcut1d\">" + $m$Cutlist_UI_I18n.esc(t.addOffcut) + "</button>", "</div></div>", "<div class=\"stock-lib-bar\" id=\"stock-lib-bar\"></div>", "<div class=\"table-wrap\"><table class=\"edit-table\"><thead><tr>", "<th>" + $m$Cutlist_UI_I18n.esc(t.colName) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colLen) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colQty) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colPrice) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colFlags) + "</th>", "</tr></thead><tbody>" + (() => {
+    return ["<div class=\"pro-materials-host\" id=\"pro-materials-host\"></div>", "<section class=\"panel-card\">", "<div class=\"card-head\"><h2>" + $m$Cutlist_UI_I18n.esc(t.shopSettings1D) + "</h2></div>", "<div class=\"settings-grid\">", "<label><span>" + $m$Cutlist_UI_I18n.esc(t.kerf) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set1d-kerf\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings1d.kerf)) + "\" /></label>", "<label><span>" + $m$Cutlist_UI_I18n.esc(t.trim1d) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set1d-trim\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings1d.trim)) + "\" /></label>", "<label title=\"" + $m$Cutlist_UI_I18n.esc(t.minOffcut1dTip) + "\"><span>" + $m$Cutlist_UI_I18n.esc(t.minOffcut) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set1d-min-offcut\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings1d.minOffcutDim)) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.minOffcut1dTip) + "\" /></label>", "</div></section>", "<section class=\"panel-card\">", "<div class=\"card-head\"><h2>" + $m$Cutlist_UI_I18n.esc(t.stockTitle1D) + "</h2>", "<div class=\"head-btns\">", "<button class=\"btn-mini\" id=\"btn-add-bar1d\">" + $m$Cutlist_UI_I18n.esc(t.addBar1D) + "</button>", "<button class=\"btn-mini btn-mini-green\" id=\"btn-add-offcut1d\">" + $m$Cutlist_UI_I18n.esc(t.addOffcut) + "</button>", "</div></div>", "<div class=\"stock-lib-bar\" id=\"stock-lib-bar\"></div>", "<div class=\"table-wrap\"><table class=\"edit-table\"><thead><tr>", "<th>" + $m$Cutlist_UI_I18n.esc(t.colName) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colLen) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colQty) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colPrice) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colFlags) + "</th>", "</tr></thead><tbody>" + (() => {
       const $arr = st.stocks1d;
       const $len = $arr.length;
       const $res = new Array($len);
@@ -28400,7 +28684,7 @@ const $m$Cutlist_UI_View = (() => {
       $runtime.fail();
     })();
     const unitSuffix = st.unit === "imperial" ? "\"" : st.unit === "cm" ? "cm" : "mm";
-    return ["<section class=\"panel-card\">", "<div class=\"card-head\"><h2>" + $m$Cutlist_UI_I18n.esc(t.shopSettings) + "</h2></div>", "<div class=\"settings-grid\">", "<label><span>" + $m$Cutlist_UI_I18n.esc(t.kerf) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set-kerf\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings.kerf)) + "\" /></label>", "<label><span>" + $m$Cutlist_UI_I18n.esc(t.trim) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set-trim\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings.trim)) + "\" /></label>", "<label title=\"" + $m$Cutlist_UI_I18n.esc(t.minOffcutTip) + "\"><span>" + $m$Cutlist_UI_I18n.esc(t.minOffcut) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set-min-offcut\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings.minOffcutDim)) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.minOffcutTip) + "\" /></label>", "<label><span>" + $m$Cutlist_UI_I18n.esc(t.priority) + "</span>", "<select id=\"set-priority\">", (!st.settings.prioritizeCutSimplicity ? "<option value=\"waste\" selected>" : "<option value=\"waste\" >") + $m$Cutlist_UI_I18n.esc(t.minWaste) + "</option>", (st.settings.prioritizeCutSimplicity ? "<option value=\"cuts\" selected>" : "<option value=\"cuts\" >") + $m$Cutlist_UI_I18n.esc(t.simplerCuts) + "</option>", "</select></label>", "</div></section>", "<section class=\"panel-card\">", "<div class=\"card-head\"><h2>" + $m$Cutlist_UI_I18n.esc(t.stockTitle) + "</h2>", "<div class=\"head-btns\">", "<button class=\"btn-mini\" id=\"btn-add-sheet\">" + $m$Cutlist_UI_I18n.esc(t.addSheet) + "</button>", "<button class=\"btn-mini btn-mini-green\" id=\"btn-add-offcut\">" + $m$Cutlist_UI_I18n.esc(t.addOffcut) + "</button>", "</div></div>", "<div class=\"stock-lib-bar\" id=\"stock-lib-bar\"></div>", "<div class=\"table-wrap\"><table class=\"edit-table\"><thead><tr>", "<th>" + $m$Cutlist_UI_I18n.esc(t.colName) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colLen) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colWid) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colQty) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colPrice) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colFlags) + "</th>", "</tr></thead><tbody>" + (() => {
+    return ["<div class=\"pro-materials-host\" id=\"pro-materials-host\"></div>", "<section class=\"panel-card\">", "<div class=\"card-head\"><h2>" + $m$Cutlist_UI_I18n.esc(t.shopSettings) + "</h2></div>", "<div class=\"settings-grid\">", "<label><span>" + $m$Cutlist_UI_I18n.esc(t.kerf) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set-kerf\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings.kerf)) + "\" /></label>", "<label><span>" + $m$Cutlist_UI_I18n.esc(t.trim) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set-trim\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings.trim)) + "\" /></label>", "<label title=\"" + $m$Cutlist_UI_I18n.esc(t.minOffcutTip) + "\"><span>" + $m$Cutlist_UI_I18n.esc(t.minOffcut) + " (" + unitSuffix + ")</span>", "<input class=\"in-dim\" type=\"text\" id=\"set-min-offcut\" value=\"" + $m$Cutlist_UI_I18n.esc(fmtBare(st.unit)(st.settings.minOffcutDim)) + "\" title=\"" + $m$Cutlist_UI_I18n.esc(t.minOffcutTip) + "\" /></label>", "<label><span>" + $m$Cutlist_UI_I18n.esc(t.priority) + "</span>", "<select id=\"set-priority\">", (!st.settings.prioritizeCutSimplicity ? "<option value=\"waste\" selected>" : "<option value=\"waste\" >") + $m$Cutlist_UI_I18n.esc(t.minWaste) + "</option>", (st.settings.prioritizeCutSimplicity ? "<option value=\"cuts\" selected>" : "<option value=\"cuts\" >") + $m$Cutlist_UI_I18n.esc(t.simplerCuts) + "</option>", "</select></label>", "</div></section>", "<section class=\"panel-card\">", "<div class=\"card-head\"><h2>" + $m$Cutlist_UI_I18n.esc(t.stockTitle) + "</h2>", "<div class=\"head-btns\">", "<button class=\"btn-mini\" id=\"btn-add-sheet\">" + $m$Cutlist_UI_I18n.esc(t.addSheet) + "</button>", "<button class=\"btn-mini btn-mini-green\" id=\"btn-add-offcut\">" + $m$Cutlist_UI_I18n.esc(t.addOffcut) + "</button>", "</div></div>", "<div class=\"stock-lib-bar\" id=\"stock-lib-bar\"></div>", "<div class=\"table-wrap\"><table class=\"edit-table\"><thead><tr>", "<th>" + $m$Cutlist_UI_I18n.esc(t.colName) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colLen) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colWid) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colQty) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colPrice) + "</th><th>" + $m$Cutlist_UI_I18n.esc(t.colFlags) + "</th>", "</tr></thead><tbody>" + (() => {
       const $arr = st.stocks;
       const $len = $arr.length;
       const $res = new Array($len);
@@ -28529,7 +28813,7 @@ const $m$Cutlist_UI_View = (() => {
         return $0;
       }
       return "";
-    })(), "<span class=\"perf-pill mono\" title=\"" + $m$Cutlist_UI_I18n.esc(p.api.engineLabel) + "\">" + $m$Cutlist_UI_I18n.esc(p.result.strategy) + " · " + $m$Cutlist_UI_Dom.formatFixed1(p.solveMs) + " ms</span>", "</div></div>", p.result.bars.length === 0 ? "<div class=\"sheets-stack\"><div class=\"empty-state\">" + $m$Cutlist_UI_I18n.esc(t.emptyState1D) + "</div></div>" : "<div class=\"sheets-stack\">" + (() => {
+    })(), "<button class=\"btn-mini btn-pro-action\" id=\"btn-pro-labels\">" + $m$Cutlist_UI_I18n.esc(t.proLabelsBtn) + ((p.api.pro === $m$Data_Maybe.Nothing ? true : false) ? " <span class=\"pro-tag\">Pro</span>" : "") + "</button>", "<button class=\"btn-mini btn-pro-action\" id=\"btn-pro-quote\">" + $m$Cutlist_UI_I18n.esc(t.proQuoteBtn) + ((p.api.pro === $m$Data_Maybe.Nothing ? true : false) ? " <span class=\"pro-tag\">Pro</span>" : "") + "</button>", "<span class=\"perf-pill mono\" title=\"" + $m$Cutlist_UI_I18n.esc(p.api.engineLabel) + "\">" + $m$Cutlist_UI_I18n.esc(p.result.strategy) + " · " + $m$Cutlist_UI_Dom.formatFixed1(p.solveMs) + " ms</span>", "</div></div>", p.result.bars.length === 0 ? "<div class=\"sheets-stack\"><div class=\"empty-state\">" + $m$Cutlist_UI_I18n.esc(t.emptyState1D) + "</div></div>" : "<div class=\"sheets-stack\">" + (() => {
       const $arr = p.result.bars;
       const $len = $arr.length;
       const $res = new Array($len);
@@ -28860,6 +29144,22 @@ const $m$Cutlist_UI_View = (() => {
         return $4;
       }
       return "";
+    })(), (() => {
+      const $0 = $m$Cutlist_UI_I18n.esc(t.proLabelsBtn);
+      const $1 = p.api.pro;
+      const $2 = $1 === $m$Data_Maybe.Nothing ? true : false;
+      const $3 = $2 ? " <span class=\"pro-tag\">Pro</span>" : "";
+      const $4 = $3 + "</button>";
+      const $5 = $0 + $4;
+      return "<button class=\"btn-mini btn-pro-action\" id=\"btn-pro-labels\">" + $5;
+    })(), (() => {
+      const $0 = $m$Cutlist_UI_I18n.esc(t.proQuoteBtn);
+      const $1 = p.api.pro;
+      const $2 = $1 === $m$Data_Maybe.Nothing ? true : false;
+      const $3 = $2 ? " <span class=\"pro-tag\">Pro</span>" : "";
+      const $4 = $3 + "</button>";
+      const $5 = $0 + $4;
+      return "<button class=\"btn-mini btn-pro-action\" id=\"btn-pro-quote\">" + $5;
     })(), (() => {
       const $0 = $m$Cutlist_UI_I18n.esc(p.api.engineLabel);
       const $1 = $m$Cutlist_UI_I18n.esc(res.strategy);
@@ -29314,7 +29614,7 @@ const $m$Cutlist_UI_View = (() => {
       return "<div class=\"sheets-stack\">" + $3;
     })()].join("");
   };
-  return { renderHeaderHtml: renderHeaderHtml, renderStockLibraryBarHtml: renderStockLibraryBarHtml, renderSidebar1DHtml: renderSidebar1DHtml, renderSidebar2DHtml: renderSidebar2DHtml, renderOutput1DHtml: renderOutput1DHtml, renderOutput2DHtml: renderOutput2DHtml, renderStockLibraryBarHtml$u: renderStockLibraryBarHtml$u, renderSidebar1DHtml$u: renderSidebar1DHtml$u, renderSidebar2DHtml$u: renderSidebar2DHtml$u };
+  return { renderHeaderHtml: renderHeaderHtml, renderProTeaserBarHtml: renderProTeaserBarHtml, renderStockLibraryBarHtml: renderStockLibraryBarHtml, renderSidebar1DHtml: renderSidebar1DHtml, renderSidebar2DHtml: renderSidebar2DHtml, renderOutput1DHtml: renderOutput1DHtml, renderOutput2DHtml: renderOutput2DHtml, renderStockLibraryBarHtml$u: renderStockLibraryBarHtml$u, renderSidebar1DHtml$u: renderSidebar1DHtml$u, renderSidebar2DHtml$u: renderSidebar2DHtml$u };
 })();
 
 const $m$Cutlist_App = (() => {
@@ -29451,6 +29751,22 @@ const $m$Cutlist_App = (() => {
         const $5 = undefined;
         return $5;
       };
+      const openExternalLink = (url) => {
+        const $2 = () => stateRef.value;
+        return () => {
+          const st = $2();
+          return $m$Cutlist_UI_Dom.openExternalUrl(url)($m$Cutlist_UI_Dom.copyToClipboard(url)($m$Cutlist_UI_Dom.showToast((() => {
+            const $3 = st.lang;
+            if ($3 === 0 /* En */) {
+              return $m$Cutlist_UI_I18n.enTranslations.copiedToast;
+            }
+            if ($3 === 1 /* Fr */) {
+              return $m$Cutlist_UI_I18n.frTranslations.copiedToast;
+            }
+            return $runtime.fail().copiedToast;
+          })())))();
+        };
+      };
       const $2 = runRef(renderHeaderRef);
       const renderAll = () => {
         $2();
@@ -29458,24 +29774,42 @@ const $m$Cutlist_App = (() => {
         return runRef$e(recomputeRef);
       };
       const $3 = () => stateRef.value;
-      const exportCurrentPdf = () => {
+      const buildProContext = () => {
         const st = $3();
-        const $4 = st.lang;
+        const r2d = lastResultRef.value;
+        const r1d = lastResult1DRef.value;
+        const $4 = { lang: st.lang, unit: st.unit, mode: st.mode, projectName: st.projectName, settings: st.settings, stocks: st.stocks, parts: st.parts, settings1d: st.settings1d, stocks1d: st.stocks1d, parts1d: st.parts1d, activeResult2d: r2d, activeResult1d: r1d, formatDim: api.formatDim, formatDimBare: api.formatDimBare, parseDim: api.parseDim, openExternalLink, showToast: $m$Cutlist_UI_Dom.showToast, downloadTextFile: $m$Cutlist_UI_Dom.downloadTextFile, refreshHeader: runRef(renderHeaderRef), refreshSidebar: runRef(renderSidebarRef), applyMaterialSnapshot: (snap) => {
+          const $4 = () => {
+            const $4 = stateRef.value;
+            stateRef.value = { activeProjectId: $4.activeProjectId, activeStockId: "", activeTabs: $4.activeTabs, activeTabs1d: $4.activeTabs1d, dirty: $4.dirty, lang: $4.lang, mode: snap.mode === "1d" ? "1d" : "2d", parts: snap.parts, parts1d: snap.parts1d, projectName: $4.projectName, render: $4.render, selectedCuts: $m$Data_$$Map_Internal.Leaf, settings: snap.settings, settings1d: snap.settings1d, stocks: snap.stocks, stocks1d: snap.stocks1d, unit: $4.unit };
+            return undefined;
+          };
+          return () => {
+            $4();
+            return renderAll();
+          };
+        }, markDirty };
+        return $4;
+      };
+      const $4 = () => stateRef.value;
+      const exportCurrentPdf = () => {
+        const st = $4();
+        const $5 = st.lang;
         const t = (() => {
-          if ($4 === 0 /* En */) {
+          if ($5 === 0 /* En */) {
             return $m$Cutlist_UI_I18n.enTranslations;
           }
-          if ($4 === 1 /* Fr */) {
+          if ($5 === 1 /* Fr */) {
             return $m$Cutlist_UI_I18n.frTranslations;
           }
           $runtime.fail();
         })();
-        const $5 = $m$Cutlist_UI_I18n.slugifyName(st.projectName);
-        const $6 = st.mode;
-        const $7 = $6 === "1d";
-        const $8 = $7 ? "-1d" : "";
-        const $9 = $8 + ".pdf";
-        const filename = $5 + $9;
+        const $6 = $m$Cutlist_UI_I18n.slugifyName(st.projectName);
+        const $7 = st.mode;
+        const $8 = $7 === "1d";
+        const $9 = $8 ? "-1d" : "";
+        const $10 = $9 + ".pdf";
+        const filename = $6 + $10;
         const onPdf = (pdfBytes) => {
           const sizeStr = $m$Cutlist_UI_I18n.formatByteSize$u((() => {
             const $cps = pdfBytes;
@@ -29487,123 +29821,46 @@ const $m$Cutlist_App = (() => {
           })(), st.lang);
           return $m$Cutlist_UI_Dom.downloadTextFile(filename)(pdfBytes)("application/pdf")((isDesk) => (path) => $m$Cutlist_UI_Dom.showToast((() => {
             if (isDesk) {
-              const $10 = t.pdfSavedToast;
-              const $11 = ") : " + path;
-              const $12 = sizeStr + $11;
-              const $13 = " (" + $12;
-              return $10 + $13;
+              const $11 = t.pdfSavedToast;
+              const $12 = ") : " + path;
+              const $13 = sizeStr + $12;
+              const $14 = " (" + $13;
+              return $11 + $14;
             }
-            const $10 = t.pdfExportedToast;
-            const $11 = ") : " + filename;
-            const $12 = sizeStr + $11;
-            const $13 = " (" + $12;
-            return $10 + $13;
+            const $11 = t.pdfExportedToast;
+            const $12 = ") : " + filename;
+            const $13 = sizeStr + $12;
+            const $14 = " (" + $13;
+            return $11 + $14;
           })()))((err) => $m$Cutlist_UI_Dom.showToast(t.pdfExportErrPrefix + (" " + err)));
         };
         const onErr = (err) => $m$Cutlist_UI_Dom.showToast(t.pdfExportErrPrefix + (" " + err));
-        const $10 = st.mode;
-        const $11 = $10 === "1d";
-        if ($11) {
+        const $11 = st.mode;
+        const $12 = $11 === "1d";
+        if ($12) {
           return api.exportPdf1DAsync($m$Cutlist_UI_State.currentSolve1DInput(st))((() => {
-            const $12 = st.lang;
-            if ($12 === 1 /* Fr */) {
+            const $13 = st.lang;
+            if ($13 === 1 /* Fr */) {
               return "fr";
             }
-            if ($12 === 0 /* En */) {
+            if ($13 === 0 /* En */) {
               return "en";
             }
             $runtime.fail();
           })())(st.projectName)(onPdf)(onErr)();
         }
         return api.exportPdf2DAsync($m$Cutlist_UI_State.currentSolveInput(st))((() => {
-          const $12 = st.lang;
-          if ($12 === 1 /* Fr */) {
+          const $13 = st.lang;
+          if ($13 === 1 /* Fr */) {
             return "fr";
           }
-          if ($12 === 0 /* En */) {
+          if ($13 === 0 /* En */) {
             return "en";
           }
           $runtime.fail();
         })())(st.projectName)(onPdf)(onErr)();
       };
       const saveCurrentProject = (mAsNewName) => (onDone) => {
-        const $4 = () => stateRef.value;
-        return () => {
-          const st = $4();
-          const $5 = st.lang;
-          const t = (() => {
-            if ($5 === 0 /* En */) {
-              return $m$Cutlist_UI_I18n.enTranslations;
-            }
-            if ($5 === 1 /* Fr */) {
-              return $m$Cutlist_UI_I18n.frTranslations;
-            }
-            $runtime.fail();
-          })();
-          const targetName = (() => {
-            if (mAsNewName !== $m$Data_Maybe.Nothing && (() => {
-              const $6 = mAsNewName._1.trim();
-              return !($6 === "");
-            })()) {
-              const $6 = mAsNewName._1;
-              return $6.trim();
-            }
-            const cur = st.projectName.trim();
-            const $6 = !(cur === "");
-            if ($6) {
-              return cur;
-            }
-            return t.defaultNewName;
-          })();
-          const targetId = mAsNewName !== $m$Data_Maybe.Nothing ? "" : st.activeProjectId;
-          const $6$i0 = stateRef.value;
-          stateRef.value = { activeProjectId: $6$i0.activeProjectId, activeStockId: $6$i0.activeStockId, activeTabs: $6$i0.activeTabs, activeTabs1d: $6$i0.activeTabs1d, dirty: $6$i0.dirty, lang: $6$i0.lang, mode: $6$i0.mode, parts: $6$i0.parts, parts1d: $6$i0.parts1d, projectName: targetName, render: $6$i0.render, selectedCuts: $6$i0.selectedCuts, settings: $6$i0.settings, settings1d: $6$i0.settings1d, stocks: $6$i0.stocks, stocks1d: $6$i0.stocks1d, unit: $6$i0.unit };
-          const st1 = stateRef.value;
-          return api.storage.saveProject({ id: targetId, name: targetName, summary: $m$Cutlist_UI_State.buildProjectSummary(st1), payload: $m$Cutlist_UI_State.serializeProjectPayload(st1) })((saved) => {
-            const $6 = () => {
-              const $6 = stateRef.value;
-              stateRef.value = { activeProjectId: saved.id, activeStockId: $6.activeStockId, activeTabs: $6.activeTabs, activeTabs1d: $6.activeTabs1d, dirty: false, lang: $6.lang, mode: $6.mode, parts: $6.parts, parts1d: $6.parts1d, projectName: $6.projectName, render: $6.render, selectedCuts: $6.selectedCuts, settings: $6.settings, settings1d: $6.settings1d, stocks: $6.stocks, stocks1d: $6.stocks1d, unit: $6.unit };
-              return undefined;
-            };
-            return () => {
-              $6();
-              const $7 = () => stateRef.value;
-              const $8$i0 = $7();
-              $m$Cutlist_UI_Dom.storageSet("frigo.cutlist.v1")($m$Cutlist_UI_State.serializeAppState($8$i0))();
-              return api.storage.listProjects((projs) => {
-                const $8 = () => {
-                  savedProjectsRef.value = projs;
-                  return undefined;
-                };
-                return () => {
-                  $8();
-                  runRef$e(renderHeaderRef);
-                  $m$Cutlist_UI_Dom.showToast(t.projectsSavedToast + (" : " + saved.name))();
-                  return onDone(true)();
-                };
-              })((_unused332) => {
-                const $8 = runRef(renderHeaderRef);
-                return () => {
-                  $8();
-                  $m$Cutlist_UI_Dom.showToast(t.projectsSavedToast + (" : " + saved.name))();
-                  return onDone(true)();
-                };
-              })();
-            };
-          })((err) => {
-            const $6 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + (" " + err));
-            return () => {
-              $6();
-              return onDone(false)();
-            };
-          })();
-        };
-      };
-      const loadSavedStockIntoProject = (stockId) => (loadMode) => (onDone) => {
-        const $4 = stockId === "";
-        if ($4) {
-          return onDone(false);
-        }
         const $5 = () => stateRef.value;
         return () => {
           const st = $5();
@@ -29617,89 +29874,64 @@ const $m$Cutlist_App = (() => {
             }
             $runtime.fail();
           })();
-          return api.storage.loadStock(stockId)((loaded) => {
-            const $7 = !loaded.found;
-            if ($7) {
-              return onDone(false);
+          const targetName = (() => {
+            if (mAsNewName !== $m$Data_Maybe.Nothing && (() => {
+              const $7 = mAsNewName._1.trim();
+              return !($7 === "");
+            })()) {
+              const $7 = mAsNewName._1;
+              return $7.trim();
             }
-            const $8 = $m$Cutlist_UI_State.decodeStockPayload(loaded.payload);
+            const cur = st.projectName.trim();
+            const $7 = !(cur === "");
+            if ($7) {
+              return cur;
+            }
+            return t.defaultNewName;
+          })();
+          const targetId = mAsNewName !== $m$Data_Maybe.Nothing ? "" : st.activeProjectId;
+          const $7$i0 = stateRef.value;
+          stateRef.value = { activeProjectId: $7$i0.activeProjectId, activeStockId: $7$i0.activeStockId, activeTabs: $7$i0.activeTabs, activeTabs1d: $7$i0.activeTabs1d, dirty: $7$i0.dirty, lang: $7$i0.lang, mode: $7$i0.mode, parts: $7$i0.parts, parts1d: $7$i0.parts1d, projectName: targetName, render: $7$i0.render, selectedCuts: $7$i0.selectedCuts, settings: $7$i0.settings, settings1d: $7$i0.settings1d, stocks: $7$i0.stocks, stocks1d: $7$i0.stocks1d, unit: $7$i0.unit };
+          const st1 = stateRef.value;
+          const basePayload = $m$Cutlist_UI_State.serializeProjectPayload(st1);
+          const payload = (() => {
+            if (api.pro === $m$Data_Maybe.Nothing) {
+              return basePayload;
+            }
+            const $7 = api.pro._1;
+            const ctx = buildProContext();
+            return $7.enrichProjectJson(ctx)(basePayload)();
+          })();
+          return api.storage.saveProject({ id: targetId, name: targetName, summary: $m$Cutlist_UI_State.buildProjectSummary(st1), payload })((saved) => {
+            const $7 = () => {
+              const $7 = stateRef.value;
+              stateRef.value = { activeProjectId: saved.id, activeStockId: $7.activeStockId, activeTabs: $7.activeTabs, activeTabs1d: $7.activeTabs1d, dirty: false, lang: $7.lang, mode: $7.mode, parts: $7.parts, parts1d: $7.parts1d, projectName: $7.projectName, render: $7.render, selectedCuts: $7.selectedCuts, settings: $7.settings, settings1d: $7.settings1d, stocks: $7.stocks, stocks1d: $7.stocks1d, unit: $7.unit };
+              return undefined;
+            };
             return () => {
-              const mDecoded = $8();
-              const curSt = stateRef.value;
-              if (mDecoded === $m$Data_Maybe.Nothing) {
-                return onDone(false)();
-              }
-              if (mDecoded._1.tag === 1 /* DecodedStock1D */) {
-                const $9 = mDecoded._1._1;
-                const $10 = curSt.mode;
-                const $11 = $10 === "2d";
-                if ($11) {
-                  $m$Cutlist_UI_Dom.showToast(t.stockModeMismatchWarn)();
-                  return onDone(false)();
-                }
-                const cloned = $m$Cutlist_UI_State.cloneStocks1DFreshIds($9)();
-                const $12 = loadMode === "append";
-                if ($12) {
-                  const $13$i0 = stateRef.value;
-                  stateRef.value = { activeProjectId: $13$i0.activeProjectId, activeStockId: $13$i0.activeStockId, activeTabs: $13$i0.activeTabs, activeTabs1d: $13$i0.activeTabs1d, dirty: $13$i0.dirty, lang: $13$i0.lang, mode: $13$i0.mode, parts: $13$i0.parts, parts1d: $13$i0.parts1d, projectName: $13$i0.projectName, render: $13$i0.render, selectedCuts: $13$i0.selectedCuts, settings: $13$i0.settings, settings1d: $13$i0.settings1d, stocks: $13$i0.stocks, stocks1d: $13$i0.stocks1d.concat(cloned), unit: $13$i0.unit };
-                  $m$Cutlist_UI_Dom.showToast(t.stockAppendedToast + (" (" + (loaded.entry.name + ")")))();
-                } else {
-                  const $13$i0 = stateRef.value;
-                  stateRef.value = { activeProjectId: $13$i0.activeProjectId, activeStockId: loaded.entry.id, activeTabs: $13$i0.activeTabs, activeTabs1d: $13$i0.activeTabs1d, dirty: $13$i0.dirty, lang: $13$i0.lang, mode: $13$i0.mode, parts: $13$i0.parts, parts1d: $13$i0.parts1d, projectName: $13$i0.projectName, render: $13$i0.render, selectedCuts: $13$i0.selectedCuts, settings: $13$i0.settings, settings1d: $13$i0.settings1d, stocks: $13$i0.stocks, stocks1d: cloned, unit: $13$i0.unit };
-                  $m$Cutlist_UI_Dom.showToast(t.stockLoadedToast + (" (" + (loaded.entry.name + ")")))();
-                }
-                markDirty();
-                runRef$e(renderSidebarRef);
-                runRef$e(recomputeRef);
-                return onDone(true)();
-              }
-              if (mDecoded._1.tag === 0 /* DecodedStock2D */) {
-                const $9 = mDecoded._1._1;
-                const $10 = curSt.mode;
-                const $11 = $10 === "1d";
-                if ($11) {
-                  const cloned = $m$Cutlist_UI_State.cloneStocks1DFreshIds((() => {
-                    const $arr = $9;
-                    const $len = $arr.length;
-                    const $res = new Array($len);
-                    for (let $i = 0; $i < $len; $i = $i + 1) {
-                      const x = $arr[$i];
-                      $res[$i] = { id: x.id, label: x.label, length: x.length, qty: x.qty, cost: x.cost, isOffcut: x.isOffcut };
-                    }
-                    return $res;
-                  })())();
-                  const $12 = loadMode === "append";
-                  if ($12) {
-                    const $13$i0 = stateRef.value;
-                    stateRef.value = { activeProjectId: $13$i0.activeProjectId, activeStockId: $13$i0.activeStockId, activeTabs: $13$i0.activeTabs, activeTabs1d: $13$i0.activeTabs1d, dirty: $13$i0.dirty, lang: $13$i0.lang, mode: $13$i0.mode, parts: $13$i0.parts, parts1d: $13$i0.parts1d, projectName: $13$i0.projectName, render: $13$i0.render, selectedCuts: $13$i0.selectedCuts, settings: $13$i0.settings, settings1d: $13$i0.settings1d, stocks: $13$i0.stocks, stocks1d: $13$i0.stocks1d.concat(cloned), unit: $13$i0.unit };
-                    $m$Cutlist_UI_Dom.showToast(t.stockAppendedToast + (" (" + (loaded.entry.name + ")")))();
-                  } else {
-                    const $13$i0 = stateRef.value;
-                    stateRef.value = { activeProjectId: $13$i0.activeProjectId, activeStockId: loaded.entry.id, activeTabs: $13$i0.activeTabs, activeTabs1d: $13$i0.activeTabs1d, dirty: $13$i0.dirty, lang: $13$i0.lang, mode: $13$i0.mode, parts: $13$i0.parts, parts1d: $13$i0.parts1d, projectName: $13$i0.projectName, render: $13$i0.render, selectedCuts: $13$i0.selectedCuts, settings: $13$i0.settings, settings1d: $13$i0.settings1d, stocks: $13$i0.stocks, stocks1d: cloned, unit: $13$i0.unit };
-                    $m$Cutlist_UI_Dom.showToast(t.stockLoadedToast + (" (" + (loaded.entry.name + ")")))();
-                  }
-                  markDirty();
-                  runRef$e(renderSidebarRef);
-                  runRef$e(recomputeRef);
+              $7();
+              const $8 = () => stateRef.value;
+              const $9$i0 = $8();
+              $m$Cutlist_UI_Dom.storageSet("frigo.cutlist.v1")($m$Cutlist_UI_State.serializeAppState($9$i0))();
+              return api.storage.listProjects((projs) => {
+                const $9 = () => {
+                  savedProjectsRef.value = projs;
+                  return undefined;
+                };
+                return () => {
+                  $9();
+                  runRef$e(renderHeaderRef);
+                  $m$Cutlist_UI_Dom.showToast(t.projectsSavedToast + (" : " + saved.name))();
                   return onDone(true)();
-                }
-                const cloned = $m$Cutlist_UI_State.cloneStocksFreshIds($9)();
-                const $12 = loadMode === "append";
-                if ($12) {
-                  const $13$i0 = stateRef.value;
-                  stateRef.value = { activeProjectId: $13$i0.activeProjectId, activeStockId: $13$i0.activeStockId, activeTabs: $13$i0.activeTabs, activeTabs1d: $13$i0.activeTabs1d, dirty: $13$i0.dirty, lang: $13$i0.lang, mode: $13$i0.mode, parts: $13$i0.parts, parts1d: $13$i0.parts1d, projectName: $13$i0.projectName, render: $13$i0.render, selectedCuts: $13$i0.selectedCuts, settings: $13$i0.settings, settings1d: $13$i0.settings1d, stocks: $13$i0.stocks.concat(cloned), stocks1d: $13$i0.stocks1d, unit: $13$i0.unit };
-                  $m$Cutlist_UI_Dom.showToast(t.stockAppendedToast + (" (" + (loaded.entry.name + ")")))();
-                } else {
-                  const $13$i0 = stateRef.value;
-                  stateRef.value = { activeProjectId: $13$i0.activeProjectId, activeStockId: loaded.entry.id, activeTabs: $13$i0.activeTabs, activeTabs1d: $13$i0.activeTabs1d, dirty: $13$i0.dirty, lang: $13$i0.lang, mode: $13$i0.mode, parts: $13$i0.parts, parts1d: $13$i0.parts1d, projectName: $13$i0.projectName, render: $13$i0.render, selectedCuts: $13$i0.selectedCuts, settings: $13$i0.settings, settings1d: $13$i0.settings1d, stocks: cloned, stocks1d: $13$i0.stocks1d, unit: $13$i0.unit };
-                  $m$Cutlist_UI_Dom.showToast(t.stockLoadedToast + (" (" + (loaded.entry.name + ")")))();
-                }
-                markDirty();
-                runRef$e(renderSidebarRef);
-                runRef$e(recomputeRef);
-                return onDone(true)();
-              }
-              $runtime.fail();
+                };
+              })((_unused435) => {
+                const $9 = runRef(renderHeaderRef);
+                return () => {
+                  $9();
+                  $m$Cutlist_UI_Dom.showToast(t.projectsSavedToast + (" : " + saved.name))();
+                  return onDone(true)();
+                };
+              })();
             };
           })((err) => {
             const $7 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + (" " + err));
@@ -29710,234 +29942,359 @@ const $m$Cutlist_App = (() => {
           })();
         };
       };
-      const modalEnv = { api, stateRef, lastResultRef, lastResult1DRef, savedProjectsRef, savedStocksRef, dataDirRef, renderHeader: runRef(renderHeaderRef), renderSidebar: runRef(renderSidebarRef), renderStockLibraryBar: runRef(renderStockLibBarRef), recomputeAndRenderOutput: runRef(recomputeRef), updateSaveButtonBadge, markDirty, saveCurrentProject, openSavedProject: (id) => (asCopy) => (onDone) => {
-        const $4 = () => stateRef.value;
+      const loadSavedStockIntoProject = (stockId) => (loadMode) => (onDone) => {
+        const $5 = stockId === "";
+        if ($5) {
+          return onDone(false);
+        }
+        const $6 = () => stateRef.value;
         return () => {
-          const st = $4();
-          const $5 = st.lang;
+          const st = $6();
+          const $7 = st.lang;
           const t = (() => {
-            if ($5 === 0 /* En */) {
+            if ($7 === 0 /* En */) {
               return $m$Cutlist_UI_I18n.enTranslations;
             }
-            if ($5 === 1 /* Fr */) {
+            if ($7 === 1 /* Fr */) {
+              return $m$Cutlist_UI_I18n.frTranslations;
+            }
+            $runtime.fail();
+          })();
+          return api.storage.loadStock(stockId)((loaded) => {
+            const $8 = !loaded.found;
+            if ($8) {
+              return onDone(false);
+            }
+            const $9 = $m$Cutlist_UI_State.decodeStockPayload(loaded.payload);
+            return () => {
+              const mDecoded = $9();
+              const curSt = stateRef.value;
+              if (mDecoded === $m$Data_Maybe.Nothing) {
+                return onDone(false)();
+              }
+              if (mDecoded._1.tag === 1 /* DecodedStock1D */) {
+                const $10 = mDecoded._1._1;
+                const $11 = curSt.mode;
+                const $12 = $11 === "2d";
+                if ($12) {
+                  $m$Cutlist_UI_Dom.showToast(t.stockModeMismatchWarn)();
+                  return onDone(false)();
+                }
+                const cloned = $m$Cutlist_UI_State.cloneStocks1DFreshIds($10)();
+                const $13 = loadMode === "append";
+                if ($13) {
+                  const $14$i0 = stateRef.value;
+                  stateRef.value = { activeProjectId: $14$i0.activeProjectId, activeStockId: $14$i0.activeStockId, activeTabs: $14$i0.activeTabs, activeTabs1d: $14$i0.activeTabs1d, dirty: $14$i0.dirty, lang: $14$i0.lang, mode: $14$i0.mode, parts: $14$i0.parts, parts1d: $14$i0.parts1d, projectName: $14$i0.projectName, render: $14$i0.render, selectedCuts: $14$i0.selectedCuts, settings: $14$i0.settings, settings1d: $14$i0.settings1d, stocks: $14$i0.stocks, stocks1d: $14$i0.stocks1d.concat(cloned), unit: $14$i0.unit };
+                  $m$Cutlist_UI_Dom.showToast(t.stockAppendedToast + (" (" + (loaded.entry.name + ")")))();
+                } else {
+                  const $14$i0 = stateRef.value;
+                  stateRef.value = { activeProjectId: $14$i0.activeProjectId, activeStockId: loaded.entry.id, activeTabs: $14$i0.activeTabs, activeTabs1d: $14$i0.activeTabs1d, dirty: $14$i0.dirty, lang: $14$i0.lang, mode: $14$i0.mode, parts: $14$i0.parts, parts1d: $14$i0.parts1d, projectName: $14$i0.projectName, render: $14$i0.render, selectedCuts: $14$i0.selectedCuts, settings: $14$i0.settings, settings1d: $14$i0.settings1d, stocks: $14$i0.stocks, stocks1d: cloned, unit: $14$i0.unit };
+                  $m$Cutlist_UI_Dom.showToast(t.stockLoadedToast + (" (" + (loaded.entry.name + ")")))();
+                }
+                markDirty();
+                runRef$e(renderSidebarRef);
+                runRef$e(recomputeRef);
+                return onDone(true)();
+              }
+              if (mDecoded._1.tag === 0 /* DecodedStock2D */) {
+                const $10 = mDecoded._1._1;
+                const $11 = curSt.mode;
+                const $12 = $11 === "1d";
+                if ($12) {
+                  const cloned = $m$Cutlist_UI_State.cloneStocks1DFreshIds((() => {
+                    const $arr = $10;
+                    const $len = $arr.length;
+                    const $res = new Array($len);
+                    for (let $i = 0; $i < $len; $i = $i + 1) {
+                      const x = $arr[$i];
+                      $res[$i] = { id: x.id, label: x.label, length: x.length, qty: x.qty, cost: x.cost, isOffcut: x.isOffcut };
+                    }
+                    return $res;
+                  })())();
+                  const $13 = loadMode === "append";
+                  if ($13) {
+                    const $14$i0 = stateRef.value;
+                    stateRef.value = { activeProjectId: $14$i0.activeProjectId, activeStockId: $14$i0.activeStockId, activeTabs: $14$i0.activeTabs, activeTabs1d: $14$i0.activeTabs1d, dirty: $14$i0.dirty, lang: $14$i0.lang, mode: $14$i0.mode, parts: $14$i0.parts, parts1d: $14$i0.parts1d, projectName: $14$i0.projectName, render: $14$i0.render, selectedCuts: $14$i0.selectedCuts, settings: $14$i0.settings, settings1d: $14$i0.settings1d, stocks: $14$i0.stocks, stocks1d: $14$i0.stocks1d.concat(cloned), unit: $14$i0.unit };
+                    $m$Cutlist_UI_Dom.showToast(t.stockAppendedToast + (" (" + (loaded.entry.name + ")")))();
+                  } else {
+                    const $14$i0 = stateRef.value;
+                    stateRef.value = { activeProjectId: $14$i0.activeProjectId, activeStockId: loaded.entry.id, activeTabs: $14$i0.activeTabs, activeTabs1d: $14$i0.activeTabs1d, dirty: $14$i0.dirty, lang: $14$i0.lang, mode: $14$i0.mode, parts: $14$i0.parts, parts1d: $14$i0.parts1d, projectName: $14$i0.projectName, render: $14$i0.render, selectedCuts: $14$i0.selectedCuts, settings: $14$i0.settings, settings1d: $14$i0.settings1d, stocks: $14$i0.stocks, stocks1d: cloned, unit: $14$i0.unit };
+                    $m$Cutlist_UI_Dom.showToast(t.stockLoadedToast + (" (" + (loaded.entry.name + ")")))();
+                  }
+                  markDirty();
+                  runRef$e(renderSidebarRef);
+                  runRef$e(recomputeRef);
+                  return onDone(true)();
+                }
+                const cloned = $m$Cutlist_UI_State.cloneStocksFreshIds($10)();
+                const $13 = loadMode === "append";
+                if ($13) {
+                  const $14$i0 = stateRef.value;
+                  stateRef.value = { activeProjectId: $14$i0.activeProjectId, activeStockId: $14$i0.activeStockId, activeTabs: $14$i0.activeTabs, activeTabs1d: $14$i0.activeTabs1d, dirty: $14$i0.dirty, lang: $14$i0.lang, mode: $14$i0.mode, parts: $14$i0.parts, parts1d: $14$i0.parts1d, projectName: $14$i0.projectName, render: $14$i0.render, selectedCuts: $14$i0.selectedCuts, settings: $14$i0.settings, settings1d: $14$i0.settings1d, stocks: $14$i0.stocks.concat(cloned), stocks1d: $14$i0.stocks1d, unit: $14$i0.unit };
+                  $m$Cutlist_UI_Dom.showToast(t.stockAppendedToast + (" (" + (loaded.entry.name + ")")))();
+                } else {
+                  const $14$i0 = stateRef.value;
+                  stateRef.value = { activeProjectId: $14$i0.activeProjectId, activeStockId: loaded.entry.id, activeTabs: $14$i0.activeTabs, activeTabs1d: $14$i0.activeTabs1d, dirty: $14$i0.dirty, lang: $14$i0.lang, mode: $14$i0.mode, parts: $14$i0.parts, parts1d: $14$i0.parts1d, projectName: $14$i0.projectName, render: $14$i0.render, selectedCuts: $14$i0.selectedCuts, settings: $14$i0.settings, settings1d: $14$i0.settings1d, stocks: cloned, stocks1d: $14$i0.stocks1d, unit: $14$i0.unit };
+                  $m$Cutlist_UI_Dom.showToast(t.stockLoadedToast + (" (" + (loaded.entry.name + ")")))();
+                }
+                markDirty();
+                runRef$e(renderSidebarRef);
+                runRef$e(recomputeRef);
+                return onDone(true)();
+              }
+              $runtime.fail();
+            };
+          })((err) => {
+            const $8 = $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + (" " + err));
+            return () => {
+              $8();
+              return onDone(false)();
+            };
+          })();
+        };
+      };
+      const modalEnv = { api, stateRef, lastResultRef, lastResult1DRef, savedProjectsRef, savedStocksRef, dataDirRef, renderHeader: runRef(renderHeaderRef), renderSidebar: runRef(renderSidebarRef), renderStockLibraryBar: runRef(renderStockLibBarRef), recomputeAndRenderOutput: runRef(recomputeRef), updateSaveButtonBadge, markDirty, saveCurrentProject, openSavedProject: (id) => (asCopy) => (onDone) => {
+        const $5 = () => stateRef.value;
+        return () => {
+          const st = $5();
+          const $6 = st.lang;
+          const t = (() => {
+            if ($6 === 0 /* En */) {
+              return $m$Cutlist_UI_I18n.enTranslations;
+            }
+            if ($6 === 1 /* Fr */) {
               return $m$Cutlist_UI_I18n.frTranslations;
             }
             $runtime.fail();
           })();
           return api.storage.loadProject(id)((loaded) => {
-            const $6 = !loaded.found;
-            if ($6) {
-              const $7 = $m$Cutlist_UI_Dom.showToast(t.invalidJsonToast);
+            const $7 = !loaded.found;
+            if ($7) {
+              const $8 = $m$Cutlist_UI_Dom.showToast(t.invalidJsonToast);
               return () => {
-                $7();
+                $8();
                 return onDone(false)();
               };
             }
-            const $7 = () => stateRef.value;
+            const $8 = () => stateRef.value;
             return () => {
-              const curSt = $7();
+              const curSt = $8();
               const mNext = $m$Cutlist_UI_State.decodeProjectIntoState$e(loaded.payload, loaded.entry.name, loaded.entry.id, asCopy, curSt);
               if (mNext === $m$Data_Maybe.Nothing) {
                 $m$Cutlist_UI_Dom.showToast(t.invalidJsonToast)();
                 return onDone(false)();
               }
-              const $8 = mNext._1;
-              stateRef.value = $8;
+              const $9 = mNext._1;
+              stateRef.value = $9;
+              const $10 = api.pro;
+              const $11 = undefined;
+              const $12 = () => $11;
+              if ($10 === $m$Data_Maybe.Nothing) {
+                $12();
+              } else if ($10 !== $m$Data_Maybe.Nothing) {
+                const x = $10._1;
+                const $13 = () => {
+                  const ctx = buildProContext();
+                  return x.onProjectLoaded(loaded.payload)(ctx)();
+                };
+                const $14 = () => (_unused0) => (x$1) => x$1;
+                const f$p$i0 = $14();
+                const a$p$i0 = $13();
+                const $15$i0 = f$p$i0(a$p$i0);
+                const f$p = $15$i0;
+                const a$p = $12();
+                const $15 = f$p(a$p);
+              } else {
+                $runtime.fail();
+              }
               renderAll();
-              $m$Cutlist_UI_Dom.showToast(asCopy ? t.projectsDuplicatedToast : t.projectsOpenedToast + (" : " + $8.projectName))();
+              $m$Cutlist_UI_Dom.showToast(asCopy ? t.projectsDuplicatedToast : t.projectsOpenedToast + (" : " + $9.projectName))();
               return onDone(true)();
             };
-          })((_unused422) => {
-            const $6 = $m$Cutlist_UI_Dom.showToast(t.invalidJsonToast);
+          })((_unused542) => {
+            const $7 = $m$Cutlist_UI_Dom.showToast(t.invalidJsonToast);
             return () => {
-              $6();
+              $7();
               return onDone(false)();
             };
           })();
         };
       }, loadSavedStockIntoProject, exportCurrentProjectJson: () => {
         const st = stateRef.value;
-        const $5 = st.lang;
+        const $6 = st.lang;
         const t = (() => {
-          if ($5 === 0 /* En */) {
+          if ($6 === 0 /* En */) {
             return $m$Cutlist_UI_I18n.enTranslations;
           }
-          if ($5 === 1 /* Fr */) {
+          if ($6 === 1 /* Fr */) {
             return $m$Cutlist_UI_I18n.frTranslations;
           }
           $runtime.fail();
         })();
-        return $m$Cutlist_UI_Dom.downloadTextFile((() => {
-          const $6 = $m$Cutlist_UI_I18n.slugifyName(st.projectName);
-          return $6 + ".cutlist.json";
-        })())($m$Cutlist_UI_State.serializeProjectPayload(st))("application/json")((isDesk) => (path) => $m$Cutlist_UI_Dom.showToast((() => {
+        const $7 = $m$Cutlist_UI_I18n.slugifyName(st.projectName);
+        const filename = $7 + ".cutlist.json";
+        const basePayload = $m$Cutlist_UI_State.serializeProjectPayload(st);
+        const payload = (() => {
+          if (api.pro === $m$Data_Maybe.Nothing) {
+            return basePayload;
+          }
+          const $8 = api.pro._1;
+          const ctx = buildProContext();
+          return $8.enrichProjectJson(ctx)(basePayload)();
+        })();
+        return $m$Cutlist_UI_Dom.downloadTextFile(filename)(payload)("application/json")((isDesk) => (path) => $m$Cutlist_UI_Dom.showToast((() => {
           if (isDesk) {
-            const $6 = t.fileSavedToast;
-            const $7 = " : " + path;
-            return $6 + $7;
+            const $8 = t.fileSavedToast;
+            const $9 = " : " + path;
+            return $8 + $9;
           }
           return t.savedToast;
         })()))((err) => $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + (" " + err)))();
       }, triggerImportJsonFile: (() => {
-        const $4 = $m$Cutlist_UI_Dom.getById("input-load-json");
+        const $5 = $m$Cutlist_UI_Dom.getById("input-load-json");
         return () => {
-          const mInp = $4();
-          const $5 = undefined;
-          const $6 = () => $5;
+          const mInp = $5();
+          const $6 = undefined;
+          const $7 = () => $6;
           if (mInp === $m$Data_Maybe.Nothing) {
-            return $6();
+            return $7();
           }
           const x = mInp._1;
-          const $7 = $m$Cutlist_UI_Dom.setValue(x)("");
-          const $8 = () => {
-            $7();
+          const $8 = $m$Cutlist_UI_Dom.setValue(x)("");
+          const $9 = () => {
+            $8();
             return $m$Cutlist_UI_Dom.clickEl(x)();
           };
-          const $9 = () => (_unused0) => (x$1) => x$1;
-          const f$p$i0 = $9();
-          const a$p$i0 = $8();
-          const $10$i0 = f$p$i0(a$p$i0);
-          const f$p = $10$i0;
-          const a$p = $6();
-          const $10 = f$p(a$p);
-          return $10;
+          const $10 = () => (_unused0) => (x$1) => x$1;
+          const f$p$i0 = $10();
+          const a$p$i0 = $9();
+          const $11$i0 = f$p$i0(a$p$i0);
+          const f$p = $11$i0;
+          const a$p = $7();
+          const $11 = f$p(a$p);
+          return $11;
         };
-      })(), openExternalLink: (url) => {
-        const $4 = () => stateRef.value;
-        return () => {
-          const st = $4();
-          return $m$Cutlist_UI_Dom.openExternalUrl(url)($m$Cutlist_UI_Dom.copyToClipboard(url)($m$Cutlist_UI_Dom.showToast((() => {
-            const $5 = st.lang;
-            if ($5 === 0 /* En */) {
-              return $m$Cutlist_UI_I18n.enTranslations.copiedToast;
-            }
-            if ($5 === 1 /* Fr */) {
-              return $m$Cutlist_UI_I18n.frTranslations.copiedToast;
-            }
-            return $runtime.fail().copiedToast;
-          })())))();
-        };
-      } };
+      })(), openExternalLink };
       const showCutOverlayOnStage$e = (rootEl, sIdx, cIdx) => {
         const mRes = lastResultRef.value;
         const mStage = $m$Cutlist_UI_Dom.query(rootEl)("[data-svg-stage=\"" + ("" + sIdx + "\"]"))();
         if (mRes !== $m$Data_Maybe.Nothing && mStage !== $m$Data_Maybe.Nothing) {
-          const $4 = mRes._1;
-          const $5 = mStage._1;
-          const $6 = $4.sheets;
-          const $7 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (s) => {
-            const $7 = s.sheetIndex;
-            return $7 === sIdx;
-          }, $6);
-          if ($7 !== $m$Data_Maybe.Nothing) {
-            const $8 = $6[$7._1];
-            const mLayer = $m$Cutlist_UI_Dom.query($5)(".cut-highlight-layer")();
-            const $9 = undefined;
-            const $10 = () => $9;
+          const $5 = mRes._1;
+          const $6 = mStage._1;
+          const $7 = $5.sheets;
+          const $8 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (s) => {
+            const $8 = s.sheetIndex;
+            return $8 === sIdx;
+          }, $7);
+          if ($8 !== $m$Data_Maybe.Nothing) {
+            const $9 = $7[$8._1];
+            const mLayer = $m$Cutlist_UI_Dom.query($6)(".cut-highlight-layer")();
+            const $10 = undefined;
+            const $11 = () => $10;
             if (mLayer === $m$Data_Maybe.Nothing) {
-              return $10();
+              return $11();
             }
             const x = mLayer._1;
-            const $11 = cIdx > 0;
-            const $12 = (() => {
-              if ($11) {
-                const $12 = $8.cuts;
-                const $13 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (c) => {
-                  const $13 = c.index;
-                  return $13 === cIdx;
-                }, $12);
-                if ($13 !== $m$Data_Maybe.Nothing) {
-                  const $14 = $12[$13._1];
-                  return $m$Cutlist_UI_Dom.setHtml(x)($14.highlightOverlay);
+            const $12 = cIdx > 0;
+            const $13 = (() => {
+              if ($12) {
+                const $13 = $9.cuts;
+                const $14 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (c) => {
+                  const $14 = c.index;
+                  return $14 === cIdx;
+                }, $13);
+                if ($14 !== $m$Data_Maybe.Nothing) {
+                  const $15 = $13[$14._1];
+                  return $m$Cutlist_UI_Dom.setHtml(x)($15.highlightOverlay);
                 }
                 return $m$Cutlist_UI_Dom.setHtml(x)("");
               }
               return $m$Cutlist_UI_Dom.setHtml(x)("");
             })();
-            const $13 = () => (_unused0) => (x$1) => x$1;
-            const f$p$i0 = $13();
-            const a$p$i0 = $12();
-            const $14$i0 = f$p$i0(a$p$i0);
-            const f$p = $14$i0;
-            const a$p = $10();
-            const $14 = f$p(a$p);
-            return $14;
+            const $14 = () => (_unused0) => (x$1) => x$1;
+            const f$p$i0 = $14();
+            const a$p$i0 = $13();
+            const $15$i0 = f$p$i0(a$p$i0);
+            const f$p = $15$i0;
+            const a$p = $11();
+            const $15 = f$p(a$p);
+            return $15;
           }
-          const $8 = undefined;
-          return $8;
+          const $9 = undefined;
+          return $9;
         }
-        const $4 = undefined;
-        return $4;
+        const $5 = undefined;
+        return $5;
       };
       const showCutOverlayOnStage = (rootEl) => (sIdx) => (cIdx) => {
-        const $4 = () => lastResultRef.value;
+        const $5 = () => lastResultRef.value;
         return () => {
-          const mRes = $4();
+          const mRes = $5();
           const mStage = $m$Cutlist_UI_Dom.query(rootEl)("[data-svg-stage=\"" + ("" + sIdx + "\"]"))();
           if (mRes !== $m$Data_Maybe.Nothing && mStage !== $m$Data_Maybe.Nothing) {
-            const $5 = mRes._1;
-            const $6 = mStage._1;
-            const $7 = $5.sheets;
-            const $8 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (s) => {
-              const $8 = s.sheetIndex;
-              return $8 === sIdx;
-            }, $7);
-            if ($8 !== $m$Data_Maybe.Nothing) {
-              const $9 = $7[$8._1];
-              const mLayer = $m$Cutlist_UI_Dom.query($6)(".cut-highlight-layer")();
-              const $10 = undefined;
-              const $11 = () => $10;
+            const $6 = mRes._1;
+            const $7 = mStage._1;
+            const $8 = $6.sheets;
+            const $9 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (s) => {
+              const $9 = s.sheetIndex;
+              return $9 === sIdx;
+            }, $8);
+            if ($9 !== $m$Data_Maybe.Nothing) {
+              const $10 = $8[$9._1];
+              const mLayer = $m$Cutlist_UI_Dom.query($7)(".cut-highlight-layer")();
+              const $11 = undefined;
+              const $12 = () => $11;
               if (mLayer === $m$Data_Maybe.Nothing) {
-                return $11();
+                return $12();
               }
               const x = mLayer._1;
-              const $12 = cIdx > 0;
-              const $13 = (() => {
-                if ($12) {
-                  const $13 = $9.cuts;
-                  const $14 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (c) => {
-                    const $14 = c.index;
-                    return $14 === cIdx;
-                  }, $13);
-                  if ($14 !== $m$Data_Maybe.Nothing) {
-                    const $15 = $13[$14._1];
-                    return $m$Cutlist_UI_Dom.setHtml(x)($15.highlightOverlay);
+              const $13 = cIdx > 0;
+              const $14 = (() => {
+                if ($13) {
+                  const $14 = $10.cuts;
+                  const $15 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (c) => {
+                    const $15 = c.index;
+                    return $15 === cIdx;
+                  }, $14);
+                  if ($15 !== $m$Data_Maybe.Nothing) {
+                    const $16 = $14[$15._1];
+                    return $m$Cutlist_UI_Dom.setHtml(x)($16.highlightOverlay);
                   }
                   return $m$Cutlist_UI_Dom.setHtml(x)("");
                 }
                 return $m$Cutlist_UI_Dom.setHtml(x)("");
               })();
-              const $14 = () => (_unused0) => (x$1) => x$1;
-              const f$p$i0 = $14();
-              const a$p$i0 = $13();
-              const $15$i0 = f$p$i0(a$p$i0);
-              const f$p = $15$i0;
-              const a$p = $11();
-              const $15 = f$p(a$p);
-              return $15;
+              const $15 = () => (_unused0) => (x$1) => x$1;
+              const f$p$i0 = $15();
+              const a$p$i0 = $14();
+              const $16$i0 = f$p$i0(a$p$i0);
+              const f$p = $16$i0;
+              const a$p = $12();
+              const $16 = f$p(a$p);
+              return $16;
             }
-            const $9 = undefined;
-            return $9;
+            const $10 = undefined;
+            return $10;
           }
-          const $5 = undefined;
-          return $5;
+          const $6 = undefined;
+          return $6;
         };
       };
       const stepSheetCut$e = (sIdx, dir, mExact, scrollToDiagram) => {
         const mEl = $m$Cutlist_UI_Dom.getById("output-pane")();
         const mRes = lastResultRef.value;
         if (mEl !== $m$Data_Maybe.Nothing && mRes !== $m$Data_Maybe.Nothing) {
-          const $4 = mEl._1;
-          const $5 = mRes._1;
-          const $6 = $5.sheets;
-          const $7 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (s) => {
-            const $7 = s.sheetIndex;
-            return $7 === sIdx;
-          }, $6);
-          if ($7 !== $m$Data_Maybe.Nothing) {
-            const $8_f1 = $6[$7._1];
-            if ($8_f1.cutCount > 0) {
-              const $9 = $8_f1;
+          const $5 = mEl._1;
+          const $6 = mRes._1;
+          const $7 = $6.sheets;
+          const $8 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (s) => {
+            const $8 = s.sheetIndex;
+            return $8 === sIdx;
+          }, $7);
+          if ($8 !== $m$Data_Maybe.Nothing) {
+            const $9_f1 = $7[$8._1];
+            if ($9_f1.cutCount > 0) {
+              const $10 = $9_f1;
               const st = stateRef.value;
               const go = (go$a0$copy) => {
                 let go$a0 = go$a0$copy;
@@ -29946,128 +30303,106 @@ const $m$Cutlist_App = (() => {
                   if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
                     return $m$Data_Maybe.Nothing;
                   }
-                  const $10 = $case_arg_0._3;
-                  if (sIdx < $10) {
+                  const $11 = $case_arg_0._3;
+                  if (sIdx < $11) {
                     go$a0 = $case_arg_0._5;
                     continue;
                   }
-                  if (sIdx === $10) {
+                  if (sIdx === $11) {
                     return { _1: $case_arg_0._4 };
                   }
                   go$a0 = $case_arg_0._6;
                 }
               };
-              const $10 = go(st.selectedCuts);
-              const cur = $10 === $m$Data_Maybe.Nothing ? 0 : $10._1;
+              const $11 = go(st.selectedCuts);
+              const cur = $11 === $m$Data_Maybe.Nothing ? 0 : $11._1;
               const next = (() => {
                 if (mExact !== $m$Data_Maybe.Nothing) {
                   return mExact._1;
                 }
                 if (dir === "next") {
-                  const $11 = $9.cutCount;
-                  const $12 = cur >= $11;
-                  if ($12) {
+                  const $12 = $10.cutCount;
+                  const $13 = cur >= $12;
+                  if ($13) {
                     return 1;
                   }
                   return cur + 1 | 0;
                 }
                 if (dir === "prev") {
-                  const $11 = cur <= 1;
-                  if ($11) {
-                    return $9.cutCount;
+                  const $12 = cur <= 1;
+                  if ($12) {
+                    return $10.cutCount;
                   }
                   return cur - 1 | 0;
                 }
                 return 0;
               })();
-              const $11$i0 = stateRef.value;
-              stateRef.value = { activeProjectId: $11$i0.activeProjectId, activeStockId: $11$i0.activeStockId, activeTabs: $11$i0.activeTabs, activeTabs1d: $11$i0.activeTabs1d, dirty: $11$i0.dirty, lang: $11$i0.lang, mode: $11$i0.mode, parts: $11$i0.parts, parts1d: $11$i0.parts1d, projectName: $11$i0.projectName, render: $11$i0.render, selectedCuts: (() => {
+              const $12$i0 = stateRef.value;
+              stateRef.value = { activeProjectId: $12$i0.activeProjectId, activeStockId: $12$i0.activeStockId, activeTabs: $12$i0.activeTabs, activeTabs1d: $12$i0.activeTabs1d, dirty: $12$i0.dirty, lang: $12$i0.lang, mode: $12$i0.mode, parts: $12$i0.parts, parts1d: $12$i0.parts1d, projectName: $12$i0.projectName, render: $12$i0.render, selectedCuts: (() => {
                 const go$1 = ($case_arg_0) => {
                   if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
                     return { _1: 1, _2: 1, _3: sIdx, _4: next, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
                   }
-                  const $12 = $case_arg_0._3;
-                  if (sIdx < $12) {
+                  const $13 = $case_arg_0._3;
+                  if (sIdx < $13) {
                     return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go$1($case_arg_0._5), $case_arg_0._6);
                   }
-                  if (sIdx === $12) {
+                  if (sIdx === $13) {
                     return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: sIdx, _4: next, _5: $case_arg_0._5, _6: $case_arg_0._6 };
                   }
                   return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go$1($case_arg_0._6));
                 };
-                return go$1($11$i0.selectedCuts);
-              })(), settings: $11$i0.settings, settings1d: $11$i0.settings1d, stocks: $11$i0.stocks, stocks1d: $11$i0.stocks1d, unit: $11$i0.unit };
+                return go$1($12$i0.selectedCuts);
+              })(), settings: $12$i0.settings, settings1d: $12$i0.settings1d, stocks: $12$i0.stocks, stocks1d: $12$i0.stocks1d, unit: $12$i0.unit };
               runRef$e(renderOutputPaneRef);
-              const $11 = next > 0;
-              const $12 = onEl($4)(".cut-step-row[data-sheet-idx=\"" + ("" + sIdx + ("\"][data-cut-idx=\"" + ("" + next + "\"]"))))($m$Cutlist_UI_Dom.scrollNearest);
-              const $13 = () => {
-                $12();
-                const $13 = onEl($4)("[data-sheet-card=\"" + ("" + sIdx + "\"]"))($m$Cutlist_UI_Dom.scrollCardIntoView);
+              const $12 = next > 0;
+              const $13 = onEl($5)(".cut-step-row[data-sheet-idx=\"" + ("" + sIdx + ("\"][data-cut-idx=\"" + ("" + next + "\"]"))))($m$Cutlist_UI_Dom.scrollNearest);
+              const $14 = () => {
+                $13();
+                const $14 = onEl($5)("[data-sheet-card=\"" + ("" + sIdx + "\"]"))($m$Cutlist_UI_Dom.scrollCardIntoView);
                 if (scrollToDiagram) {
-                  return $13();
+                  return $14();
                 }
-                const $14 = undefined;
-                return $14;
+                const $15 = undefined;
+                return $15;
               };
-              if ($11) {
-                return $13();
+              if ($12) {
+                return $14();
               }
-              const $14 = undefined;
-              return $14;
+              const $15 = undefined;
+              return $15;
             }
           }
-          const $9 = undefined;
-          return $9;
+          const $10 = undefined;
+          return $10;
         }
-        const $4 = undefined;
-        return $4;
-      };
-      const $4 = $m$Cutlist_UI_Dom.getById("stock-lib-bar");
-      const renderStockLibraryBarImpl = () => {
-        const mBar = $4();
         const $5 = undefined;
-        const $6 = () => $5;
+        return $5;
+      };
+      const $5 = $m$Cutlist_UI_Dom.getById("stock-lib-bar");
+      const renderStockLibraryBarImpl = () => {
+        const mBar = $5();
+        const $6 = undefined;
+        const $7 = () => $6;
         if (mBar === $m$Data_Maybe.Nothing) {
-          return $6();
+          return $7();
         }
         const x = mBar._1;
-        const $7 = () => stateRef.value;
-        const $8 = () => {
-          const st = $7();
+        const $8 = () => stateRef.value;
+        const $9 = () => {
+          const st = $8();
           const savedStocks = savedStocksRef.value;
           $m$Cutlist_UI_Dom.setHtml(x)($m$Cutlist_UI_View.renderStockLibraryBarHtml$u(st, savedStocks))();
-          const $8 = $m$Cutlist_UI_Dom.query(x)("#stock-lib-select");
+          const $9 = $m$Cutlist_UI_Dom.query(x)("#stock-lib-select");
           const getSelId = () => {
-            const mSel = $8();
+            const mSel = $9();
             if (mSel !== $m$Data_Maybe.Nothing) {
-              const $9 = mSel._1;
-              return $m$Cutlist_UI_Dom.getValue($9)();
+              const $10 = mSel._1;
+              return $m$Cutlist_UI_Dom.getValue($10)();
             }
             return "";
           };
-          const $9 = $m$Cutlist_UI_Dom.query(x)("#btn-stock-load");
-          (() => {
-            const mEl = $9();
-            if (mEl === $m$Data_Maybe.Nothing) {
-              return undefined;
-            }
-            $m$Cutlist_UI_Dom.onClick(mEl._1)(() => {
-              const sid = getSelId();
-              const $10 = !(sid === "");
-              const $11 = loadSavedStockIntoProject(sid)("replace")((_unused837) => {
-                const $11 = undefined;
-                return () => $11;
-              });
-              if ($10) {
-                return $11();
-              }
-              const $12 = undefined;
-              return $12;
-            })();
-            const f$p = (x$1) => x$1;
-            return f$p();
-          })();
-          const $10 = $m$Cutlist_UI_Dom.query(x)("#btn-stock-append");
+          const $10 = $m$Cutlist_UI_Dom.query(x)("#btn-stock-load");
           (() => {
             const mEl = $10();
             if (mEl === $m$Data_Maybe.Nothing) {
@@ -30076,7 +30411,7 @@ const $m$Cutlist_App = (() => {
             $m$Cutlist_UI_Dom.onClick(mEl._1)(() => {
               const sid = getSelId();
               const $11 = !(sid === "");
-              const $12 = loadSavedStockIntoProject(sid)("append")((_unused849) => {
+              const $12 = loadSavedStockIntoProject(sid)("replace")((_unused957) => {
                 const $12 = undefined;
                 return () => $12;
               });
@@ -30089,9 +30424,31 @@ const $m$Cutlist_App = (() => {
             const f$p = (x$1) => x$1;
             return f$p();
           })();
-          const $11 = $m$Cutlist_UI_Dom.query(x)("#btn-stock-save");
+          const $11 = $m$Cutlist_UI_Dom.query(x)("#btn-stock-append");
           (() => {
             const mEl = $11();
+            if (mEl === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl._1)(() => {
+              const sid = getSelId();
+              const $12 = !(sid === "");
+              const $13 = loadSavedStockIntoProject(sid)("append")((_unused969) => {
+                const $13 = undefined;
+                return () => $13;
+              });
+              if ($12) {
+                return $13();
+              }
+              const $14 = undefined;
+              return $14;
+            })();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          })();
+          const $12 = $m$Cutlist_UI_Dom.query(x)("#btn-stock-save");
+          (() => {
+            const mEl = $12();
             if (mEl === $m$Data_Maybe.Nothing) {
               return undefined;
             }
@@ -30099,32 +30456,32 @@ const $m$Cutlist_App = (() => {
             const f$p = (x$1) => x$1;
             return f$p();
           })();
-          const $12 = $m$Cutlist_UI_Dom.query(x)("#btn-stock-reset");
+          const $13 = $m$Cutlist_UI_Dom.query(x)("#btn-stock-reset");
           (() => {
-            const mEl = $12();
+            const mEl = $13();
             if (mEl === $m$Data_Maybe.Nothing) {
               return undefined;
             }
             $m$Cutlist_UI_Dom.onClick(mEl._1)(() => {
               const curSt = stateRef.value;
-              const $14 = curSt.lang;
+              const $15 = curSt.lang;
               const t = (() => {
-                if ($14 === 0 /* En */) {
+                if ($15 === 0 /* En */) {
                   return $m$Cutlist_UI_I18n.enTranslations;
                 }
-                if ($14 === 1 /* Fr */) {
+                if ($15 === 1 /* Fr */) {
                   return $m$Cutlist_UI_I18n.frTranslations;
                 }
                 $runtime.fail();
               })();
-              const $15 = curSt.mode;
-              const $16 = $15 === "1d";
-              if ($16) {
-                const $17 = stateRef.value;
-                stateRef.value = { activeProjectId: $17.activeProjectId, activeStockId: "", activeTabs: $17.activeTabs, activeTabs1d: $17.activeTabs1d, dirty: $17.dirty, lang: $17.lang, mode: $17.mode, parts: $17.parts, parts1d: $17.parts1d, projectName: $17.projectName, render: $17.render, selectedCuts: $17.selectedCuts, settings: $17.settings, settings1d: $17.settings1d, stocks: $17.stocks, stocks1d: [], unit: $17.unit };
+              const $16 = curSt.mode;
+              const $17 = $16 === "1d";
+              if ($17) {
+                const $18 = stateRef.value;
+                stateRef.value = { activeProjectId: $18.activeProjectId, activeStockId: "", activeTabs: $18.activeTabs, activeTabs1d: $18.activeTabs1d, dirty: $18.dirty, lang: $18.lang, mode: $18.mode, parts: $18.parts, parts1d: $18.parts1d, projectName: $18.projectName, render: $18.render, selectedCuts: $18.selectedCuts, settings: $18.settings, settings1d: $18.settings1d, stocks: $18.stocks, stocks1d: [], unit: $18.unit };
               } else {
-                const $17 = stateRef.value;
-                stateRef.value = { activeProjectId: $17.activeProjectId, activeStockId: "", activeTabs: $17.activeTabs, activeTabs1d: $17.activeTabs1d, dirty: $17.dirty, lang: $17.lang, mode: $17.mode, parts: $17.parts, parts1d: $17.parts1d, projectName: $17.projectName, render: $17.render, selectedCuts: $17.selectedCuts, settings: $17.settings, settings1d: $17.settings1d, stocks: [], stocks1d: $17.stocks1d, unit: $17.unit };
+                const $18 = stateRef.value;
+                stateRef.value = { activeProjectId: $18.activeProjectId, activeStockId: "", activeTabs: $18.activeTabs, activeTabs1d: $18.activeTabs1d, dirty: $18.dirty, lang: $18.lang, mode: $18.mode, parts: $18.parts, parts1d: $18.parts1d, projectName: $18.projectName, render: $18.render, selectedCuts: $18.selectedCuts, settings: $18.settings, settings1d: $18.settings1d, stocks: [], stocks1d: $18.stocks1d, unit: $18.unit };
               }
               markDirty();
               runRef$e(renderSidebarRef);
@@ -30142,26 +30499,64 @@ const $m$Cutlist_App = (() => {
           const f$p = (x$1) => x$1;
           return f$p();
         };
-        const $9 = () => (_unused0) => (x$1) => x$1;
-        const f$p$i0 = $9();
-        const a$p$i0 = $8();
-        const $10$i0 = f$p$i0(a$p$i0);
-        const f$p = $10$i0;
-        const a$p = $6();
-        const $10 = f$p(a$p);
-        return $10;
+        const $10 = () => (_unused0) => (x$1) => x$1;
+        const f$p$i0 = $10();
+        const a$p$i0 = $9();
+        const $11$i0 = f$p$i0(a$p$i0);
+        const f$p = $11$i0;
+        const a$p = $7();
+        const $11 = f$p(a$p);
+        return $11;
       };
-      const $5 = $m$Cutlist_UI_Dom.getById("sidebar");
+      const $6 = $m$Cutlist_UI_Dom.getById("pro-materials-host");
+      const renderMaterialsBarImpl = () => {
+        const mHost = $6();
+        const $7 = undefined;
+        const $8 = () => $7;
+        if (mHost === $m$Data_Maybe.Nothing) {
+          return $8();
+        }
+        const x = mHost._1;
+        const $9 = () => stateRef.value;
+        const $10 = () => {
+          const st = $9();
+          if (api.pro === $m$Data_Maybe.Nothing) {
+            $m$Cutlist_UI_Dom.setHtml(x)($m$Cutlist_UI_View.renderProTeaserBarHtml(st))();
+            const mEl = $m$Cutlist_UI_Dom.query(x)("#btn-pro-add-material")();
+            if (mEl === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl._1)($m$Cutlist_UI_Modals.openProFeatureModal(modalEnv)("multi"))();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          }
+          const $10 = api.pro._1;
+          const ctx = buildProContext();
+          const html = $10.renderMaterialsBarHtml(ctx)();
+          $m$Cutlist_UI_Dom.setHtml(x)(html)();
+          return $10.bindMaterialsBar(x)(ctx)();
+        };
+        const $11 = () => (_unused0) => (x$1) => x$1;
+        const f$p$i0 = $11();
+        const a$p$i0 = $10();
+        const $12$i0 = f$p$i0(a$p$i0);
+        const f$p = $12$i0;
+        const a$p = $8();
+        const $12 = f$p(a$p);
+        return $12;
+      };
+      const $7 = $m$Cutlist_UI_Dom.getById("sidebar");
       const renderSidebarImpl = () => {
-        const mEl = $5();
-        const $6 = (el) => {
-          const $6 = () => stateRef.value;
+        const mEl = $7();
+        const $8 = (el) => {
+          const $8 = () => stateRef.value;
           return () => {
-            const st = $6();
-            const $7 = st.mode;
-            const $8 = $7 === "1d";
-            if ($8) {
+            const st = $8();
+            const $9 = st.mode;
+            const $10 = $9 === "1d";
+            if ($10) {
               $m$Cutlist_UI_Dom.setHtml(el)($m$Cutlist_UI_View.renderSidebar1DHtml$u(api.formatDimBare, st))();
+              renderMaterialsBarImpl();
               renderStockLibraryBarImpl();
               const bindDim1D$e = (sel, getter, setter) => {
                 const mEl$1 = $m$Cutlist_UI_Dom.query(el)(sel)();
@@ -30169,38 +30564,38 @@ const $m$Cutlist_App = (() => {
                   return undefined;
                 }
                 const inp = mEl$1._1;
-                const $9 = $m$Cutlist_UI_Dom.onInput(inp)((val) => {
-                  const $9 = () => stateRef.value;
+                const $11 = $m$Cutlist_UI_Dom.onInput(inp)((val) => {
+                  const $11 = () => stateRef.value;
                   return () => {
-                    const curSt = $9();
+                    const curSt = $11();
                     const parsed = api.parseDim(curSt.unit)(val);
-                    const $10 = parsed >= 0;
-                    if ($10) {
+                    const $12 = parsed >= 0;
+                    if ($12) {
                       $m$Cutlist_UI_Dom.classRemove(inp)("invalid")();
-                      const $11 = stateRef.value;
-                      stateRef.value = { activeProjectId: $11.activeProjectId, activeStockId: $11.activeStockId, activeTabs: $11.activeTabs, activeTabs1d: $11.activeTabs1d, dirty: $11.dirty, lang: $11.lang, mode: $11.mode, parts: $11.parts, parts1d: $11.parts1d, projectName: $11.projectName, render: $11.render, selectedCuts: $11.selectedCuts, settings: $11.settings, settings1d: setter(parsed)($11.settings1d), stocks: $11.stocks, stocks1d: $11.stocks1d, unit: $11.unit };
+                      const $13 = stateRef.value;
+                      stateRef.value = { activeProjectId: $13.activeProjectId, activeStockId: $13.activeStockId, activeTabs: $13.activeTabs, activeTabs1d: $13.activeTabs1d, dirty: $13.dirty, lang: $13.lang, mode: $13.mode, parts: $13.parts, parts1d: $13.parts1d, projectName: $13.projectName, render: $13.render, selectedCuts: $13.selectedCuts, settings: $13.settings, settings1d: setter(parsed)($13.settings1d), stocks: $13.stocks, stocks1d: $13.stocks1d, unit: $13.unit };
                       markDirty();
                       return runRef$e(recomputeRef);
                     }
                     return $m$Cutlist_UI_Dom.classAdd(inp)("invalid")();
                   };
                 });
-                $9();
+                $11();
                 $m$Cutlist_UI_Dom.onBlur(inp)((() => {
-                  const $10 = $m$Cutlist_UI_Dom.classHas(inp)("invalid");
+                  const $12 = $m$Cutlist_UI_Dom.classHas(inp)("invalid");
                   return () => {
-                    const inv = $10();
-                    const $11 = !inv;
-                    const $12 = () => stateRef.value;
-                    const $13 = () => {
-                      const curSt = $12();
+                    const inv = $12();
+                    const $13 = !inv;
+                    const $14 = () => stateRef.value;
+                    const $15 = () => {
+                      const curSt = $14();
                       return $m$Cutlist_UI_Dom.setValue(inp)(api.formatDimBare(curSt.unit)(getter(curSt.settings1d)))();
                     };
-                    if ($11) {
-                      return $13();
+                    if ($13) {
+                      return $15();
                     }
-                    const $14 = undefined;
-                    return $14;
+                    const $16 = undefined;
+                    return $16;
                   };
                 })())();
                 const f$p = (x) => x;
@@ -30211,21 +30606,21 @@ const $m$Cutlist_App = (() => {
               bindDim1D$e("#set1d-min-offcut", ($w0) => $w0.minOffcutDim, (v) => (s) => ({ kerf: s.kerf, minOffcutDim: v, trim: s.trim, trimOffcuts: s.trimOffcuts }));
               onEl$e(el, "#btn-add-bar1d", (b) => $m$Cutlist_UI_Dom.onClick(b)(() => {
                 const curSt = stateRef.value;
-                const $10 = curSt.unit;
-                const isImp = $10 === "imperial";
-                const $11 = curSt.lang;
+                const $12 = curSt.unit;
+                const isImp = $12 === "imperial";
+                const $13 = curSt.lang;
                 const t = (() => {
-                  if ($11 === 0 /* En */) {
+                  if ($13 === 0 /* En */) {
                     return $m$Cutlist_UI_I18n.enTranslations;
                   }
-                  if ($11 === 1 /* Fr */) {
+                  if ($13 === 1 /* Fr */) {
                     return $m$Cutlist_UI_I18n.frTranslations;
                   }
                   $runtime.fail();
                 })();
                 const nid = $m$Cutlist_UI_Dom.genUid("bar")();
-                const $12 = stateRef.value;
-                stateRef.value = { activeProjectId: $12.activeProjectId, activeStockId: $12.activeStockId, activeTabs: $12.activeTabs, activeTabs1d: $12.activeTabs1d, dirty: $12.dirty, lang: $12.lang, mode: $12.mode, parts: $12.parts, parts1d: $12.parts1d, projectName: $12.projectName, render: $12.render, selectedCuts: $12.selectedCuts, settings: $12.settings, settings1d: $12.settings1d, stocks: $12.stocks, stocks1d: $m$Data_$$Array.snoc$u($12.stocks1d, { id: nid, label: (() => {
+                const $14 = stateRef.value;
+                stateRef.value = { activeProjectId: $14.activeProjectId, activeStockId: $14.activeStockId, activeTabs: $14.activeTabs, activeTabs1d: $14.activeTabs1d, dirty: $14.dirty, lang: $14.lang, mode: $14.mode, parts: $14.parts, parts1d: $14.parts1d, projectName: $14.projectName, render: $14.render, selectedCuts: $14.selectedCuts, settings: $14.settings, settings1d: $14.settings1d, stocks: $14.stocks, stocks1d: $m$Data_$$Array.snoc$u($14.stocks1d, { id: nid, label: (() => {
                   if (isImp) {
                     return "2x4 Stud 8ft";
                   }
@@ -30241,18 +30636,18 @@ const $m$Cutlist_App = (() => {
                     return 24000;
                   }
                   $runtime.fail();
-                })(), qty: 0, cost: 6.0, isOffcut: false }), unit: $12.unit };
+                })(), qty: 0, cost: 6.0, isOffcut: false }), unit: $14.unit };
                 markDirty();
                 runRef$e(renderSidebarRef);
                 return runRef$e(recomputeRef);
               }));
               onEl$e(el, "#btn-add-offcut1d", (b) => $m$Cutlist_UI_Dom.onClick(b)(() => {
                 const curSt = stateRef.value;
-                const $10 = curSt.unit;
-                const isImp = $10 === "imperial";
+                const $12 = curSt.unit;
+                const isImp = $12 === "imperial";
                 const nid = $m$Cutlist_UI_Dom.genUid("offcut1d")();
-                const $11 = stateRef.value;
-                stateRef.value = { activeProjectId: $11.activeProjectId, activeStockId: $11.activeStockId, activeTabs: $11.activeTabs, activeTabs1d: $11.activeTabs1d, dirty: $11.dirty, lang: $11.lang, mode: $11.mode, parts: $11.parts, parts1d: $11.parts1d, projectName: $11.projectName, render: $11.render, selectedCuts: $11.selectedCuts, settings: $11.settings, settings1d: $11.settings1d, stocks: $11.stocks, stocks1d: $m$Data_$$Array.snoc$u($11.stocks1d, { id: nid, label: curSt.lang === 1 /* Fr */ ? "Chute barre" : "Linear Offcut", length: (() => {
+                const $13 = stateRef.value;
+                stateRef.value = { activeProjectId: $13.activeProjectId, activeStockId: $13.activeStockId, activeTabs: $13.activeTabs, activeTabs1d: $13.activeTabs1d, dirty: $13.dirty, lang: $13.lang, mode: $13.mode, parts: $13.parts, parts1d: $13.parts1d, projectName: $13.projectName, render: $13.render, selectedCuts: $13.selectedCuts, settings: $13.settings, settings1d: $13.settings1d, stocks: $13.stocks, stocks1d: $m$Data_$$Array.snoc$u($13.stocks1d, { id: nid, label: curSt.lang === 1 /* Fr */ ? "Chute barre" : "Linear Offcut", length: (() => {
                   if (isImp) {
                     return 12192;
                   }
@@ -30260,18 +30655,18 @@ const $m$Cutlist_App = (() => {
                     return 12000;
                   }
                   $runtime.fail();
-                })(), qty: 1, cost: 0.0, isOffcut: true }), unit: $11.unit };
+                })(), qty: 1, cost: 0.0, isOffcut: true }), unit: $13.unit };
                 markDirty();
                 runRef$e(renderSidebarRef);
                 return runRef$e(recomputeRef);
               }));
               onEl$e(el, "#btn-add-part1d", (b) => $m$Cutlist_UI_Dom.onClick(b)(() => {
                 const curSt = stateRef.value;
-                const $10 = curSt.unit;
-                const isImp = $10 === "imperial";
+                const $12 = curSt.unit;
+                const isImp = $12 === "imperial";
                 const nid = $m$Cutlist_UI_Dom.genUid("p1d")();
-                const $11 = stateRef.value;
-                stateRef.value = { activeProjectId: $11.activeProjectId, activeStockId: $11.activeStockId, activeTabs: $11.activeTabs, activeTabs1d: $11.activeTabs1d, dirty: $11.dirty, lang: $11.lang, mode: $11.mode, parts: $11.parts, parts1d: $m$Data_$$Array.snoc$u($11.parts1d, { id: nid, label: (curSt.lang === 1 /* Fr */ ? "Pièce " : "Piece ") + ("" + ($11.parts1d.length + 1 | 0)), length: (() => {
+                const $13 = stateRef.value;
+                stateRef.value = { activeProjectId: $13.activeProjectId, activeStockId: $13.activeStockId, activeTabs: $13.activeTabs, activeTabs1d: $13.activeTabs1d, dirty: $13.dirty, lang: $13.lang, mode: $13.mode, parts: $13.parts, parts1d: $m$Data_$$Array.snoc$u($13.parts1d, { id: nid, label: (curSt.lang === 1 /* Fr */ ? "Pièce " : "Piece ") + ("" + ($13.parts1d.length + 1 | 0)), length: (() => {
                   if (isImp) {
                     return 6096;
                   }
@@ -30279,7 +30674,7 @@ const $m$Cutlist_App = (() => {
                     return 8000;
                   }
                   $runtime.fail();
-                })(), qty: 2 }), projectName: $11.projectName, render: $11.render, selectedCuts: $11.selectedCuts, settings: $11.settings, settings1d: $11.settings1d, stocks: $11.stocks, stocks1d: $11.stocks1d, unit: $11.unit };
+                })(), qty: 2 }), projectName: $13.projectName, render: $13.render, selectedCuts: $13.selectedCuts, settings: $13.settings, settings1d: $13.settings1d, stocks: $13.stocks, stocks1d: $13.stocks1d, unit: $13.unit };
                 markDirty();
                 runRef$e(renderSidebarRef);
                 return runRef$e(recomputeRef);
@@ -30291,63 +30686,63 @@ const $m$Cutlist_App = (() => {
                 let $acc = () => undefined;
                 for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
                   $acc = ((x) => {
-                    const $9 = parseIntSafe(-1);
-                    const $10 = $m$Cutlist_UI_Dom.getData(x)("stock1dIdx");
-                    const $11 = () => $9;
-                    const $12 = () => {
-                      const f$p = $11();
-                      const a$p = $10();
-                      const $12 = f$p(a$p);
-                      return $12;
+                    const $11 = parseIntSafe(-1);
+                    const $12 = $m$Cutlist_UI_Dom.getData(x)("stock1dIdx");
+                    const $13 = () => $11;
+                    const $14 = () => {
+                      const f$p = $13();
+                      const a$p = $12();
+                      const $14 = f$p(a$p);
+                      return $14;
                     };
-                    const $13 = () => {
-                      const idx = $12();
+                    const $15 = () => {
+                      const idx = $14();
                       const inps = $m$Cutlist_UI_Dom.queryAll(x)("[data-sf1d]")();
                       (() => {
                         const $arr1 = inps;
                         let $acc1 = () => undefined;
                         for (let $i1 = $arr1.length - 1; $i1 >= 0; $i1 = $i1 - 1) {
                           $acc1 = ((x$1) => {
-                            const $13 = $m$Cutlist_UI_Dom.getData(x$1)("sf1d");
-                            const $14 = () => {
-                              const field = $13();
+                            const $15 = $m$Cutlist_UI_Dom.getData(x$1)("sf1d");
+                            const $16 = () => {
+                              const field = $15();
                               $m$Cutlist_UI_Dom.onInput(x$1)((val) => {
-                                const $14 = () => stateRef.value;
+                                const $16 = () => stateRef.value;
                                 return () => {
-                                  const curSt = $14();
-                                  const $15 = curSt.stocks1d;
-                                  if (!(idx >= 0 && idx < $15.length)) {
-                                    const $17 = undefined;
-                                    return $17;
+                                  const curSt = $16();
+                                  const $17 = curSt.stocks1d;
+                                  if (!(idx >= 0 && idx < $17.length)) {
+                                    const $19 = undefined;
+                                    return $19;
                                   }
-                                  const $16_f1 = $15[idx];
-                                  const $17 = $16_f1;
+                                  const $18_f1 = $17[idx];
+                                  const $19 = $18_f1;
                                   const mNext = (() => {
                                     if (field === "label") {
-                                      const $18 = { _1: { cost: $17.cost, id: $17.id, isOffcut: $17.isOffcut, label: val, length: $17.length, qty: $17.qty } };
-                                      return $18;
+                                      const $20 = { _1: { cost: $19.cost, id: $19.id, isOffcut: $19.isOffcut, label: val, length: $19.length, qty: $19.qty } };
+                                      return $20;
                                     }
                                     if (field === "length") {
                                       const parsed = api.parseDim(curSt.unit)(val);
-                                      const $18 = parsed > 0;
-                                      if ($18) {
-                                        const $19 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
-                                        const $20 = { _1: { cost: $17.cost, id: $17.id, isOffcut: $17.isOffcut, label: $17.label, length: parsed, qty: $17.qty } };
-                                        const f$p = (_unused0) => $20;
-                                        const a$p = $19();
-                                        const $21 = f$p(a$p);
-                                        return $21;
+                                      const $20 = parsed > 0;
+                                      if ($20) {
+                                        const $21 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
+                                        const $22 = { _1: { cost: $19.cost, id: $19.id, isOffcut: $19.isOffcut, label: $19.label, length: parsed, qty: $19.qty } };
+                                        const f$p = (_unused0) => $22;
+                                        const a$p = $21();
+                                        const $23 = f$p(a$p);
+                                        return $23;
                                       }
-                                      const $19 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
+                                      const $21 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
                                       const f$p = (_unused0) => $m$Data_Maybe.Nothing;
-                                      const a$p = $19();
-                                      const $20 = f$p(a$p);
-                                      return $20;
+                                      const a$p = $21();
+                                      const $22 = f$p(a$p);
+                                      return $22;
                                     }
                                     if (field === "qty") {
-                                      const $18 = { _1: { cost: $17.cost, id: $17.id, isOffcut: $17.isOffcut, label: $17.label, length: $17.length, qty: (() => {
-                                        const $18 = $m$Data_Int.fromString(val.trim());
-                                        if ($18 === $m$Data_Maybe.Nothing) {
+                                      const $20 = { _1: { cost: $19.cost, id: $19.id, isOffcut: $19.isOffcut, label: $19.label, length: $19.length, qty: (() => {
+                                        const $20 = $m$Data_Int.fromString(val.trim());
+                                        if ($20 === $m$Data_Maybe.Nothing) {
                                           if (0 < 0) {
                                             return 0;
                                           }
@@ -30356,26 +30751,26 @@ const $m$Cutlist_App = (() => {
                                           }
                                           return 0;
                                         }
-                                        const $19 = $18._1;
-                                        if (0 < $19) {
-                                          return $19;
+                                        const $21 = $20._1;
+                                        if (0 < $21) {
+                                          return $21;
                                         }
-                                        if (0 === $19) {
+                                        if (0 === $21) {
                                           return 0;
                                         }
                                         return 0;
                                       })() } };
-                                      return $18;
+                                      return $20;
                                     }
                                     if (field === "cost") {
-                                      const $18 = { _1: { cost: (() => {
-                                        const $18 = $m$Data_$$Number.fromStringImpl(val.trim(), $m$Data_$$Number.isFinite, $m$Data_Maybe.Just, $m$Data_Maybe.Nothing);
-                                        if ($18 !== $m$Data_Maybe.Nothing && (!$m$Data_$$Number.isNaN($18._1) && $m$Data_$$Number.isFinite($18._1))) {
-                                          const $19 = $18._1;
-                                          if (0.0 < $19) {
-                                            return $19;
+                                      const $20 = { _1: { cost: (() => {
+                                        const $20 = $m$Data_$$Number.fromStringImpl(val.trim(), $m$Data_$$Number.isFinite, $m$Data_Maybe.Just, $m$Data_Maybe.Nothing);
+                                        if ($20 !== $m$Data_Maybe.Nothing && (!$m$Data_$$Number.isNaN($20._1) && $m$Data_$$Number.isFinite($20._1))) {
+                                          const $21 = $20._1;
+                                          if (0.0 < $21) {
+                                            return $21;
                                           }
-                                          if (0.0 === $19) {
+                                          if (0.0 === $21) {
                                             return 0.0;
                                           }
                                           return 0.0;
@@ -30387,132 +30782,132 @@ const $m$Cutlist_App = (() => {
                                           return 0.0;
                                         }
                                         return 0.0;
-                                      })(), id: $17.id, isOffcut: $17.isOffcut, label: $17.label, length: $17.length, qty: $17.qty } };
-                                      return $18;
+                                      })(), id: $19.id, isOffcut: $19.isOffcut, label: $19.label, length: $19.length, qty: $19.qty } };
+                                      return $20;
                                     }
                                     return $m$Data_Maybe.Nothing;
                                   })();
-                                  const $18 = undefined;
-                                  const $19 = () => $18;
+                                  const $20 = undefined;
+                                  const $21 = () => $20;
                                   if (mNext === $m$Data_Maybe.Nothing) {
-                                    return $19();
+                                    return $21();
                                   }
                                   const x$2 = mNext._1;
-                                  const $20 = () => {
-                                    const $20 = stateRef.value;
-                                    stateRef.value = { activeProjectId: $20.activeProjectId, activeStockId: $20.activeStockId, activeTabs: $20.activeTabs, activeTabs1d: $20.activeTabs1d, dirty: $20.dirty, lang: $20.lang, mode: $20.mode, parts: $20.parts, parts1d: $20.parts1d, projectName: $20.projectName, render: $20.render, selectedCuts: $20.selectedCuts, settings: $20.settings, settings1d: $20.settings1d, stocks: $20.stocks, stocks1d: (() => {
-                                      const $21 = $20.stocks1d;
-                                      const $22 = $20.stocks1d;
-                                      const $23 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, x$2, $22);
-                                      if ($23 === $m$Data_Maybe.Nothing) {
-                                        return $21;
+                                  const $22 = () => {
+                                    const $22 = stateRef.value;
+                                    stateRef.value = { activeProjectId: $22.activeProjectId, activeStockId: $22.activeStockId, activeTabs: $22.activeTabs, activeTabs1d: $22.activeTabs1d, dirty: $22.dirty, lang: $22.lang, mode: $22.mode, parts: $22.parts, parts1d: $22.parts1d, projectName: $22.projectName, render: $22.render, selectedCuts: $22.selectedCuts, settings: $22.settings, settings1d: $22.settings1d, stocks: $22.stocks, stocks1d: (() => {
+                                      const $23 = $22.stocks1d;
+                                      const $24 = $22.stocks1d;
+                                      const $25 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, x$2, $24);
+                                      if ($25 === $m$Data_Maybe.Nothing) {
+                                        return $23;
                                       }
-                                      return $23._1;
-                                    })(), unit: $20.unit };
+                                      return $25._1;
+                                    })(), unit: $22.unit };
                                     return undefined;
                                   };
-                                  const $21 = () => {
-                                    $20();
+                                  const $23 = () => {
+                                    $22();
                                     markDirty();
                                     return runRef$e(recomputeRef);
                                   };
-                                  const $22 = () => (_unused0) => (x$3) => x$3;
-                                  const f$p$i0 = $22();
-                                  const a$p$i0 = $21();
-                                  const $23$i0 = f$p$i0(a$p$i0);
-                                  const f$p = $23$i0;
-                                  const a$p = $19();
-                                  const $23 = f$p(a$p);
-                                  return $23;
+                                  const $24 = () => (_unused0) => (x$3) => x$3;
+                                  const f$p$i0 = $24();
+                                  const a$p$i0 = $23();
+                                  const $25$i0 = f$p$i0(a$p$i0);
+                                  const f$p = $25$i0;
+                                  const a$p = $21();
+                                  const $25 = f$p(a$p);
+                                  return $25;
                                 };
                               })();
-                              const $14 = field === "length";
-                              const $15 = $m$Cutlist_UI_Dom.onBlur(x$1)((() => {
-                                const $15 = $m$Cutlist_UI_Dom.classHas(x$1)("invalid");
+                              const $16 = field === "length";
+                              const $17 = $m$Cutlist_UI_Dom.onBlur(x$1)((() => {
+                                const $17 = $m$Cutlist_UI_Dom.classHas(x$1)("invalid");
                                 return () => {
-                                  const inv = $15();
-                                  const $16 = !inv;
-                                  const $17 = () => stateRef.value;
-                                  const $18 = () => {
-                                    const curSt = $17();
-                                    const $18 = curSt.stocks1d;
-                                    const $19 = idx >= 0 && idx < $18.length ? { _1: $18[idx] } : $m$Data_Maybe.Nothing;
-                                    const $20 = undefined;
-                                    const $21 = () => $20;
-                                    if ($19 === $m$Data_Maybe.Nothing) {
-                                      return $21();
+                                  const inv = $17();
+                                  const $18 = !inv;
+                                  const $19 = () => stateRef.value;
+                                  const $20 = () => {
+                                    const curSt = $19();
+                                    const $20 = curSt.stocks1d;
+                                    const $21 = idx >= 0 && idx < $20.length ? { _1: $20[idx] } : $m$Data_Maybe.Nothing;
+                                    const $22 = undefined;
+                                    const $23 = () => $22;
+                                    if ($21 === $m$Data_Maybe.Nothing) {
+                                      return $23();
                                     }
-                                    const x$2 = $19._1;
-                                    const $22 = $m$Cutlist_UI_Dom.setValue(x$1)(api.formatDimBare(curSt.unit)(x$2.length));
-                                    const $23 = () => (_unused0) => (x$3) => x$3;
-                                    const f$p$i0 = $23();
-                                    const a$p$i0 = $22();
-                                    const $24$i0 = f$p$i0(a$p$i0);
-                                    const f$p = $24$i0;
-                                    const a$p = $21();
-                                    const $24 = f$p(a$p);
-                                    return $24;
+                                    const x$2 = $21._1;
+                                    const $24 = $m$Cutlist_UI_Dom.setValue(x$1)(api.formatDimBare(curSt.unit)(x$2.length));
+                                    const $25 = () => (_unused0) => (x$3) => x$3;
+                                    const f$p$i0 = $25();
+                                    const a$p$i0 = $24();
+                                    const $26$i0 = f$p$i0(a$p$i0);
+                                    const f$p = $26$i0;
+                                    const a$p = $23();
+                                    const $26 = f$p(a$p);
+                                    return $26;
                                   };
-                                  if ($16) {
-                                    return $18();
+                                  if ($18) {
+                                    return $20();
                                   }
-                                  const $19 = undefined;
-                                  return $19;
+                                  const $21 = undefined;
+                                  return $21;
                                 };
                               })());
-                              if ($14) {
-                                return $15();
+                              if ($16) {
+                                return $17();
                               }
-                              const $16 = undefined;
-                              return $16;
+                              const $18 = undefined;
+                              return $18;
                             };
                             return (b) => {
-                              const $15 = () => (_unused0) => (x$2) => x$2;
-                              const $16 = () => {
-                                const f$p = $15();
-                                const a$p = $14();
-                                const $16 = f$p(a$p);
-                                return $16;
+                              const $17 = () => (_unused0) => (x$2) => x$2;
+                              const $18 = () => {
+                                const f$p = $17();
+                                const a$p = $16();
+                                const $18 = f$p(a$p);
+                                return $18;
                               };
                               return () => {
-                                const f$p = $16();
+                                const f$p = $18();
                                 const a$p = b();
-                                const $17 = f$p(a$p);
-                                return $17;
+                                const $19 = f$p(a$p);
+                                return $19;
                               };
                             };
                           })($arr1[$i1])($acc1);
                         }
                         return $acc1;
                       })()();
-                      const $13 = $m$Cutlist_UI_Dom.query(x)("[data-s1dtoggle]");
+                      const $15 = $m$Cutlist_UI_Dom.query(x)("[data-s1dtoggle]");
                       (() => {
-                        const mEl$1 = $13();
+                        const mEl$1 = $15();
                         if (mEl$1 === $m$Data_Maybe.Nothing) {
                           return undefined;
                         }
                         $m$Cutlist_UI_Dom.onClick(mEl$1._1)((() => {
-                          const $14 = () => {
-                            const $14 = stateRef.value;
-                            stateRef.value = { activeProjectId: $14.activeProjectId, activeStockId: $14.activeStockId, activeTabs: $14.activeTabs, activeTabs1d: $14.activeTabs1d, dirty: $14.dirty, lang: $14.lang, mode: $14.mode, parts: $14.parts, parts1d: $14.parts1d, projectName: $14.projectName, render: $14.render, selectedCuts: $14.selectedCuts, settings: $14.settings, settings1d: $14.settings1d, stocks: $14.stocks, stocks1d: (() => {
-                              const $15 = $14.stocks1d;
-                              const $16 = $14.stocks1d;
-                              if (idx >= 0 && idx < $16.length) {
-                                const $17 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, (() => {
-                                  const x$1 = $16[idx];
+                          const $16 = () => {
+                            const $16 = stateRef.value;
+                            stateRef.value = { activeProjectId: $16.activeProjectId, activeStockId: $16.activeStockId, activeTabs: $16.activeTabs, activeTabs1d: $16.activeTabs1d, dirty: $16.dirty, lang: $16.lang, mode: $16.mode, parts: $16.parts, parts1d: $16.parts1d, projectName: $16.projectName, render: $16.render, selectedCuts: $16.selectedCuts, settings: $16.settings, settings1d: $16.settings1d, stocks: $16.stocks, stocks1d: (() => {
+                              const $17 = $16.stocks1d;
+                              const $18 = $16.stocks1d;
+                              if (idx >= 0 && idx < $18.length) {
+                                const $19 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, (() => {
+                                  const x$1 = $18[idx];
                                   return { cost: x$1.cost, id: x$1.id, isOffcut: !x$1.isOffcut, label: x$1.label, length: x$1.length, qty: x$1.qty };
-                                })(), $16);
-                                if ($17 === $m$Data_Maybe.Nothing) {
-                                  return $15;
+                                })(), $18);
+                                if ($19 === $m$Data_Maybe.Nothing) {
+                                  return $17;
                                 }
-                                return $17._1;
+                                return $19._1;
                               }
-                              return $15;
-                            })(), unit: $14.unit };
+                              return $17;
+                            })(), unit: $16.unit };
                             return undefined;
                           };
                           return () => {
-                            $14();
+                            $16();
                             markDirty();
                             runRef$e(renderSidebarRef);
                             return runRef$e(recomputeRef);
@@ -30526,21 +30921,21 @@ const $m$Cutlist_App = (() => {
                         return undefined;
                       }
                       $m$Cutlist_UI_Dom.onClick(mEl$1._1)((() => {
-                        const $14 = () => {
-                          const $14 = stateRef.value;
-                          stateRef.value = { activeProjectId: $14.activeProjectId, activeStockId: $14.activeStockId, activeTabs: $14.activeTabs, activeTabs1d: $14.activeTabs1d, dirty: $14.dirty, lang: $14.lang, mode: $14.mode, parts: $14.parts, parts1d: $14.parts1d, projectName: $14.projectName, render: $14.render, selectedCuts: $14.selectedCuts, settings: $14.settings, settings1d: $14.settings1d, stocks: $14.stocks, stocks1d: (() => {
-                            const $15 = $14.stocks1d;
-                            const $16 = $14.stocks1d;
-                            const $17 = $m$Data_$$Array._deleteAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $16);
-                            if ($17 === $m$Data_Maybe.Nothing) {
-                              return $15;
+                        const $16 = () => {
+                          const $16 = stateRef.value;
+                          stateRef.value = { activeProjectId: $16.activeProjectId, activeStockId: $16.activeStockId, activeTabs: $16.activeTabs, activeTabs1d: $16.activeTabs1d, dirty: $16.dirty, lang: $16.lang, mode: $16.mode, parts: $16.parts, parts1d: $16.parts1d, projectName: $16.projectName, render: $16.render, selectedCuts: $16.selectedCuts, settings: $16.settings, settings1d: $16.settings1d, stocks: $16.stocks, stocks1d: (() => {
+                            const $17 = $16.stocks1d;
+                            const $18 = $16.stocks1d;
+                            const $19 = $m$Data_$$Array._deleteAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $18);
+                            if ($19 === $m$Data_Maybe.Nothing) {
+                              return $17;
                             }
-                            return $17._1;
-                          })(), unit: $14.unit };
+                            return $19._1;
+                          })(), unit: $16.unit };
                           return undefined;
                         };
                         return () => {
-                          $14();
+                          $16();
                           markDirty();
                           runRef$e(renderSidebarRef);
                           return runRef$e(recomputeRef);
@@ -30550,18 +30945,18 @@ const $m$Cutlist_App = (() => {
                       return f$p();
                     };
                     return (b) => {
-                      const $14 = () => (_unused0) => (x$1) => x$1;
-                      const $15 = () => {
-                        const f$p = $14();
-                        const a$p = $13();
-                        const $15 = f$p(a$p);
-                        return $15;
+                      const $16 = () => (_unused0) => (x$1) => x$1;
+                      const $17 = () => {
+                        const f$p = $16();
+                        const a$p = $15();
+                        const $17 = f$p(a$p);
+                        return $17;
                       };
                       return () => {
-                        const f$p = $15();
+                        const f$p = $17();
                         const a$p = b();
-                        const $16 = f$p(a$p);
-                        return $16;
+                        const $18 = f$p(a$p);
+                        return $18;
                       };
                     };
                   })($arr[$i])($acc);
@@ -30574,59 +30969,59 @@ const $m$Cutlist_App = (() => {
                 let $acc = () => undefined;
                 for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
                   $acc = ((x) => {
-                    const $9 = parseIntSafe(-1);
-                    const $10 = $m$Cutlist_UI_Dom.getData(x)("part1dIdx");
-                    const $11 = () => $9;
-                    const $12 = () => {
-                      const f$p = $11();
-                      const a$p = $10();
-                      const $12 = f$p(a$p);
-                      return $12;
+                    const $11 = parseIntSafe(-1);
+                    const $12 = $m$Cutlist_UI_Dom.getData(x)("part1dIdx");
+                    const $13 = () => $11;
+                    const $14 = () => {
+                      const f$p = $13();
+                      const a$p = $12();
+                      const $14 = f$p(a$p);
+                      return $14;
                     };
-                    const $13 = () => {
-                      const idx = $12();
+                    const $15 = () => {
+                      const idx = $14();
                       const inps = $m$Cutlist_UI_Dom.queryAll(x)("[data-pf1d]")();
                       (() => {
                         const $arr1 = inps;
                         let $acc1 = () => undefined;
                         for (let $i1 = $arr1.length - 1; $i1 >= 0; $i1 = $i1 - 1) {
                           $acc1 = ((x$1) => {
-                            const $13 = $m$Cutlist_UI_Dom.getData(x$1)("pf1d");
-                            const $14 = () => {
-                              const field = $13();
+                            const $15 = $m$Cutlist_UI_Dom.getData(x$1)("pf1d");
+                            const $16 = () => {
+                              const field = $15();
                               $m$Cutlist_UI_Dom.onInput(x$1)((val) => {
-                                const $14 = () => stateRef.value;
+                                const $16 = () => stateRef.value;
                                 return () => {
-                                  const curSt = $14();
-                                  const $15 = curSt.parts1d;
-                                  if (idx >= 0 && idx < $15.length) {
-                                    const $16 = $15[idx];
+                                  const curSt = $16();
+                                  const $17 = curSt.parts1d;
+                                  if (idx >= 0 && idx < $17.length) {
+                                    const $18 = $17[idx];
                                     const mNext = (() => {
                                       if (field === "label") {
-                                        const $17 = { _1: { ...$16, label: val } };
-                                        return $17;
+                                        const $19 = { _1: { ...$18, label: val } };
+                                        return $19;
                                       }
                                       if (field === "length") {
                                         const parsed = api.parseDim(curSt.unit)(val);
-                                        const $17 = parsed > 0;
-                                        if ($17) {
-                                          const $18 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
-                                          const $19 = { _1: { ...$16, length: parsed } };
-                                          const f$p = (_unused0) => $19;
-                                          const a$p = $18();
-                                          const $20 = f$p(a$p);
-                                          return $20;
+                                        const $19 = parsed > 0;
+                                        if ($19) {
+                                          const $20 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
+                                          const $21 = { _1: { ...$18, length: parsed } };
+                                          const f$p = (_unused0) => $21;
+                                          const a$p = $20();
+                                          const $22 = f$p(a$p);
+                                          return $22;
                                         }
-                                        const $18 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
+                                        const $20 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
                                         const f$p = (_unused0) => $m$Data_Maybe.Nothing;
-                                        const a$p = $18();
-                                        const $19 = f$p(a$p);
-                                        return $19;
+                                        const a$p = $20();
+                                        const $21 = f$p(a$p);
+                                        return $21;
                                       }
                                       if (field === "qty") {
-                                        const $17 = { _1: { ...$16, qty: (() => {
-                                          const $17 = $m$Data_Int.fromString(val.trim());
-                                          if ($17 === $m$Data_Maybe.Nothing) {
+                                        const $19 = { _1: { ...$18, qty: (() => {
+                                          const $19 = $m$Data_Int.fromString(val.trim());
+                                          if ($19 === $m$Data_Maybe.Nothing) {
                                             if (1 < 1) {
                                               return 1;
                                             }
@@ -30635,158 +31030,158 @@ const $m$Cutlist_App = (() => {
                                             }
                                             return 1;
                                           }
-                                          const $18 = $17._1;
-                                          if (1 < $18) {
-                                            return $18;
+                                          const $20 = $19._1;
+                                          if (1 < $20) {
+                                            return $20;
                                           }
-                                          if (1 === $18) {
+                                          if (1 === $20) {
                                             return 1;
                                           }
                                           return 1;
                                         })() } };
-                                        return $17;
+                                        return $19;
                                       }
                                       return $m$Data_Maybe.Nothing;
                                     })();
-                                    const $17 = undefined;
-                                    const $18 = () => $17;
+                                    const $19 = undefined;
+                                    const $20 = () => $19;
                                     if (mNext === $m$Data_Maybe.Nothing) {
-                                      return $18();
+                                      return $20();
                                     }
                                     const x$2 = mNext._1;
-                                    const $19 = () => {
-                                      const $19 = stateRef.value;
-                                      stateRef.value = { activeProjectId: $19.activeProjectId, activeStockId: $19.activeStockId, activeTabs: $19.activeTabs, activeTabs1d: $19.activeTabs1d, dirty: $19.dirty, lang: $19.lang, mode: $19.mode, parts: $19.parts, parts1d: (() => {
-                                        const $20 = $19.parts1d;
-                                        const $21 = $19.parts1d;
-                                        const $22 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, x$2, $21);
-                                        if ($22 === $m$Data_Maybe.Nothing) {
-                                          return $20;
+                                    const $21 = () => {
+                                      const $21 = stateRef.value;
+                                      stateRef.value = { activeProjectId: $21.activeProjectId, activeStockId: $21.activeStockId, activeTabs: $21.activeTabs, activeTabs1d: $21.activeTabs1d, dirty: $21.dirty, lang: $21.lang, mode: $21.mode, parts: $21.parts, parts1d: (() => {
+                                        const $22 = $21.parts1d;
+                                        const $23 = $21.parts1d;
+                                        const $24 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, x$2, $23);
+                                        if ($24 === $m$Data_Maybe.Nothing) {
+                                          return $22;
                                         }
-                                        return $22._1;
-                                      })(), projectName: $19.projectName, render: $19.render, selectedCuts: $19.selectedCuts, settings: $19.settings, settings1d: $19.settings1d, stocks: $19.stocks, stocks1d: $19.stocks1d, unit: $19.unit };
+                                        return $24._1;
+                                      })(), projectName: $21.projectName, render: $21.render, selectedCuts: $21.selectedCuts, settings: $21.settings, settings1d: $21.settings1d, stocks: $21.stocks, stocks1d: $21.stocks1d, unit: $21.unit };
                                       return undefined;
                                     };
-                                    const $20 = () => {
-                                      $19();
+                                    const $22 = () => {
+                                      $21();
                                       markDirty();
                                       return runRef$e(recomputeRef);
                                     };
-                                    const $21 = () => (_unused0) => (x$3) => x$3;
-                                    const f$p$i0 = $21();
-                                    const a$p$i0 = $20();
-                                    const $22$i0 = f$p$i0(a$p$i0);
-                                    const f$p = $22$i0;
-                                    const a$p = $18();
-                                    const $22 = f$p(a$p);
-                                    return $22;
-                                  }
-                                  const $16 = undefined;
-                                  return $16;
-                                };
-                              })();
-                              const $14 = field === "length";
-                              const $15 = $m$Cutlist_UI_Dom.onBlur(x$1)((() => {
-                                const $15 = $m$Cutlist_UI_Dom.classHas(x$1)("invalid");
-                                return () => {
-                                  const inv = $15();
-                                  const $16 = !inv;
-                                  const $17 = () => stateRef.value;
-                                  const $18 = () => {
-                                    const curSt = $17();
-                                    const $18 = curSt.parts1d;
-                                    const $19 = idx >= 0 && idx < $18.length ? { _1: $18[idx] } : $m$Data_Maybe.Nothing;
-                                    const $20 = undefined;
-                                    const $21 = () => $20;
-                                    if ($19 === $m$Data_Maybe.Nothing) {
-                                      return $21();
-                                    }
-                                    const x$2 = $19._1;
-                                    const $22 = $m$Cutlist_UI_Dom.setValue(x$1)(api.formatDimBare(curSt.unit)(x$2.length));
                                     const $23 = () => (_unused0) => (x$3) => x$3;
                                     const f$p$i0 = $23();
                                     const a$p$i0 = $22();
                                     const $24$i0 = f$p$i0(a$p$i0);
                                     const f$p = $24$i0;
-                                    const a$p = $21();
+                                    const a$p = $20();
                                     const $24 = f$p(a$p);
                                     return $24;
-                                  };
-                                  if ($16) {
-                                    return $18();
                                   }
-                                  const $19 = undefined;
-                                  return $19;
+                                  const $18 = undefined;
+                                  return $18;
+                                };
+                              })();
+                              const $16 = field === "length";
+                              const $17 = $m$Cutlist_UI_Dom.onBlur(x$1)((() => {
+                                const $17 = $m$Cutlist_UI_Dom.classHas(x$1)("invalid");
+                                return () => {
+                                  const inv = $17();
+                                  const $18 = !inv;
+                                  const $19 = () => stateRef.value;
+                                  const $20 = () => {
+                                    const curSt = $19();
+                                    const $20 = curSt.parts1d;
+                                    const $21 = idx >= 0 && idx < $20.length ? { _1: $20[idx] } : $m$Data_Maybe.Nothing;
+                                    const $22 = undefined;
+                                    const $23 = () => $22;
+                                    if ($21 === $m$Data_Maybe.Nothing) {
+                                      return $23();
+                                    }
+                                    const x$2 = $21._1;
+                                    const $24 = $m$Cutlist_UI_Dom.setValue(x$1)(api.formatDimBare(curSt.unit)(x$2.length));
+                                    const $25 = () => (_unused0) => (x$3) => x$3;
+                                    const f$p$i0 = $25();
+                                    const a$p$i0 = $24();
+                                    const $26$i0 = f$p$i0(a$p$i0);
+                                    const f$p = $26$i0;
+                                    const a$p = $23();
+                                    const $26 = f$p(a$p);
+                                    return $26;
+                                  };
+                                  if ($18) {
+                                    return $20();
+                                  }
+                                  const $21 = undefined;
+                                  return $21;
                                 };
                               })());
-                              if ($14) {
-                                return $15();
+                              if ($16) {
+                                return $17();
                               }
-                              const $16 = undefined;
-                              return $16;
+                              const $18 = undefined;
+                              return $18;
                             };
                             return (b) => {
-                              const $15 = () => (_unused0) => (x$2) => x$2;
-                              const $16 = () => {
-                                const f$p = $15();
-                                const a$p = $14();
-                                const $16 = f$p(a$p);
-                                return $16;
+                              const $17 = () => (_unused0) => (x$2) => x$2;
+                              const $18 = () => {
+                                const f$p = $17();
+                                const a$p = $16();
+                                const $18 = f$p(a$p);
+                                return $18;
                               };
                               return () => {
-                                const f$p = $16();
+                                const f$p = $18();
                                 const a$p = b();
-                                const $17 = f$p(a$p);
-                                return $17;
+                                const $19 = f$p(a$p);
+                                return $19;
                               };
                             };
                           })($arr1[$i1])($acc1);
                         }
                         return $acc1;
                       })()();
-                      const $13 = $m$Cutlist_UI_Dom.query(x)("[data-p1ddup]");
+                      const $15 = $m$Cutlist_UI_Dom.query(x)("[data-p1ddup]");
                       (() => {
-                        const mEl$1 = $13();
+                        const mEl$1 = $15();
                         if (mEl$1 === $m$Data_Maybe.Nothing) {
                           return undefined;
                         }
                         $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
                           const curSt = stateRef.value;
-                          const $15 = curSt.parts1d;
-                          const $16 = idx >= 0 && idx < $15.length ? { _1: $15[idx] } : $m$Data_Maybe.Nothing;
-                          const $17 = undefined;
-                          const $18 = () => $17;
-                          if ($16 === $m$Data_Maybe.Nothing) {
-                            return $18();
+                          const $17 = curSt.parts1d;
+                          const $18 = idx >= 0 && idx < $17.length ? { _1: $17[idx] } : $m$Data_Maybe.Nothing;
+                          const $19 = undefined;
+                          const $20 = () => $19;
+                          if ($18 === $m$Data_Maybe.Nothing) {
+                            return $20();
                           }
-                          const x$1 = $16._1;
-                          const $19 = $m$Cutlist_UI_Dom.genUid("p1d");
-                          const $20 = () => {
-                            const nid = $19();
-                            const $20 = stateRef.value;
-                            stateRef.value = { activeProjectId: $20.activeProjectId, activeStockId: $20.activeStockId, activeTabs: $20.activeTabs, activeTabs1d: $20.activeTabs1d, dirty: $20.dirty, lang: $20.lang, mode: $20.mode, parts: $20.parts, parts1d: (() => {
-                              const $21 = $20.parts1d;
-                              const $22 = idx + 1 | 0;
-                              const $23 = { id: nid, label: x$1.label, length: x$1.length, qty: x$1.qty };
-                              const $24 = $20.parts1d;
-                              const $25 = $m$Data_$$Array._insertAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, $22, $23, $24);
-                              if ($25 === $m$Data_Maybe.Nothing) {
-                                return $21;
+                          const x$1 = $18._1;
+                          const $21 = $m$Cutlist_UI_Dom.genUid("p1d");
+                          const $22 = () => {
+                            const nid = $21();
+                            const $22 = stateRef.value;
+                            stateRef.value = { activeProjectId: $22.activeProjectId, activeStockId: $22.activeStockId, activeTabs: $22.activeTabs, activeTabs1d: $22.activeTabs1d, dirty: $22.dirty, lang: $22.lang, mode: $22.mode, parts: $22.parts, parts1d: (() => {
+                              const $23 = $22.parts1d;
+                              const $24 = idx + 1 | 0;
+                              const $25 = { id: nid, label: x$1.label, length: x$1.length, qty: x$1.qty };
+                              const $26 = $22.parts1d;
+                              const $27 = $m$Data_$$Array._insertAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, $24, $25, $26);
+                              if ($27 === $m$Data_Maybe.Nothing) {
+                                return $23;
                               }
-                              return $25._1;
-                            })(), projectName: $20.projectName, render: $20.render, selectedCuts: $20.selectedCuts, settings: $20.settings, settings1d: $20.settings1d, stocks: $20.stocks, stocks1d: $20.stocks1d, unit: $20.unit };
+                              return $27._1;
+                            })(), projectName: $22.projectName, render: $22.render, selectedCuts: $22.selectedCuts, settings: $22.settings, settings1d: $22.settings1d, stocks: $22.stocks, stocks1d: $22.stocks1d, unit: $22.unit };
                             markDirty();
                             runRef$e(renderSidebarRef);
                             return runRef$e(recomputeRef);
                           };
-                          const $21 = () => (_unused0) => (x$2) => x$2;
-                          const f$p$i0 = $21();
-                          const a$p$i0 = $20();
-                          const $22$i0 = f$p$i0(a$p$i0);
-                          const f$p = $22$i0;
-                          const a$p = $18();
-                          const $22 = f$p(a$p);
-                          return $22;
+                          const $23 = () => (_unused0) => (x$2) => x$2;
+                          const f$p$i0 = $23();
+                          const a$p$i0 = $22();
+                          const $24$i0 = f$p$i0(a$p$i0);
+                          const f$p = $24$i0;
+                          const a$p = $20();
+                          const $24 = f$p(a$p);
+                          return $24;
                         })();
                         const f$p = (x$1) => x$1;
                         return f$p();
@@ -30796,21 +31191,21 @@ const $m$Cutlist_App = (() => {
                         return undefined;
                       }
                       $m$Cutlist_UI_Dom.onClick(mEl$1._1)((() => {
-                        const $14 = () => {
-                          const $14 = stateRef.value;
-                          stateRef.value = { activeProjectId: $14.activeProjectId, activeStockId: $14.activeStockId, activeTabs: $14.activeTabs, activeTabs1d: $14.activeTabs1d, dirty: $14.dirty, lang: $14.lang, mode: $14.mode, parts: $14.parts, parts1d: (() => {
-                            const $15 = $14.parts1d;
-                            const $16 = $14.parts1d;
-                            const $17 = $m$Data_$$Array._deleteAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $16);
-                            if ($17 === $m$Data_Maybe.Nothing) {
-                              return $15;
+                        const $16 = () => {
+                          const $16 = stateRef.value;
+                          stateRef.value = { activeProjectId: $16.activeProjectId, activeStockId: $16.activeStockId, activeTabs: $16.activeTabs, activeTabs1d: $16.activeTabs1d, dirty: $16.dirty, lang: $16.lang, mode: $16.mode, parts: $16.parts, parts1d: (() => {
+                            const $17 = $16.parts1d;
+                            const $18 = $16.parts1d;
+                            const $19 = $m$Data_$$Array._deleteAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $18);
+                            if ($19 === $m$Data_Maybe.Nothing) {
+                              return $17;
                             }
-                            return $17._1;
-                          })(), projectName: $14.projectName, render: $14.render, selectedCuts: $14.selectedCuts, settings: $14.settings, settings1d: $14.settings1d, stocks: $14.stocks, stocks1d: $14.stocks1d, unit: $14.unit };
+                            return $19._1;
+                          })(), projectName: $16.projectName, render: $16.render, selectedCuts: $16.selectedCuts, settings: $16.settings, settings1d: $16.settings1d, stocks: $16.stocks, stocks1d: $16.stocks1d, unit: $16.unit };
                           return undefined;
                         };
                         return () => {
-                          $14();
+                          $16();
                           markDirty();
                           runRef$e(renderSidebarRef);
                           return runRef$e(recomputeRef);
@@ -30820,18 +31215,18 @@ const $m$Cutlist_App = (() => {
                       return f$p();
                     };
                     return (b) => {
-                      const $14 = () => (_unused0) => (x$1) => x$1;
-                      const $15 = () => {
-                        const f$p = $14();
-                        const a$p = $13();
-                        const $15 = f$p(a$p);
-                        return $15;
+                      const $16 = () => (_unused0) => (x$1) => x$1;
+                      const $17 = () => {
+                        const f$p = $16();
+                        const a$p = $15();
+                        const $17 = f$p(a$p);
+                        return $17;
                       };
                       return () => {
-                        const f$p = $15();
+                        const f$p = $17();
                         const a$p = b();
-                        const $16 = f$p(a$p);
-                        return $16;
+                        const $18 = f$p(a$p);
+                        return $18;
                       };
                     };
                   })($arr[$i])($acc);
@@ -30840,6 +31235,7 @@ const $m$Cutlist_App = (() => {
               })()();
             }
             $m$Cutlist_UI_Dom.setHtml(el)($m$Cutlist_UI_View.renderSidebar2DHtml$u(api.formatDimBare, st))();
+            renderMaterialsBarImpl();
             renderStockLibraryBarImpl();
             const bindDim$e = (sel, getter, setter) => {
               const mEl$1 = $m$Cutlist_UI_Dom.query(el)(sel)();
@@ -30847,38 +31243,38 @@ const $m$Cutlist_App = (() => {
                 return undefined;
               }
               const inp = mEl$1._1;
-              const $9 = $m$Cutlist_UI_Dom.onInput(inp)((val) => {
-                const $9 = () => stateRef.value;
+              const $11 = $m$Cutlist_UI_Dom.onInput(inp)((val) => {
+                const $11 = () => stateRef.value;
                 return () => {
-                  const curSt = $9();
+                  const curSt = $11();
                   const parsed = api.parseDim(curSt.unit)(val);
-                  const $10 = parsed >= 0;
-                  if ($10) {
+                  const $12 = parsed >= 0;
+                  if ($12) {
                     $m$Cutlist_UI_Dom.classRemove(inp)("invalid")();
-                    const $11 = stateRef.value;
-                    stateRef.value = { activeProjectId: $11.activeProjectId, activeStockId: $11.activeStockId, activeTabs: $11.activeTabs, activeTabs1d: $11.activeTabs1d, dirty: $11.dirty, lang: $11.lang, mode: $11.mode, parts: $11.parts, parts1d: $11.parts1d, projectName: $11.projectName, render: $11.render, selectedCuts: $11.selectedCuts, settings: setter(parsed)($11.settings), settings1d: $11.settings1d, stocks: $11.stocks, stocks1d: $11.stocks1d, unit: $11.unit };
+                    const $13 = stateRef.value;
+                    stateRef.value = { activeProjectId: $13.activeProjectId, activeStockId: $13.activeStockId, activeTabs: $13.activeTabs, activeTabs1d: $13.activeTabs1d, dirty: $13.dirty, lang: $13.lang, mode: $13.mode, parts: $13.parts, parts1d: $13.parts1d, projectName: $13.projectName, render: $13.render, selectedCuts: $13.selectedCuts, settings: setter(parsed)($13.settings), settings1d: $13.settings1d, stocks: $13.stocks, stocks1d: $13.stocks1d, unit: $13.unit };
                     markDirty();
                     return runRef$e(recomputeRef);
                   }
                   return $m$Cutlist_UI_Dom.classAdd(inp)("invalid")();
                 };
               });
-              $9();
+              $11();
               $m$Cutlist_UI_Dom.onBlur(inp)((() => {
-                const $10 = $m$Cutlist_UI_Dom.classHas(inp)("invalid");
+                const $12 = $m$Cutlist_UI_Dom.classHas(inp)("invalid");
                 return () => {
-                  const inv = $10();
-                  const $11 = !inv;
-                  const $12 = () => stateRef.value;
-                  const $13 = () => {
-                    const curSt = $12();
+                  const inv = $12();
+                  const $13 = !inv;
+                  const $14 = () => stateRef.value;
+                  const $15 = () => {
+                    const curSt = $14();
                     return $m$Cutlist_UI_Dom.setValue(inp)(api.formatDimBare(curSt.unit)(getter(curSt.settings)))();
                   };
-                  if ($11) {
-                    return $13();
+                  if ($13) {
+                    return $15();
                   }
-                  const $14 = undefined;
-                  return $14;
+                  const $16 = undefined;
+                  return $16;
                 };
               })())();
               const f$p = (x) => x;
@@ -30888,34 +31284,34 @@ const $m$Cutlist_App = (() => {
             bindDim$e("#set-trim", ($w0) => $w0.trim, (v) => (s) => ({ kerf: s.kerf, minOffcutDim: s.minOffcutDim, prioritizeCutSimplicity: s.prioritizeCutSimplicity, trim: v, trimOffcuts: s.trimOffcuts }));
             bindDim$e("#set-min-offcut", ($w0) => $w0.minOffcutDim, (v) => (s) => ({ kerf: s.kerf, minOffcutDim: v, prioritizeCutSimplicity: s.prioritizeCutSimplicity, trim: s.trim, trimOffcuts: s.trimOffcuts }));
             onEl$e(el, "#set-priority", (sel) => $m$Cutlist_UI_Dom.onChange(sel)((val) => {
-              const $9 = () => {
-                const $9 = stateRef.value;
-                stateRef.value = { activeProjectId: $9.activeProjectId, activeStockId: $9.activeStockId, activeTabs: $9.activeTabs, activeTabs1d: $9.activeTabs1d, dirty: $9.dirty, lang: $9.lang, mode: $9.mode, parts: $9.parts, parts1d: $9.parts1d, projectName: $9.projectName, render: $9.render, selectedCuts: $9.selectedCuts, settings: (() => {
-                  const $10 = $9.settings;
-                  return { kerf: $10.kerf, minOffcutDim: $10.minOffcutDim, prioritizeCutSimplicity: val === "cuts", trim: $10.trim, trimOffcuts: $10.trimOffcuts };
-                })(), settings1d: $9.settings1d, stocks: $9.stocks, stocks1d: $9.stocks1d, unit: $9.unit };
+              const $11 = () => {
+                const $11 = stateRef.value;
+                stateRef.value = { activeProjectId: $11.activeProjectId, activeStockId: $11.activeStockId, activeTabs: $11.activeTabs, activeTabs1d: $11.activeTabs1d, dirty: $11.dirty, lang: $11.lang, mode: $11.mode, parts: $11.parts, parts1d: $11.parts1d, projectName: $11.projectName, render: $11.render, selectedCuts: $11.selectedCuts, settings: (() => {
+                  const $12 = $11.settings;
+                  return { kerf: $12.kerf, minOffcutDim: $12.minOffcutDim, prioritizeCutSimplicity: val === "cuts", trim: $12.trim, trimOffcuts: $12.trimOffcuts };
+                })(), settings1d: $11.settings1d, stocks: $11.stocks, stocks1d: $11.stocks1d, unit: $11.unit };
                 return undefined;
               };
               return () => {
-                $9();
+                $11();
                 markDirty();
                 return runRef$e(recomputeRef);
               };
             }));
             onEl$e(el, "#btn-add-sheet", (b) => $m$Cutlist_UI_Dom.onClick(b)(() => {
               const curSt = stateRef.value;
-              const $10 = curSt.unit;
-              const isImp = $10 === "imperial";
+              const $12 = curSt.unit;
+              const isImp = $12 === "imperial";
               const nid = $m$Cutlist_UI_Dom.genUid("sheet")();
-              const $11 = stateRef.value;
-              stateRef.value = { activeProjectId: $11.activeProjectId, activeStockId: $11.activeStockId, activeTabs: $11.activeTabs, activeTabs1d: $11.activeTabs1d, dirty: $11.dirty, lang: $11.lang, mode: $11.mode, parts: $11.parts, parts1d: $11.parts1d, projectName: $11.projectName, render: $11.render, selectedCuts: $11.selectedCuts, settings: $11.settings, settings1d: $11.settings1d, stocks: $m$Data_$$Array.snoc$u($11.stocks, { id: nid, label: (() => {
+              const $13 = stateRef.value;
+              stateRef.value = { activeProjectId: $13.activeProjectId, activeStockId: $13.activeStockId, activeTabs: $13.activeTabs, activeTabs1d: $13.activeTabs1d, dirty: $13.dirty, lang: $13.lang, mode: $13.mode, parts: $13.parts, parts1d: $13.parts1d, projectName: $13.projectName, render: $13.render, selectedCuts: $13.selectedCuts, settings: $13.settings, settings1d: $13.settings1d, stocks: $m$Data_$$Array.snoc$u($13.stocks, { id: nid, label: (() => {
                 if (isImp) {
                   return "Plywood 3/4\" (4x8)";
                 }
                 if (!isImp) {
-                  const $12 = curSt.lang;
-                  const $13 = $12 === 1 /* Fr */;
-                  if ($13) {
+                  const $14 = curSt.lang;
+                  const $15 = $14 === 1 /* Fr */;
+                  if ($15) {
                     return "Contreplaqué 18 mm";
                   }
                   return "Plywood 18mm";
@@ -30937,18 +31333,18 @@ const $m$Cutlist_App = (() => {
                   return 12200;
                 }
                 $runtime.fail();
-              })(), qty: 0, cost: 60.0, hasGrain: true, isOffcut: false }), stocks1d: $11.stocks1d, unit: $11.unit };
+              })(), qty: 0, cost: 60.0, hasGrain: true, isOffcut: false }), stocks1d: $13.stocks1d, unit: $13.unit };
               markDirty();
               runRef$e(renderSidebarRef);
               return runRef$e(recomputeRef);
             }));
             onEl$e(el, "#btn-add-offcut", (b) => $m$Cutlist_UI_Dom.onClick(b)(() => {
               const curSt = stateRef.value;
-              const $10 = curSt.unit;
-              const isImp = $10 === "imperial";
+              const $12 = curSt.unit;
+              const isImp = $12 === "imperial";
               const nid = $m$Cutlist_UI_Dom.genUid("offcut")();
-              const $11 = stateRef.value;
-              stateRef.value = { activeProjectId: $11.activeProjectId, activeStockId: $11.activeStockId, activeTabs: $11.activeTabs, activeTabs1d: $11.activeTabs1d, dirty: $11.dirty, lang: $11.lang, mode: $11.mode, parts: $11.parts, parts1d: $11.parts1d, projectName: $11.projectName, render: $11.render, selectedCuts: $11.selectedCuts, settings: $11.settings, settings1d: $11.settings1d, stocks: $m$Data_$$Array.snoc$u($11.stocks, { id: nid, label: curSt.lang === 1 /* Fr */ ? "Chute atelier" : "Shop Offcut", length: (() => {
+              const $13 = stateRef.value;
+              stateRef.value = { activeProjectId: $13.activeProjectId, activeStockId: $13.activeStockId, activeTabs: $13.activeTabs, activeTabs1d: $13.activeTabs1d, dirty: $13.dirty, lang: $13.lang, mode: $13.mode, parts: $13.parts, parts1d: $13.parts1d, projectName: $13.projectName, render: $13.render, selectedCuts: $13.selectedCuts, settings: $13.settings, settings1d: $13.settings1d, stocks: $m$Data_$$Array.snoc$u($13.stocks, { id: nid, label: curSt.lang === 1 /* Fr */ ? "Chute atelier" : "Shop Offcut", length: (() => {
                 if (isImp) {
                   return 12192;
                 }
@@ -30964,18 +31360,18 @@ const $m$Cutlist_App = (() => {
                   return 6000;
                 }
                 $runtime.fail();
-              })(), qty: 1, cost: 0.0, hasGrain: false, isOffcut: true }), stocks1d: $11.stocks1d, unit: $11.unit };
+              })(), qty: 1, cost: 0.0, hasGrain: false, isOffcut: true }), stocks1d: $13.stocks1d, unit: $13.unit };
               markDirty();
               runRef$e(renderSidebarRef);
               return runRef$e(recomputeRef);
             }));
             onEl$e(el, "#btn-add-part", (b) => $m$Cutlist_UI_Dom.onClick(b)(() => {
               const curSt = stateRef.value;
-              const $10 = curSt.unit;
-              const isImp = $10 === "imperial";
+              const $12 = curSt.unit;
+              const isImp = $12 === "imperial";
               const nid = $m$Cutlist_UI_Dom.genUid("part")();
-              const $11 = stateRef.value;
-              stateRef.value = { activeProjectId: $11.activeProjectId, activeStockId: $11.activeStockId, activeTabs: $11.activeTabs, activeTabs1d: $11.activeTabs1d, dirty: $11.dirty, lang: $11.lang, mode: $11.mode, parts: $m$Data_$$Array.snoc$u($11.parts, { id: nid, label: (curSt.lang === 1 /* Fr */ ? "Pièce " : "Part ") + ("" + ($11.parts.length + 1 | 0)), length: (() => {
+              const $13 = stateRef.value;
+              stateRef.value = { activeProjectId: $13.activeProjectId, activeStockId: $13.activeStockId, activeTabs: $13.activeTabs, activeTabs1d: $13.activeTabs1d, dirty: $13.dirty, lang: $13.lang, mode: $13.mode, parts: $m$Data_$$Array.snoc$u($13.parts, { id: nid, label: (curSt.lang === 1 /* Fr */ ? "Pièce " : "Part ") + ("" + ($13.parts.length + 1 | 0)), length: (() => {
                 if (isImp) {
                   return 6096;
                 }
@@ -30991,7 +31387,7 @@ const $m$Cutlist_App = (() => {
                   return 3000;
                 }
                 $runtime.fail();
-              })(), qty: 1, canRotate: true, grain: "free", banding: { top: false, bottom: false, left: false, right: false } }), parts1d: $11.parts1d, projectName: $11.projectName, render: $11.render, selectedCuts: $11.selectedCuts, settings: $11.settings, settings1d: $11.settings1d, stocks: $11.stocks, stocks1d: $11.stocks1d, unit: $11.unit };
+              })(), qty: 1, canRotate: true, grain: "free", banding: { top: false, bottom: false, left: false, right: false } }), parts1d: $13.parts1d, projectName: $13.projectName, render: $13.render, selectedCuts: $13.selectedCuts, settings: $13.settings, settings1d: $13.settings1d, stocks: $13.stocks, stocks1d: $13.stocks1d, unit: $13.unit };
               markDirty();
               runRef$e(renderSidebarRef);
               return runRef$e(recomputeRef);
@@ -31003,62 +31399,62 @@ const $m$Cutlist_App = (() => {
               let $acc = () => undefined;
               for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
                 $acc = ((x) => {
-                  const $9 = parseIntSafe(-1);
-                  const $10 = $m$Cutlist_UI_Dom.getData(x)("stockIdx");
-                  const $11 = $m$Effect.applyEffect.apply(() => $9)($10);
-                  const $12 = () => {
-                    const idx = $11();
+                  const $11 = parseIntSafe(-1);
+                  const $12 = $m$Cutlist_UI_Dom.getData(x)("stockIdx");
+                  const $13 = $m$Effect.applyEffect.apply(() => $11)($12);
+                  const $14 = () => {
+                    const idx = $13();
                     const inps = $m$Cutlist_UI_Dom.queryAll(x)("[data-sf]")();
                     (() => {
                       const $arr1 = inps;
                       let $acc1 = () => undefined;
                       for (let $i1 = $arr1.length - 1; $i1 >= 0; $i1 = $i1 - 1) {
                         $acc1 = ((x$1) => {
-                          const $12 = $m$Cutlist_UI_Dom.getData(x$1)("sf");
-                          const $13 = () => {
-                            const field = $12();
+                          const $14 = $m$Cutlist_UI_Dom.getData(x$1)("sf");
+                          const $15 = () => {
+                            const field = $14();
                             $m$Cutlist_UI_Dom.onInput(x$1)((val) => {
-                              const $13 = () => stateRef.value;
+                              const $15 = () => stateRef.value;
                               return () => {
-                                const curSt = $13();
-                                const $14 = curSt.stocks;
-                                if (!(idx >= 0 && idx < $14.length)) {
-                                  const $16 = undefined;
-                                  return $16;
+                                const curSt = $15();
+                                const $16 = curSt.stocks;
+                                if (!(idx >= 0 && idx < $16.length)) {
+                                  const $18 = undefined;
+                                  return $18;
                                 }
-                                const $15_f1 = $14[idx];
-                                const $16 = $15_f1;
+                                const $17_f1 = $16[idx];
+                                const $18 = $17_f1;
                                 const mNext = (() => {
                                   if (field === "label") {
-                                    const $17 = { _1: { cost: $16.cost, hasGrain: $16.hasGrain, id: $16.id, isOffcut: $16.isOffcut, label: val, length: $16.length, qty: $16.qty, width: $16.width } };
-                                    return $17;
+                                    const $19 = { _1: { cost: $18.cost, hasGrain: $18.hasGrain, id: $18.id, isOffcut: $18.isOffcut, label: val, length: $18.length, qty: $18.qty, width: $18.width } };
+                                    return $19;
                                   }
                                   if (field === "length") {
                                     const parsed = api.parseDim(curSt.unit)(val);
-                                    const $17 = parsed > 0;
-                                    if ($17) {
-                                      const $18 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
-                                      const $19 = { _1: { cost: $16.cost, hasGrain: $16.hasGrain, id: $16.id, isOffcut: $16.isOffcut, label: $16.label, length: parsed, qty: $16.qty, width: $16.width } };
-                                      return $m$Effect.applyEffect.apply(() => (_unused0) => $19)($18)();
+                                    const $19 = parsed > 0;
+                                    if ($19) {
+                                      const $20 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
+                                      const $21 = { _1: { cost: $18.cost, hasGrain: $18.hasGrain, id: $18.id, isOffcut: $18.isOffcut, label: $18.label, length: parsed, qty: $18.qty, width: $18.width } };
+                                      return $m$Effect.applyEffect.apply(() => (_unused0) => $21)($20)();
                                     }
-                                    const $18 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
-                                    return $m$Effect.applyEffect.apply(() => (_unused0) => $m$Data_Maybe.Nothing)($18)();
+                                    const $20 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
+                                    return $m$Effect.applyEffect.apply(() => (_unused0) => $m$Data_Maybe.Nothing)($20)();
                                   }
                                   if (field === "width") {
                                     const parsed = api.parseDim(curSt.unit)(val);
-                                    const $17 = parsed > 0;
-                                    if ($17) {
-                                      const $18 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
-                                      const $19 = { _1: { cost: $16.cost, hasGrain: $16.hasGrain, id: $16.id, isOffcut: $16.isOffcut, label: $16.label, length: $16.length, qty: $16.qty, width: parsed } };
-                                      return $m$Effect.applyEffect.apply(() => (_unused0) => $19)($18)();
+                                    const $19 = parsed > 0;
+                                    if ($19) {
+                                      const $20 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
+                                      const $21 = { _1: { cost: $18.cost, hasGrain: $18.hasGrain, id: $18.id, isOffcut: $18.isOffcut, label: $18.label, length: $18.length, qty: $18.qty, width: parsed } };
+                                      return $m$Effect.applyEffect.apply(() => (_unused0) => $21)($20)();
                                     }
-                                    const $18 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
-                                    return $m$Effect.applyEffect.apply(() => (_unused0) => $m$Data_Maybe.Nothing)($18)();
+                                    const $20 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
+                                    return $m$Effect.applyEffect.apply(() => (_unused0) => $m$Data_Maybe.Nothing)($20)();
                                   }
                                   if (field === "qty") {
-                                    const $17 = { _1: { cost: $16.cost, hasGrain: $16.hasGrain, id: $16.id, isOffcut: $16.isOffcut, label: $16.label, length: $16.length, qty: (() => {
-                                      const $17 = $m$Data_Int.fromString(val.trim());
-                                      if ($17 === $m$Data_Maybe.Nothing) {
+                                    const $19 = { _1: { cost: $18.cost, hasGrain: $18.hasGrain, id: $18.id, isOffcut: $18.isOffcut, label: $18.label, length: $18.length, qty: (() => {
+                                      const $19 = $m$Data_Int.fromString(val.trim());
+                                      if ($19 === $m$Data_Maybe.Nothing) {
                                         if (0 < 0) {
                                           return 0;
                                         }
@@ -31067,26 +31463,26 @@ const $m$Cutlist_App = (() => {
                                         }
                                         return 0;
                                       }
-                                      const $18 = $17._1;
-                                      if (0 < $18) {
-                                        return $18;
+                                      const $20 = $19._1;
+                                      if (0 < $20) {
+                                        return $20;
                                       }
-                                      if (0 === $18) {
+                                      if (0 === $20) {
                                         return 0;
                                       }
                                       return 0;
-                                    })(), width: $16.width } };
-                                    return $17;
+                                    })(), width: $18.width } };
+                                    return $19;
                                   }
                                   if (field === "cost") {
-                                    const $17 = { _1: { cost: (() => {
-                                      const $17 = $m$Data_$$Number.fromStringImpl(val.trim(), $m$Data_$$Number.isFinite, $m$Data_Maybe.Just, $m$Data_Maybe.Nothing);
-                                      if ($17 !== $m$Data_Maybe.Nothing && (!$m$Data_$$Number.isNaN($17._1) && $m$Data_$$Number.isFinite($17._1))) {
-                                        const $18 = $17._1;
-                                        if (0.0 < $18) {
-                                          return $18;
+                                    const $19 = { _1: { cost: (() => {
+                                      const $19 = $m$Data_$$Number.fromStringImpl(val.trim(), $m$Data_$$Number.isFinite, $m$Data_Maybe.Just, $m$Data_Maybe.Nothing);
+                                      if ($19 !== $m$Data_Maybe.Nothing && (!$m$Data_$$Number.isNaN($19._1) && $m$Data_$$Number.isFinite($19._1))) {
+                                        const $20 = $19._1;
+                                        if (0.0 < $20) {
+                                          return $20;
                                         }
-                                        if (0.0 === $18) {
+                                        if (0.0 === $20) {
                                           return 0.0;
                                         }
                                         return 0.0;
@@ -31098,74 +31494,74 @@ const $m$Cutlist_App = (() => {
                                         return 0.0;
                                       }
                                       return 0.0;
-                                    })(), hasGrain: $16.hasGrain, id: $16.id, isOffcut: $16.isOffcut, label: $16.label, length: $16.length, qty: $16.qty, width: $16.width } };
-                                    return $17;
+                                    })(), hasGrain: $18.hasGrain, id: $18.id, isOffcut: $18.isOffcut, label: $18.label, length: $18.length, qty: $18.qty, width: $18.width } };
+                                    return $19;
                                   }
                                   return $m$Data_Maybe.Nothing;
                                 })();
-                                const $17 = undefined;
-                                const $18 = () => $17;
+                                const $19 = undefined;
+                                const $20 = () => $19;
                                 if (mNext === $m$Data_Maybe.Nothing) {
-                                  return $18();
+                                  return $20();
                                 }
                                 const x$2 = mNext._1;
-                                const $19 = () => {
-                                  const $19 = stateRef.value;
-                                  stateRef.value = { activeProjectId: $19.activeProjectId, activeStockId: $19.activeStockId, activeTabs: $19.activeTabs, activeTabs1d: $19.activeTabs1d, dirty: $19.dirty, lang: $19.lang, mode: $19.mode, parts: $19.parts, parts1d: $19.parts1d, projectName: $19.projectName, render: $19.render, selectedCuts: $19.selectedCuts, settings: $19.settings, settings1d: $19.settings1d, stocks: (() => {
-                                    const $20 = $19.stocks;
-                                    const $21 = $19.stocks;
-                                    const $22 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, x$2, $21);
-                                    if ($22 === $m$Data_Maybe.Nothing) {
-                                      return $20;
+                                const $21 = () => {
+                                  const $21 = stateRef.value;
+                                  stateRef.value = { activeProjectId: $21.activeProjectId, activeStockId: $21.activeStockId, activeTabs: $21.activeTabs, activeTabs1d: $21.activeTabs1d, dirty: $21.dirty, lang: $21.lang, mode: $21.mode, parts: $21.parts, parts1d: $21.parts1d, projectName: $21.projectName, render: $21.render, selectedCuts: $21.selectedCuts, settings: $21.settings, settings1d: $21.settings1d, stocks: (() => {
+                                    const $22 = $21.stocks;
+                                    const $23 = $21.stocks;
+                                    const $24 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, x$2, $23);
+                                    if ($24 === $m$Data_Maybe.Nothing) {
+                                      return $22;
                                     }
-                                    return $22._1;
-                                  })(), stocks1d: $19.stocks1d, unit: $19.unit };
+                                    return $24._1;
+                                  })(), stocks1d: $21.stocks1d, unit: $21.unit };
                                   return undefined;
                                 };
-                                const $20 = () => {
-                                  $19();
+                                const $22 = () => {
+                                  $21();
                                   markDirty();
                                   return runRef$e(recomputeRef);
                                 };
-                                return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$3) => x$3)($20))($18)();
+                                return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$3) => x$3)($22))($20)();
                               };
                             })();
-                            const $13 = field === "length";
-                            const $14 = field === "width";
-                            const $15 = $13 || $14;
-                            const $16 = $m$Cutlist_UI_Dom.onBlur(x$1)((() => {
-                              const $16 = $m$Cutlist_UI_Dom.classHas(x$1)("invalid");
+                            const $15 = field === "length";
+                            const $16 = field === "width";
+                            const $17 = $15 || $16;
+                            const $18 = $m$Cutlist_UI_Dom.onBlur(x$1)((() => {
+                              const $18 = $m$Cutlist_UI_Dom.classHas(x$1)("invalid");
                               return () => {
-                                const inv = $16();
-                                const $17 = !inv;
-                                const $18 = () => stateRef.value;
-                                const $19 = () => {
-                                  const curSt = $18();
-                                  const $19 = curSt.stocks;
-                                  const $20 = idx >= 0 && idx < $19.length ? { _1: $19[idx] } : $m$Data_Maybe.Nothing;
-                                  const $21 = undefined;
-                                  const $22 = () => $21;
-                                  if ($20 === $m$Data_Maybe.Nothing) {
-                                    return $22();
+                                const inv = $18();
+                                const $19 = !inv;
+                                const $20 = () => stateRef.value;
+                                const $21 = () => {
+                                  const curSt = $20();
+                                  const $21 = curSt.stocks;
+                                  const $22 = idx >= 0 && idx < $21.length ? { _1: $21[idx] } : $m$Data_Maybe.Nothing;
+                                  const $23 = undefined;
+                                  const $24 = () => $23;
+                                  if ($22 === $m$Data_Maybe.Nothing) {
+                                    return $24();
                                   }
-                                  const x$2 = $20._1;
-                                  const $23 = $m$Cutlist_UI_Dom.setValue(x$1)(api.formatDimBare(curSt.unit)(field === "length" ? x$2.length : x$2.width));
-                                  return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$3) => x$3)($23))($22)();
+                                  const x$2 = $22._1;
+                                  const $25 = $m$Cutlist_UI_Dom.setValue(x$1)(api.formatDimBare(curSt.unit)(field === "length" ? x$2.length : x$2.width));
+                                  return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$3) => x$3)($25))($24)();
                                 };
-                                if ($17) {
-                                  return $19();
+                                if ($19) {
+                                  return $21();
                                 }
-                                const $20 = undefined;
-                                return $20;
+                                const $22 = undefined;
+                                return $22;
                               };
                             })());
-                            if ($15) {
-                              return $16();
+                            if ($17) {
+                              return $18();
                             }
-                            const $17 = undefined;
-                            return $17;
+                            const $19 = undefined;
+                            return $19;
                           };
-                          return (b) => $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$2) => x$2)($13))(b);
+                          return (b) => $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$2) => x$2)($15))(b);
                         })($arr1[$i1])($acc1);
                       }
                       return $acc1;
@@ -31176,58 +31572,58 @@ const $m$Cutlist_App = (() => {
                       let $acc1 = () => undefined;
                       for (let $i1 = $arr1.length - 1; $i1 >= 0; $i1 = $i1 - 1) {
                         $acc1 = ((x$1) => {
-                          const $12 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
-                            const $12 = $m$Cutlist_UI_Dom.getData(x$1)("stoggle");
+                          const $14 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
+                            const $14 = $m$Cutlist_UI_Dom.getData(x$1)("stoggle");
                             return () => {
-                              const field = $12();
-                              const $13 = stateRef.value;
-                              stateRef.value = { activeProjectId: $13.activeProjectId, activeStockId: $13.activeStockId, activeTabs: $13.activeTabs, activeTabs1d: $13.activeTabs1d, dirty: $13.dirty, lang: $13.lang, mode: $13.mode, parts: $13.parts, parts1d: $13.parts1d, projectName: $13.projectName, render: $13.render, selectedCuts: $13.selectedCuts, settings: $13.settings, settings1d: $13.settings1d, stocks: (() => {
-                                const $14 = $13.stocks;
-                                const $15 = $m$Data_$$Array.modifyAt$u(idx, (x$2) => {
-                                  const $15 = field === "hasGrain";
-                                  if ($15) {
+                              const field = $14();
+                              const $15 = stateRef.value;
+                              stateRef.value = { activeProjectId: $15.activeProjectId, activeStockId: $15.activeStockId, activeTabs: $15.activeTabs, activeTabs1d: $15.activeTabs1d, dirty: $15.dirty, lang: $15.lang, mode: $15.mode, parts: $15.parts, parts1d: $15.parts1d, projectName: $15.projectName, render: $15.render, selectedCuts: $15.selectedCuts, settings: $15.settings, settings1d: $15.settings1d, stocks: (() => {
+                                const $16 = $15.stocks;
+                                const $17 = $m$Data_$$Array.modifyAt$u(idx, (x$2) => {
+                                  const $17 = field === "hasGrain";
+                                  if ($17) {
                                     return { cost: x$2.cost, hasGrain: !x$2.hasGrain, id: x$2.id, isOffcut: x$2.isOffcut, label: x$2.label, length: x$2.length, qty: x$2.qty, width: x$2.width };
                                   }
                                   return { cost: x$2.cost, hasGrain: x$2.hasGrain, id: x$2.id, isOffcut: !x$2.isOffcut, label: x$2.label, length: x$2.length, qty: x$2.qty, width: x$2.width };
-                                }, $13.stocks);
-                                if ($15 === $m$Data_Maybe.Nothing) {
-                                  return $14;
+                                }, $15.stocks);
+                                if ($17 === $m$Data_Maybe.Nothing) {
+                                  return $16;
                                 }
-                                return $15._1;
-                              })(), stocks1d: $13.stocks1d, unit: $13.unit };
+                                return $17._1;
+                              })(), stocks1d: $15.stocks1d, unit: $15.unit };
                               markDirty();
                               runRef$e(renderSidebarRef);
                               return runRef$e(recomputeRef);
                             };
                           })());
-                          return (b) => $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$2) => x$2)($12))(b);
+                          return (b) => $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$2) => x$2)($14))(b);
                         })($arr1[$i1])($acc1);
                       }
                       return $acc1;
                     })()();
                     return onEl$e(x, "[data-sdel]", (b) => $m$Cutlist_UI_Dom.onClick(b)((() => {
-                      const $12 = () => {
-                        const $12 = stateRef.value;
-                        stateRef.value = { activeProjectId: $12.activeProjectId, activeStockId: $12.activeStockId, activeTabs: $12.activeTabs, activeTabs1d: $12.activeTabs1d, dirty: $12.dirty, lang: $12.lang, mode: $12.mode, parts: $12.parts, parts1d: $12.parts1d, projectName: $12.projectName, render: $12.render, selectedCuts: $12.selectedCuts, settings: $12.settings, settings1d: $12.settings1d, stocks: (() => {
-                          const $13 = $12.stocks;
-                          const $14 = $12.stocks;
-                          const $15 = $m$Data_$$Array._deleteAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $14);
-                          if ($15 === $m$Data_Maybe.Nothing) {
-                            return $13;
+                      const $14 = () => {
+                        const $14 = stateRef.value;
+                        stateRef.value = { activeProjectId: $14.activeProjectId, activeStockId: $14.activeStockId, activeTabs: $14.activeTabs, activeTabs1d: $14.activeTabs1d, dirty: $14.dirty, lang: $14.lang, mode: $14.mode, parts: $14.parts, parts1d: $14.parts1d, projectName: $14.projectName, render: $14.render, selectedCuts: $14.selectedCuts, settings: $14.settings, settings1d: $14.settings1d, stocks: (() => {
+                          const $15 = $14.stocks;
+                          const $16 = $14.stocks;
+                          const $17 = $m$Data_$$Array._deleteAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $16);
+                          if ($17 === $m$Data_Maybe.Nothing) {
+                            return $15;
                           }
-                          return $15._1;
-                        })(), stocks1d: $12.stocks1d, unit: $12.unit };
+                          return $17._1;
+                        })(), stocks1d: $14.stocks1d, unit: $14.unit };
                         return undefined;
                       };
                       return () => {
-                        $12();
+                        $14();
                         markDirty();
                         runRef$e(renderSidebarRef);
                         return runRef$e(recomputeRef);
                       };
                     })()));
                   };
-                  return (b) => $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$1) => x$1)($12))(b);
+                  return (b) => $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$1) => x$1)($14))(b);
                 })($arr[$i])($acc);
               }
               return $acc;
@@ -31238,74 +31634,74 @@ const $m$Cutlist_App = (() => {
               let $acc = () => undefined;
               for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
                 $acc = ((x) => {
-                  const $9 = parseIntSafe(-1);
-                  const $10 = $m$Cutlist_UI_Dom.getData(x)("partIdx");
-                  const $11 = $m$Effect.applyEffect.apply(() => $9)($10);
-                  const $12 = () => {
-                    const idx = $11();
+                  const $11 = parseIntSafe(-1);
+                  const $12 = $m$Cutlist_UI_Dom.getData(x)("partIdx");
+                  const $13 = $m$Effect.applyEffect.apply(() => $11)($12);
+                  const $14 = () => {
+                    const idx = $13();
                     const inps = $m$Cutlist_UI_Dom.queryAll(x)("[data-pf]")();
                     (() => {
                       const $arr1 = inps;
                       let $acc1 = () => undefined;
                       for (let $i1 = $arr1.length - 1; $i1 >= 0; $i1 = $i1 - 1) {
                         $acc1 = ((x$1) => {
-                          const $12 = $m$Cutlist_UI_Dom.getData(x$1)("pf");
-                          const $13 = () => {
-                            const field = $12();
+                          const $14 = $m$Cutlist_UI_Dom.getData(x$1)("pf");
+                          const $15 = () => {
+                            const field = $14();
                             $m$Cutlist_UI_Dom.onInput(x$1)((val) => {
-                              const $13 = () => stateRef.value;
+                              const $15 = () => stateRef.value;
                               return () => {
-                                const curSt = $13();
-                                const $14 = curSt.parts;
-                                if (!(idx >= 0 && idx < $14.length)) {
-                                  const $16 = undefined;
-                                  return $16;
+                                const curSt = $15();
+                                const $16 = curSt.parts;
+                                if (!(idx >= 0 && idx < $16.length)) {
+                                  const $18 = undefined;
+                                  return $18;
                                 }
-                                const $15_f1 = $14[idx];
-                                const $16 = $15_f1;
+                                const $17_f1 = $16[idx];
+                                const $18 = $17_f1;
                                 const mNext = (() => {
                                   if (field === "label") {
-                                    const $17 = { _1: { banding: $16.banding, canRotate: $16.canRotate, grain: $16.grain, id: $16.id, label: val, length: $16.length, qty: $16.qty, width: $16.width } };
-                                    return $17;
+                                    const $19 = { _1: { banding: $18.banding, canRotate: $18.canRotate, grain: $18.grain, id: $18.id, label: val, length: $18.length, qty: $18.qty, width: $18.width } };
+                                    return $19;
                                   }
                                   if (field === "length") {
                                     const parsed = api.parseDim(curSt.unit)(val);
-                                    const $17 = parsed > 0;
-                                    if ($17) {
-                                      const $18 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
-                                      const $19 = { _1: { banding: $16.banding, canRotate: $16.canRotate, grain: $16.grain, id: $16.id, label: $16.label, length: parsed, qty: $16.qty, width: $16.width } };
-                                      const f$p = (_unused0) => $19;
-                                      const a$p = $18();
-                                      const $20 = f$p(a$p);
-                                      return $20;
+                                    const $19 = parsed > 0;
+                                    if ($19) {
+                                      const $20 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
+                                      const $21 = { _1: { banding: $18.banding, canRotate: $18.canRotate, grain: $18.grain, id: $18.id, label: $18.label, length: parsed, qty: $18.qty, width: $18.width } };
+                                      const f$p = (_unused0) => $21;
+                                      const a$p = $20();
+                                      const $22 = f$p(a$p);
+                                      return $22;
                                     }
-                                    const $18 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
+                                    const $20 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
                                     const f$p = (_unused0) => $m$Data_Maybe.Nothing;
-                                    const a$p = $18();
-                                    const $19 = f$p(a$p);
-                                    return $19;
+                                    const a$p = $20();
+                                    const $21 = f$p(a$p);
+                                    return $21;
                                   }
                                   if (field === "width") {
                                     const parsed = api.parseDim(curSt.unit)(val);
-                                    const $17 = parsed > 0;
-                                    if ($17) {
-                                      const $18 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
-                                      const $19 = { _1: { banding: $16.banding, canRotate: $16.canRotate, grain: $16.grain, id: $16.id, label: $16.label, length: $16.length, qty: $16.qty, width: parsed } };
-                                      const f$p = (_unused0) => $19;
-                                      const a$p = $18();
-                                      const $20 = f$p(a$p);
-                                      return $20;
+                                    const $19 = parsed > 0;
+                                    if ($19) {
+                                      const $20 = $m$Cutlist_UI_Dom.classRemove(x$1)("invalid");
+                                      const $21 = { _1: { banding: $18.banding, canRotate: $18.canRotate, grain: $18.grain, id: $18.id, label: $18.label, length: $18.length, qty: $18.qty, width: parsed } };
+                                      const f$p = (_unused0) => $21;
+                                      const a$p = $20();
+                                      const $22 = f$p(a$p);
+                                      return $22;
                                     }
-                                    const $18 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
+                                    const $20 = $m$Cutlist_UI_Dom.classAdd(x$1)("invalid");
                                     const f$p = (_unused0) => $m$Data_Maybe.Nothing;
-                                    const a$p = $18();
-                                    const $19 = f$p(a$p);
-                                    return $19;
+                                    const a$p = $20();
+                                    const $21 = f$p(a$p);
+                                    return $21;
                                   }
                                   if (field === "qty") {
-                                    const $17 = { _1: { banding: $16.banding, canRotate: $16.canRotate, grain: $16.grain, id: $16.id, label: $16.label, length: $16.length, qty: (() => {
-                                      const $17 = $m$Data_Int.fromString(val.trim());
-                                      if ($17 === $m$Data_Maybe.Nothing) {
+                                    const $19 = { _1: { banding: $18.banding, canRotate: $18.canRotate, grain: $18.grain, id: $18.id, label: $18.label, length: $18.length, qty: (() => {
+                                      const $19 = $m$Data_Int.fromString(val.trim());
+                                      if ($19 === $m$Data_Maybe.Nothing) {
                                         if (1 < 1) {
                                           return 1;
                                         }
@@ -31314,108 +31710,108 @@ const $m$Cutlist_App = (() => {
                                         }
                                         return 1;
                                       }
-                                      const $18 = $17._1;
-                                      if (1 < $18) {
-                                        return $18;
+                                      const $20 = $19._1;
+                                      if (1 < $20) {
+                                        return $20;
                                       }
-                                      if (1 === $18) {
+                                      if (1 === $20) {
                                         return 1;
                                       }
                                       return 1;
-                                    })(), width: $16.width } };
-                                    return $17;
+                                    })(), width: $18.width } };
+                                    return $19;
                                   }
                                   return $m$Data_Maybe.Nothing;
                                 })();
-                                const $17 = undefined;
-                                const $18 = () => $17;
+                                const $19 = undefined;
+                                const $20 = () => $19;
                                 if (mNext === $m$Data_Maybe.Nothing) {
-                                  return $18();
+                                  return $20();
                                 }
                                 const x$2 = mNext._1;
-                                const $19 = () => {
-                                  const $19 = stateRef.value;
-                                  stateRef.value = { activeProjectId: $19.activeProjectId, activeStockId: $19.activeStockId, activeTabs: $19.activeTabs, activeTabs1d: $19.activeTabs1d, dirty: $19.dirty, lang: $19.lang, mode: $19.mode, parts: (() => {
-                                    const $20 = $19.parts;
-                                    const $21 = $19.parts;
-                                    const $22 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, x$2, $21);
-                                    if ($22 === $m$Data_Maybe.Nothing) {
-                                      return $20;
+                                const $21 = () => {
+                                  const $21 = stateRef.value;
+                                  stateRef.value = { activeProjectId: $21.activeProjectId, activeStockId: $21.activeStockId, activeTabs: $21.activeTabs, activeTabs1d: $21.activeTabs1d, dirty: $21.dirty, lang: $21.lang, mode: $21.mode, parts: (() => {
+                                    const $22 = $21.parts;
+                                    const $23 = $21.parts;
+                                    const $24 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, x$2, $23);
+                                    if ($24 === $m$Data_Maybe.Nothing) {
+                                      return $22;
                                     }
-                                    return $22._1;
-                                  })(), parts1d: $19.parts1d, projectName: $19.projectName, render: $19.render, selectedCuts: $19.selectedCuts, settings: $19.settings, settings1d: $19.settings1d, stocks: $19.stocks, stocks1d: $19.stocks1d, unit: $19.unit };
+                                    return $24._1;
+                                  })(), parts1d: $21.parts1d, projectName: $21.projectName, render: $21.render, selectedCuts: $21.selectedCuts, settings: $21.settings, settings1d: $21.settings1d, stocks: $21.stocks, stocks1d: $21.stocks1d, unit: $21.unit };
                                   return undefined;
                                 };
-                                const $20 = () => {
-                                  $19();
+                                const $22 = () => {
+                                  $21();
                                   markDirty();
                                   return runRef$e(recomputeRef);
                                 };
-                                const $21 = () => (_unused0) => (x$3) => x$3;
-                                const f$p$i0 = $21();
-                                const a$p$i0 = $20();
-                                const $22$i0 = f$p$i0(a$p$i0);
-                                const f$p = $22$i0;
-                                const a$p = $18();
-                                const $22 = f$p(a$p);
-                                return $22;
+                                const $23 = () => (_unused0) => (x$3) => x$3;
+                                const f$p$i0 = $23();
+                                const a$p$i0 = $22();
+                                const $24$i0 = f$p$i0(a$p$i0);
+                                const f$p = $24$i0;
+                                const a$p = $20();
+                                const $24 = f$p(a$p);
+                                return $24;
                               };
                             })();
-                            const $13 = field === "length";
-                            const $14 = field === "width";
-                            const $15 = $13 || $14;
-                            const $16 = $m$Cutlist_UI_Dom.onBlur(x$1)((() => {
-                              const $16 = $m$Cutlist_UI_Dom.classHas(x$1)("invalid");
+                            const $15 = field === "length";
+                            const $16 = field === "width";
+                            const $17 = $15 || $16;
+                            const $18 = $m$Cutlist_UI_Dom.onBlur(x$1)((() => {
+                              const $18 = $m$Cutlist_UI_Dom.classHas(x$1)("invalid");
                               return () => {
-                                const inv = $16();
-                                const $17 = !inv;
-                                const $18 = () => stateRef.value;
-                                const $19 = () => {
-                                  const curSt = $18();
-                                  const $19 = curSt.parts;
-                                  const $20 = idx >= 0 && idx < $19.length ? { _1: $19[idx] } : $m$Data_Maybe.Nothing;
-                                  const $21 = undefined;
-                                  const $22 = () => $21;
-                                  if ($20 === $m$Data_Maybe.Nothing) {
-                                    return $22();
+                                const inv = $18();
+                                const $19 = !inv;
+                                const $20 = () => stateRef.value;
+                                const $21 = () => {
+                                  const curSt = $20();
+                                  const $21 = curSt.parts;
+                                  const $22 = idx >= 0 && idx < $21.length ? { _1: $21[idx] } : $m$Data_Maybe.Nothing;
+                                  const $23 = undefined;
+                                  const $24 = () => $23;
+                                  if ($22 === $m$Data_Maybe.Nothing) {
+                                    return $24();
                                   }
-                                  const x$2 = $20._1;
-                                  const $23 = $m$Cutlist_UI_Dom.setValue(x$1)(api.formatDimBare(curSt.unit)(field === "length" ? x$2.length : x$2.width));
-                                  const $24 = () => (_unused0) => (x$3) => x$3;
-                                  const f$p$i0 = $24();
-                                  const a$p$i0 = $23();
-                                  const $25$i0 = f$p$i0(a$p$i0);
-                                  const f$p = $25$i0;
-                                  const a$p = $22();
-                                  const $25 = f$p(a$p);
-                                  return $25;
+                                  const x$2 = $22._1;
+                                  const $25 = $m$Cutlist_UI_Dom.setValue(x$1)(api.formatDimBare(curSt.unit)(field === "length" ? x$2.length : x$2.width));
+                                  const $26 = () => (_unused0) => (x$3) => x$3;
+                                  const f$p$i0 = $26();
+                                  const a$p$i0 = $25();
+                                  const $27$i0 = f$p$i0(a$p$i0);
+                                  const f$p = $27$i0;
+                                  const a$p = $24();
+                                  const $27 = f$p(a$p);
+                                  return $27;
                                 };
-                                if ($17) {
-                                  return $19();
+                                if ($19) {
+                                  return $21();
                                 }
-                                const $20 = undefined;
-                                return $20;
+                                const $22 = undefined;
+                                return $22;
                               };
                             })());
-                            if ($15) {
-                              return $16();
+                            if ($17) {
+                              return $18();
                             }
-                            const $17 = undefined;
-                            return $17;
+                            const $19 = undefined;
+                            return $19;
                           };
                           return (b) => {
-                            const $14 = () => (_unused0) => (x$2) => x$2;
-                            const $15 = () => {
-                              const f$p = $14();
-                              const a$p = $13();
-                              const $15 = f$p(a$p);
-                              return $15;
+                            const $16 = () => (_unused0) => (x$2) => x$2;
+                            const $17 = () => {
+                              const f$p = $16();
+                              const a$p = $15();
+                              const $17 = f$p(a$p);
+                              return $17;
                             };
                             return () => {
-                              const f$p = $15();
+                              const f$p = $17();
                               const a$p = b();
-                              const $16 = f$p(a$p);
-                              return $16;
+                              const $18 = f$p(a$p);
+                              return $18;
                             };
                           };
                         })($arr1[$i1])($acc1);
@@ -31428,74 +31824,74 @@ const $m$Cutlist_App = (() => {
                       let $acc1 = () => undefined;
                       for (let $i1 = $arr1.length - 1; $i1 >= 0; $i1 = $i1 - 1) {
                         $acc1 = ((x$1) => {
-                          const $12 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
-                            const $12 = $m$Cutlist_UI_Dom.getData(x$1)("band");
+                          const $14 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
+                            const $14 = $m$Cutlist_UI_Dom.getData(x$1)("band");
                             return () => {
-                              const edge = $12();
+                              const edge = $14();
                               const curSt = stateRef.value;
-                              const $13 = curSt.parts;
-                              const $14 = idx >= 0 && idx < $13.length ? { _1: $13[idx] } : $m$Data_Maybe.Nothing;
-                              const $15 = undefined;
-                              const $16 = () => $15;
-                              if ($14 === $m$Data_Maybe.Nothing) {
-                                return $16();
+                              const $15 = curSt.parts;
+                              const $16 = idx >= 0 && idx < $15.length ? { _1: $15[idx] } : $m$Data_Maybe.Nothing;
+                              const $17 = undefined;
+                              const $18 = () => $17;
+                              if ($16 === $m$Data_Maybe.Nothing) {
+                                return $18();
                               }
-                              const x$2 = $14._1;
+                              const x$2 = $16._1;
                               const b = x$2.banding;
                               const nb = edge === "top" ? { bottom: b.bottom, left: b.left, right: b.right, top: !b.top } : edge === "right" ? { bottom: b.bottom, left: b.left, right: !b.right, top: b.top } : edge === "bottom" ? { bottom: !b.bottom, left: b.left, right: b.right, top: b.top } : { bottom: b.bottom, left: !b.left, right: b.right, top: b.top };
                               const isOn = edge === "top" ? nb.top : edge === "right" ? nb.right : edge === "bottom" ? nb.bottom : nb.left;
-                              const $17 = () => {
-                                const $17 = stateRef.value;
-                                stateRef.value = { activeProjectId: $17.activeProjectId, activeStockId: $17.activeStockId, activeTabs: $17.activeTabs, activeTabs1d: $17.activeTabs1d, dirty: $17.dirty, lang: $17.lang, mode: $17.mode, parts: (() => {
-                                  const $18 = $17.parts;
-                                  const $19 = { banding: nb, canRotate: x$2.canRotate, grain: x$2.grain, id: x$2.id, label: x$2.label, length: x$2.length, qty: x$2.qty, width: x$2.width };
-                                  const $20 = $17.parts;
-                                  const $21 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $19, $20);
-                                  if ($21 === $m$Data_Maybe.Nothing) {
-                                    return $18;
+                              const $19 = () => {
+                                const $19 = stateRef.value;
+                                stateRef.value = { activeProjectId: $19.activeProjectId, activeStockId: $19.activeStockId, activeTabs: $19.activeTabs, activeTabs1d: $19.activeTabs1d, dirty: $19.dirty, lang: $19.lang, mode: $19.mode, parts: (() => {
+                                  const $20 = $19.parts;
+                                  const $21 = { banding: nb, canRotate: x$2.canRotate, grain: x$2.grain, id: x$2.id, label: x$2.label, length: x$2.length, qty: x$2.qty, width: x$2.width };
+                                  const $22 = $19.parts;
+                                  const $23 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $21, $22);
+                                  if ($23 === $m$Data_Maybe.Nothing) {
+                                    return $20;
                                   }
-                                  return $21._1;
-                                })(), parts1d: $17.parts1d, projectName: $17.projectName, render: $17.render, selectedCuts: $17.selectedCuts, settings: $17.settings, settings1d: $17.settings1d, stocks: $17.stocks, stocks1d: $17.stocks1d, unit: $17.unit };
+                                  return $23._1;
+                                })(), parts1d: $19.parts1d, projectName: $19.projectName, render: $19.render, selectedCuts: $19.selectedCuts, settings: $19.settings, settings1d: $19.settings1d, stocks: $19.stocks, stocks1d: $19.stocks1d, unit: $19.unit };
                                 return undefined;
                               };
-                              const $18 = () => {
-                                $17();
+                              const $20 = () => {
+                                $19();
                                 $m$Cutlist_UI_Dom.classToggle(x$1)("on")(isOn)();
                                 markDirty();
                                 return runRef$e(recomputeRef);
                               };
-                              const $19 = () => (_unused0) => (x$3) => x$3;
-                              const f$p$i0 = $19();
-                              const a$p$i0 = $18();
-                              const $20$i0 = f$p$i0(a$p$i0);
-                              const f$p = $20$i0;
-                              const a$p = $16();
-                              const $20 = f$p(a$p);
-                              return $20;
+                              const $21 = () => (_unused0) => (x$3) => x$3;
+                              const f$p$i0 = $21();
+                              const a$p$i0 = $20();
+                              const $22$i0 = f$p$i0(a$p$i0);
+                              const f$p = $22$i0;
+                              const a$p = $18();
+                              const $22 = f$p(a$p);
+                              return $22;
                             };
                           })());
                           return (b) => {
-                            const $13 = () => (_unused0) => (x$2) => x$2;
-                            const $14 = () => {
-                              const f$p = $13();
-                              const a$p = $12();
-                              const $14 = f$p(a$p);
-                              return $14;
+                            const $15 = () => (_unused0) => (x$2) => x$2;
+                            const $16 = () => {
+                              const f$p = $15();
+                              const a$p = $14();
+                              const $16 = f$p(a$p);
+                              return $16;
                             };
                             return () => {
-                              const f$p = $14();
+                              const f$p = $16();
                               const a$p = b();
-                              const $15 = f$p(a$p);
-                              return $15;
+                              const $17 = f$p(a$p);
+                              return $17;
                             };
                           };
                         })($arr1[$i1])($acc1);
                       }
                       return $acc1;
                     })()();
-                    const $12 = $m$Cutlist_UI_Dom.query(x)("[data-pgrain]");
+                    const $14 = $m$Cutlist_UI_Dom.query(x)("[data-pgrain]");
                     (() => {
-                      const mEl$1 = $12();
+                      const mEl$1 = $14();
                       if (mEl$1 === $m$Data_Maybe.Nothing) {
                         return undefined;
                       }
@@ -31503,38 +31899,38 @@ const $m$Cutlist_App = (() => {
                         const btn = mEl$1._1;
                         return $m$Cutlist_UI_Dom.onClick(btn)(() => {
                           const curSt = stateRef.value;
-                          const $14 = curSt.parts;
-                          const $15 = idx >= 0 && idx < $14.length ? { _1: $14[idx] } : $m$Data_Maybe.Nothing;
-                          const $16 = undefined;
-                          const $17 = () => $16;
-                          if ($15 === $m$Data_Maybe.Nothing) {
-                            return $17();
+                          const $16 = curSt.parts;
+                          const $17 = idx >= 0 && idx < $16.length ? { _1: $16[idx] } : $m$Data_Maybe.Nothing;
+                          const $18 = undefined;
+                          const $19 = () => $18;
+                          if ($17 === $m$Data_Maybe.Nothing) {
+                            return $19();
                           }
-                          const x$1 = $15._1;
-                          const $18 = x$1.grain;
-                          const $19 = x$1.canRotate;
-                          const $20 = (() => {
-                            if ($18 === "width") {
+                          const x$1 = $17._1;
+                          const $20 = x$1.grain;
+                          const $21 = x$1.canRotate;
+                          const $22 = (() => {
+                            if ($20 === "width") {
                               return "width";
                             }
-                            if ($18 === "length") {
+                            if ($20 === "length") {
                               return "length";
                             }
-                            if ($18 === "free") {
+                            if ($20 === "free") {
                               return "free";
                             }
-                            if (!$19) {
+                            if (!$21) {
                               return "length";
                             }
-                            if ($19) {
+                            if ($21) {
                               return "free";
                             }
                             $runtime.fail();
                           })();
-                          const nxt = $20 === "free" ? "length" : $20 === "length" ? "width" : "free";
-                          const $21 = curSt.lang;
+                          const nxt = $22 === "free" ? "length" : $22 === "length" ? "width" : "free";
+                          const $23 = curSt.lang;
                           const gv = (() => {
-                            if ($21 === 0 /* En */) {
+                            if ($23 === 0 /* En */) {
                               if (nxt === "length") {
                                 return { cls: "grain-btn grain-len", label: "↔ Grain L", tip: "Grain locked along Length: part Length follows sheet grain (click to switch to Width)" };
                               }
@@ -31543,7 +31939,7 @@ const $m$Cutlist_App = (() => {
                               }
                               return { cls: "grain-btn", label: "↻ Free", tip: "Free grain: part may rotate 90 deg for better yield (click to lock grain)" };
                             }
-                            if ($21 === 1 /* Fr */) {
+                            if ($23 === 1 /* Fr */) {
                               if (nxt === "length") {
                                 return { cls: "grain-btn grain-len", label: "↔ Fil L", tip: "Fil dans la Longueur : la longueur de la pièce suit le fil du panneau (cliquer pour basculer sur Largeur)" };
                               }
@@ -31554,84 +31950,84 @@ const $m$Cutlist_App = (() => {
                             }
                             $runtime.fail();
                           })();
-                          const $22 = () => {
-                            const $22 = stateRef.value;
-                            stateRef.value = { activeProjectId: $22.activeProjectId, activeStockId: $22.activeStockId, activeTabs: $22.activeTabs, activeTabs1d: $22.activeTabs1d, dirty: $22.dirty, lang: $22.lang, mode: $22.mode, parts: (() => {
-                              const $23 = $22.parts;
-                              const $24 = { banding: x$1.banding, canRotate: nxt === "free", grain: nxt, id: x$1.id, label: x$1.label, length: x$1.length, qty: x$1.qty, width: x$1.width };
-                              const $25 = $22.parts;
-                              const $26 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $24, $25);
-                              if ($26 === $m$Data_Maybe.Nothing) {
-                                return $23;
+                          const $24 = () => {
+                            const $24 = stateRef.value;
+                            stateRef.value = { activeProjectId: $24.activeProjectId, activeStockId: $24.activeStockId, activeTabs: $24.activeTabs, activeTabs1d: $24.activeTabs1d, dirty: $24.dirty, lang: $24.lang, mode: $24.mode, parts: (() => {
+                              const $25 = $24.parts;
+                              const $26 = { banding: x$1.banding, canRotate: nxt === "free", grain: nxt, id: x$1.id, label: x$1.label, length: x$1.length, qty: x$1.qty, width: x$1.width };
+                              const $27 = $24.parts;
+                              const $28 = $m$Data_$$Array._updateAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $26, $27);
+                              if ($28 === $m$Data_Maybe.Nothing) {
+                                return $25;
                               }
-                              return $26._1;
-                            })(), parts1d: $22.parts1d, projectName: $22.projectName, render: $22.render, selectedCuts: $22.selectedCuts, settings: $22.settings, settings1d: $22.settings1d, stocks: $22.stocks, stocks1d: $22.stocks1d, unit: $22.unit };
+                              return $28._1;
+                            })(), parts1d: $24.parts1d, projectName: $24.projectName, render: $24.render, selectedCuts: $24.selectedCuts, settings: $24.settings, settings1d: $24.settings1d, stocks: $24.stocks, stocks1d: $24.stocks1d, unit: $24.unit };
                             return undefined;
                           };
-                          const $23 = () => {
-                            $22();
+                          const $25 = () => {
+                            $24();
                             $m$Cutlist_UI_Dom.setClassName(btn)(gv.cls)();
                             $m$Cutlist_UI_Dom.setText(btn)(gv.label)();
                             $m$Cutlist_UI_Dom.setTitle(btn)(gv.tip)();
                             markDirty();
                             return runRef$e(recomputeRef);
                           };
-                          const $24 = () => (_unused0) => (x$2) => x$2;
-                          const f$p$i0 = $24();
-                          const a$p$i0 = $23();
-                          const $25$i0 = f$p$i0(a$p$i0);
-                          const f$p = $25$i0;
-                          const a$p = $17();
-                          const $25 = f$p(a$p);
-                          return $25;
+                          const $26 = () => (_unused0) => (x$2) => x$2;
+                          const f$p$i0 = $26();
+                          const a$p$i0 = $25();
+                          const $27$i0 = f$p$i0(a$p$i0);
+                          const f$p = $27$i0;
+                          const a$p = $19();
+                          const $27 = f$p(a$p);
+                          return $27;
                         });
                       })()();
                       const f$p = (x$1) => x$1;
                       return f$p();
                     })();
-                    const $13 = $m$Cutlist_UI_Dom.query(x)("[data-pdup]");
+                    const $15 = $m$Cutlist_UI_Dom.query(x)("[data-pdup]");
                     (() => {
-                      const mEl$1 = $13();
+                      const mEl$1 = $15();
                       if (mEl$1 === $m$Data_Maybe.Nothing) {
                         return undefined;
                       }
                       $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
                         const curSt = stateRef.value;
-                        const $15 = curSt.parts;
-                        const $16 = idx >= 0 && idx < $15.length ? { _1: $15[idx] } : $m$Data_Maybe.Nothing;
-                        const $17 = undefined;
-                        const $18 = () => $17;
-                        if ($16 === $m$Data_Maybe.Nothing) {
-                          return $18();
+                        const $17 = curSt.parts;
+                        const $18 = idx >= 0 && idx < $17.length ? { _1: $17[idx] } : $m$Data_Maybe.Nothing;
+                        const $19 = undefined;
+                        const $20 = () => $19;
+                        if ($18 === $m$Data_Maybe.Nothing) {
+                          return $20();
                         }
-                        const x$1 = $16._1;
-                        const $19 = $m$Cutlist_UI_Dom.genUid("part");
-                        const $20 = () => {
-                          const nid = $19();
-                          const $20 = stateRef.value;
-                          stateRef.value = { activeProjectId: $20.activeProjectId, activeStockId: $20.activeStockId, activeTabs: $20.activeTabs, activeTabs1d: $20.activeTabs1d, dirty: $20.dirty, lang: $20.lang, mode: $20.mode, parts: (() => {
-                            const $21 = $20.parts;
-                            const $22 = idx + 1 | 0;
-                            const $23 = { banding: x$1.banding, canRotate: x$1.canRotate, grain: x$1.grain, id: nid, label: x$1.label, length: x$1.length, qty: x$1.qty, width: x$1.width };
-                            const $24 = $20.parts;
-                            const $25 = $m$Data_$$Array._insertAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, $22, $23, $24);
-                            if ($25 === $m$Data_Maybe.Nothing) {
-                              return $21;
+                        const x$1 = $18._1;
+                        const $21 = $m$Cutlist_UI_Dom.genUid("part");
+                        const $22 = () => {
+                          const nid = $21();
+                          const $22 = stateRef.value;
+                          stateRef.value = { activeProjectId: $22.activeProjectId, activeStockId: $22.activeStockId, activeTabs: $22.activeTabs, activeTabs1d: $22.activeTabs1d, dirty: $22.dirty, lang: $22.lang, mode: $22.mode, parts: (() => {
+                            const $23 = $22.parts;
+                            const $24 = idx + 1 | 0;
+                            const $25 = { banding: x$1.banding, canRotate: x$1.canRotate, grain: x$1.grain, id: nid, label: x$1.label, length: x$1.length, qty: x$1.qty, width: x$1.width };
+                            const $26 = $22.parts;
+                            const $27 = $m$Data_$$Array._insertAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, $24, $25, $26);
+                            if ($27 === $m$Data_Maybe.Nothing) {
+                              return $23;
                             }
-                            return $25._1;
-                          })(), parts1d: $20.parts1d, projectName: $20.projectName, render: $20.render, selectedCuts: $20.selectedCuts, settings: $20.settings, settings1d: $20.settings1d, stocks: $20.stocks, stocks1d: $20.stocks1d, unit: $20.unit };
+                            return $27._1;
+                          })(), parts1d: $22.parts1d, projectName: $22.projectName, render: $22.render, selectedCuts: $22.selectedCuts, settings: $22.settings, settings1d: $22.settings1d, stocks: $22.stocks, stocks1d: $22.stocks1d, unit: $22.unit };
                           markDirty();
                           runRef$e(renderSidebarRef);
                           return runRef$e(recomputeRef);
                         };
-                        const $21 = () => (_unused0) => (x$2) => x$2;
-                        const f$p$i0 = $21();
-                        const a$p$i0 = $20();
-                        const $22$i0 = f$p$i0(a$p$i0);
-                        const f$p = $22$i0;
-                        const a$p = $18();
-                        const $22 = f$p(a$p);
-                        return $22;
+                        const $23 = () => (_unused0) => (x$2) => x$2;
+                        const f$p$i0 = $23();
+                        const a$p$i0 = $22();
+                        const $24$i0 = f$p$i0(a$p$i0);
+                        const f$p = $24$i0;
+                        const a$p = $20();
+                        const $24 = f$p(a$p);
+                        return $24;
                       })();
                       const f$p = (x$1) => x$1;
                       return f$p();
@@ -31641,21 +32037,21 @@ const $m$Cutlist_App = (() => {
                       return undefined;
                     }
                     $m$Cutlist_UI_Dom.onClick(mEl$1._1)((() => {
-                      const $14 = () => {
-                        const $14 = stateRef.value;
-                        stateRef.value = { activeProjectId: $14.activeProjectId, activeStockId: $14.activeStockId, activeTabs: $14.activeTabs, activeTabs1d: $14.activeTabs1d, dirty: $14.dirty, lang: $14.lang, mode: $14.mode, parts: (() => {
-                          const $15 = $14.parts;
-                          const $16 = $14.parts;
-                          const $17 = $m$Data_$$Array._deleteAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $16);
-                          if ($17 === $m$Data_Maybe.Nothing) {
-                            return $15;
+                      const $16 = () => {
+                        const $16 = stateRef.value;
+                        stateRef.value = { activeProjectId: $16.activeProjectId, activeStockId: $16.activeStockId, activeTabs: $16.activeTabs, activeTabs1d: $16.activeTabs1d, dirty: $16.dirty, lang: $16.lang, mode: $16.mode, parts: (() => {
+                          const $17 = $16.parts;
+                          const $18 = $16.parts;
+                          const $19 = $m$Data_$$Array._deleteAt($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, idx, $18);
+                          if ($19 === $m$Data_Maybe.Nothing) {
+                            return $17;
                           }
-                          return $17._1;
-                        })(), parts1d: $14.parts1d, projectName: $14.projectName, render: $14.render, selectedCuts: $14.selectedCuts, settings: $14.settings, settings1d: $14.settings1d, stocks: $14.stocks, stocks1d: $14.stocks1d, unit: $14.unit };
+                          return $19._1;
+                        })(), parts1d: $16.parts1d, projectName: $16.projectName, render: $16.render, selectedCuts: $16.selectedCuts, settings: $16.settings, settings1d: $16.settings1d, stocks: $16.stocks, stocks1d: $16.stocks1d, unit: $16.unit };
                         return undefined;
                       };
                       return () => {
-                        $14();
+                        $16();
                         markDirty();
                         runRef$e(renderSidebarRef);
                         return runRef$e(recomputeRef);
@@ -31664,55 +32060,81 @@ const $m$Cutlist_App = (() => {
                     const f$p = (x$1) => x$1;
                     return f$p();
                   };
-                  return (b) => $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$1) => x$1)($12))(b);
+                  return (b) => $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$1) => x$1)($14))(b);
                 })($arr[$i])($acc);
               }
               return $acc;
             })()();
           };
         };
-        const $7 = undefined;
-        const $8 = () => $7;
+        const $9 = undefined;
+        const $10 = () => $9;
         if (mEl === $m$Data_Maybe.Nothing) {
-          return $8();
+          return $10();
         }
         const x = mEl._1;
-        const $9 = $6(x);
-        return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$1) => x$1)($9))($8)();
+        const $11 = $8(x);
+        return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$1) => x$1)($11))($10)();
       };
-      const $6 = $m$Cutlist_UI_Dom.getById("output-pane");
+      const $8 = $m$Cutlist_UI_Dom.getById("output-pane");
       const renderOutputPaneImpl = () => {
-        const mEl = $6();
-        const $7 = undefined;
-        const $8 = () => $7;
+        const mEl = $8();
+        const $9 = undefined;
+        const $10 = () => $9;
         if (mEl === $m$Data_Maybe.Nothing) {
-          return $8();
+          return $10();
         }
         const x = mEl._1;
-        const $9 = () => stateRef.value;
-        const $10 = () => {
-          const st = $9();
-          const $10 = st.mode;
-          const $11 = $10 === "1d";
-          if ($11) {
+        const $11 = () => stateRef.value;
+        const $12 = () => {
+          const st = $11();
+          const $12 = st.mode;
+          const $13 = $12 === "1d";
+          if ($13) {
             const mRes = lastResult1DRef.value;
-            const $12 = undefined;
-            const $13 = () => $12;
+            const $14 = undefined;
+            const $15 = () => $14;
             if (mRes === $m$Data_Maybe.Nothing) {
-              return $13();
+              return $15();
             }
             const x$1 = mRes._1;
-            const $14 = () => lastSolveMsRef.value;
-            const $15 = () => {
-              const solveMs = $14();
+            const $16 = () => lastSolveMsRef.value;
+            const $17 = () => {
+              const solveMs = $16();
               $m$Cutlist_UI_Dom.setHtml(x)($m$Cutlist_UI_View.renderOutput1DHtml({ api, state: st, result: x$1, solveMs }))();
-              const $15 = $m$Cutlist_UI_Dom.query(x)("#btn-apply-cut-stock");
+              const $17 = $m$Cutlist_UI_Dom.query(x)("#btn-apply-cut-stock");
               (() => {
-                const mEl$1 = $15();
+                const mEl$1 = $17();
                 if (mEl$1 === $m$Data_Maybe.Nothing) {
                   return undefined;
                 }
                 $m$Cutlist_UI_Dom.onClick(mEl$1._1)($m$Cutlist_UI_Modals.openApplyCutModal(modalEnv))();
+                const f$p = (x$2) => x$2;
+                return f$p();
+              })();
+              const $18 = $m$Cutlist_UI_Dom.query(x)("#btn-pro-labels");
+              (() => {
+                const mEl$1 = $18();
+                if (mEl$1 === $m$Data_Maybe.Nothing) {
+                  return undefined;
+                }
+                $m$Cutlist_UI_Dom.onClick(mEl$1._1)(api.pro === $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Modals.openProFeatureModal(modalEnv)("labels") : () => {
+                  const $21 = buildProContext();
+                  return api.pro._1.onExportLabels($21)();
+                })();
+                const f$p = (x$2) => x$2;
+                return f$p();
+              })();
+              const $19 = $m$Cutlist_UI_Dom.query(x)("#btn-pro-quote");
+              (() => {
+                const mEl$1 = $19();
+                if (mEl$1 === $m$Data_Maybe.Nothing) {
+                  return undefined;
+                }
+                $m$Cutlist_UI_Dom.onClick(mEl$1._1)(api.pro === $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Modals.openProFeatureModal(modalEnv)("quote") : () => {
+                  const $22 = buildProContext();
+                  return api.pro._1.onExportQuote($22)();
+                })();
                 const f$p = (x$2) => x$2;
                 return f$p();
               })();
@@ -31722,52 +32144,52 @@ const $m$Cutlist_App = (() => {
                 let $acc = () => undefined;
                 for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
                   $acc = ((x$2) => {
-                    const $16 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
-                      const $16 = parseIntSafe(0);
-                      const $17 = $m$Cutlist_UI_Dom.getData(x$2)("tab1dBar");
-                      const $18 = () => $16;
-                      const $19 = () => {
-                        const f$p = $18();
-                        const a$p = $17();
-                        const $19 = f$p(a$p);
-                        return $19;
+                    const $20 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
+                      const $20 = parseIntSafe(0);
+                      const $21 = $m$Cutlist_UI_Dom.getData(x$2)("tab1dBar");
+                      const $22 = () => $20;
+                      const $23 = () => {
+                        const f$p = $22();
+                        const a$p = $21();
+                        const $23 = f$p(a$p);
+                        return $23;
                       };
                       return () => {
-                        const bIdx = $19();
+                        const bIdx = $23();
                         const tabName = $m$Cutlist_UI_Dom.getData(x$2)("tab1d")();
-                        const $20 = stateRef.value;
-                        stateRef.value = { activeProjectId: $20.activeProjectId, activeStockId: $20.activeStockId, activeTabs: $20.activeTabs, activeTabs1d: (() => {
+                        const $24 = stateRef.value;
+                        stateRef.value = { activeProjectId: $24.activeProjectId, activeStockId: $24.activeStockId, activeTabs: $24.activeTabs, activeTabs1d: (() => {
                           const go = ($case_arg_0) => {
                             if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
                               return { _1: 1, _2: 1, _3: bIdx, _4: tabName, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
                             }
-                            const $21 = $case_arg_0._3;
-                            if (bIdx < $21) {
+                            const $25 = $case_arg_0._3;
+                            if (bIdx < $25) {
                               return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
                             }
-                            if (bIdx === $21) {
+                            if (bIdx === $25) {
                               return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: bIdx, _4: tabName, _5: $case_arg_0._5, _6: $case_arg_0._6 };
                             }
                             return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
                           };
-                          return go($20.activeTabs1d);
-                        })(), dirty: $20.dirty, lang: $20.lang, mode: $20.mode, parts: $20.parts, parts1d: $20.parts1d, projectName: $20.projectName, render: $20.render, selectedCuts: $20.selectedCuts, settings: $20.settings, settings1d: $20.settings1d, stocks: $20.stocks, stocks1d: $20.stocks1d, unit: $20.unit };
+                          return go($24.activeTabs1d);
+                        })(), dirty: $24.dirty, lang: $24.lang, mode: $24.mode, parts: $24.parts, parts1d: $24.parts1d, projectName: $24.projectName, render: $24.render, selectedCuts: $24.selectedCuts, settings: $24.settings, settings1d: $24.settings1d, stocks: $24.stocks, stocks1d: $24.stocks1d, unit: $24.unit };
                         return runRef$e(renderOutputPaneRef);
                       };
                     })());
                     return (b) => {
-                      const $17 = () => (_unused0) => (x$3) => x$3;
-                      const $18 = () => {
-                        const f$p = $17();
-                        const a$p = $16();
-                        const $18 = f$p(a$p);
-                        return $18;
+                      const $21 = () => (_unused0) => (x$3) => x$3;
+                      const $22 = () => {
+                        const f$p = $21();
+                        const a$p = $20();
+                        const $22 = f$p(a$p);
+                        return $22;
                       };
                       return () => {
-                        const f$p = $18();
+                        const f$p = $22();
                         const a$p = b();
-                        const $19 = f$p(a$p);
-                        return $19;
+                        const $23 = f$p(a$p);
+                        return $23;
                       };
                     };
                   })($arr[$i])($acc);
@@ -31780,80 +32202,80 @@ const $m$Cutlist_App = (() => {
                 let $acc = () => undefined;
                 for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
                   $acc = ((x$2) => {
-                    const $16 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
-                      const $16 = parseIntSafe(0);
-                      const $17 = $m$Cutlist_UI_Dom.getData(x$2)("saveOffcut1d");
-                      const $18 = () => $16;
-                      const $19 = () => {
-                        const f$p = $18();
-                        const a$p = $17();
-                        const $19 = f$p(a$p);
-                        return $19;
+                    const $20 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
+                      const $20 = parseIntSafe(0);
+                      const $21 = $m$Cutlist_UI_Dom.getData(x$2)("saveOffcut1d");
+                      const $22 = () => $20;
+                      const $23 = () => {
+                        const f$p = $22();
+                        const a$p = $21();
+                        const $23 = f$p(a$p);
+                        return $23;
                       };
                       return () => {
-                        const bIdx = $19();
-                        const $20 = x$1.bars;
-                        const $21 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (b) => {
-                          const $21 = b.barIndex;
-                          return $21 === bIdx;
-                        }, $20);
-                        const $22 = $21 !== $m$Data_Maybe.Nothing ? { _1: $20[$21._1] } : $m$Data_Maybe.Nothing;
-                        const $23 = undefined;
-                        const $24 = () => $23;
-                        if ($22 === $m$Data_Maybe.Nothing) {
-                          return $24();
+                        const bIdx = $23();
+                        const $24 = x$1.bars;
+                        const $25 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (b) => {
+                          const $25 = b.barIndex;
+                          return $25 === bIdx;
+                        }, $24);
+                        const $26 = $25 !== $m$Data_Maybe.Nothing ? { _1: $24[$25._1] } : $m$Data_Maybe.Nothing;
+                        const $27 = undefined;
+                        const $28 = () => $27;
+                        if ($26 === $m$Data_Maybe.Nothing) {
+                          return $28();
                         }
-                        const x$3 = $22._1;
-                        const $25 = x$3.reusable;
-                        const $26 = x$3.leftover;
-                        const $27 = $26 > 0;
-                        const $28 = $25 && $27;
-                        const $29 = () => stateRef.value;
-                        const $30 = () => {
-                          const curSt = $29();
-                          const $30 = curSt.lang;
+                        const x$3 = $26._1;
+                        const $29 = x$3.reusable;
+                        const $30 = x$3.leftover;
+                        const $31 = $30 > 0;
+                        const $32 = $29 && $31;
+                        const $33 = () => stateRef.value;
+                        const $34 = () => {
+                          const curSt = $33();
+                          const $34 = curSt.lang;
                           const t = (() => {
-                            if ($30 === 0 /* En */) {
+                            if ($34 === 0 /* En */) {
                               return $m$Cutlist_UI_I18n.enTranslations;
                             }
-                            if ($30 === 1 /* Fr */) {
+                            if ($34 === 1 /* Fr */) {
                               return $m$Cutlist_UI_I18n.frTranslations;
                             }
                             $runtime.fail();
                           })();
                           const nid = $m$Cutlist_UI_Dom.genUid("offcut1d")();
                           const item = { id: nid, label: x$3.stockLabel + (" (" + ((curSt.lang === 1 /* Fr */ ? "Chute" : "Offcut") + ")")), length: x$3.leftover, qty: 1, cost: 0.0, isOffcut: true };
-                          const $31$i0 = stateRef.value;
-                          stateRef.value = { activeProjectId: $31$i0.activeProjectId, activeStockId: $31$i0.activeStockId, activeTabs: $31$i0.activeTabs, activeTabs1d: $31$i0.activeTabs1d, dirty: $31$i0.dirty, lang: $31$i0.lang, mode: $31$i0.mode, parts: $31$i0.parts, parts1d: $31$i0.parts1d, projectName: $31$i0.projectName, render: $31$i0.render, selectedCuts: $31$i0.selectedCuts, settings: $31$i0.settings, settings1d: $31$i0.settings1d, stocks: $31$i0.stocks, stocks1d: [item].concat($31$i0.stocks1d), unit: $31$i0.unit };
+                          const $35$i0 = stateRef.value;
+                          stateRef.value = { activeProjectId: $35$i0.activeProjectId, activeStockId: $35$i0.activeStockId, activeTabs: $35$i0.activeTabs, activeTabs1d: $35$i0.activeTabs1d, dirty: $35$i0.dirty, lang: $35$i0.lang, mode: $35$i0.mode, parts: $35$i0.parts, parts1d: $35$i0.parts1d, projectName: $35$i0.projectName, render: $35$i0.render, selectedCuts: $35$i0.selectedCuts, settings: $35$i0.settings, settings1d: $35$i0.settings1d, stocks: $35$i0.stocks, stocks1d: [item].concat($35$i0.stocks1d), unit: $35$i0.unit };
                           markDirty();
                           runRef$e(renderSidebarRef);
                           runRef$e(recomputeRef);
                           return $m$Cutlist_UI_Dom.showToast(t.offcutsAddedToast)();
                         };
-                        const $31 = $28 ? $30 : () => undefined;
-                        const $32 = () => (_unused0) => (x$4) => x$4;
-                        const f$p$i0 = $32();
-                        const a$p$i0 = $31();
-                        const $33$i0 = f$p$i0(a$p$i0);
-                        const f$p = $33$i0;
-                        const a$p = $24();
-                        const $33 = f$p(a$p);
-                        return $33;
+                        const $35 = $32 ? $34 : () => undefined;
+                        const $36 = () => (_unused0) => (x$4) => x$4;
+                        const f$p$i0 = $36();
+                        const a$p$i0 = $35();
+                        const $37$i0 = f$p$i0(a$p$i0);
+                        const f$p = $37$i0;
+                        const a$p = $28();
+                        const $37 = f$p(a$p);
+                        return $37;
                       };
                     })());
                     return (b) => {
-                      const $17 = () => (_unused0) => (x$3) => x$3;
-                      const $18 = () => {
-                        const f$p = $17();
-                        const a$p = $16();
-                        const $18 = f$p(a$p);
-                        return $18;
+                      const $21 = () => (_unused0) => (x$3) => x$3;
+                      const $22 = () => {
+                        const f$p = $21();
+                        const a$p = $20();
+                        const $22 = f$p(a$p);
+                        return $22;
                       };
                       return () => {
-                        const f$p = $18();
+                        const f$p = $22();
                         const a$p = b();
-                        const $19 = f$p(a$p);
-                        return $19;
+                        const $23 = f$p(a$p);
+                        return $23;
                       };
                     };
                   })($arr[$i])($acc);
@@ -31861,37 +32283,37 @@ const $m$Cutlist_App = (() => {
                 return $acc;
               })()();
             };
-            const $16 = () => (_unused0) => (x$2) => x$2;
-            const f$p$i1 = $16();
-            const a$p$i1 = $15();
-            const $17$i0 = f$p$i1(a$p$i1);
-            const f$p = $17$i0;
-            const a$p = $13();
-            const $17 = f$p(a$p);
-            return $17;
+            const $18 = () => (_unused0) => (x$2) => x$2;
+            const f$p$i1 = $18();
+            const a$p$i1 = $17();
+            const $19$i0 = f$p$i1(a$p$i1);
+            const f$p = $19$i0;
+            const a$p = $15();
+            const $19 = f$p(a$p);
+            return $19;
           }
           const mRes = lastResultRef.value;
-          const $12 = undefined;
-          const $13 = () => $12;
+          const $14 = undefined;
+          const $15 = () => $14;
           if (mRes === $m$Data_Maybe.Nothing) {
-            return $13();
+            return $15();
           }
           const x$1 = mRes._1;
-          const $14 = () => lastSolveMsRef.value;
-          const $15 = () => {
-            const solveMs = $14();
+          const $16 = () => lastSolveMsRef.value;
+          const $17 = () => {
+            const solveMs = $16();
             const st$p = { activeProjectId: st.activeProjectId, activeStockId: st.activeStockId, activeTabs: st.activeTabs, activeTabs1d: st.activeTabs1d, dirty: st.dirty, lang: st.lang, mode: st.mode, parts: st.parts, parts1d: st.parts1d, projectName: st.projectName, render: st.render, selectedCuts: $m$Data_$$Map_Internal.mapMaybeWithKey$u($m$Data_Ord.ordInt, (sIdx) => (rawSel) => {
-              const $15 = x$1.sheets;
-              const $16 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (sh) => {
-                const $16 = sh.sheetIndex;
-                return $16 === sIdx;
-              }, $15);
-              if ($16 !== $m$Data_Maybe.Nothing) {
+              const $17 = x$1.sheets;
+              const $18 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (sh) => {
+                const $18 = sh.sheetIndex;
+                return $18 === sIdx;
+              }, $17);
+              if ($18 !== $m$Data_Maybe.Nothing) {
                 if ((() => {
-                  const $17 = rawSel >= 1;
-                  const $18 = $15[$16._1].cutCount;
-                  const $19 = rawSel <= $18;
-                  return $17 && $19;
+                  const $19 = rawSel >= 1;
+                  const $20 = $17[$18._1].cutCount;
+                  const $21 = rawSel <= $20;
+                  return $19 && $21;
                 })()) {
                   return { _1: rawSel };
                 }
@@ -31901,66 +32323,74 @@ const $m$Cutlist_App = (() => {
             })(st.selectedCuts), settings: st.settings, settings1d: st.settings1d, stocks: st.stocks, stocks1d: st.stocks1d, unit: st.unit };
             stateRef.value = st$p;
             $m$Cutlist_UI_Dom.setHtml(x)($m$Cutlist_UI_View.renderOutput2DHtml({ api, state: st$p, result: x$1, solveMs }))();
-            const $15 = x$1.sheets;
+            const $17 = x$1.sheets;
             (() => {
-              const $arr = $15;
+              const $arr = $17;
               let $acc = () => undefined;
               for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
                 $acc = ((x$2) => {
-                  const $16 = $m$Data_$$Map_Internal.lookup$u($m$Data_Ord.ordInt, x$2.sheetIndex)(st$p.selectedCuts);
-                  const sel = $16 === $m$Data_Maybe.Nothing ? 0 : $16._1;
-                  const $17 = sel > 0;
-                  const $18 = showCutOverlayOnStage(x)(x$2.sheetIndex)(sel);
-                  const $19 = $17 ? $18 : () => undefined;
-                  return (b) => $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$3) => x$3)($19))(b);
+                  const $18 = $m$Data_$$Map_Internal.lookup$u($m$Data_Ord.ordInt, x$2.sheetIndex)(st$p.selectedCuts);
+                  const sel = $18 === $m$Data_Maybe.Nothing ? 0 : $18._1;
+                  const $19 = sel > 0;
+                  const $20 = showCutOverlayOnStage(x)(x$2.sheetIndex)(sel);
+                  const $21 = $19 ? $20 : () => undefined;
+                  return (b) => $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$3) => x$3)($21))(b);
                 })($arr[$i])($acc);
               }
               return $acc;
             })()();
             onEl$e(x, "#btn-apply-cut-stock", (b) => $m$Cutlist_UI_Dom.onClick(b)($m$Cutlist_UI_Modals.openApplyCutModal(modalEnv)));
+            onEl$e(x, "#btn-pro-labels", (b) => $m$Cutlist_UI_Dom.onClick(b)(api.pro === $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Modals.openProFeatureModal(modalEnv)("labels") : () => {
+              const $20 = buildProContext();
+              return api.pro._1.onExportLabels($20)();
+            }));
+            onEl$e(x, "#btn-pro-quote", (b) => $m$Cutlist_UI_Dom.onClick(b)(api.pro === $m$Data_Maybe.Nothing ? $m$Cutlist_UI_Modals.openProFeatureModal(modalEnv)("quote") : () => {
+              const $20 = buildProContext();
+              return api.pro._1.onExportQuote($20)();
+            }));
             const renderChks = $m$Cutlist_UI_Dom.queryAll(x)("[data-render]")();
             (() => {
               const $arr = renderChks;
               let $acc = () => undefined;
               for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
                 $acc = ((x$2) => {
-                  const $16 = $m$Cutlist_UI_Dom.onChangeChecked(x$2)((flag) => {
-                    const $16 = $m$Cutlist_UI_Dom.getData(x$2)("render");
+                  const $18 = $m$Cutlist_UI_Dom.onChangeChecked(x$2)((flag) => {
+                    const $18 = $m$Cutlist_UI_Dom.getData(x$2)("render");
                     return () => {
-                      const field = $16();
-                      const $17 = stateRef.value;
-                      stateRef.value = { activeProjectId: $17.activeProjectId, activeStockId: $17.activeStockId, activeTabs: $17.activeTabs, activeTabs1d: $17.activeTabs1d, dirty: $17.dirty, lang: $17.lang, mode: $17.mode, parts: $17.parts, parts1d: $17.parts1d, projectName: $17.projectName, render: (() => {
+                      const field = $18();
+                      const $19 = stateRef.value;
+                      stateRef.value = { activeProjectId: $19.activeProjectId, activeStockId: $19.activeStockId, activeTabs: $19.activeTabs, activeTabs1d: $19.activeTabs1d, dirty: $19.dirty, lang: $19.lang, mode: $19.mode, parts: $19.parts, parts1d: $19.parts1d, projectName: $19.projectName, render: (() => {
                         if (field === "showCuts") {
-                          const $18 = $17.render;
-                          return { showBanding: $18.showBanding, showCuts: flag, showGrain: $18.showGrain, showOffcuts: $18.showOffcuts };
+                          const $20 = $19.render;
+                          return { showBanding: $20.showBanding, showCuts: flag, showGrain: $20.showGrain, showOffcuts: $20.showOffcuts };
                         }
                         if (field === "showOffcuts") {
-                          const $18 = $17.render;
-                          return { showBanding: $18.showBanding, showCuts: $18.showCuts, showGrain: $18.showGrain, showOffcuts: flag };
+                          const $20 = $19.render;
+                          return { showBanding: $20.showBanding, showCuts: $20.showCuts, showGrain: $20.showGrain, showOffcuts: flag };
                         }
                         if (field === "showBanding") {
-                          const $18 = $17.render;
-                          return { showBanding: flag, showCuts: $18.showCuts, showGrain: $18.showGrain, showOffcuts: $18.showOffcuts };
+                          const $20 = $19.render;
+                          return { showBanding: flag, showCuts: $20.showCuts, showGrain: $20.showGrain, showOffcuts: $20.showOffcuts };
                         }
-                        const $18 = $17.render;
-                        return { showBanding: $18.showBanding, showCuts: $18.showCuts, showGrain: flag, showOffcuts: $18.showOffcuts };
-                      })(), selectedCuts: $17.selectedCuts, settings: $17.settings, settings1d: $17.settings1d, stocks: $17.stocks, stocks1d: $17.stocks1d, unit: $17.unit };
+                        const $20 = $19.render;
+                        return { showBanding: $20.showBanding, showCuts: $20.showCuts, showGrain: flag, showOffcuts: $20.showOffcuts };
+                      })(), selectedCuts: $19.selectedCuts, settings: $19.settings, settings1d: $19.settings1d, stocks: $19.stocks, stocks1d: $19.stocks1d, unit: $19.unit };
                       return runRef$e(recomputeRef);
                     };
                   });
                   return (b) => {
-                    const $17 = () => (_unused0) => (x$3) => x$3;
-                    const $18 = () => {
-                      const f$p = $17();
-                      const a$p = $16();
-                      const $18 = f$p(a$p);
-                      return $18;
+                    const $19 = () => (_unused0) => (x$3) => x$3;
+                    const $20 = () => {
+                      const f$p = $19();
+                      const a$p = $18();
+                      const $20 = f$p(a$p);
+                      return $20;
                     };
                     return () => {
-                      const f$p = $18();
+                      const f$p = $20();
                       const a$p = b();
-                      const $19 = f$p(a$p);
-                      return $19;
+                      const $21 = f$p(a$p);
+                      return $21;
                     };
                   };
                 })($arr[$i])($acc);
@@ -31973,52 +32403,52 @@ const $m$Cutlist_App = (() => {
               let $acc = () => undefined;
               for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
                 $acc = ((x$2) => {
-                  const $16 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
-                    const $16 = parseIntSafe(0);
-                    const $17 = $m$Cutlist_UI_Dom.getData(x$2)("tabSheet");
-                    const $18 = () => $16;
-                    const $19 = () => {
-                      const f$p = $18();
-                      const a$p = $17();
-                      const $19 = f$p(a$p);
-                      return $19;
+                  const $18 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
+                    const $18 = parseIntSafe(0);
+                    const $19 = $m$Cutlist_UI_Dom.getData(x$2)("tabSheet");
+                    const $20 = () => $18;
+                    const $21 = () => {
+                      const f$p = $20();
+                      const a$p = $19();
+                      const $21 = f$p(a$p);
+                      return $21;
                     };
                     return () => {
-                      const sIdx = $19();
+                      const sIdx = $21();
                       const tabName = $m$Cutlist_UI_Dom.getData(x$2)("tab")();
-                      const $20 = stateRef.value;
-                      stateRef.value = { activeProjectId: $20.activeProjectId, activeStockId: $20.activeStockId, activeTabs: (() => {
+                      const $22 = stateRef.value;
+                      stateRef.value = { activeProjectId: $22.activeProjectId, activeStockId: $22.activeStockId, activeTabs: (() => {
                         const go = ($case_arg_0) => {
                           if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
                             return { _1: 1, _2: 1, _3: sIdx, _4: tabName, _5: $m$Data_$$Map_Internal.Leaf, _6: $m$Data_$$Map_Internal.Leaf };
                           }
-                          const $21 = $case_arg_0._3;
-                          if (sIdx < $21) {
+                          const $23 = $case_arg_0._3;
+                          if (sIdx < $23) {
                             return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, go($case_arg_0._5), $case_arg_0._6);
                           }
-                          if (sIdx === $21) {
+                          if (sIdx === $23) {
                             return { _1: $case_arg_0._1, _2: $case_arg_0._2, _3: sIdx, _4: tabName, _5: $case_arg_0._5, _6: $case_arg_0._6 };
                           }
                           return $m$Data_$$Map_Internal.unsafeBalancedNode($case_arg_0._3, $case_arg_0._4, $case_arg_0._5, go($case_arg_0._6));
                         };
-                        return go($20.activeTabs);
-                      })(), activeTabs1d: $20.activeTabs1d, dirty: $20.dirty, lang: $20.lang, mode: $20.mode, parts: $20.parts, parts1d: $20.parts1d, projectName: $20.projectName, render: $20.render, selectedCuts: $20.selectedCuts, settings: $20.settings, settings1d: $20.settings1d, stocks: $20.stocks, stocks1d: $20.stocks1d, unit: $20.unit };
+                        return go($22.activeTabs);
+                      })(), activeTabs1d: $22.activeTabs1d, dirty: $22.dirty, lang: $22.lang, mode: $22.mode, parts: $22.parts, parts1d: $22.parts1d, projectName: $22.projectName, render: $22.render, selectedCuts: $22.selectedCuts, settings: $22.settings, settings1d: $22.settings1d, stocks: $22.stocks, stocks1d: $22.stocks1d, unit: $22.unit };
                       return runRef$e(renderOutputPaneRef);
                     };
                   })());
                   return (b) => {
-                    const $17 = () => (_unused0) => (x$3) => x$3;
-                    const $18 = () => {
-                      const f$p = $17();
-                      const a$p = $16();
-                      const $18 = f$p(a$p);
-                      return $18;
+                    const $19 = () => (_unused0) => (x$3) => x$3;
+                    const $20 = () => {
+                      const f$p = $19();
+                      const a$p = $18();
+                      const $20 = f$p(a$p);
+                      return $20;
                     };
                     return () => {
-                      const f$p = $18();
+                      const f$p = $20();
                       const a$p = b();
-                      const $19 = f$p(a$p);
-                      return $19;
+                      const $21 = f$p(a$p);
+                      return $21;
                     };
                   };
                 })($arr[$i])($acc);
@@ -32031,72 +32461,72 @@ const $m$Cutlist_App = (() => {
               let $acc = () => undefined;
               for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
                 $acc = ((x$2) => {
-                  const $16 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
-                    const $16 = parseIntSafe(0);
-                    const $17 = $m$Cutlist_UI_Dom.getData(x$2)("dlDxf");
-                    const $18 = () => $16;
-                    const $19 = () => {
-                      const f$p = $18();
-                      const a$p = $17();
-                      const $19 = f$p(a$p);
-                      return $19;
+                  const $18 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
+                    const $18 = parseIntSafe(0);
+                    const $19 = $m$Cutlist_UI_Dom.getData(x$2)("dlDxf");
+                    const $20 = () => $18;
+                    const $21 = () => {
+                      const f$p = $20();
+                      const a$p = $19();
+                      const $21 = f$p(a$p);
+                      return $21;
                     };
                     return () => {
-                      const sIdx = $19();
+                      const sIdx = $21();
                       const curSt = stateRef.value;
-                      const $20 = curSt.lang;
+                      const $22 = curSt.lang;
                       const t = (() => {
-                        if ($20 === 0 /* En */) {
+                        if ($22 === 0 /* En */) {
                           return $m$Cutlist_UI_I18n.enTranslations;
                         }
-                        if ($20 === 1 /* Fr */) {
+                        if ($22 === 1 /* Fr */) {
                           return $m$Cutlist_UI_I18n.frTranslations;
                         }
                         $runtime.fail();
                       })();
-                      const $21 = x$1.sheets;
-                      const $22 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (sh) => {
-                        const $22 = sh.sheetIndex;
-                        return $22 === sIdx;
-                      }, $21);
-                      const $23 = $22 !== $m$Data_Maybe.Nothing ? { _1: $21[$22._1] } : $m$Data_Maybe.Nothing;
-                      const $24 = undefined;
-                      const $25 = () => $24;
-                      if ($23 === $m$Data_Maybe.Nothing) {
-                        return $25();
+                      const $23 = x$1.sheets;
+                      const $24 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (sh) => {
+                        const $24 = sh.sheetIndex;
+                        return $24 === sIdx;
+                      }, $23);
+                      const $25 = $24 !== $m$Data_Maybe.Nothing ? { _1: $23[$24._1] } : $m$Data_Maybe.Nothing;
+                      const $26 = undefined;
+                      const $27 = () => $26;
+                      if ($25 === $m$Data_Maybe.Nothing) {
+                        return $27();
                       }
-                      const x$3 = $23._1;
-                      const $26 = $m$Cutlist_UI_Dom.downloadTextFile("cutlist-sheet-" + ("" + sIdx + ".dxf"))(x$3.dxf)("application/dxf")((isDesk) => (path) => {
-                        const $26 = $m$Cutlist_UI_Dom.showToast(t.fileSavedToast + (" : " + path));
+                      const x$3 = $25._1;
+                      const $28 = $m$Cutlist_UI_Dom.downloadTextFile("cutlist-sheet-" + ("" + sIdx + ".dxf"))(x$3.dxf)("application/dxf")((isDesk) => (path) => {
+                        const $28 = $m$Cutlist_UI_Dom.showToast(t.fileSavedToast + (" : " + path));
                         if (isDesk) {
-                          return $26;
+                          return $28;
                         }
-                        const $27 = undefined;
-                        return () => $27;
+                        const $29 = undefined;
+                        return () => $29;
                       })((err) => $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + (" " + err)));
-                      const $27 = () => (_unused0) => (x$4) => x$4;
-                      const f$p$i0 = $27();
-                      const a$p$i0 = $26();
-                      const $28$i0 = f$p$i0(a$p$i0);
-                      const f$p = $28$i0;
-                      const a$p = $25();
-                      const $28 = f$p(a$p);
-                      return $28;
+                      const $29 = () => (_unused0) => (x$4) => x$4;
+                      const f$p$i0 = $29();
+                      const a$p$i0 = $28();
+                      const $30$i0 = f$p$i0(a$p$i0);
+                      const f$p = $30$i0;
+                      const a$p = $27();
+                      const $30 = f$p(a$p);
+                      return $30;
                     };
                   })());
                   return (b) => {
-                    const $17 = () => (_unused0) => (x$3) => x$3;
-                    const $18 = () => {
-                      const f$p = $17();
-                      const a$p = $16();
-                      const $18 = f$p(a$p);
-                      return $18;
+                    const $19 = () => (_unused0) => (x$3) => x$3;
+                    const $20 = () => {
+                      const f$p = $19();
+                      const a$p = $18();
+                      const $20 = f$p(a$p);
+                      return $20;
                     };
                     return () => {
-                      const f$p = $18();
+                      const f$p = $20();
                       const a$p = b();
-                      const $19 = f$p(a$p);
-                      return $19;
+                      const $21 = f$p(a$p);
+                      return $21;
                     };
                   };
                 })($arr[$i])($acc);
@@ -32109,41 +32539,41 @@ const $m$Cutlist_App = (() => {
               let $acc = () => undefined;
               for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
                 $acc = ((x$2) => {
-                  const $16 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
-                    const $16 = parseIntSafe(0);
-                    const $17 = $m$Cutlist_UI_Dom.getData(x$2)("saveOffcuts");
-                    const $18 = () => $16;
-                    const $19 = () => {
-                      const f$p = $18();
-                      const a$p = $17();
-                      const $19 = f$p(a$p);
-                      return $19;
+                  const $18 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
+                    const $18 = parseIntSafe(0);
+                    const $19 = $m$Cutlist_UI_Dom.getData(x$2)("saveOffcuts");
+                    const $20 = () => $18;
+                    const $21 = () => {
+                      const f$p = $20();
+                      const a$p = $19();
+                      const $21 = f$p(a$p);
+                      return $21;
                     };
                     return () => {
-                      const sIdx = $19();
+                      const sIdx = $21();
                       const curSt = stateRef.value;
-                      const $20 = curSt.lang;
+                      const $22 = curSt.lang;
                       const t = (() => {
-                        if ($20 === 0 /* En */) {
+                        if ($22 === 0 /* En */) {
                           return $m$Cutlist_UI_I18n.enTranslations;
                         }
-                        if ($20 === 1 /* Fr */) {
+                        if ($22 === 1 /* Fr */) {
                           return $m$Cutlist_UI_I18n.frTranslations;
                         }
                         $runtime.fail();
                       })();
-                      const $21 = x$1.sheets;
-                      const $22 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (sh) => {
-                        const $22 = sh.sheetIndex;
-                        return $22 === sIdx;
-                      }, $21);
-                      const $23 = $22 !== $m$Data_Maybe.Nothing ? { _1: $21[$22._1] } : $m$Data_Maybe.Nothing;
-                      const $24 = undefined;
-                      const $25 = () => $24;
-                      if ($23 === $m$Data_Maybe.Nothing) {
-                        return $25();
+                      const $23 = x$1.sheets;
+                      const $24 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (sh) => {
+                        const $24 = sh.sheetIndex;
+                        return $24 === sIdx;
+                      }, $23);
+                      const $25 = $24 !== $m$Data_Maybe.Nothing ? { _1: $23[$24._1] } : $m$Data_Maybe.Nothing;
+                      const $26 = undefined;
+                      const $27 = () => $26;
+                      if ($25 === $m$Data_Maybe.Nothing) {
+                        return $27();
                       }
-                      const x$3 = $23._1;
+                      const x$3 = $25._1;
                       const $arr1$i0 = x$3.reusableOffcuts;
                       const $len = $arr1$i0.length;
                       const $res = new Array($len);
@@ -32152,69 +32582,69 @@ const $m$Cutlist_App = (() => {
                         const o = $arr1$i0[$i1];
                         $res[$i1] = { i: i$2, o };
                       }
-                      const $26 = $res;
-                      const $arr1 = $26;
+                      const $28 = $res;
+                      const $arr1 = $28;
                       let $acc1 = () => undefined;
                       for (let $i1 = $arr1.length - 1; $i1 >= 0; $i1 = $i1 - 1) {
                         $acc1 = ((x$4) => {
-                          const $27 = x$4.i;
-                          const $28 = x$4.o;
-                          const $29 = $m$Cutlist_UI_Dom.genUid("offcut");
-                          const $30 = () => {
-                            const nid = $29();
-                            const item = { id: nid, label: x$3.stockLabel + (" (" + ((curSt.lang === 1 /* Fr */ ? "Chute " : "Offcut ") + ("" + ($27 + 1 | 0) + ")"))), length: $28.w, width: $28.h, qty: 1, cost: 0.0, hasGrain: x$3.hasGrain, isOffcut: true };
-                            const $30 = stateRef.value;
-                            stateRef.value = { activeProjectId: $30.activeProjectId, activeStockId: $30.activeStockId, activeTabs: $30.activeTabs, activeTabs1d: $30.activeTabs1d, dirty: $30.dirty, lang: $30.lang, mode: $30.mode, parts: $30.parts, parts1d: $30.parts1d, projectName: $30.projectName, render: $30.render, selectedCuts: $30.selectedCuts, settings: $30.settings, settings1d: $30.settings1d, stocks: [item].concat($30.stocks), stocks1d: $30.stocks1d, unit: $30.unit };
+                          const $29 = x$4.i;
+                          const $30 = x$4.o;
+                          const $31 = $m$Cutlist_UI_Dom.genUid("offcut");
+                          const $32 = () => {
+                            const nid = $31();
+                            const item = { id: nid, label: x$3.stockLabel + (" (" + ((curSt.lang === 1 /* Fr */ ? "Chute " : "Offcut ") + ("" + ($29 + 1 | 0) + ")"))), length: $30.w, width: $30.h, qty: 1, cost: 0.0, hasGrain: x$3.hasGrain, isOffcut: true };
+                            const $32 = stateRef.value;
+                            stateRef.value = { activeProjectId: $32.activeProjectId, activeStockId: $32.activeStockId, activeTabs: $32.activeTabs, activeTabs1d: $32.activeTabs1d, dirty: $32.dirty, lang: $32.lang, mode: $32.mode, parts: $32.parts, parts1d: $32.parts1d, projectName: $32.projectName, render: $32.render, selectedCuts: $32.selectedCuts, settings: $32.settings, settings1d: $32.settings1d, stocks: [item].concat($32.stocks), stocks1d: $32.stocks1d, unit: $32.unit };
                             return undefined;
                           };
                           return (b) => {
-                            const $31 = () => (_unused0) => (x$5) => x$5;
-                            const $32 = () => {
-                              const f$p = $31();
-                              const a$p = $30();
-                              const $32 = f$p(a$p);
-                              return $32;
+                            const $33 = () => (_unused0) => (x$5) => x$5;
+                            const $34 = () => {
+                              const f$p = $33();
+                              const a$p = $32();
+                              const $34 = f$p(a$p);
+                              return $34;
                             };
                             return () => {
-                              const f$p = $32();
+                              const f$p = $34();
                               const a$p = b();
-                              const $33 = f$p(a$p);
-                              return $33;
+                              const $35 = f$p(a$p);
+                              return $35;
                             };
                           };
                         })($arr1[$i1])($acc1);
                       }
-                      const $27 = $acc1;
-                      const $28 = () => {
-                        $27();
+                      const $29 = $acc1;
+                      const $30 = () => {
+                        $29();
                         markDirty();
                         runRef$e(renderSidebarRef);
                         runRef$e(recomputeRef);
                         return $m$Cutlist_UI_Dom.showToast(t.offcutsAddedToast)();
                       };
-                      const $29 = () => (_unused0) => (x$4) => x$4;
-                      const f$p$i0 = $29();
-                      const a$p$i0 = $28();
-                      const $30$i0 = f$p$i0(a$p$i0);
-                      const f$p = $30$i0;
-                      const a$p = $25();
-                      const $30 = f$p(a$p);
-                      return $30;
+                      const $31 = () => (_unused0) => (x$4) => x$4;
+                      const f$p$i0 = $31();
+                      const a$p$i0 = $30();
+                      const $32$i0 = f$p$i0(a$p$i0);
+                      const f$p = $32$i0;
+                      const a$p = $27();
+                      const $32 = f$p(a$p);
+                      return $32;
                     };
                   })());
                   return (b) => {
-                    const $17 = () => (_unused0) => (x$3) => x$3;
-                    const $18 = () => {
-                      const f$p = $17();
-                      const a$p = $16();
-                      const $18 = f$p(a$p);
-                      return $18;
+                    const $19 = () => (_unused0) => (x$3) => x$3;
+                    const $20 = () => {
+                      const f$p = $19();
+                      const a$p = $18();
+                      const $20 = f$p(a$p);
+                      return $20;
                     };
                     return () => {
-                      const f$p = $18();
+                      const f$p = $20();
                       const a$p = b();
-                      const $19 = f$p(a$p);
-                      return $19;
+                      const $21 = f$p(a$p);
+                      return $21;
                     };
                   };
                 })($arr[$i])($acc);
@@ -32227,35 +32657,35 @@ const $m$Cutlist_App = (() => {
               let $acc = () => undefined;
               for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
                 $acc = ((x$2) => {
-                  const $16 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
-                    const $16 = parseIntSafe(0);
-                    const $17 = $m$Cutlist_UI_Dom.getData(x$2)("stepSheet");
-                    const $18 = () => $16;
-                    const $19 = () => {
-                      const f$p = $18();
-                      const a$p = $17();
-                      const $19 = f$p(a$p);
-                      return $19;
+                  const $18 = $m$Cutlist_UI_Dom.onClick(x$2)((() => {
+                    const $18 = parseIntSafe(0);
+                    const $19 = $m$Cutlist_UI_Dom.getData(x$2)("stepSheet");
+                    const $20 = () => $18;
+                    const $21 = () => {
+                      const f$p = $20();
+                      const a$p = $19();
+                      const $21 = f$p(a$p);
+                      return $21;
                     };
                     return () => {
-                      const sIdx = $19();
+                      const sIdx = $21();
                       const dir = $m$Cutlist_UI_Dom.getData(x$2)("stepDir")();
                       return stepSheetCut$e(sIdx, dir, $m$Data_Maybe.Nothing, false);
                     };
                   })());
                   return (b) => {
-                    const $17 = () => (_unused0) => (x$3) => x$3;
-                    const $18 = () => {
-                      const f$p = $17();
-                      const a$p = $16();
-                      const $18 = f$p(a$p);
-                      return $18;
+                    const $19 = () => (_unused0) => (x$3) => x$3;
+                    const $20 = () => {
+                      const f$p = $19();
+                      const a$p = $18();
+                      const $20 = f$p(a$p);
+                      return $20;
                     };
                     return () => {
-                      const f$p = $18();
+                      const f$p = $20();
                       const a$p = b();
-                      const $19 = f$p(a$p);
-                      return $19;
+                      const $21 = f$p(a$p);
+                      return $21;
                     };
                   };
                 })($arr[$i])($acc);
@@ -32268,24 +32698,24 @@ const $m$Cutlist_App = (() => {
               let $acc = () => undefined;
               for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
                 $acc = ((x$2) => {
-                  const $16 = parseIntSafe(0);
-                  const $17 = $m$Cutlist_UI_Dom.getData(x$2)("sheetIdx");
-                  const $18 = () => $16;
-                  const $19 = () => {
-                    const f$p = $18();
-                    const a$p = $17();
-                    const $19 = f$p(a$p);
-                    return $19;
+                  const $18 = parseIntSafe(0);
+                  const $19 = $m$Cutlist_UI_Dom.getData(x$2)("sheetIdx");
+                  const $20 = () => $18;
+                  const $21 = () => {
+                    const f$p = $20();
+                    const a$p = $19();
+                    const $21 = f$p(a$p);
+                    return $21;
                   };
-                  const $20 = () => {
-                    const sIdx = $19();
-                    const $20 = parseIntSafe(0);
-                    const $21 = $m$Cutlist_UI_Dom.getData(x$2)("cutIdx");
-                    const $22 = () => $20;
-                    const f$p = $22();
-                    const a$p = $21();
-                    const $23$i0 = f$p(a$p);
-                    const cIdx = $23$i0;
+                  const $22 = () => {
+                    const sIdx = $21();
+                    const $22 = parseIntSafe(0);
+                    const $23 = $m$Cutlist_UI_Dom.getData(x$2)("cutIdx");
+                    const $24 = () => $22;
+                    const f$p = $24();
+                    const a$p = $23();
+                    const $25$i0 = f$p(a$p);
+                    const cIdx = $25$i0;
                     $m$Cutlist_UI_Dom.onClick(x$2)(() => {
                       const curSt = stateRef.value;
                       return stepSheetCut$e(sIdx, "", { _1: (() => {
@@ -32296,21 +32726,21 @@ const $m$Cutlist_App = (() => {
                             if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
                               return $m$Data_Maybe.Nothing;
                             }
-                            const $24 = $case_arg_0._3;
-                            if (sIdx < $24) {
+                            const $26 = $case_arg_0._3;
+                            if (sIdx < $26) {
                               go$a0 = $case_arg_0._5;
                               continue;
                             }
-                            if (sIdx === $24) {
+                            if (sIdx === $26) {
                               return { _1: $case_arg_0._4 };
                             }
                             go$a0 = $case_arg_0._6;
                           }
                         };
-                        const $24 = go(curSt.selectedCuts);
-                        const $25 = $24 === $m$Data_Maybe.Nothing ? 0 : $24._1;
-                        const $26 = $25 === cIdx;
-                        if ($26) {
+                        const $26 = go(curSt.selectedCuts);
+                        const $27 = $26 === $m$Data_Maybe.Nothing ? 0 : $26._1;
+                        const $28 = $27 === cIdx;
+                        if ($28) {
                           return 0;
                         }
                         return cIdx;
@@ -32327,38 +32757,38 @@ const $m$Cutlist_App = (() => {
                             if ($case_arg_0 === $m$Data_$$Map_Internal.Leaf) {
                               return $m$Data_Maybe.Nothing;
                             }
-                            const $24 = $case_arg_0._3;
-                            if (sIdx < $24) {
+                            const $26 = $case_arg_0._3;
+                            if (sIdx < $26) {
                               go$a0 = $case_arg_0._5;
                               continue;
                             }
-                            if (sIdx === $24) {
+                            if (sIdx === $26) {
                               return { _1: $case_arg_0._4 };
                             }
                             go$a0 = $case_arg_0._6;
                           }
                         };
-                        const $24 = go(curSt.selectedCuts);
-                        if ($24 === $m$Data_Maybe.Nothing) {
+                        const $26 = go(curSt.selectedCuts);
+                        if ($26 === $m$Data_Maybe.Nothing) {
                           return 0;
                         }
-                        return $24._1;
+                        return $26._1;
                       })());
                     })();
                   };
                   return (b) => {
-                    const $21 = () => (_unused0) => (x$3) => x$3;
-                    const $22 = () => {
-                      const f$p = $21();
-                      const a$p = $20();
-                      const $22 = f$p(a$p);
-                      return $22;
+                    const $23 = () => (_unused0) => (x$3) => x$3;
+                    const $24 = () => {
+                      const f$p = $23();
+                      const a$p = $22();
+                      const $24 = f$p(a$p);
+                      return $24;
                     };
                     return () => {
-                      const f$p = $22();
+                      const f$p = $24();
                       const a$p = b();
-                      const $23 = f$p(a$p);
-                      return $23;
+                      const $25 = f$p(a$p);
+                      return $25;
                     };
                   };
                 })($arr[$i])($acc);
@@ -32366,136 +32796,157 @@ const $m$Cutlist_App = (() => {
               return $acc;
             })()();
           };
-          return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$2) => x$2)($15))($13)();
+          return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$2) => x$2)($17))($15)();
         };
-        return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$1) => x$1)($10))($8)();
+        return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$1) => x$1)($12))($10)();
       };
-      const $7 = () => stateRef.value;
+      const $9 = () => stateRef.value;
       const recomputeImpl = () => {
-        const st = $7();
+        const st = $9();
         $m$Cutlist_UI_Dom.storageSet("frigo.cutlist.v1")($m$Cutlist_UI_State.serializeAppState(st))();
-        const $8$i0 = solveSeqRef.value;
-        const s$p = $8$i0 + 1 | 0;
+        const $10 = api.pro;
+        const $11 = undefined;
+        const $12 = () => $11;
+        if ($10 === $m$Data_Maybe.Nothing) {
+          $12();
+        } else if ($10 !== $m$Data_Maybe.Nothing) {
+          const x = $10._1;
+          const $13 = () => {
+            const ctx = buildProContext();
+            return x.onStateChanged(ctx)();
+          };
+          const $14 = () => (_unused0) => (x$1) => x$1;
+          const f$p$i0 = $14();
+          const a$p$i0 = $13();
+          const $15$i0 = f$p$i0(a$p$i0);
+          const f$p = $15$i0;
+          const a$p = $12();
+          const $15 = f$p(a$p);
+        } else {
+          $runtime.fail();
+        }
+        const $13$i0 = solveSeqRef.value;
+        const s$p = $13$i0 + 1 | 0;
         solveSeqRef.value = s$p;
         const mySeq = s$p;
         const t0 = $m$Cutlist_UI_Dom.nowMs();
-        const $8 = st.lang;
+        const $13 = st.lang;
         const t = (() => {
-          if ($8 === 0 /* En */) {
+          if ($13 === 0 /* En */) {
             return $m$Cutlist_UI_I18n.enTranslations;
           }
-          if ($8 === 1 /* Fr */) {
+          if ($13 === 1 /* Fr */) {
             return $m$Cutlist_UI_I18n.frTranslations;
           }
           $runtime.fail();
         })();
-        const $9 = st.mode;
-        const $10 = $9 === "1d";
-        if ($10) {
+        const $14 = st.mode;
+        const $15 = $14 === "1d";
+        if ($15) {
           return api.computePlan1DAsync($m$Cutlist_UI_State.currentSolve1DInput(st))((res) => {
-            const $11 = () => solveSeqRef.value;
+            const $16 = () => solveSeqRef.value;
             return () => {
-              const curSeq = $11();
-              const $12 = mySeq === curSeq;
-              const $13 = () => {
+              const curSeq = $16();
+              const $17 = mySeq === curSeq;
+              const $18 = () => {
                 const t1 = $m$Cutlist_UI_Dom.nowMs();
                 lastResult1DRef.value = { _1: res };
-                const $13 = t1 - t0;
-                if (0.1 < $13) {
-                  lastSolveMsRef.value = $13;
+                const $18 = t1 - t0;
+                if (0.1 < $18) {
+                  lastSolveMsRef.value = $18;
                   return runRef$e(renderOutputPaneRef);
                 }
-                if (0.1 === $13) {
+                if (0.1 === $18) {
                   lastSolveMsRef.value = 0.1;
                   return runRef$e(renderOutputPaneRef);
                 }
                 lastSolveMsRef.value = 0.1;
                 return runRef$e(renderOutputPaneRef);
               };
-              if ($12) {
-                return $13();
+              if ($17) {
+                return $18();
               }
-              const $14 = undefined;
-              return $14;
+              const $19 = undefined;
+              return $19;
             };
           })((err) => {
-            const $11 = () => solveSeqRef.value;
+            const $16 = () => solveSeqRef.value;
             return () => {
-              const curSeq = $11();
-              const $12 = mySeq === curSeq;
-              const $13 = $m$Cutlist_UI_Dom.showToast(t.solverErrPrefix + (" " + err));
-              if ($12) {
-                return $13();
+              const curSeq = $16();
+              const $17 = mySeq === curSeq;
+              const $18 = $m$Cutlist_UI_Dom.showToast(t.solverErrPrefix + (" " + err));
+              if ($17) {
+                return $18();
               }
-              const $14 = undefined;
-              return $14;
+              const $19 = undefined;
+              return $19;
             };
           })();
         }
         return api.computePlanAsync($m$Cutlist_UI_State.currentSolveInput(st))((res) => {
-          const $11 = () => solveSeqRef.value;
+          const $16 = () => solveSeqRef.value;
           return () => {
-            const curSeq = $11();
-            const $12 = mySeq === curSeq;
-            const $13 = () => {
+            const curSeq = $16();
+            const $17 = mySeq === curSeq;
+            const $18 = () => {
               const t1 = $m$Cutlist_UI_Dom.nowMs();
               lastResultRef.value = { _1: res };
-              const $13 = t1 - t0;
-              if (0.1 < $13) {
-                lastSolveMsRef.value = $13;
+              const $18 = t1 - t0;
+              if (0.1 < $18) {
+                lastSolveMsRef.value = $18;
                 return runRef$e(renderOutputPaneRef);
               }
-              if (0.1 === $13) {
+              if (0.1 === $18) {
                 lastSolveMsRef.value = 0.1;
                 return runRef$e(renderOutputPaneRef);
               }
               lastSolveMsRef.value = 0.1;
               return runRef$e(renderOutputPaneRef);
             };
-            if ($12) {
-              return $13();
+            if ($17) {
+              return $18();
             }
-            const $14 = undefined;
-            return $14;
+            const $19 = undefined;
+            return $19;
           };
         })((err) => {
-          const $11 = () => solveSeqRef.value;
+          const $16 = () => solveSeqRef.value;
           return () => {
-            const curSeq = $11();
-            const $12 = mySeq === curSeq;
-            const $13 = $m$Cutlist_UI_Dom.showToast(t.solverErrPrefix + (" " + err));
-            if ($12) {
-              return $13();
+            const curSeq = $16();
+            const $17 = mySeq === curSeq;
+            const $18 = $m$Cutlist_UI_Dom.showToast(t.solverErrPrefix + (" " + err));
+            if ($17) {
+              return $18();
             }
-            const $14 = undefined;
-            return $14;
+            const $19 = undefined;
+            return $19;
           };
         })();
       };
-      const $8 = () => stateRef.value;
+      const $10 = () => stateRef.value;
       const refreshLibraries = () => {
-        const st = $8();
-        const $9 = st.lang;
+        const st = $10();
+        const $11 = st.lang;
         const t = (() => {
-          if ($9 === 0 /* En */) {
+          if ($11 === 0 /* En */) {
             return $m$Cutlist_UI_I18n.enTranslations;
           }
-          if ($9 === 1 /* Fr */) {
+          if ($11 === 1 /* Fr */) {
             return $m$Cutlist_UI_I18n.frTranslations;
           }
           $runtime.fail();
         })();
         api.storage.listProjects((projs) => {
-          const $10 = () => {
+          const $12 = () => {
             savedProjectsRef.value = projs;
             return undefined;
           };
           return () => {
-            $10();
+            $12();
             const curSt = stateRef.value;
-            const $11 = curSt.activeProjectId;
-            const $12 = !($11 === "");
-            const $13 = !(() => {
+            const $13 = curSt.activeProjectId;
+            const $14 = !($13 === "");
+            const $15 = !(() => {
               const $arr = projs;
               const $len = $arr.length;
               for (let $i = 0; $i < $len; $i = $i + 1) {
@@ -32506,29 +32957,29 @@ const $m$Cutlist_App = (() => {
               }
               return false;
             })();
-            const $14 = $12 && $13;
-            const $15 = () => {
-              const $15 = stateRef.value;
-              stateRef.value = { activeProjectId: "", activeStockId: $15.activeStockId, activeTabs: $15.activeTabs, activeTabs1d: $15.activeTabs1d, dirty: $15.dirty, lang: $15.lang, mode: $15.mode, parts: $15.parts, parts1d: $15.parts1d, projectName: $15.projectName, render: $15.render, selectedCuts: $15.selectedCuts, settings: $15.settings, settings1d: $15.settings1d, stocks: $15.stocks, stocks1d: $15.stocks1d, unit: $15.unit };
+            const $16 = $14 && $15;
+            const $17 = () => {
+              const $17 = stateRef.value;
+              stateRef.value = { activeProjectId: "", activeStockId: $17.activeStockId, activeTabs: $17.activeTabs, activeTabs1d: $17.activeTabs1d, dirty: $17.dirty, lang: $17.lang, mode: $17.mode, parts: $17.parts, parts1d: $17.parts1d, projectName: $17.projectName, render: $17.render, selectedCuts: $17.selectedCuts, settings: $17.settings, settings1d: $17.settings1d, stocks: $17.stocks, stocks1d: $17.stocks1d, unit: $17.unit };
               return undefined;
             };
-            if ($14) {
-              $15();
+            if ($16) {
+              $17();
             }
             return updateSaveButtonBadge();
           };
         })((err) => $m$Cutlist_UI_Dom.showToast(t.storageErrPrefix + (" " + err)))();
         api.storage.listStocks((stks) => {
-          const $10 = () => {
+          const $12 = () => {
             savedStocksRef.value = stks;
             return undefined;
           };
           return () => {
-            $10();
+            $12();
             const curSt = stateRef.value;
-            const $11 = curSt.activeStockId;
-            const $12 = !($11 === "");
-            const $13 = !(() => {
+            const $13 = curSt.activeStockId;
+            const $14 = !($13 === "");
+            const $15 = !(() => {
               const $arr = stks;
               const $len = $arr.length;
               for (let $i = 0; $i < $len; $i = $i + 1) {
@@ -32539,14 +32990,14 @@ const $m$Cutlist_App = (() => {
               }
               return false;
             })();
-            const $14 = $12 && $13;
-            const $15 = () => {
-              const $15 = stateRef.value;
-              stateRef.value = { activeProjectId: $15.activeProjectId, activeStockId: "", activeTabs: $15.activeTabs, activeTabs1d: $15.activeTabs1d, dirty: $15.dirty, lang: $15.lang, mode: $15.mode, parts: $15.parts, parts1d: $15.parts1d, projectName: $15.projectName, render: $15.render, selectedCuts: $15.selectedCuts, settings: $15.settings, settings1d: $15.settings1d, stocks: $15.stocks, stocks1d: $15.stocks1d, unit: $15.unit };
+            const $16 = $14 && $15;
+            const $17 = () => {
+              const $17 = stateRef.value;
+              stateRef.value = { activeProjectId: $17.activeProjectId, activeStockId: "", activeTabs: $17.activeTabs, activeTabs1d: $17.activeTabs1d, dirty: $17.dirty, lang: $17.lang, mode: $17.mode, parts: $17.parts, parts1d: $17.parts1d, projectName: $17.projectName, render: $17.render, selectedCuts: $17.selectedCuts, settings: $17.settings, settings1d: $17.settings1d, stocks: $17.stocks, stocks1d: $17.stocks1d, unit: $17.unit };
               return undefined;
             };
-            if ($14) {
-              $15();
+            if ($16) {
+              $17();
             }
             return runRef$e(renderStockLibBarRef);
           };
@@ -32554,116 +33005,97 @@ const $m$Cutlist_App = (() => {
         return api.storage.getDataDir((dir) => () => {
           dataDirRef.value = dir;
           return undefined;
-        })((_unused3261) => {
-          const $10 = undefined;
-          return () => $10;
+        })((_unused3586) => {
+          const $12 = undefined;
+          return () => $12;
         })();
       };
-      const $9 = $m$Cutlist_UI_Dom.getById("app-header");
-      const $10 = () => {
-        const mEl = $9();
-        const $10 = undefined;
-        const $11 = () => $10;
+      const $11 = $m$Cutlist_UI_Dom.getById("app-header");
+      const $12 = () => {
+        const mEl = $11();
+        const $12 = undefined;
+        const $13 = () => $12;
         if (mEl === $m$Data_Maybe.Nothing) {
-          return $11();
+          return $13();
         }
         const x = mEl._1;
-        const $12 = () => stateRef.value;
-        const $13 = () => {
-          const st = $12();
+        const $14 = () => stateRef.value;
+        const $15 = () => {
+          const st = $14();
           const savedProjects = savedProjectsRef.value;
           const supporter = $m$Cutlist_UI_State.isSupporter();
           const hasUpd = $m$Cutlist_UI_Dom.hasUpdater();
-          $m$Cutlist_UI_Dom.setHtml(x)($m$Cutlist_UI_View.renderHeaderHtml({ isDesktop: api.isDesktop, hasUpdater: hasUpd, supporter, presets, presets1d, savedProjectsCount: savedProjects.length, state: st }))();
+          const proLicense = api.pro === $m$Data_Maybe.Nothing ? $m$Data_Maybe.Nothing : $m$Effect.applyEffect.apply(() => $m$Data_Maybe.Just)(api.pro._1.getLicenseInfo)();
+          $m$Cutlist_UI_Dom.setHtml(x)($m$Cutlist_UI_View.renderHeaderHtml({ isDesktop: api.isDesktop, hasUpdater: hasUpd, supporter, proLicense, presets, presets1d, savedProjectsCount: savedProjects.length, state: st }))();
           const modeBtns = $m$Cutlist_UI_Dom.queryAll(x)("[data-mode]")();
           (() => {
             const $arr = modeBtns;
             let $acc = () => undefined;
             for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
               $acc = ((x$1) => {
-                const $13 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
-                  const $13 = $m$Cutlist_UI_Dom.getData(x$1)("mode");
+                const $15 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
+                  const $15 = $m$Cutlist_UI_Dom.getData(x$1)("mode");
                   return () => {
-                    const rawMode = $13();
+                    const rawMode = $15();
                     const nextMode = rawMode === "1d" ? "1d" : "2d";
                     const curSt = stateRef.value;
-                    const $14 = curSt.mode;
-                    const $15 = !(nextMode === $14);
-                    const $16 = () => {
-                      const $16 = stateRef.value;
-                      stateRef.value = { activeProjectId: $16.activeProjectId, activeStockId: "", activeTabs: $16.activeTabs, activeTabs1d: $16.activeTabs1d, dirty: $16.dirty, lang: $16.lang, mode: nextMode, parts: $16.parts, parts1d: $16.parts1d, projectName: $16.projectName, render: $16.render, selectedCuts: $16.selectedCuts, settings: $16.settings, settings1d: $16.settings1d, stocks: $16.stocks, stocks1d: $16.stocks1d, unit: $16.unit };
+                    const $16 = curSt.mode;
+                    const $17 = !(nextMode === $16);
+                    const $18 = () => {
+                      const $18 = stateRef.value;
+                      stateRef.value = { activeProjectId: $18.activeProjectId, activeStockId: "", activeTabs: $18.activeTabs, activeTabs1d: $18.activeTabs1d, dirty: $18.dirty, lang: $18.lang, mode: nextMode, parts: $18.parts, parts1d: $18.parts1d, projectName: $18.projectName, render: $18.render, selectedCuts: $18.selectedCuts, settings: $18.settings, settings1d: $18.settings1d, stocks: $18.stocks, stocks1d: $18.stocks1d, unit: $18.unit };
                       return undefined;
                     };
-                    const $17 = () => {
-                      $16();
+                    const $19 = () => {
+                      $18();
                       return renderAll();
                     };
-                    if ($15) {
-                      return $17();
+                    if ($17) {
+                      return $19();
                     }
-                    const $18 = undefined;
-                    return $18;
+                    const $20 = undefined;
+                    return $20;
                   };
                 })());
-                return (b) => {
-                  const $14 = () => (_unused0) => (x$2) => x$2;
-                  const $15 = () => {
-                    const f$p = $14();
-                    const a$p = $13();
-                    const $15 = f$p(a$p);
-                    return $15;
-                  };
-                  return () => {
-                    const f$p = $15();
-                    const a$p = b();
-                    const $16 = f$p(a$p);
-                    return $16;
-                  };
-                };
+                return (b) => $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$2) => x$2)($15))(b);
               })($arr[$i])($acc);
             }
             return $acc;
           })()();
-          const $13 = $m$Cutlist_UI_Dom.query(x)("#project-name-input");
+          const $15 = $m$Cutlist_UI_Dom.query(x)("#project-name-input");
           (() => {
-            const mEl$1 = $13();
+            const mEl$1 = $15();
             if (mEl$1 === $m$Data_Maybe.Nothing) {
               return undefined;
             }
             $m$Cutlist_UI_Dom.onInput(mEl$1._1)((val) => {
-              const $14 = () => {
-                const $14 = stateRef.value;
-                stateRef.value = { activeProjectId: $14.activeProjectId, activeStockId: $14.activeStockId, activeTabs: $14.activeTabs, activeTabs1d: $14.activeTabs1d, dirty: $14.dirty, lang: $14.lang, mode: $14.mode, parts: $14.parts, parts1d: $14.parts1d, projectName: val, render: $14.render, selectedCuts: $14.selectedCuts, settings: $14.settings, settings1d: $14.settings1d, stocks: $14.stocks, stocks1d: $14.stocks1d, unit: $14.unit };
+              const $16 = () => {
+                const $16 = stateRef.value;
+                stateRef.value = { activeProjectId: $16.activeProjectId, activeStockId: $16.activeStockId, activeTabs: $16.activeTabs, activeTabs1d: $16.activeTabs1d, dirty: $16.dirty, lang: $16.lang, mode: $16.mode, parts: $16.parts, parts1d: $16.parts1d, projectName: val, render: $16.render, selectedCuts: $16.selectedCuts, settings: $16.settings, settings1d: $16.settings1d, stocks: $16.stocks, stocks1d: $16.stocks1d, unit: $16.unit };
                 return undefined;
               };
               return () => {
-                $14();
+                $16();
                 const curSt = stateRef.value;
-                const $15 = curSt.lang;
+                const $17 = curSt.lang;
                 const t = (() => {
-                  if ($15 === 0 /* En */) {
+                  if ($17 === 0 /* En */) {
                     return $m$Cutlist_UI_I18n.enTranslations;
                   }
-                  if ($15 === 1 /* Fr */) {
+                  if ($17 === 1 /* Fr */) {
                     return $m$Cutlist_UI_I18n.frTranslations;
                   }
                   $runtime.fail();
                 })();
                 const mPrintH = $m$Cutlist_UI_Dom.queryDoc(".print-header h1")();
-                const $16 = undefined;
-                const $17 = () => $16;
+                const $18 = undefined;
+                const $19 = () => $18;
                 if (mPrintH === $m$Data_Maybe.Nothing) {
-                  $17();
+                  $19();
                 } else if (mPrintH !== $m$Data_Maybe.Nothing) {
                   const x$1 = mPrintH._1;
-                  const $18 = $m$Cutlist_UI_Dom.setText(x$1)(t.printTitle + (" · " + val));
-                  const $19 = () => (_unused0) => (x$2) => x$2;
-                  const f$p$i0 = $19();
-                  const a$p$i0 = $18();
-                  const $20$i0 = f$p$i0(a$p$i0);
-                  const f$p = $20$i0;
-                  const a$p = $17();
-                  const $20 = f$p(a$p);
+                  const $20 = $m$Cutlist_UI_Dom.setText(x$1)(t.printTitle + (" · " + val));
+                  $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$2) => x$2)($20))($19)();
                 } else {
                   $runtime.fail();
                 }
@@ -32674,26 +33106,47 @@ const $m$Cutlist_App = (() => {
             const f$p = (x$1) => x$1;
             return f$p();
           })();
-          const $14 = $m$Cutlist_UI_Dom.query(x)("#btn-new-project");
+          const $16 = $m$Cutlist_UI_Dom.query(x)("#btn-new-project");
           (() => {
-            const mEl$1 = $14();
+            const mEl$1 = $16();
             if (mEl$1 === $m$Data_Maybe.Nothing) {
               return undefined;
             }
             $m$Cutlist_UI_Dom.onClick(mEl$1._1)(() => {
               const curSt = stateRef.value;
-              const $16 = curSt.lang;
+              const $18 = curSt.lang;
               const t = (() => {
-                if ($16 === 0 /* En */) {
+                if ($18 === 0 /* En */) {
                   return $m$Cutlist_UI_I18n.enTranslations;
                 }
-                if ($16 === 1 /* Fr */) {
+                if ($18 === 1 /* Fr */) {
                   return $m$Cutlist_UI_I18n.frTranslations;
                 }
                 $runtime.fail();
               })();
               const fresh = $m$Cutlist_UI_State.blankProjectState$e(curSt.lang, curSt.unit, curSt.mode);
               stateRef.value = fresh;
+              const $19 = api.pro;
+              const $20 = undefined;
+              const $21 = () => $20;
+              if ($19 === $m$Data_Maybe.Nothing) {
+                $21();
+              } else if ($19 !== $m$Data_Maybe.Nothing) {
+                const x$1 = $19._1;
+                const $22 = () => {
+                  const ctx = buildProContext();
+                  return x$1.onProjectReset(ctx)();
+                };
+                const $23 = () => (_unused0) => (x$2) => x$2;
+                const f$p$i0 = $23();
+                const a$p$i0 = $22();
+                const $24$i0 = f$p$i0(a$p$i0);
+                const f$p = $24$i0;
+                const a$p = $21();
+                const $24 = f$p(a$p);
+              } else {
+                $runtime.fail();
+              }
               renderAll();
               return $m$Cutlist_UI_Dom.showToast(t.newProjectToast)();
             })();
@@ -32706,56 +33159,77 @@ const $m$Cutlist_App = (() => {
             let $acc = () => undefined;
             for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
               $acc = ((x$1) => {
-                const $15 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
-                  const $15 = $m$Cutlist_UI_Dom.getData(x$1)("preset");
+                const $17 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
+                  const $17 = $m$Cutlist_UI_Dom.getData(x$1)("preset");
                   return () => {
-                    const pid = $15();
+                    const pid = $17();
                     const curSt = stateRef.value;
-                    const $16 = curSt.mode;
-                    const $17 = $16 === "1d";
-                    if ($17) {
-                      const $18 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (p) => {
-                        const $18 = p.id;
-                        return $18 === pid;
+                    const $18 = curSt.mode;
+                    const $19 = $18 === "1d";
+                    if ($19) {
+                      const $20 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (p) => {
+                        const $20 = p.id;
+                        return $20 === pid;
                       }, presets1d);
-                      const $19 = $18 !== $m$Data_Maybe.Nothing ? { _1: presets1d[$18._1] } : $m$Data_Maybe.Nothing;
-                      const $20 = undefined;
-                      const $21 = () => $20;
-                      if ($19 === $m$Data_Maybe.Nothing) {
-                        return $21();
+                      const $21 = $20 !== $m$Data_Maybe.Nothing ? { _1: presets1d[$20._1] } : $m$Data_Maybe.Nothing;
+                      const $22 = undefined;
+                      const $23 = () => $22;
+                      if ($21 === $m$Data_Maybe.Nothing) {
+                        return $23();
                       }
-                      const x$2 = $19._1;
-                      const $22 = $m$Cutlist_UI_State.preset1DToState$u(x$2, curSt.lang, curSt);
-                      const $23 = () => {
-                        stateRef.value = $22;
+                      const x$2 = $21._1;
+                      const $24 = $m$Cutlist_UI_State.preset1DToState$u(x$2, curSt.lang, curSt);
+                      const $25 = () => {
+                        stateRef.value = $24;
                         return undefined;
                       };
-                      const $24 = () => {
-                        $23();
+                      const $26 = () => {
+                        $25();
+                        const $26 = api.pro;
+                        const $27 = undefined;
+                        const $28 = () => $27;
+                        if ($26 === $m$Data_Maybe.Nothing) {
+                          $28();
+                        } else if ($26 !== $m$Data_Maybe.Nothing) {
+                          const x$3 = $26._1;
+                          const $29 = () => {
+                            const ctx = buildProContext();
+                            return x$3.onProjectReset(ctx)();
+                          };
+                          const $30 = () => (_unused0) => (x$4) => x$4;
+                          const f$p$i0 = $30();
+                          const a$p$i0 = $29();
+                          const $31$i0 = f$p$i0(a$p$i0);
+                          const f$p = $31$i0;
+                          const a$p = $28();
+                          const $31 = f$p(a$p);
+                        } else {
+                          $runtime.fail();
+                        }
                         return renderAll();
                       };
-                      const $25 = () => (_unused0) => (x$3) => x$3;
-                      const f$p$i0 = $25();
-                      const a$p$i0 = $24();
-                      const $26$i0 = f$p$i0(a$p$i0);
-                      const f$p = $26$i0;
-                      const a$p = $21();
-                      const $26 = f$p(a$p);
-                      return $26;
+                      const $27 = () => (_unused0) => (x$3) => x$3;
+                      const f$p$i1 = $27();
+                      const a$p$i1 = $26();
+                      const $28$i0 = f$p$i1(a$p$i1);
+                      const f$p = $28$i0;
+                      const a$p = $23();
+                      const $28 = f$p(a$p);
+                      return $28;
                     }
-                    const $18 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (p) => {
-                      const $18 = p.id;
-                      return $18 === pid;
+                    const $20 = $m$Data_$$Array.findIndexImpl($m$Data_Maybe.Just, $m$Data_Maybe.Nothing, (p) => {
+                      const $20 = p.id;
+                      return $20 === pid;
                     }, presets);
-                    const $19 = $18 !== $m$Data_Maybe.Nothing ? { _1: presets[$18._1] } : $m$Data_Maybe.Nothing;
-                    const $20 = undefined;
-                    const $21 = () => $20;
-                    if ($19 === $m$Data_Maybe.Nothing) {
-                      return $21();
+                    const $21 = $20 !== $m$Data_Maybe.Nothing ? { _1: presets[$20._1] } : $m$Data_Maybe.Nothing;
+                    const $22 = undefined;
+                    const $23 = () => $22;
+                    if ($21 === $m$Data_Maybe.Nothing) {
+                      return $23();
                     }
-                    const x$2 = $19._1;
-                    const $22 = curSt.lang;
-                    const $23 = { mode: "2d", lang: $22, unit: x$2.unit === "imperial" ? "imperial" : x$2.unit === "cm" ? "cm" : "metric", projectName: $22 === 1 /* Fr */ ? x$2.nameFr : x$2.nameEn, activeProjectId: "", activeStockId: "", dirty: false, settings: x$2.settings, stocks: (() => {
+                    const x$2 = $21._1;
+                    const $24 = curSt.lang;
+                    const $25 = { mode: "2d", lang: $24, unit: x$2.unit === "imperial" ? "imperial" : x$2.unit === "cm" ? "cm" : "metric", projectName: $24 === 1 /* Fr */ ? x$2.nameFr : x$2.nameEn, activeProjectId: "", activeStockId: "", dirty: false, settings: x$2.settings, stocks: (() => {
                       const $arr1 = x$2.stocks;
                       const $len = $arr1.length;
                       const $res = new Array($len);
@@ -32788,37 +33262,58 @@ const $m$Cutlist_App = (() => {
                       }
                       return $res;
                     })(), render: $m$Cutlist_UI_State.defaultRenderToggles, activeTabs: $m$Data_$$Map_Internal.Leaf, activeTabs1d: $m$Data_$$Map_Internal.Leaf, selectedCuts: $m$Data_$$Map_Internal.Leaf };
-                    const $24 = () => {
-                      stateRef.value = $23;
+                    const $26 = () => {
+                      stateRef.value = $25;
                       return undefined;
                     };
-                    const $25 = () => {
-                      $24();
+                    const $27 = () => {
+                      $26();
+                      const $27 = api.pro;
+                      const $28 = undefined;
+                      const $29 = () => $28;
+                      if ($27 === $m$Data_Maybe.Nothing) {
+                        $29();
+                      } else if ($27 !== $m$Data_Maybe.Nothing) {
+                        const x$3 = $27._1;
+                        const $30 = () => {
+                          const ctx = buildProContext();
+                          return x$3.onProjectReset(ctx)();
+                        };
+                        const $31 = () => (_unused0) => (x$4) => x$4;
+                        const f$p$i0 = $31();
+                        const a$p$i0 = $30();
+                        const $32$i0 = f$p$i0(a$p$i0);
+                        const f$p = $32$i0;
+                        const a$p = $29();
+                        const $32 = f$p(a$p);
+                      } else {
+                        $runtime.fail();
+                      }
                       return renderAll();
                     };
-                    const $26 = () => (_unused0) => (x$3) => x$3;
-                    const f$p$i1 = $26();
-                    const a$p$i1 = $25();
-                    const $27$i0 = f$p$i1(a$p$i1);
-                    const f$p = $27$i0;
-                    const a$p = $21();
-                    const $27 = f$p(a$p);
-                    return $27;
+                    const $28 = () => (_unused0) => (x$3) => x$3;
+                    const f$p$i2 = $28();
+                    const a$p$i2 = $27();
+                    const $29$i0 = f$p$i2(a$p$i2);
+                    const f$p = $29$i0;
+                    const a$p = $23();
+                    const $29 = f$p(a$p);
+                    return $29;
                   };
                 })());
                 return (b) => {
-                  const $16 = () => (_unused0) => (x$2) => x$2;
-                  const $17 = () => {
-                    const f$p = $16();
-                    const a$p = $15();
-                    const $17 = f$p(a$p);
-                    return $17;
+                  const $18 = () => (_unused0) => (x$2) => x$2;
+                  const $19 = () => {
+                    const f$p = $18();
+                    const a$p = $17();
+                    const $19 = f$p(a$p);
+                    return $19;
                   };
                   return () => {
-                    const f$p = $17();
+                    const f$p = $19();
                     const a$p = b();
-                    const $18 = f$p(a$p);
-                    return $18;
+                    const $20 = f$p(a$p);
+                    return $20;
                   };
                 };
               })($arr[$i])($acc);
@@ -32831,29 +33326,29 @@ const $m$Cutlist_App = (() => {
             let $acc = () => undefined;
             for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
               $acc = ((x$1) => {
-                const $15 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
-                  const $15 = $m$Cutlist_UI_Dom.getData(x$1)("unit");
+                const $17 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
+                  const $17 = $m$Cutlist_UI_Dom.getData(x$1)("unit");
                   return () => {
-                    const rawUnit = $15();
-                    const $16 = stateRef.value;
-                    stateRef.value = { activeProjectId: $16.activeProjectId, activeStockId: $16.activeStockId, activeTabs: $16.activeTabs, activeTabs1d: $16.activeTabs1d, dirty: $16.dirty, lang: $16.lang, mode: $16.mode, parts: $16.parts, parts1d: $16.parts1d, projectName: $16.projectName, render: $16.render, selectedCuts: $16.selectedCuts, settings: $16.settings, settings1d: $16.settings1d, stocks: $16.stocks, stocks1d: $16.stocks1d, unit: rawUnit === "imperial" ? "imperial" : rawUnit === "cm" ? "cm" : "metric" };
+                    const rawUnit = $17();
+                    const $18 = stateRef.value;
+                    stateRef.value = { activeProjectId: $18.activeProjectId, activeStockId: $18.activeStockId, activeTabs: $18.activeTabs, activeTabs1d: $18.activeTabs1d, dirty: $18.dirty, lang: $18.lang, mode: $18.mode, parts: $18.parts, parts1d: $18.parts1d, projectName: $18.projectName, render: $18.render, selectedCuts: $18.selectedCuts, settings: $18.settings, settings1d: $18.settings1d, stocks: $18.stocks, stocks1d: $18.stocks1d, unit: rawUnit === "imperial" ? "imperial" : rawUnit === "cm" ? "cm" : "metric" };
                     markDirty();
                     return renderAll();
                   };
                 })());
                 return (b) => {
-                  const $16 = () => (_unused0) => (x$2) => x$2;
-                  const $17 = () => {
-                    const f$p = $16();
-                    const a$p = $15();
-                    const $17 = f$p(a$p);
-                    return $17;
+                  const $18 = () => (_unused0) => (x$2) => x$2;
+                  const $19 = () => {
+                    const f$p = $18();
+                    const a$p = $17();
+                    const $19 = f$p(a$p);
+                    return $19;
                   };
                   return () => {
-                    const f$p = $17();
+                    const f$p = $19();
                     const a$p = b();
-                    const $18 = f$p(a$p);
-                    return $18;
+                    const $20 = f$p(a$p);
+                    return $20;
                   };
                 };
               })($arr[$i])($acc);
@@ -32866,50 +33361,50 @@ const $m$Cutlist_App = (() => {
             let $acc = () => undefined;
             for (let $i = $arr.length - 1; $i >= 0; $i = $i - 1) {
               $acc = ((x$1) => {
-                const $15 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
-                  const $15 = $m$Cutlist_UI_Dom.getData(x$1)("lang");
+                const $17 = $m$Cutlist_UI_Dom.onClick(x$1)((() => {
+                  const $17 = $m$Cutlist_UI_Dom.getData(x$1)("lang");
                   return () => {
-                    const rawLang = $15();
-                    const $16 = stateRef.value;
-                    stateRef.value = { activeProjectId: $16.activeProjectId, activeStockId: $16.activeStockId, activeTabs: $16.activeTabs, activeTabs1d: $16.activeTabs1d, dirty: $16.dirty, lang: rawLang === "fr" ? $m$Cutlist_UI_I18n.Fr : $m$Cutlist_UI_I18n.En, mode: $16.mode, parts: $16.parts, parts1d: $16.parts1d, projectName: $16.projectName, render: $16.render, selectedCuts: $16.selectedCuts, settings: $16.settings, settings1d: $16.settings1d, stocks: $16.stocks, stocks1d: $16.stocks1d, unit: $16.unit };
+                    const rawLang = $17();
+                    const $18 = stateRef.value;
+                    stateRef.value = { activeProjectId: $18.activeProjectId, activeStockId: $18.activeStockId, activeTabs: $18.activeTabs, activeTabs1d: $18.activeTabs1d, dirty: $18.dirty, lang: rawLang === "fr" ? $m$Cutlist_UI_I18n.Fr : $m$Cutlist_UI_I18n.En, mode: $18.mode, parts: $18.parts, parts1d: $18.parts1d, projectName: $18.projectName, render: $18.render, selectedCuts: $18.selectedCuts, settings: $18.settings, settings1d: $18.settings1d, stocks: $18.stocks, stocks1d: $18.stocks1d, unit: $18.unit };
                     return renderAll();
                   };
                 })());
                 return (b) => {
-                  const $16 = () => (_unused0) => (x$2) => x$2;
-                  const $17 = () => {
-                    const f$p = $16();
-                    const a$p = $15();
-                    const $17 = f$p(a$p);
-                    return $17;
+                  const $18 = () => (_unused0) => (x$2) => x$2;
+                  const $19 = () => {
+                    const f$p = $18();
+                    const a$p = $17();
+                    const $19 = f$p(a$p);
+                    return $19;
                   };
                   return () => {
-                    const f$p = $17();
+                    const f$p = $19();
                     const a$p = b();
-                    const $18 = f$p(a$p);
-                    return $18;
+                    const $20 = f$p(a$p);
+                    return $20;
                   };
                 };
               })($arr[$i])($acc);
             }
             return $acc;
           })()();
-          const $15 = $m$Cutlist_UI_Dom.query(x)("#btn-save-project");
+          const $17 = $m$Cutlist_UI_Dom.query(x)("#btn-save-project");
           (() => {
-            const mEl$1 = $15();
+            const mEl$1 = $17();
             if (mEl$1 === $m$Data_Maybe.Nothing) {
               return undefined;
             }
-            $m$Cutlist_UI_Dom.onClick(mEl$1._1)(saveCurrentProject($m$Data_Maybe.Nothing)((_unused1136) => {
-              const $16 = undefined;
-              return () => $16;
+            $m$Cutlist_UI_Dom.onClick(mEl$1._1)(saveCurrentProject($m$Data_Maybe.Nothing)((_unused1352) => {
+              const $18 = undefined;
+              return () => $18;
             }))();
             const f$p = (x$1) => x$1;
             return f$p();
           })();
-          const $16 = $m$Cutlist_UI_Dom.query(x)("#btn-open-projects");
+          const $18 = $m$Cutlist_UI_Dom.query(x)("#btn-open-projects");
           (() => {
-            const mEl$1 = $16();
+            const mEl$1 = $18();
             if (mEl$1 === $m$Data_Maybe.Nothing) {
               return undefined;
             }
@@ -32917,50 +33412,71 @@ const $m$Cutlist_App = (() => {
             const f$p = (x$1) => x$1;
             return f$p();
           })();
-          const $17 = $m$Cutlist_UI_Dom.query(x)("#input-load-json");
+          const $19 = $m$Cutlist_UI_Dom.query(x)("#input-load-json");
           (() => {
-            const mEl$1 = $17();
+            const mEl$1 = $19();
             if (mEl$1 === $m$Data_Maybe.Nothing) {
               return undefined;
             }
             $m$Cutlist_UI_Dom.onFileText(mEl$1._1)((fileName) => (rawText) => {
-              const $18 = () => stateRef.value;
+              const $20 = () => stateRef.value;
               return () => {
-                const curSt = $18();
-                const $19 = curSt.lang;
+                const curSt = $20();
+                const $21 = curSt.lang;
                 const t = (() => {
-                  if ($19 === 0 /* En */) {
+                  if ($21 === 0 /* En */) {
                     return $m$Cutlist_UI_I18n.enTranslations;
                   }
-                  if ($19 === 1 /* Fr */) {
+                  if ($21 === 1 /* Fr */) {
                     return $m$Cutlist_UI_I18n.frTranslations;
                   }
                   $runtime.fail();
                 })();
                 const mNext = $m$Cutlist_UI_State.decodeProjectIntoState$e(rawText, (() => {
-                  const $20 = $m$Data_$$String_CodeUnits.stripSuffix$u(".cutlist.json", fileName);
-                  const s1 = $20 !== $m$Data_Maybe.Nothing ? $20._1 : fileName;
-                  const $21 = $m$Data_$$String_CodeUnits.stripSuffix$u(".json", s1);
-                  if ($21 !== $m$Data_Maybe.Nothing) {
-                    return $21._1;
+                  const $22 = $m$Data_$$String_CodeUnits.stripSuffix$u(".cutlist.json", fileName);
+                  const s1 = $22 !== $m$Data_Maybe.Nothing ? $22._1 : fileName;
+                  const $23 = $m$Data_$$String_CodeUnits.stripSuffix$u(".json", s1);
+                  if ($23 !== $m$Data_Maybe.Nothing) {
+                    return $23._1;
                   }
                   return s1;
                 })(), "", true, curSt);
                 if (mNext === $m$Data_Maybe.Nothing) {
                   return $m$Cutlist_UI_Dom.showToast(t.invalidJsonToast)();
                 }
-                const $20 = mNext._1;
-                const $21 = { ...$20, dirty: true };
-                stateRef.value = $21;
+                const $22 = mNext._1;
+                const $23 = { ...$22, dirty: true };
+                stateRef.value = $23;
+                const $24 = api.pro;
+                const $25 = undefined;
+                const $26 = () => $25;
+                if ($24 === $m$Data_Maybe.Nothing) {
+                  $26();
+                } else if ($24 !== $m$Data_Maybe.Nothing) {
+                  const x$1 = $24._1;
+                  const $27 = () => {
+                    const ctx = buildProContext();
+                    return x$1.onProjectLoaded(rawText)(ctx)();
+                  };
+                  const $28 = () => (_unused0) => (x$2) => x$2;
+                  const f$p$i0 = $28();
+                  const a$p$i0 = $27();
+                  const $29$i0 = f$p$i0(a$p$i0);
+                  const f$p = $29$i0;
+                  const a$p = $26();
+                  const $29 = f$p(a$p);
+                } else {
+                  $runtime.fail();
+                }
                 return renderAll();
               };
             })();
             const f$p = (x$1) => x$1;
             return f$p();
           })();
-          const $18 = $m$Cutlist_UI_Dom.query(x)("#btn-export-pdf");
+          const $20 = $m$Cutlist_UI_Dom.query(x)("#btn-export-pdf");
           (() => {
-            const mEl$1 = $18();
+            const mEl$1 = $20();
             if (mEl$1 === $m$Data_Maybe.Nothing) {
               return undefined;
             }
@@ -32968,9 +33484,9 @@ const $m$Cutlist_App = (() => {
             const f$p = (x$1) => x$1;
             return f$p();
           })();
-          const $19 = $m$Cutlist_UI_Dom.query(x)("#btn-print");
+          const $21 = $m$Cutlist_UI_Dom.query(x)("#btn-print");
           (() => {
-            const mEl$1 = $19();
+            const mEl$1 = $21();
             if (mEl$1 === $m$Data_Maybe.Nothing) {
               return undefined;
             }
@@ -32978,9 +33494,9 @@ const $m$Cutlist_App = (() => {
             const f$p = (x$1) => x$1;
             return f$p();
           })();
-          const $20 = $m$Cutlist_UI_Dom.query(x)("#btn-feedback");
+          const $22 = $m$Cutlist_UI_Dom.query(x)("#btn-feedback");
           (() => {
-            const mEl$1 = $20();
+            const mEl$1 = $22();
             if (mEl$1 === $m$Data_Maybe.Nothing) {
               return undefined;
             }
@@ -32988,9 +33504,9 @@ const $m$Cutlist_App = (() => {
             const f$p = (x$1) => x$1;
             return f$p();
           })();
-          const $21 = $m$Cutlist_UI_Dom.query(x)("#btn-updates");
+          const $23 = $m$Cutlist_UI_Dom.query(x)("#btn-updates");
           (() => {
-            const mEl$1 = $21();
+            const mEl$1 = $23();
             if (mEl$1 === $m$Data_Maybe.Nothing) {
               return undefined;
             }
@@ -32998,13 +33514,48 @@ const $m$Cutlist_App = (() => {
             const f$p = (x$1) => x$1;
             return f$p();
           })();
-          const $22 = $m$Cutlist_UI_Dom.query(x)("#btn-pro");
+          const $24 = $m$Cutlist_UI_Dom.query(x)("#btn-pro");
           (() => {
-            const mEl$1 = $22();
+            const mEl$1 = $24();
             if (mEl$1 === $m$Data_Maybe.Nothing) {
               return undefined;
             }
-            $m$Cutlist_UI_Dom.onClick(mEl$1._1)($m$Cutlist_UI_Modals.openProModal(modalEnv))();
+            $m$Cutlist_UI_Dom.onClick(mEl$1._1)($m$Cutlist_UI_Modals.openProFeatureModal(modalEnv)("overview"))();
+            const f$p = (x$1) => x$1;
+            return f$p();
+          })();
+          const $25 = $m$Cutlist_UI_Dom.query(x)("#btn-pro-license");
+          (() => {
+            const mEl$1 = $25();
+            if (mEl$1 === $m$Data_Maybe.Nothing) {
+              return undefined;
+            }
+            $m$Cutlist_UI_Dom.onClick(mEl$1._1)((() => {
+              const $26 = api.pro;
+              const $27 = undefined;
+              const $28 = () => $27;
+              if ($26 === $m$Data_Maybe.Nothing) {
+                return $28;
+              }
+              const x$1 = $26._1;
+              const $29 = () => {
+                const ctx = buildProContext();
+                return x$1.openLicenseModal(ctx)();
+              };
+              const $30 = () => (_unused0) => (x$2) => x$2;
+              const $31 = () => {
+                const f$p = $30();
+                const a$p = $29();
+                const $31 = f$p(a$p);
+                return $31;
+              };
+              return () => {
+                const f$p = $31();
+                const a$p = $28();
+                const $32 = f$p(a$p);
+                return $32;
+              };
+            })())();
             const f$p = (x$1) => x$1;
             return f$p();
           })();
@@ -33016,76 +33567,76 @@ const $m$Cutlist_App = (() => {
           const f$p = (x$1) => x$1;
           return f$p();
         };
-        return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$1) => x$1)($13))($11)();
+        return $m$Effect.applyEffect.apply($m$Effect.applyEffect.apply(() => (_unused0) => (x$1) => x$1)($15))($13)();
       };
-      const $11 = () => {
-        renderHeaderRef.value = $10;
+      const $13 = () => {
+        renderHeaderRef.value = $12;
         return undefined;
       };
       return () => {
-        $11();
+        $13();
         renderSidebarRef.value = renderSidebarImpl;
         renderStockLibBarRef.value = renderStockLibraryBarImpl;
         renderOutputPaneRef.value = renderOutputPaneImpl;
         recomputeRef.value = recomputeImpl;
         $m$Cutlist_UI_Dom.onWindowKeydown((isMod) => (key) => (tag) => {
-          const $12 = key.toLowerCase();
-          const $13 = $12 === "s";
-          const $14 = isMod && $13;
-          if ($14) {
-            const $15 = saveCurrentProject($m$Data_Maybe.Nothing)((_unused3298) => {
-              const $15 = undefined;
-              return () => $15;
+          const $14 = key.toLowerCase();
+          const $15 = $14 === "s";
+          const $16 = isMod && $15;
+          if ($16) {
+            const $17 = saveCurrentProject($m$Data_Maybe.Nothing)((_unused3623) => {
+              const $17 = undefined;
+              return () => $17;
             });
             return () => {
-              $15();
+              $17();
               return true;
             };
           }
-          const $15 = () => stateRef.value;
+          const $17 = () => stateRef.value;
           return () => {
-            const st = $15();
-            const $16 = st.mode;
-            const $17 = !($16 === "2d");
-            const $18 = tag === "input";
-            const $19 = tag === "textarea";
-            const $20 = tag === "select";
-            const $21 = $19 || $20;
-            const $22 = $18 || $21;
-            const $23 = $17 || $22;
-            if ($23) {
+            const st = $17();
+            const $18 = st.mode;
+            const $19 = !($18 === "2d");
+            const $20 = tag === "input";
+            const $21 = tag === "textarea";
+            const $22 = tag === "select";
+            const $23 = $21 || $22;
+            const $24 = $20 || $23;
+            const $25 = $19 || $24;
+            if ($25) {
               return false;
             }
             const mModal = $m$Cutlist_UI_Dom.getById("csv-modal")();
             const modalOpen = (() => {
               if (mModal !== $m$Data_Maybe.Nothing) {
-                const $24 = mModal._1;
-                const $25 = $m$Cutlist_UI_Dom.getHidden($24);
+                const $26 = mModal._1;
+                const $27 = $m$Cutlist_UI_Dom.getHidden($26);
                 const f$p = $m$Data_HeytingAlgebra.boolNot;
-                const a$p = $25();
-                const $26 = f$p(a$p);
-                return $26;
+                const a$p = $27();
+                const $28 = f$p(a$p);
+                return $28;
               }
               return false;
             })();
-            const $24 = !(key === "ArrowRight");
-            const $25 = !(key === "ArrowLeft");
-            const $26 = $24 && $25;
-            const $27 = modalOpen || $26;
-            if ($27) {
+            const $26 = !(key === "ArrowRight");
+            const $27 = !(key === "ArrowLeft");
+            const $28 = $26 && $27;
+            const $29 = modalOpen || $28;
+            if ($29) {
               return false;
             }
             const mRes = lastResultRef.value;
             if (mRes !== $m$Data_Maybe.Nothing) {
               const r = mRes._1;
-              const $28 = r.sheets;
-              if (0 < $28.length) {
+              const $30 = r.sheets;
+              if (0 < $30.length) {
                 if ((() => {
-                  const $29 = $28[0].cutCount;
-                  return $29 > 0;
+                  const $31 = $30[0].cutCount;
+                  return $31 > 0;
                 })()) {
-                  const $29 = $28[0];
-                  stepSheetCut$e($29.sheetIndex, key === "ArrowRight" ? "next" : "prev", $m$Data_Maybe.Nothing, false);
+                  const $31 = $30[0];
+                  stepSheetCut$e($31.sheetIndex, key === "ArrowRight" ? "next" : "prev", $m$Data_Maybe.Nothing, false);
                   return true;
                 }
                 return false;
@@ -33141,7 +33692,7 @@ const $m$Main = (() => {
         $res[$i] = $m$Cutlist_Engine.fromPartSpec($arr[$i]);
       }
       return $res;
-    }, parseCsv1D: (u) => (idx) => (raw) => $m$Cutlist_Solver1D.parseParts1DCsv$u(u === "imperial" ? $m$Cutlist_Types.Imperial : u === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric, idx, raw), computePlanAsync: (inp) => (onOk) => (_unused32) => onOk($m$Cutlist_Engine.computePlanJs(inp)), computePlan1DAsync: (inp) => (onOk) => (_unused37) => onOk($m$Cutlist_Engine.computePlan1DJs(inp)), exportPdf2DAsync: (inp) => (lang) => (name) => (onOk) => (_unused44) => onOk($m$Cutlist_Engine.exportPdf2DJs$u(inp, lang, name)), exportPdf1DAsync: (inp) => (lang) => (name) => (onOk) => (_unused51) => onOk($m$Cutlist_Engine.exportPdf1DJs$u(inp, lang, name)), applyCutToStock2D: $m$Cutlist_Engine.applyCutToStock2D, applyCutToStock1D: $m$Cutlist_Engine.applyCutToStock1D, storage })();
+    }, parseCsv1D: (u) => (idx) => (raw) => $m$Cutlist_Solver1D.parseParts1DCsv$u(u === "imperial" ? $m$Cutlist_Types.Imperial : u === "cm" ? $m$Cutlist_Types.Centimeters : $m$Cutlist_Types.Metric, idx, raw), computePlanAsync: (inp) => (onOk) => (_unused32) => onOk($m$Cutlist_Engine.computePlanJs(inp)), computePlan1DAsync: (inp) => (onOk) => (_unused37) => onOk($m$Cutlist_Engine.computePlan1DJs(inp)), exportPdf2DAsync: (inp) => (lang) => (name) => (onOk) => (_unused44) => onOk($m$Cutlist_Engine.exportPdf2DJs$u(inp, lang, name)), exportPdf1DAsync: (inp) => (lang) => (name) => (onOk) => (_unused51) => onOk($m$Cutlist_Engine.exportPdf1DJs$u(inp, lang, name)), applyCutToStock2D: $m$Cutlist_Engine.applyCutToStock2D, applyCutToStock1D: $m$Cutlist_Engine.applyCutToStock1D, storage, pro: $m$Data_Maybe.Nothing })();
   };
   return { main: main };
 })();

@@ -2,6 +2,7 @@
 module Cutlist.UI.View
   ( HeaderViewProps
   , renderHeaderHtml
+  , renderProTeaserBarHtml
   , renderStockLibraryBarHtml
   , renderSidebar1DHtml
   , renderSidebar2DHtml
@@ -40,10 +41,10 @@ import Cutlist.UI.I18n
   , translateReason
   , unitSuffixFor
   )
-import Cutlist.UI.State (AppApi, AppState, normalizeGrain)
+import Cutlist.UI.State (AppApi, AppState, LicenseInfo, normalizeGrain)
 import Data.Array as Array
 import Data.Map as Map
-import Data.Maybe (Maybe(..), fromMaybe)
+import Data.Maybe (Maybe(..), fromMaybe, isJust, isNothing)
 import Data.String as String
 
 joinHtml :: Array String -> String
@@ -57,6 +58,7 @@ type HeaderViewProps =
   { isDesktop :: Boolean
   , hasUpdater :: Boolean
   , supporter :: Boolean
+  , proLicense :: Maybe LicenseInfo
   , presets :: Array JsPreset
   , presets1d :: Array JsPreset1D
   , savedProjectsCount :: Int
@@ -93,8 +95,17 @@ renderHeaderHtml p =
         ""
       else
         "<button class=\"btn-pro\" id=\"btn-pro\">" <> esc t.proBtn <> "</button>"
+    proLicBtn = case p.proLicense of
+      Nothing -> ""
+      Just lic ->
+        if lic.licensed then
+          "<button class=\"btn-pro-lic is-licensed\" id=\"btn-pro-license\" title=\""
+            <> esc (t.proLicensedTipPrefix <> " " <> lic.email) <> "\">✓ " <> esc t.proLicensedBadge <> "</button>"
+        else
+          "<button class=\"btn-pro-lic is-trial\" id=\"btn-pro-license\" title=\""
+            <> esc t.proTrialTip <> "\">" <> esc t.proTrialBadge <> "</button>"
     supportBtn =
-      if p.supporter then ""
+      if p.supporter || isJust p.proLicense then ""
       else "<button class=\"btn-support\" id=\"btn-support\" title=\"" <> esc t.supportBtnTip <> "\">♥ " <> esc t.supportBtn <> "</button>"
   in
     joinHtml
@@ -138,11 +149,24 @@ renderHeaderHtml p =
       , "<button class=\"btn-secondary\" id=\"btn-print\">" <> esc t.printBtn <> "</button>"
       , "<button class=\"btn-ghost\" id=\"btn-feedback\">" <> esc t.feedbackBtn <> "</button>"
       , extraBtn
+      , proLicBtn
       , supportBtn
       , "<input type=\"file\" id=\"input-load-json\" accept=\".json,application/json\" hidden />"
       , "</div>"
       , "</div>"
       ]
+
+renderProTeaserBarHtml :: AppState -> String
+renderProTeaserBarHtml st =
+  let t = tr st.lang
+  in joinHtml
+    [ "<div class=\"pro-teaser-bar\">"
+    , "<button class=\"btn-pro-teaser\" id=\"btn-pro-add-material\" title=\"" <> esc t.proMultiMatHint <> "\">"
+    , "<span>" <> esc t.proMultiMatBtn <> "</span>"
+    , "<span class=\"pro-tag\">Pro</span>"
+    , "</button>"
+    , "</div>"
+    ]
 
 renderStockLibraryBarHtml :: AppState -> Array StorageEntry -> String
 renderStockLibraryBarHtml st savedStocks =
@@ -215,7 +239,8 @@ renderSidebar1DHtml fmtBare st =
     partRows = joinHtml (Array.mapWithIndex renderPartRow st.parts1d)
   in
     joinHtml
-      [ "<section class=\"panel-card\">"
+      [ "<div class=\"pro-materials-host\" id=\"pro-materials-host\"></div>"
+      , "<section class=\"panel-card\">"
       , "<div class=\"card-head\"><h2>" <> esc t.shopSettings1D <> "</h2></div>"
       , "<div class=\"settings-grid\">"
       , "<label><span>" <> esc t.kerf <> " (" <> unitSuffix <> ")</span>"
@@ -298,7 +323,8 @@ renderSidebar2DHtml fmtBare st =
     partRows = joinHtml (Array.mapWithIndex renderPartRow st.parts)
   in
     joinHtml
-      [ "<section class=\"panel-card\">"
+      [ "<div class=\"pro-materials-host\" id=\"pro-materials-host\"></div>"
+      , "<section class=\"panel-card\">"
       , "<div class=\"card-head\"><h2>" <> esc t.shopSettings <> "</h2></div>"
       , "<div class=\"settings-grid\">"
       , "<label><span>" <> esc t.kerf <> " (" <> unitSuffix <> ")</span>"
@@ -446,6 +472,8 @@ renderOutput1DHtml p =
       , "<div class=\"overlay-toggles\"><span class=\"group-label\">" <> esc t.mode1d <> "</span></div>"
       , "<div class=\"overlay-right\">"
       , whenHtml (not (Array.null res.bars)) ("<button class=\"btn-mini btn-mini-green\" id=\"btn-apply-cut-stock\">" <> esc t.applyCutBtn <> "</button>")
+      , "<button class=\"btn-mini btn-pro-action\" id=\"btn-pro-labels\">" <> esc t.proLabelsBtn <> whenHtml (isNothing p.api.pro) " <span class=\"pro-tag\">Pro</span>" <> "</button>"
+      , "<button class=\"btn-mini btn-pro-action\" id=\"btn-pro-quote\">" <> esc t.proQuoteBtn <> whenHtml (isNothing p.api.pro) " <span class=\"pro-tag\">Pro</span>" <> "</button>"
       , "<span class=\"perf-pill mono\" title=\"" <> esc p.api.engineLabel <> "\">" <> esc res.strategy <> " · " <> Dom.formatFixed1 p.solveMs <> " ms</span>"
       , "</div></div>"
       , "<div class=\"sheets-stack\">" <> barsHtml <> "</div>"
@@ -610,6 +638,8 @@ renderOutput2DHtml p =
       , "<label class=\"chk-pill\"><input type=\"checkbox\" data-render=\"showGrain\" " <> whenHtml st.render.showGrain "checked" <> " /> " <> esc t.showGrain <> "</label>"
       , "</div><div class=\"overlay-right\">"
       , whenHtml (not (Array.null res.sheets)) ("<button class=\"btn-mini btn-mini-green\" id=\"btn-apply-cut-stock\">" <> esc t.applyCutBtn <> "</button>")
+      , "<button class=\"btn-mini btn-pro-action\" id=\"btn-pro-labels\">" <> esc t.proLabelsBtn <> whenHtml (isNothing p.api.pro) " <span class=\"pro-tag\">Pro</span>" <> "</button>"
+      , "<button class=\"btn-mini btn-pro-action\" id=\"btn-pro-quote\">" <> esc t.proQuoteBtn <> whenHtml (isNothing p.api.pro) " <span class=\"pro-tag\">Pro</span>" <> "</button>"
       , "<span class=\"perf-pill mono\" title=\"" <> esc p.api.engineLabel <> "\">" <> esc res.strategy <> " · " <> Dom.formatFixed1 p.solveMs <> " ms</span>"
       , "</div></div>"
       , "<div class=\"sheets-stack\">" <> sheetsHtml <> "</div>"
