@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cutlist.frigo-dev.workers.dev/sitemap.xml

@@ -21,6 +21,9 @@ mkdir -p dist
 cp web/index.html dist/index.html
 cp web/styles.css dist/styles.css
 cp web/icon.svg dist/icon.svg
+cp web/og-card.png dist/og-card.png
+cp web/robots.txt dist/robots.txt
+cp web/sitemap.xml dist/sitemap.xml
 cp output/Main/main.bundle.mjs dist/app.mjs
 
 echo "[cutlist] Built static site in $ROOT_DIR/dist/"
