@@ -5,6 +5,7 @@ module Cutlist.UI.I18n
   , GrainVisual
   , kofiUrl
   , desktopReleasesUrl
+  , proCheckoutUrl
   , parseLang
   , showLang
   , tr
@@ -38,6 +39,9 @@ kofiUrl = "https://ko-fi.com/frigodev"
 
 desktopReleasesUrl :: String
 desktopReleasesUrl = "https://github.com/frigo-dev/cutlist-releases/releases/latest"
+
+proCheckoutUrl :: String
+proCheckoutUrl = "https://buy.polar.sh/polar_cl_1eTnk6sKvIcYuZ9eBOOkWkqUl6ZaYNxCMwLea20VQz6"
 
 parseLang :: String -> Lang
 parseLang s = if s == "fr" then Fr else En
@@ -87,6 +91,7 @@ type Translations =
   , supportCodeInvalid :: String
   , supportThankYouToast :: String
   , proDownloadBtn :: String
+  , proBuyBtn :: String
   , updatesModalTitle :: String
   , updatesModalIntro :: String
   , updatesInstalledLabel :: String
@@ -346,7 +351,8 @@ enTranslations =
   , supportUnlockBtn: "Hide button"
   , supportCodeInvalid: "Code not recognized. You receive it in the Ko-fi thank-you message right after tipping."
   , supportThankYouToast: "Thank you so much for your support! The support button is now hidden."
-  , proDownloadBtn: "Download CutList Pro (free trial)"
+  , proDownloadBtn: "Download (free trial)"
+  , proBuyBtn: "Buy lifetime license (19 €)"
   , updatesModalTitle: "Software updates"
   , updatesModalIntro: "CutList never checks the internet automatically at startup so your workshop stays 100% offline. Click below whenever you want to check for a new version."
   , updatesInstalledLabel: "Installed version:"
@@ -607,7 +613,8 @@ frTranslations =
   , supportUnlockBtn: "Masquer le bouton"
   , supportCodeInvalid: "Code non reconnu : il s'affiche dans le message de remerciement Ko-fi juste après votre soutien."
   , supportThankYouToast: "Merci beaucoup pour votre soutien ! Le bouton est maintenant masqué."
-  , proDownloadBtn: "Télécharger CutList Pro (essai gratuit)"
+  , proDownloadBtn: "Télécharger (essai gratuit)"
+  , proBuyBtn: "Acheter licence à vie (19 €)"
   , updatesModalTitle: "Mises à jour"
   , updatesModalIntro: "CutList ne fait aucune requête réseau au démarrage afin de rester 100 % hors ligne à l'atelier. Cliquez ci-dessous uniquement lorsque vous souhaitez vérifier s'il existe une nouvelle version."
   , updatesInstalledLabel: "Version installée :"

@@ -26,6 +26,7 @@ import Cutlist.UI.I18n
   , esc
   , isValidSupporterCode
   , kofiUrl
+  , proCheckoutUrl
   , showLang
   , tr
   )
@@ -874,13 +875,15 @@ openProFeatureModal env feature = do
       , "<p class=\"pro-value-pill\">" <> esc t.proValueNote <> "</p>"
       , "<p class=\"muted small\" style=\"margin-top:8px;\">" <> esc t.proModalCta <> "</p>"
       , "<div class=\"modal-actions\" style=\"margin-top:12px;\">"
-      , "<button class=\"btn-secondary\" id=\"modal-close\">" <> esc t.closeBtn <> "</button>"
-      , "<button class=\"btn-primary\" id=\"btn-download-desktop\">" <> esc t.proDownloadBtn <> "</button>"
+      , "<button class=\"btn-ghost\" id=\"modal-close\">" <> esc t.closeBtn <> "</button>"
+      , "<button class=\"btn-secondary\" id=\"btn-download-desktop\">" <> esc t.proDownloadBtn <> "</button>"
+      , "<button class=\"btn-primary\" id=\"btn-buy-pro\">" <> esc t.proBuyBtn <> "</button>"
       , "</div>"
       ]
   showModal html (\modal close -> do
     onEl modal "#modal-close" \b -> Dom.onClick b close
     onEl modal "#btn-download-desktop" \b -> Dom.onClick b (env.openExternalLink desktopReleasesUrl)
+    onEl modal "#btn-buy-pro" \b -> Dom.onClick b (env.openExternalLink proCheckoutUrl)
   ) ""
 
 -- =============================================================================
