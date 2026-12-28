@@ -3,13 +3,86 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CutList: 100% Local 2D Guillotine Panel Cut Optimizer</title>
+    <title>Frigo CutList: Free 2D Panel &amp; 1D Linear Cut List Optimizer (Web + Offline Mac/Windows/Linux)</title>
     <meta
       name="description"
-      content="Fast, 100% local 2D guillotine cut list optimizer for plywood, MDF, glass, and metal. Real through-cuts, kerf, grain lock, edge banding, DXF export, and printable shop sheets with zero subscriptions."
+      content="Free, 100% local 2D guillotine panel and 1D linear cut list optimizer for plywood, MDF, melamine, lumber, glass, and metal. Real through-cuts, kerf, grain lock, edge banding, DXF &amp; vector PDF export. Free web app + offline desktop for macOS, Windows, and Linux with no subscription."
     />
+    <meta
+      name="keywords"
+      content="cut list optimizer, plywood cut list, guillotine panel optimizer, offline cutlist mac linux windows, free cut list software, maxcut alternative, optimiseur de decoupe bois, fiche de debit panneaux, calepinage bois hors ligne"
+    />
+    <link rel="canonical" href="https://cutlist.frigo-dev.workers.dev/" />
+
+    <!-- Open Graph / Social previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Frigo CutList" />
+    <meta property="og:title" content="Frigo CutList: Free 2D Panel &amp; 1D Linear Cut List Optimizer" />
+    <meta
+      property="og:description"
+      content="Fast, 100% local guillotine panel &amp; linear cut optimizer for woodworking. Free web app with zero ads or cooldowns, plus offline native desktop for macOS, Windows, and Linux (one-time Pro license, no subscription)."
+    />
+    <meta property="og:url" content="https://cutlist.frigo-dev.workers.dev/" />
+    <meta property="og:image" content="https://cutlist.frigo-dev.workers.dev/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Frigo CutList: Free 2D &amp; 1D Cut List Optimizer (Web + Offline Desktop)" />
+    <meta
+      name="twitter:description"
+      content="100% local guillotine cut optimizer for plywood, MDF, and lumber. Kerf, grain lock, 4-edge banding, DXF &amp; PDF export. Native offline apps for Mac, Windows &amp; Linux."
+    />
+    <meta name="twitter:image" content="https://cutlist.frigo-dev.workers.dev/og-card.png" />
+
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="stylesheet" href="./styles.css" />
+
+    <!-- Structured Data (Google / Search Engines) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Frigo CutList",
+        "alternateName": ["CutList", "CutList Pro"],
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web, macOS, Windows, Linux",
+        "softwareVersion": "1.5.0",
+        "url": "https://cutlist.frigo-dev.workers.dev/",
+        "downloadUrl": "https://github.com/frigo-dev/cutlist-releases/releases/latest",
+        "codeRepository": "https://github.com/frigo-dev/cutlist",
+        "license": "https://www.gnu.org/licenses/agpl-3.0.en.html",
+        "inLanguage": ["en", "fr"],
+        "description": "100% local 2D guillotine sheet and 1D linear cut list optimizer for woodworking, sheet goods, lumber, glass, and metal. Accounts for saw kerf, grain direction, 4-side edge banding, and reusable offcuts.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "CutList Free Web App",
+            "price": "0",
+            "priceCurrency": "EUR"
+          },
+          {
+            "@type": "Offer",
+            "name": "CutList Pro Offline Desktop (Lifetime License)",
+            "price": "19",
+            "priceCurrency": "EUR",
+            "url": "https://buy.polar.sh/polar_cl_1eTnk6sKvIcYuZ9eBOOkWkqUl6ZaYNxCMwLea20VQz6"
+          }
+        ],
+        "featureList": [
+          "2D guillotine edge-to-edge panel optimization",
+          "1D linear lumber, beam, and pipe cut optimization",
+          "Saw kerf, grain direction lock, and 4-edge banding calculation",
+          "Metric (mm/cm) and imperial fractional inches",
+          "Vector PDF shop sheets, DXF export, and CSV import/export",
+          "100% offline native desktop app for macOS, Windows, and Linux",
+          "Multi-material projects, A4 printable part labels, and quote PDFs (Pro)"
+        ]
+      }
+    </script>
   </head>
   <body>
     <header id="app-header" class="app-header no-print"></header>
@@ -18,6 +91,46 @@
       <aside id="sidebar" class="sidebar no-print"></aside>
       <section id="output-pane" class="output-pane"></section>
     </main>
+
+    <footer class="seo-footer no-print" aria-label="About Frigo CutList">
+      <div class="seo-footer-inner">
+        <div class="seo-footer-head">
+          <h2>Frigo CutList: 2D Panel &amp; 1D Linear Cut Optimizer (Web + Offline Desktop)</h2>
+          <p class="muted">
+            Built for cabinetmakers, woodworkers, and DIY workshops. Compute real guillotine through-cuts for plywood, MDF, melamine, glass, sheet metal, and linear lumber with saw kerf, grain direction, 4-edge banding, and reusable offcuts. Zero ads, zero cooldown timers, zero subscriptions.
+          </p>
+        </div>
+
+        <div class="seo-faq-grid">
+          <details>
+            <summary>Offline desktop app for macOS, Windows &amp; Linux (MaxCut / CutList Optimizer alternative)</summary>
+            <p>
+              Unlike Windows-only legacy software or browser-only tools with ads and cooldown limits, CutList runs 100% locally in your browser for free (open-source AGPL-3.0) and also ships as a native offline desktop app (<strong>CutList Pro</strong>) for <strong>macOS, Windows, and Linux</strong>. Work in a garage or basement shop with no internet connection and activate offline for life with a single one-time payment (19 EUR).
+            </p>
+          </details>
+
+          <details>
+            <summary>Free Web features vs CutList Pro Desktop</summary>
+            <p>
+              The free web version includes unlimited 2D guillotine panel optimization, 1D linear stock optimization, kerf, grain lock, edge banding, metric and fractional inches, CSV import/export, DXF export, and printable vector PDF cutting sheets. <strong>CutList Pro Desktop</strong> adds multi-material projects with consolidated shopping lists, printable A4 workshop part labels (2x7 and 3x8 grids), and workshop costing &amp; quote PDFs.
+            </p>
+          </details>
+
+          <details>
+            <summary>Optimiseur de découpe bois et fiche de débit hors ligne (Mac, Windows, Linux)</summary>
+            <p>
+              Frigo CutList est un optimiseur de découpe 2D (coupes traversantes à la scie circulaire ou scie sur table pour contreplaqué, MDF, mélaminé) et 1D (chevrons, tasseaux, profils) avec gestion du trait de scie, du sens du fil, des chants 4 côtés, des chutes réutilisables et export PDF / DXF / CSV. Version Web gratuite et open source sans compte ni pub, plus application bureau native 100 % hors ligne pour macOS, Windows et Linux (multi-matériaux, étiquettes A4 et devis).
+            </p>
+          </details>
+        </div>
+
+        <nav class="seo-footer-links" aria-label="CutList resources">
+          <a href="https://github.com/frigo-dev/cutlist-releases/releases/latest" target="_blank" rel="noopener">Download Offline Desktop (macOS / Windows / Linux)</a>
+          <a href="https://buy.polar.sh/polar_cl_1eTnk6sKvIcYuZ9eBOOkWkqUl6ZaYNxCMwLea20VQz6" target="_blank" rel="noopener">CutList Pro Lifetime License (19 EUR)</a>
+          <a href="https://github.com/frigo-dev/cutlist" target="_blank" rel="noopener">Open-Source Code (GitHub, AGPL-3.0)</a>
+        </nav>
+      </div>
+    </footer>
 
     <div id="csv-modal" hidden></div>
     <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>

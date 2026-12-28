@@ -9,3 +9,5 @@ src-tauri/target/
 src-tauri/cutlist_backend/
 src-tauri/frontend/
 src-tauri/gen/
+
+.wrangler/
