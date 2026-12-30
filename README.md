@@ -47,7 +47,7 @@ CutList turns a list of boards, panels, offcuts, and parts into real workshop cu
 | **Desktop** | [Latest Release](https://github.com/frigo-dev/cutlist-releases/releases/latest) | 100% offline native app (`.msi` / `.exe`, `.AppImage` / `.deb` / `.rpm`, `.dmg`) |
 
 > **First launch (unsigned beta installers):**
-> - **macOS (Apple Silicon / Gatekeeper):** drag `CutList.app` into `/Applications`, then run `xattr -cr /Applications/CutList.app` once in Terminal (or allow it in *System Settings -> Privacy & Security -> Open Anyway*).
+> - **macOS (Apple Silicon `aarch64.dmg` & Intel `x64.dmg`, Gatekeeper):** drag `CutList.app` into `/Applications`, then run `xattr -cr /Applications/CutList.app` once in Terminal (or allow it in *System Settings -> Privacy & Security -> Open Anyway*).
 > - **Windows (SmartScreen):** click *More info -> Run anyway*.
 
 ## Build & Test
